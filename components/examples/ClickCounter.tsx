@@ -15,7 +15,7 @@ export default function ClickCounter() {
       <span className="text-sm text-muted-foreground" aria-live="polite">
         Clicks: {count}
       </span>
-      <Button variant="secondary" onClick={() => setCount((value) => value + 1)}>
+      <Button onClick={() => setCount((value) => value + 1)}>
         Increment
       </Button>
     </div>

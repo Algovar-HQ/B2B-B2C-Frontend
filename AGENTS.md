@@ -48,9 +48,11 @@ container, spacing, motion, or frontend design work in this repository:
    pixel radii, shadows, font sizes, or container widths in components or pages.
 4. Add new values as semantic tokens in `styles/tokens.css` (light and `.dark`), then
    map them in `app/globals.css` if a utility is needed. Update `docs/design-rules.md`.
-5. Follow the review checklist in `docs/design-rules.md` §7, including states,
+5. Follow the review checklist in `docs/design-rules.md` §14, including states,
    accessibility, dark mode, responsive behavior, motion, and copy.
-6. Verify with `npm run build` and `npm run lint`.
+6. Keep the ecommerce constraints: only 3 color families (neutral, primary, accent),
+   one button style, 1440px max page width, tight radii (8px max).
+7. Verify with `npm run build` and `npm run lint`.
 
 Do not edit the managed Next.js blocks above; this section is project-owned.
 

@@ -32,7 +32,10 @@ Rules of thumb:
 
 All visual values (colors, radii, shadows, backgrounds, fonts, containers, spacing,
 motion, z-index) live in `styles/tokens.css`. `app/globals.css` maps them to Tailwind
-utilities; components use those utilities and never hardcode values. Read
+utilities; components use those utilities and never hardcode values.
+
+Optimized for ecommerce: exactly 3 color families (neutral, primary blue, accent orange),
+one button style, 1440px max page width, tight radii (8px max), flat elevation. Read
 [`docs/design-rules.md`](docs/design-rules.md) before UI work — AI agents are required
 to load the `design-system` skill via `AGENTS.md`.
 
