@@ -1,5 +1,30 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project structure
+
+UI is component based: pages are thin and only compose components.
+
+```
+app/
+  layout.tsx                     shared header/footer + html/body
+  page.tsx                       /  (composes components)
+  structure/page.tsx             /structure (reuses the same components)
+components/
+  ui/                            generic primitives: Button, Card, Badge
+  layout/                        SiteHeader, SiteFooter
+  examples/                      PlaceholderCard (reference to copy), ClickCounter
+  */index.ts                     barrel exports for "@/" imports
+lib/                             shared data and helpers (no JSX)
+```
+
+Rules of thumb:
+
+- One component per file, default export plus an exported props type.
+- Import with the `@/` alias, e.g. `import { Card } from "@/components/ui"`.
+- Components are Server Components by default; add `"use client"` only when you need state, event handlers or browser APIs.
+- `app/` is for routing only. When adding a feature: put the markup in `components/` and have the page pass data as props.
+- Copy `components/examples/PlaceholderCard.tsx` as a starting point for new feature components; delete the `examples` folder once real features exist.
+
 ## Getting Started
 
 First, run the development server:
