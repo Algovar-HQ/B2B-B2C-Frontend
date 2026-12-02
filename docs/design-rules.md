@@ -1,15 +1,16 @@
-# Design rules (ecommerce)
+# Design rules (wholesale ecommerce)
 
 This document is the contract for all UI work in this project. The AI agent loads it
 through the `design-system` skill before writing or changing any UI.
 
 ## 1. Non-negotiable constraints
 
-- **Exactly 3 color families**: neutral, primary (blue), accent (orange). No others.
-- **One button style**: filled primary. No variant/color/type zoo.
+- **Exactly 3 color families**: neutral, primary orange `#FA6400`, accent red `#FF2D0D`. No others.
+- **One button style**: gradient primary CTA. No variant/color/type zoo.
 - **Max page width 1440px** (`--ds-layout-container-page: 90rem`).
 - **Tight radii**: 4px controls, 6px surfaces, 8px absolute max. No pill buttons/cards.
-- **Flat UI**: one subtle shadow level for cards, one for overlays. No decorative gradients.
+- **Flat UI**: one subtle shadow level for cards, one for overlays. Only the three
+  token-defined signature gradients (CTA, hero, promo) are allowed.
 - **Change values in `styles/tokens.css` only** (breakpoints are the documented exception).
 
 ## 2. Single source of truth
@@ -49,8 +50,8 @@ primitive token  ->  semantic token  ->  shadcn/Tailwind alias  ->  utility clas
 | Family | Role | Never used for |
 | --- | --- | --- |
 | **neutral** | text, borders, surfaces, white space | primary actions |
-| **primary** (blue) | the one brand/action color: CTA, links, focus, selected state | sale, errors |
-| **accent** (orange) | the one signal color: sale price, discount badges, warning, error | primary actions |
+| **primary** (orange `#FA6400`) | the one brand/action color: logo, CTA, links, focus, active tab | sale, errors |
+| **accent** (red `#FF2D0D`) | the one signal color: sale price, discount badges, warning, error, promo strip | primary actions |
 
 - Success and info reuse **primary** or **neutral** plus an icon/label. There is no
   fourth green or red family, so state is never conveyed by color alone.
@@ -80,8 +81,10 @@ text link instead.
 
 ## 6. Typography
 
-- UI uses `--ds-font-sans`, code/data uses `--ds-font-mono`, headings use
-  `--ds-font-heading`. Use the token-based type scale, no arbitrary sizes.
+- UI uses Inter through `--ds-font-sans`, code/data uses `--ds-font-mono`, headings use
+  `--ds-font-heading`. No arbitrary sizes.
+- Sizing scale: 28px discovery tabs (`text-2xl`), 16px search/body (`text-base`),
+  20px benefit titles (`text-xl`), 14px product copy (`text-sm`).
 - Prices: tabular/mono figures, strongest weight in the card; original price muted and
   struck through. Sale price uses the accent color with a "Sale" label.
 - Body line length under ~80 characters (`max-w-prose`). Sentence case everywhere.
@@ -122,6 +125,10 @@ text label, not just a grey button.
 
 ## 11. Ecommerce patterns
 
+- Header order: promo strip, account bar, discovery/company link rows, four centered
+  tabs (`AI Mode`, `Products` active, `Manufacturers`, `Worldwide`), then the search.
+- Search: wide box with a 2px primary border, tools row, one gradient CTA. Only one
+  search button on the page; suggestions sit as quiet text, not extra buttons.
 - Product cards: image, title, price, rating, one CTA. Same structure everywhere.
 - Price hierarchy: sale price (accent + label) > current price > original price (muted).
 - One primary CTA per viewport; sticky add-to-cart on product detail pages.

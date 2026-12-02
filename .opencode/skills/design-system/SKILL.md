@@ -11,9 +11,12 @@ motion and z-index value must come from `styles/tokens.css`.
 
 ## Hard constraints
 
-- **Exactly 3 color families**: neutral, primary (blue), accent (orange). No green/red/
-  yellow/other palettes, even for status — reuse primary/accent plus a label or icon.
-- **One button style**: `Button` from `@/components/ui`, no variant or color props.
+- **Exactly 3 color families**: neutral, primary orange `#FA6400`, accent red
+  `#FF2D0D`. No other palettes, even for status — reuse primary/accent plus
+  a label or icon.
+- **One button style**: gradient `Button` from `@/components/ui`, no variant or color props.
+- **Signature gradients only**: `.cta-gradient`, `.hero-gradient`, `.promo-gradient`,
+  each mapped to a token in `styles/tokens.css`. No other gradients.
   Secondary actions are text links.
 - **Page width max 1440px** via `max-w-page`; `--ds-layout-container-page` is 90rem.
 - **Tight radii**: 4px controls, 6px surfaces, 8px max. No pill buttons or cards.
@@ -43,7 +46,9 @@ motion and z-index value must come from `styles/tokens.css`.
 - States: default, hover, focus-visible, active, disabled, loading, empty, error, success.
 - One primary CTA per view; add-to-cart confirmation; disabled out-of-stock with a label.
 - Price hierarchy: sale price (accent + "Sale" label) > current > original (muted).
-- Contrast (4.5:1 body, 3:1 large); never color-only meaning; no small orange body text.
+- Contrast (4.5:1 body, 3:1 large); never color-only meaning; red text only for labels/badges.
+- Header pattern: promo strip, account bar, two link rows, four centered tabs with the
+  active tab orange and underlined, then the wide bordered search with one gradient CTA.
 - Keyboard access, visible focus ring, accessible names, input labels, image alt text.
 - Reduced motion; 44px touch targets; no hover-only information.
 - Responsive at 320 / 768 / 1440; no horizontal overflow; line length under ~80ch.

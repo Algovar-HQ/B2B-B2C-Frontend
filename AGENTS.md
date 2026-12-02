@@ -50,8 +50,9 @@ container, spacing, motion, or frontend design work in this repository:
    map them in `app/globals.css` if a utility is needed. Update `docs/design-rules.md`.
 5. Follow the review checklist in `docs/design-rules.md` §14, including states,
    accessibility, dark mode, responsive behavior, motion, and copy.
-6. Keep the ecommerce constraints: only 3 color families (neutral, primary, accent),
-   one button style, 1440px max page width, tight radii (8px max).
+6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
+   `#FA6400`, accent red `#FF2D0D`), one gradient button style, 1440px max page width,
+   tight radii (8px max), four-tab header and wide bordered search section.
 7. Verify with `npm run build` and `npm run lint`.
 
 Do not edit the managed Next.js blocks above; this section is project-owned.

@@ -23,46 +23,51 @@
   /* 1. PRIMITIVES — 3 color families                                       */
   /* ---------------------------------------------------------------------- */
 
-  /* Color 1/3: neutral */
+  /* Color 1/3: neutral — ink, greys and borders */
   --ds-color-neutral-0: #ffffff;
-  --ds-color-neutral-50: #f8fafc;
-  --ds-color-neutral-100: #f1f5f9;
-  --ds-color-neutral-200: #e2e8f0;
-  --ds-color-neutral-300: #cbd5e1;
-  --ds-color-neutral-400: #94a3b8;
-  --ds-color-neutral-500: #64748b;
-  --ds-color-neutral-600: #475569;
-  --ds-color-neutral-700: #334155;
-  --ds-color-neutral-800: #1e293b;
-  --ds-color-neutral-900: #0f172a;
-  --ds-color-neutral-950: #020617;
+  --ds-color-neutral-50: #f7f7f7;
+  --ds-color-neutral-100: #f5f5f5;
+  --ds-color-neutral-200: #e5e7eb;
+  --ds-color-neutral-300: #d1d5db;
+  --ds-color-neutral-400: #999999;
+  --ds-color-neutral-500: #757575;
+  --ds-color-neutral-600: #555555;
+  --ds-color-neutral-700: #333333;
+  --ds-color-neutral-800: #222222;
+  --ds-color-neutral-900: #1a1a1a;
+  --ds-color-neutral-950: #111111;
 
-  /* Color 2/3: primary (brand / action) */
-  --ds-color-primary-50: #eff6ff;
-  --ds-color-primary-100: #dbeafe;
-  --ds-color-primary-200: #bfdbfe;
-  --ds-color-primary-300: #93c5fd;
-  --ds-color-primary-400: #60a5fa;
-  --ds-color-primary-500: #3b82f6;
-  --ds-color-primary-600: #2563eb;
-  --ds-color-primary-700: #1d4ed8;
-  --ds-color-primary-800: #1e40af;
-  --ds-color-primary-900: #1e3a8a;
+  /* Color 2/3: primary — orange #FA6400 */
+  --ds-color-primary-50: #fff5ed;
+  --ds-color-primary-100: #ffe6d5;
+  --ds-color-primary-200: #ffc9a8;
+  --ds-color-primary-300: #ffa76b;
+  --ds-color-primary-400: #ff8a3d;
+  --ds-color-primary-500: #ff7a1a;
+  --ds-color-primary-600: #fa6400;
+  --ds-color-primary-700: #e05500;
+  --ds-color-primary-800: #b84400;
+  --ds-color-primary-900: #8f3500;
 
-  /* Color 3/3: accent (sale / warning / error) */
-  --ds-color-accent-50: #fff7ed;
-  --ds-color-accent-100: #ffedd5;
-  --ds-color-accent-200: #fed7aa;
-  --ds-color-accent-300: #fdba74;
-  --ds-color-accent-400: #fb923c;
-  --ds-color-accent-500: #f97316;
-  --ds-color-accent-600: #ea580c;
-  --ds-color-accent-700: #c2410c;
-  --ds-color-accent-800: #9a3412;
-  --ds-color-accent-900: #7c2d12;
+  /* Color 3/3: accent — sale red #FF2D0D */
+  --ds-color-accent-50: #fff1ef;
+  --ds-color-accent-100: #ffded8;
+  --ds-color-accent-200: #ffbcb0;
+  --ds-color-accent-300: #ff8f7d;
+  --ds-color-accent-400: #ff6045;
+  --ds-color-accent-500: #ff2d0d;
+  --ds-color-accent-600: #e62500;
+  --ds-color-accent-700: #b91e00;
+  --ds-color-accent-800: #8f1700;
+  --ds-color-accent-900: #6b1100;
 
-  /* Typography */
-  --ds-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Two signature gradients, both built from the 3 families above */
+  --ds-gradient-cta: linear-gradient(263deg, var(--ds-color-accent-500) 3%, var(--ds-color-accent-400) 26%, var(--ds-color-primary-500) 50%, var(--ds-color-primary-400) 74%, var(--ds-color-primary-300) 97%);
+  --ds-gradient-hero: linear-gradient(105deg, var(--ds-color-primary-50) 0%, var(--ds-color-neutral-0) 55%, var(--ds-color-accent-50) 100%);
+  --ds-gradient-promo: linear-gradient(90deg, var(--ds-color-accent-700) 0%, var(--ds-color-accent-500) 55%, var(--ds-color-primary-500) 100%);
+
+  /* Typography — Inter is loaded through next/font */
+  --ds-font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ds-font-heading: var(--ds-font-sans);
   --ds-text-xs: 0.75rem;
@@ -149,10 +154,10 @@
   /* 2. SEMANTIC — light theme                                              */
   /* ---------------------------------------------------------------------- */
   --ds-color-background: var(--ds-color-neutral-0);
-  --ds-color-foreground: var(--ds-color-neutral-950);
+  --ds-color-foreground: var(--ds-color-neutral-800);
   --ds-color-surface: var(--ds-color-neutral-0);
   --ds-color-surface-muted: var(--ds-color-neutral-50);
-  --ds-color-surface-inverse: var(--ds-color-neutral-950);
+  --ds-color-surface-inverse: var(--ds-color-neutral-900);
   --ds-color-muted: var(--ds-color-neutral-100);
   --ds-color-muted-foreground: var(--ds-color-neutral-500);
   --ds-color-subtle: var(--ds-color-neutral-400);
@@ -254,6 +259,7 @@
 
 /* Dark theme: override semantic tokens only; aliases and components follow. */
 .dark {
+  --ds-gradient-hero: linear-gradient(105deg, var(--ds-color-neutral-900) 0%, var(--ds-color-neutral-950) 55%, var(--ds-color-accent-900) 100%);
   --ds-color-background: var(--ds-color-neutral-950);
   --ds-color-foreground: var(--ds-color-neutral-50);
   --ds-color-surface: var(--ds-color-neutral-900);
@@ -265,9 +271,9 @@
   --ds-color-border: var(--ds-color-neutral-800);
   --ds-color-border-strong: var(--ds-color-neutral-700);
   --ds-color-ring: var(--ds-color-primary-400);
-  --ds-color-primary: var(--ds-color-primary-500);
-  --ds-color-primary-hover: var(--ds-color-primary-400);
-  --ds-color-primary-foreground: var(--ds-color-neutral-950);
+  --ds-color-primary: var(--ds-color-primary-600);
+  --ds-color-primary-hover: var(--ds-color-primary-700);
+  --ds-color-primary-foreground: var(--ds-color-neutral-0);
   --ds-color-secondary: var(--ds-color-neutral-800);
   --ds-color-secondary-foreground: var(--ds-color-neutral-50);
   --ds-color-accent: var(--ds-color-accent-900);

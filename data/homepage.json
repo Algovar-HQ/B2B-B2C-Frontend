@@ -1,0 +1,215 @@
+{
+  "shell": {
+    "topBanner": {
+      "message": "Get ready for 2027: up to 20% off 5M+ picks",
+      "ctaLabel": "Get now"
+    },
+    "deliverTo": "Deliver to: BD",
+    "language": "English-BDT",
+    "utilityLinks": ["Sign in"],
+    "accountLinks": ["Create account"],
+    "primaryLinks": ["All categories", "Verified manufacturers", "Dropshipping"],
+    "secondaryLinks": [
+      "About the marketplace",
+      "Help Center",
+      "Accio Work",
+      "Sell on B2B / B2C"
+    ],
+    "tabs": ["AI Mode", "Products", "Manufacturers", "Worldwide"],
+    "search": {
+      "placeholder": "What are you looking for?",
+      "suggestions": ["watch", "squishy toys", "hoodies"],
+      "tools": ["Image Search", "Search with File"],
+      "buttonLabel": "Search"
+    }
+  },
+  "benefits": [
+    {
+      "title": "Verified suppliers",
+      "description": "Connect with checked manufacturers"
+    },
+    {
+      "title": "Order protection",
+      "description": "Covered from payment to delivery"
+    },
+    {
+      "title": "Shipping deals",
+      "description": "Save on eligible wholesale orders"
+    }
+  ],
+  "categories": [
+    { "name": "Apparel", "image": "/products/shirt.svg" },
+    { "name": "Jackets", "image": "/products/jacket.svg" },
+    { "name": "Electronics", "image": "/products/phone.svg" },
+    { "name": "Watches", "image": "/products/watch.svg" },
+    { "name": "Bags", "image": "/products/bag.svg" },
+    { "name": "Home", "image": "/products/chair.svg" },
+    { "name": "Lighting", "image": "/products/lamp.svg" },
+    { "name": "Toys", "image": "/products/toy.svg" }
+  ],
+  "trending": [
+    { "label": "Frequently searched", "title": "Smart Watches", "image": "/products/watch.svg" },
+    { "label": "Frequently searched", "title": "Laptops", "image": "/products/phone.svg" },
+    { "label": "Frequently searched", "title": "5G smartphone", "image": "/products/phone.svg" },
+    { "label": "Frequently searched", "title": "Hoodies", "image": "/products/shirt.svg" }
+  ],
+  "promotion": {
+    "eyebrow": "Limited-time offer",
+    "title": "Free shipping on orders over $200",
+    "description": "Stock up on wholesale essentials and save on eligible orders this week.",
+    "ctaLabel": "Source now",
+    "href": "#featured"
+  },
+  "featured": {
+    "id": "featured",
+    "title": "Featured selections",
+    "description": "Popular products from verified suppliers, ready to source.",
+    "products": [
+      {
+        "id": "p1",
+        "title": "Custom cotton oversized t-shirts, blank wholesale tees with logo printing",
+        "image": "/products/shirt.svg",
+        "imageAlt": "Cotton t-shirt product illustration",
+        "price": "$4.20 - $5.60",
+        "originalPrice": "$7.10",
+        "discountLabel": "40% off",
+        "badge": "180-day lowest price",
+        "moq": "MOQ: 10 pieces",
+        "sold": "1,240 sold",
+        "years": "3 yrs",
+        "country": "PK"
+      },
+      {
+        "id": "p2",
+        "title": "Men's windproof soft shell jacket, custom logo outdoor workwear",
+        "image": "/products/jacket.svg",
+        "imageAlt": "Soft shell jacket product illustration",
+        "price": "$12.80 - $18.40",
+        "badge": "Reorder rate 25%",
+        "moq": "MOQ: 20 pieces",
+        "sold": "340 sold",
+        "years": "6 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p3",
+        "title": "5G smartphone, 7.3 inch AMOLED, 16GB + 1TB, unlocked global version",
+        "image": "/products/phone.svg",
+        "imageAlt": "Smartphone product illustration",
+        "price": "$128.00 - $146.00",
+        "badge": "180-day lowest price",
+        "moq": "MOQ: 1 piece",
+        "sold": "86 sold",
+        "years": "2 yrs",
+        "country": "HK"
+      },
+      {
+        "id": "p4",
+        "title": "Wholesale smart watches, fitness tracker with customizable strap",
+        "image": "/products/watch.svg",
+        "imageAlt": "Smart watch product illustration",
+        "price": "$9.50 - $13.20",
+        "originalPrice": "$18.00",
+        "discountLabel": "26% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "512 sold",
+        "years": "4 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p5",
+        "title": "Custom logo canvas tote bags, wholesale reusable shopping bags",
+        "image": "/products/bag.svg",
+        "imageAlt": "Canvas tote bag product illustration",
+        "price": "$1.85 - $2.90",
+        "moq": "MOQ: 100 pieces",
+        "sold": "2,100 sold",
+        "years": "5 yrs",
+        "country": "IN"
+      },
+      {
+        "id": "p6",
+        "title": "Modern lounge chair, wholesale furniture for cafes and offices",
+        "image": "/products/chair.svg",
+        "imageAlt": "Lounge chair product illustration",
+        "price": "$42.00 - $58.00",
+        "badge": "Delivery by Dec 21",
+        "moq": "MOQ: 10 pieces",
+        "years": "7 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p7",
+        "title": "LED desk lamp, adjustable wholesale lighting for home and office",
+        "image": "/products/lamp.svg",
+        "imageAlt": "LED desk lamp product illustration",
+        "price": "$6.40 - $9.10",
+        "originalPrice": "$11.50",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 50 pieces",
+        "sold": "780 sold",
+        "years": "3 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p8",
+        "title": "Soft plush toy, custom mascot for kids and promotional gifts",
+        "image": "/products/toy.svg",
+        "imageAlt": "Plush toy product illustration",
+        "price": "$2.10 - $3.75",
+        "moq": "MOQ: 200 pieces",
+        "sold": "430 sold",
+        "years": "8 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p9",
+        "title": "Ladies embroidered kurta set, wholesale ethnic wear collection",
+        "image": "/products/shirt.svg",
+        "imageAlt": "Embroidered apparel product illustration",
+        "price": "$8.90 - $12.40",
+        "badge": "Reorder rate 31%",
+        "moq": "MOQ: 5 sets",
+        "sold": "220 sold",
+        "years": "4 yrs",
+        "country": "IN"
+      },
+      {
+        "id": "p10",
+        "title": "Portable bluetooth speaker, custom logo wholesale electronics",
+        "image": "/products/phone.svg",
+        "imageAlt": "Portable speaker product illustration",
+        "price": "$14.00 - $19.50",
+        "badge": "180-day lowest price",
+        "moq": "MOQ: 10 pieces",
+        "sold": "690 sold",
+        "years": "2 yrs",
+        "country": "CN"
+      },
+      {
+        "id": "p11",
+        "title": "Leather crossbody bag, custom wholesale handbags for women",
+        "image": "/products/bag.svg",
+        "imageAlt": "Crossbody bag product illustration",
+        "price": "$16.20 - $24.00",
+        "originalPrice": "$30.00",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 2 pieces",
+        "sold": "155 sold",
+        "years": "6 yrs",
+        "country": "PK"
+      },
+      {
+        "id": "p12",
+        "title": "Wooden building block set, educational toys for kids wholesale",
+        "image": "/products/toy.svg",
+        "imageAlt": "Building blocks product illustration",
+        "price": "$3.60 - $5.20",
+        "moq": "MOQ: 50 sets",
+        "sold": "980 sold",
+        "years": "5 yrs",
+        "country": "CN"
+      }
+    ]
+  }
+}

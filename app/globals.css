@@ -141,3 +141,16 @@ body {
     @apply font-sans;
   }
 }
+
+/* Signature surfaces: each maps directly to one token in styles/tokens.css. */
+.cta-gradient {
+  background-image: var(--ds-gradient-cta);
+}
+
+.hero-gradient {
+  background-image: var(--ds-gradient-hero);
+}
+
+.promo-gradient {
+  background-image: var(--ds-gradient-promo);
+}

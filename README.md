@@ -7,13 +7,17 @@ UI is component based: pages are thin and only compose components.
 ```
 app/
   layout.tsx                     shared header/footer + html/body
-  page.tsx                       /  (composes components)
+  page.tsx                       /  (marketplace homepage)
+  components/page.tsx            /components (visual style guide for every element)
   structure/page.tsx             /structure (reuses the same components)
 components/
-  ui/                            generic primitives: Button, Card, Badge
+  ui/                            primitives: Button, Card, Badge, Alert, form controls
   layout/                        SiteHeader, SiteFooter
+  showcase/                      /components style-guide sections
+  home/                          marketplace sections: search, benefits, categories, promo, product grid
   examples/                      PlaceholderCard (reference to copy), ClickCounter
   */index.ts                     barrel exports for "@/" imports
+data/homepage.json               static homepage content
 lib/                             shared data and helpers (no JSX)
 styles/tokens.css                single source of truth for all visual values
 docs/design-rules.md             design contract and review checklist
@@ -34,8 +38,10 @@ All visual values (colors, radii, shadows, backgrounds, fonts, containers, spaci
 motion, z-index) live in `styles/tokens.css`. `app/globals.css` maps them to Tailwind
 utilities; components use those utilities and never hardcode values.
 
-Optimized for ecommerce: exactly 3 color families (neutral, primary blue, accent orange),
-one button style, 1440px max page width, tight radii (8px max), flat elevation. Read
+Optimized for a wholesale ecommerce UI: 3 color families (neutral, primary
+orange `#FA6400`, accent red `#FF2D0D`), Inter typography, one gradient button style,
+1440px max page width, tight radii (8px max), four-tab header and wide bordered search.
+Read
 [`docs/design-rules.md`](docs/design-rules.md) before UI work — AI agents are required
 to load the `design-system` skill via `AGENTS.md`.
 
