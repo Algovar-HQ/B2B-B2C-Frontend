@@ -36,7 +36,7 @@ export default function PlaceholderCard({
           <Badge key={tag}>{tag}</Badge>
         ))}
       </div>
-      <p className="mt-4 text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="mt-4 text-xs text-subtle">
         components/examples/PlaceholderCard.tsx
       </p>
     </Card>

@@ -15,6 +15,9 @@ components/
   examples/                      PlaceholderCard (reference to copy), ClickCounter
   */index.ts                     barrel exports for "@/" imports
 lib/                             shared data and helpers (no JSX)
+styles/tokens.css                single source of truth for all visual values
+docs/design-rules.md             design contract and review checklist
+.opencode/skills/design-system/   skill that enforces the rules on AI agents
 ```
 
 Rules of thumb:
@@ -24,6 +27,14 @@ Rules of thumb:
 - Components are Server Components by default; add `"use client"` only when you need state, event handlers or browser APIs.
 - `app/` is for routing only. When adding a feature: put the markup in `components/` and have the page pass data as props.
 - Copy `components/examples/PlaceholderCard.tsx` as a starting point for new feature components; delete the `examples` folder once real features exist.
+
+## Design system
+
+All visual values (colors, radii, shadows, backgrounds, fonts, containers, spacing,
+motion, z-index) live in `styles/tokens.css`. `app/globals.css` maps them to Tailwind
+utilities; components use those utilities and never hardcode values. Read
+[`docs/design-rules.md`](docs/design-rules.md) before UI work — AI agents are required
+to load the `design-system` skill via `AGENTS.md`.
 
 ## Getting Started
 

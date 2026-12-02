@@ -6,12 +6,12 @@ import { navigation } from "@/lib/navigation";
  */
 export default function SiteHeader() {
   return (
-    <header className="border-b border-zinc-200 dark:border-zinc-800">
+    <header className="border-b border-border">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <Link href="/" className="font-semibold tracking-tight">
           B2B / B2C
         </Link>
-        <nav className="flex gap-5 text-sm text-zinc-600 dark:text-zinc-400">
+        <nav className="flex gap-5 text-sm text-muted-foreground">
           {navigation.map((item) => (
             <Link key={item.href} href={item.href} className="hover:underline">
               {item.label}

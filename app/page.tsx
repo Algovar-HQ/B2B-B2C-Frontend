@@ -20,7 +20,7 @@ export default function Home() {
     <div className="space-y-8">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Hello World</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
+        <p className="text-muted-foreground">
           Starter structure for the B2B / B2C frontend. See the{" "}
           <a href="/structure" className="underline">
             structure page
@@ -35,9 +35,9 @@ export default function Home() {
         ))}
       </div>
 
-      <section className="rounded-xl border border-zinc-200 p-6 dark:border-zinc-800">
+      <section className="rounded-surface border border-border p-6">
         <h2 className="text-lg font-semibold">Interactive example</h2>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-muted-foreground">
           A Client Component rendered from this Server Component page.
         </p>
         <div className="mt-4">

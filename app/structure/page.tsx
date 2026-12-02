@@ -33,9 +33,9 @@ export default function StructurePage() {
     <div className="space-y-8">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Project structure</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
+        <p className="text-muted-foreground">
           This page reuses the same components as the home page. Pages stay thin;
-          all markup lives in <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">components/</code>.
+          all markup lives in <code className="rounded bg-muted px-1">components/</code>.
         </p>
       </div>
 

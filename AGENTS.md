@@ -36,3 +36,21 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project design system (project rule)
+
+For **any** UI, styling, layout, theme, color, typography, radius, shadow, font,
+container, spacing, motion, or frontend design work in this repository:
+
+1. Load the `design-system` skill (`@design-system`) before making any design decision.
+2. Read `docs/design-rules.md` and `styles/tokens.css` before editing a component or CSS.
+3. Use only token-backed utilities. Never hardcode colors, hex values, palette names,
+   pixel radii, shadows, font sizes, or container widths in components or pages.
+4. Add new values as semantic tokens in `styles/tokens.css` (light and `.dark`), then
+   map them in `app/globals.css` if a utility is needed. Update `docs/design-rules.md`.
+5. Follow the review checklist in `docs/design-rules.md` §7, including states,
+   accessibility, dark mode, responsive behavior, motion, and copy.
+6. Verify with `npm run build` and `npm run lint`.
+
+Do not edit the managed Next.js blocks above; this section is project-owned.
+

@@ -1,0 +1,278 @@
+/*
+ * DESIGN TOKENS — single source of truth
+ * --------------------------------------
+ * Naming convention: --ds-<category>-<item>-<variant>
+ *   category: color | font | text | leading | tracking | radius | shadow |
+ *             space | container | layout | breakpoint | duration | ease | z
+ *
+ * Three tiers:
+ *   1. PRIMITIVE  - raw values. Never used directly in components.
+ *   2. SEMANTIC   - purpose-based values. What components should consume.
+ *   3. COMPAT     - shadcn / Tailwind names, aliased to semantic tokens.
+ *                  Keeps generated shadcn components working unchanged.
+ *
+ * Change values here only. See docs/design-rules.md before editing.
+ */
+
+:root {
+  /* ---------------------------------------------------------------------- */
+  /* 1. PRIMITIVES                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  /* Color: neutral */
+  --ds-color-neutral-0: #ffffff;
+  --ds-color-neutral-50: #fafafa;
+  --ds-color-neutral-100: #f5f5f5;
+  --ds-color-neutral-200: #e5e5e5;
+  --ds-color-neutral-300: #d4d4d4;
+  --ds-color-neutral-400: #a3a3a3;
+  --ds-color-neutral-500: #737373;
+  --ds-color-neutral-600: #525252;
+  --ds-color-neutral-700: #404040;
+  --ds-color-neutral-800: #262626;
+  --ds-color-neutral-900: #171717;
+  --ds-color-neutral-950: #0a0a0a;
+
+  /* Color: brand / accent */
+  --ds-color-brand-50: #eef2ff;
+  --ds-color-brand-100: #e0e7ff;
+  --ds-color-brand-200: #c7d2fe;
+  --ds-color-brand-300: #a5b4fc;
+  --ds-color-brand-400: #818cf8;
+  --ds-color-brand-500: #6366f1;
+  --ds-color-brand-600: #4f46e5;
+  --ds-color-brand-700: #4338ca;
+  --ds-color-brand-800: #3730a3;
+  --ds-color-brand-900: #312e81;
+
+  /* Color: status */
+  --ds-color-success-50: #f0fdf4;
+  --ds-color-success-500: #22c55e;
+  --ds-color-success-700: #15803d;
+  --ds-color-warning-50: #fffbeb;
+  --ds-color-warning-500: #f59e0b;
+  --ds-color-warning-700: #b45309;
+  --ds-color-danger-50: #fef2f2;
+  --ds-color-danger-500: #ef4444;
+  --ds-color-danger-700: #b91c1c;
+  --ds-color-info-50: #f0f9ff;
+  --ds-color-info-500: #0ea5e9;
+  --ds-color-info-700: #0369a1;
+
+  /* Typography */
+  --ds-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ds-font-heading: var(--ds-font-sans);
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-base: 1rem;
+  --ds-text-lg: 1.125rem;
+  --ds-text-xl: 1.25rem;
+  --ds-text-2xl: 1.5rem;
+  --ds-text-3xl: 1.875rem;
+  --ds-text-4xl: 2.25rem;
+  --ds-text-display: clamp(2.5rem, 5vw, 4rem);
+  --ds-leading-tight: 1.2;
+  --ds-leading-normal: 1.5;
+  --ds-leading-relaxed: 1.7;
+  --ds-tracking-tight: -0.02em;
+  --ds-tracking-normal: 0;
+  --ds-tracking-wide: 0.04em;
+
+  /* Radius */
+  --ds-radius-none: 0;
+  --ds-radius-xs: 0.25rem;
+  --ds-radius-sm: 0.375rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 0.75rem;
+  --ds-radius-xl: 1rem;
+  --ds-radius-full: 9999px;
+
+  /* Elevation / shadow */
+  --ds-shadow-none: none;
+  --ds-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+  --ds-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+  --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.04);
+  --ds-shadow-lg: 0 12px 28px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.06);
+  --ds-shadow-xl: 0 24px 48px rgb(0 0 0 / 0.16);
+  --ds-shadow-inner: inset 0 1px 2px rgb(0 0 0 / 0.06);
+
+  /* Spacing / layout */
+  --ds-space-unit: 0.25rem;
+  --ds-container-xs: 20rem;
+  --ds-container-sm: 24rem;
+  --ds-container-md: 28rem;
+  --ds-container-lg: 32rem;
+  --ds-container-xl: 36rem;
+  --ds-container-2xl: 42rem;
+  --ds-container-3xl: 48rem;
+  --ds-container-4xl: 56rem;
+  --ds-container-5xl: 64rem;
+  --ds-container-6xl: 72rem;
+  --ds-container-7xl: 80rem;
+  --ds-layout-container-page: var(--ds-container-7xl);
+  --ds-layout-container-prose: 65ch;
+  --ds-layout-gutter: 1.5rem;
+  --ds-layout-header-height: 4rem;
+  --ds-layout-sidebar-width: 16rem;
+
+  /* Breakpoints — reference values. Tailwind needs static breakpoint values in
+     @theme inline (CSS media queries cannot use var()); keep both in sync. */
+  --ds-breakpoint-sm: 40rem;
+  --ds-breakpoint-md: 48rem;
+  --ds-breakpoint-lg: 64rem;
+  --ds-breakpoint-xl: 80rem;
+  --ds-breakpoint-2xl: 96rem;
+
+  /* Motion */
+  --ds-duration-instant: 0ms;
+  --ds-duration-fast: 120ms;
+  --ds-duration-base: 200ms;
+  --ds-duration-slow: 320ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Stacking order */
+  --ds-z-base: 0;
+  --ds-z-dropdown: 20;
+  --ds-z-sticky: 30;
+  --ds-z-overlay: 40;
+  --ds-z-modal: 50;
+  --ds-z-toast: 60;
+  --ds-z-tooltip: 70;
+
+  /* ---------------------------------------------------------------------- */
+  /* 2. SEMANTIC — light theme                                              */
+  /* ---------------------------------------------------------------------- */
+  --ds-color-background: var(--ds-color-neutral-0);
+  --ds-color-foreground: var(--ds-color-neutral-950);
+  --ds-color-surface: var(--ds-color-neutral-0);
+  --ds-color-surface-muted: var(--ds-color-neutral-50);
+  --ds-color-surface-inverse: var(--ds-color-neutral-950);
+  --ds-color-muted: var(--ds-color-neutral-100);
+  --ds-color-muted-foreground: var(--ds-color-neutral-500);
+  --ds-color-subtle: var(--ds-color-neutral-400);
+  --ds-color-border: var(--ds-color-neutral-200);
+  --ds-color-border-strong: var(--ds-color-neutral-300);
+  --ds-color-ring: var(--ds-color-brand-500);
+  --ds-color-primary: var(--ds-color-neutral-900);
+  --ds-color-primary-foreground: var(--ds-color-neutral-0);
+  --ds-color-secondary: var(--ds-color-neutral-100);
+  --ds-color-secondary-foreground: var(--ds-color-neutral-900);
+  --ds-color-accent: var(--ds-color-brand-50);
+  --ds-color-accent-foreground: var(--ds-color-brand-700);
+  --ds-color-destructive: var(--ds-color-danger-500);
+  --ds-color-destructive-foreground: var(--ds-color-neutral-0);
+  --ds-color-success: var(--ds-color-success-500);
+  --ds-color-success-subtle: var(--ds-color-success-50);
+  --ds-color-success-foreground: var(--ds-color-neutral-0);
+  --ds-color-warning: var(--ds-color-warning-500);
+  --ds-color-warning-subtle: var(--ds-color-warning-50);
+  --ds-color-warning-foreground: var(--ds-color-neutral-950);
+  --ds-color-danger: var(--ds-color-danger-500);
+  --ds-color-danger-subtle: var(--ds-color-danger-50);
+  --ds-color-info: var(--ds-color-info-500);
+  --ds-color-info-subtle: var(--ds-color-info-50);
+  --ds-color-info-foreground: var(--ds-color-neutral-0);
+  --ds-color-card: var(--ds-color-surface);
+  --ds-color-card-foreground: var(--ds-color-foreground);
+  --ds-color-popover: var(--ds-color-surface);
+  --ds-color-popover-foreground: var(--ds-color-foreground);
+  --ds-color-input: var(--ds-color-border);
+  --ds-color-chart-1: var(--ds-color-brand-500);
+  --ds-color-chart-2: var(--ds-color-success-500);
+  --ds-color-chart-3: var(--ds-color-warning-500);
+  --ds-color-chart-4: var(--ds-color-danger-500);
+  --ds-color-chart-5: var(--ds-color-info-500);
+  --ds-color-sidebar: var(--ds-color-surface-muted);
+  --ds-color-sidebar-foreground: var(--ds-color-foreground);
+  --ds-color-sidebar-primary: var(--ds-color-primary);
+  --ds-color-sidebar-primary-foreground: var(--ds-color-primary-foreground);
+  --ds-color-sidebar-accent: var(--ds-color-accent);
+  --ds-color-sidebar-accent-foreground: var(--ds-color-accent-foreground);
+  --ds-color-sidebar-border: var(--ds-color-border);
+  --ds-color-sidebar-ring: var(--ds-color-ring);
+
+  --ds-radius-control: var(--ds-radius-md);
+  --ds-radius-surface: var(--ds-radius-lg);
+  --ds-shadow-surface: var(--ds-shadow-sm);
+  --ds-shadow-overlay: var(--ds-shadow-lg);
+  --ds-shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ds-color-ring) 30%, transparent);
+
+  /* ---------------------------------------------------------------------- */
+  /* 3. COMPAT — shadcn / Tailwind aliases (do not use in components)       */
+  /* ---------------------------------------------------------------------- */
+  --background: var(--ds-color-background);
+  --foreground: var(--ds-color-foreground);
+  --card: var(--ds-color-card);
+  --card-foreground: var(--ds-color-card-foreground);
+  --popover: var(--ds-color-popover);
+  --popover-foreground: var(--ds-color-popover-foreground);
+  --primary: var(--ds-color-primary);
+  --primary-foreground: var(--ds-color-primary-foreground);
+  --secondary: var(--ds-color-secondary);
+  --secondary-foreground: var(--ds-color-secondary-foreground);
+  --muted: var(--ds-color-muted);
+  --muted-foreground: var(--ds-color-muted-foreground);
+  --accent: var(--ds-color-accent);
+  --accent-foreground: var(--ds-color-accent-foreground);
+  --destructive: var(--ds-color-destructive);
+  --border: var(--ds-color-border);
+  --input: var(--ds-color-input);
+  --ring: var(--ds-color-ring);
+  --radius: var(--ds-radius-control);
+  --chart-1: var(--ds-color-chart-1);
+  --chart-2: var(--ds-color-chart-2);
+  --chart-3: var(--ds-color-chart-3);
+  --chart-4: var(--ds-color-chart-4);
+  --chart-5: var(--ds-color-chart-5);
+  --sidebar: var(--ds-color-sidebar);
+  --sidebar-foreground: var(--ds-color-sidebar-foreground);
+  --sidebar-primary: var(--ds-color-sidebar-primary);
+  --sidebar-primary-foreground: var(--ds-color-sidebar-primary-foreground);
+  --sidebar-accent: var(--ds-color-sidebar-accent);
+  --sidebar-accent-foreground: var(--ds-color-sidebar-accent-foreground);
+  --sidebar-border: var(--ds-color-sidebar-border);
+  --sidebar-ring: var(--ds-color-sidebar-ring);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --font-heading: var(--ds-font-heading);
+}
+
+/* Dark theme: override semantic tokens only; aliases and components follow. */
+.dark {
+  --ds-color-background: var(--ds-color-neutral-950);
+  --ds-color-foreground: var(--ds-color-neutral-50);
+  --ds-color-surface: var(--ds-color-neutral-900);
+  --ds-color-surface-muted: var(--ds-color-neutral-800);
+  --ds-color-surface-inverse: var(--ds-color-neutral-50);
+  --ds-color-muted: var(--ds-color-neutral-800);
+  --ds-color-muted-foreground: var(--ds-color-neutral-400);
+  --ds-color-subtle: var(--ds-color-neutral-500);
+  --ds-color-border: var(--ds-color-neutral-800);
+  --ds-color-border-strong: var(--ds-color-neutral-700);
+  --ds-color-ring: var(--ds-color-brand-400);
+  --ds-color-primary: var(--ds-color-neutral-50);
+  --ds-color-primary-foreground: var(--ds-color-neutral-900);
+  --ds-color-secondary: var(--ds-color-neutral-800);
+  --ds-color-secondary-foreground: var(--ds-color-neutral-50);
+  --ds-color-accent: var(--ds-color-brand-900);
+  --ds-color-accent-foreground: var(--ds-color-brand-100);
+  --ds-color-success-subtle: color-mix(in srgb, var(--ds-color-success-500) 20%, transparent);
+  --ds-color-warning-subtle: color-mix(in srgb, var(--ds-color-warning-500) 20%, transparent);
+  --ds-color-danger-subtle: color-mix(in srgb, var(--ds-color-danger-500) 20%, transparent);
+  --ds-color-info-subtle: color-mix(in srgb, var(--ds-color-info-500) 20%, transparent);
+  --ds-color-sidebar: var(--ds-color-neutral-900);
+  --ds-color-sidebar-accent: var(--ds-color-brand-900);
+  --ds-color-sidebar-accent-foreground: var(--ds-color-brand-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-instant: 0ms;
+    --ds-duration-fast: 0ms;
+    --ds-duration-base: 0ms;
+    --ds-duration-slow: 0ms;
+  }
+}

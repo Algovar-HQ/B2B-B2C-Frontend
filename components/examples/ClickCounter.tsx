@@ -12,7 +12,7 @@ export default function ClickCounter() {
 
   return (
     <div className="flex items-center gap-4">
-      <span className="text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
+      <span className="text-sm text-muted-foreground" aria-live="polite">
         Clicks: {count}
       </span>
       <Button variant="secondary" onClick={() => setCount((value) => value + 1)}>
