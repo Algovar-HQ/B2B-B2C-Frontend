@@ -6,6 +6,7 @@ import {
   FeedbackShowcase,
   FormShowcase,
   MediaShowcase,
+  OverlayShowcase,
   SchemaFormShowcase,
   TypographyShowcase,
 } from "@/components/showcase";
@@ -17,6 +18,7 @@ const anchors = [
   { id: "forms", label: "Forms" },
   { id: "schema-form", label: "Schema-driven form" },
   { id: "actions", label: "Actions" },
+  { id: "overlays", label: "Dialogs and menus" },
   { id: "data", label: "Data" },
   { id: "media", label: "Media" },
   { id: "feedback", label: "Feedback" },
@@ -51,6 +53,7 @@ export default function ComponentsPage() {
       <FormShowcase />
       <SchemaFormShowcase />
       <ActionsShowcase />
+      <OverlayShowcase />
       <DataShowcase />
       <MediaShowcase />
       <FeedbackShowcase />

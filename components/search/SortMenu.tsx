@@ -1,5 +1,5 @@
 // coding-standard: maintained
-import { LinkTabs } from "@/components/common";
+import { DropdownMenu } from "@/components/common";
 import type { ProductSearch } from "@/lib/schemas/productSearch";
 import { searchHref } from "@/lib/searchHref";
 
@@ -10,14 +10,16 @@ const options: { value: ProductSearch["sort"]; label: string }[] = [
   { value: "moq", label: "Lowest MOQ" },
 ];
 
-export default function SortLinks({ search }: { search: ProductSearch }) {
+export default function SortMenu({ search }: { search: ProductSearch }) {
+  const selected = options.find((option) => option.value === search.sort);
+
   return (
-    <LinkTabs
-      label="Sort products"
+    <DropdownMenu
+      triggerLabel={`Sort by: ${selected?.label}`}
       items={options.map((option) => ({
         label: option.label,
         href: searchHref({ ...search, sort: option.value, page: 1 }),
-        active: option.value === search.sort,
+        selected: option.value === search.sort,
       }))}
     />
   );

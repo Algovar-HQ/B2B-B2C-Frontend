@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import Image from "next/image";
 import Link from "next/link";
-import { Input } from "@/components/ui";
+import { ConfirmDialog } from "@/components/common";
 import { removeFromCart } from "@/lib/actions/cart";
 import type { CartItem } from "@/lib/data/cart";
 import { formatMoney } from "@/lib/formatMoney";
@@ -52,16 +52,17 @@ export default function CartLineItem({ item }: { item: CartItem }) {
         <p className="font-mono text-sm font-semibold text-foreground">
           {formatMoney(item.total, product.currency)}
         </p>
-        <form action={removeFromCart}>
-          <Input type="hidden" name="key" value={item.key} />
-          {/* Text-styled submit: the one button style is kept for the main action. */}
-          <Input
-            type="submit"
-            value="Remove"
-            aria-label={`Remove ${product.title}`}
-            className="h-11 w-auto cursor-pointer border-0 bg-transparent px-0 font-medium text-primary hover:underline"
-          />
-        </form>
+        <ConfirmDialog
+          triggerLabel={
+            <>
+              Remove <span className="sr-only">{product.title}</span>
+            </>
+          }
+          title="Remove this item?"
+          description={`${product.title} will be removed from your cart.`}
+          confirmLabel="Remove"
+          onConfirm={removeFromCart.bind(null, item.key)}
+        />
       </div>
     </li>
   );

@@ -9,7 +9,7 @@ import { searchHref } from "@/lib/searchHref";
 import FilterForm from "./FilterForm";
 import Pagination from "./Pagination";
 import QuickFilters from "./QuickFilters";
-import SortLinks from "./SortLinks";
+import SortMenu from "./SortMenu";
 
 export default async function ProductResults({ search }: { search: ProductSearch }) {
   const [{ products, total, page, pageCount }, facets] = await Promise.all([
@@ -24,7 +24,7 @@ export default async function ProductResults({ search }: { search: ProductSearch
         <p role="status" className="text-sm text-muted-foreground">
           {total} {total === 1 ? "product" : "products"}
         </p>
-        <SortLinks search={search} />
+        <SortMenu search={search} />
         <Sheet triggerLabel="More filters" title="Filters">
           <FilterForm search={search} facets={facets} />
         </Sheet>

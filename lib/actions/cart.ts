@@ -95,7 +95,7 @@ export async function updateCartQuantity(
   );
 }
 
-export async function removeFromCart(formData: FormData) {
+export async function removeFromCart(key: string) {
   const lines = await readCartLines();
-  await saveCartLines(lines.filter((line) => cartLineKey(line) !== formData.get("key")));
+  await saveCartLines(lines.filter((line) => cartLineKey(line) !== key));
 }

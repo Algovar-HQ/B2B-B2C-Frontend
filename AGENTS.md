@@ -250,6 +250,8 @@ and `stores/`. The repo reaches this standard **file by file as touched**, never
   markup between files.
 - **Wrap multi-part Radix primitives** (Dialog, Tooltip, Popover, DropdownMenu…) into one composite
   in `components/common/` with a flat prop API. Features use the composite, never the raw parts.
+  The styled raw parts are in `components/ui/` (`dialog`, `dropdown-menu`, `popover`, `tooltip`,
+  `overlay-trigger`), left out of its `index.ts`. Only composites import them.
 - Prefer the simplest thing that works. Abstract on the **second** use, not the first.
 - When you add shared code, add a row to the component index below in the same change.
 
@@ -284,7 +286,12 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
 | Titled product grid | `ProductGrid` (`<ProductGrid id title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
-| Side panel (mobile filters) | `Sheet` (`<Sheet triggerLabel title>`; closes on form submit) | `@/components/common` |
+| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title side?>`; closes on form submit or link) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? size?>`, or `open` + `onOpenChange`) | `@/components/common` |
+| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
+| Menu of actions, or a picker such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `href` or `onSelect`, `selected`, label, separator) | `@/components/common` |
+| Small panel next to its trigger | `Popover` (`<Popover triggerLabel>`) | `@/components/common` |
+| Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
@@ -293,7 +300,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | TanStack Query in Client Components | `QueryProvider` (already in the marketplace layout) | `@/components/common` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
-| Row of links with an active state (sort, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
+| Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
@@ -382,7 +389,7 @@ Never hand-write form, label and error markup. **Read the skill `form` first** (
   (`types/form.ts`).
 - `Form` owns the pending, error and success state; no separate `loading` / `error` `useState`.
 - The only exceptions: the search box and filters, which write to the URL (`next/form`), and a single control
-  without its own label or submit button, such as the cart quantity or Remove (`<form action>`). Ask before adding another.
+  without its own label or submit button, such as the cart quantity (`<form action>`). Ask before adding another.
 - Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.
 
 ## Project design system (project rule)

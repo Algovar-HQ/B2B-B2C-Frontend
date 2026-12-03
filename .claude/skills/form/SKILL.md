@@ -13,7 +13,7 @@ of fields. `Form` renders, validates, submits and shows the result.
 
 **Use it for every form.** The only exceptions are the search box and filters, which write to the URL
 (`next/form`, see `components/search/FilterForm.tsx`), and a single control in a row, such as the cart quantity
-or Remove (`<form action>`). Ask before adding another exception. If `Form` lacks something, extend it.
+(`<form action>`). Ask before adding another exception. If `Form` lacks something, extend it.
 
 ## Steps for a new form
 

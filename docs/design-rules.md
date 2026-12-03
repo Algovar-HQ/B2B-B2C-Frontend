@@ -66,7 +66,7 @@ primitive token  ->  semantic token  ->  shadcn/Tailwind alias  ->  utility clas
 Use `Button` from `@/components/ui` with **no props except handlers/labels**. It has one
 style: filled primary, 4px radius, 40px height, medium weight. Do not add `variant`,
 `size`, color classes, or a second button component. If an action is secondary, render a
-text link instead.
+text link instead. The text or icon that opens a dialog, menu or sheet comes with the composite.
 
 ## 5. Spacing, width and layout
 
@@ -138,7 +138,7 @@ text label, not just a grey button.
 - Product cards: image, title, price, rating, one CTA. Same structure everywhere.
 - Price hierarchy: sale price (accent + label) > current price > original price (muted).
 - One primary CTA per viewport; sticky add-to-cart on product detail pages.
-- Search page: result tabs, quick filters as bordered chips, then sorting and a "More filters" sheet at
+- Search page: result tabs, quick filters as bordered chips, then a sort menu and a "More filters" sheet at
   every width. No sidebar.
 - Product page: image and supplier, then price ranges, attributes and description, then a sticky panel
   with options as boxes, quantity and add to cart.

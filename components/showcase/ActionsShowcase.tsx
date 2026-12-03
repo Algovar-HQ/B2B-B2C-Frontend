@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import Link from "next/link";
 import { Badge, Button } from "@/components/ui";
 import ShowcaseSection from "./ShowcaseSection";
@@ -42,19 +43,6 @@ export default function ActionsShowcase() {
           Native details and summary need no client JavaScript.
         </p>
       </details>
-
-      <dialog
-        open
-        className="w-full max-w-sm rounded-surface border border-border bg-surface p-4 shadow-overlay"
-      >
-        <p className="text-sm font-semibold text-foreground">Dialog example</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Static open dialog shown for styling reference.
-        </p>
-        <div className="mt-3">
-          <Button type="button">Got it</Button>
-        </div>
-      </dialog>
     </ShowcaseSection>
   );
 }
