@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { Paragraph, Title, type ParagraphProps, type TitleProps } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
 export type CardProps = ComponentProps<"div">;
@@ -26,24 +27,12 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
-  return (
-    <h3
-      data-slot="card-title"
-      className={cn("text-lg font-semibold leading-snug text-foreground", className)}
-      {...props}
-    />
-  );
+export function CardTitle(props: Omit<TitleProps, "level">) {
+  return <Title level={3} data-slot="card-title" {...props} />;
 }
 
-export function CardDescription({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  );
+export function CardDescription(props: ParagraphProps) {
+  return <Paragraph tone="muted" data-slot="card-description" {...props} />;
 }
 
 export function CardContent({ className, ...props }: ComponentProps<"div">) {

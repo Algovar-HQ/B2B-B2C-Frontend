@@ -1,5 +1,5 @@
 // coding-standard: maintained
-import Link from "next/link";
+import { Text, TextLink } from "@/components/ui";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
 import { searchHref } from "@/lib/searchHref";
 
@@ -9,8 +9,7 @@ type PaginationProps = {
   pageCount: number;
 };
 
-const linkClassName =
-  "inline-flex min-h-11 items-center font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring";
+const linkClassName = "inline-flex min-h-11 items-center";
 
 export default function Pagination({ search, page, pageCount }: PaginationProps) {
   if (pageCount === 1) return null;
@@ -21,17 +20,17 @@ export default function Pagination({ search, page, pageCount }: PaginationProps)
       className="mt-6 flex items-center justify-center gap-4 text-sm"
     >
       {page > 1 && (
-        <Link href={searchHref({ ...search, page: page - 1 })} className={linkClassName}>
+        <TextLink href={searchHref({ ...search, page: page - 1 })} className={linkClassName}>
           Previous
-        </Link>
+        </TextLink>
       )}
-      <span className="text-muted-foreground">
+      <Text tone="muted">
         Page {page} of {pageCount}
-      </span>
+      </Text>
       {page < pageCount && (
-        <Link href={searchHref({ ...search, page: page + 1 })} className={linkClassName}>
+        <TextLink href={searchHref({ ...search, page: page + 1 })} className={linkClassName}>
           Next
-        </Link>
+        </TextLink>
       )}
     </nav>
   );

@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import Image from "next/image";
 import Link from "next/link";
+import { Paragraph } from "@/components/ui";
 import type { CartItem } from "@/services/cart";
 import { formatMoney } from "@/lib/formatMoney";
 import QuantityForm from "./QuantityForm";
@@ -27,15 +28,15 @@ export default function CartLineItem({ item }: { item: CartItem }) {
           {product.title}
         </Link>
         {product.options.map((option, index) => (
-          <p key={option.name} className="mt-1 text-xs text-muted-foreground">
+          <Paragraph key={option.name} size="xs" tone="muted" className="mt-1">
             {option.name}: {item.options[index]}
-          </p>
+          </Paragraph>
         ))}
-        <p className="mt-1 text-xs text-muted-foreground">
+        <Paragraph size="xs" tone="muted" className="mt-1">
           {formatMoney(item.unitPrice, product.currency)} per {product.unit}
-        </p>
+        </Paragraph>
         {!product.inStock && (
-          <p className="mt-1 text-xs font-medium text-accent-foreground">Out of stock</p>
+          <Paragraph size="xs" tone="accent" strong className="mt-1">Out of stock</Paragraph>
         )}
       </div>
 
@@ -48,9 +49,9 @@ export default function CartLineItem({ item }: { item: CartItem }) {
       />
 
       <div className="w-28 text-right">
-        <p className="font-mono text-sm font-semibold text-foreground">
+        <Paragraph strong className="font-mono">
           {formatMoney(item.total, product.currency)}
-        </p>
+        </Paragraph>
         <RemoveItem lineKey={item.key} title={product.title} />
       </div>
     </li>

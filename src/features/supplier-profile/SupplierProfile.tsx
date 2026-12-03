@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { AttributeTable } from "@/components/common";
 import { ProductList, ReviewList } from "@/components/product";
 import { ChatButton, SupplierBox } from "@/components/supplier";
-import { Button } from "@/components/ui";
+import { Button, Title } from "@/components/ui";
 import { countryName } from "@/lib/countryName";
 import { getSupplier } from "@/services/suppliers";
 
@@ -31,7 +31,7 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
           <span>{name}</span>
         </nav>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold text-foreground">{name}</h1>
+          <Title level={1}>{name}</Title>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
               <Link href="/rfq">Request a quote</Link>
@@ -43,7 +43,7 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
       </div>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold text-foreground">Company profile</h2>
+        <Title level={2} className="mb-4">Company profile</Title>
         <AttributeTable
           title="Overview"
           items={[
@@ -64,12 +64,12 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold text-foreground">Products</h2>
+        <Title level={2} className="mb-4">Products</Title>
         <ProductList products={products} />
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold text-foreground">Store reviews</h2>
+        <Title level={2} className="mb-4">Store reviews</Title>
         <ReviewList storeReviews={reviews} />
       </section>
     </div>

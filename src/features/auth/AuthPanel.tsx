@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import type { ReactNode } from "react";
-import { Alert } from "@/components/ui";
+import { Alert, Paragraph, Title } from "@/components/ui";
 
 type AuthPanelProps = {
   title: string;
@@ -12,8 +12,8 @@ export default function AuthPanel({ title, description, children }: AuthPanelPro
   return (
     <section className="flex flex-col gap-6 rounded-surface border border-border bg-surface p-6 shadow-surface">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{title}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+        <Title level={1}>{title}</Title>
+        <Paragraph tone="muted" className="mt-1">{description}</Paragraph>
       </div>
       <Alert title="Accounts are not available yet">
         You can fill in the form. Nothing is saved.

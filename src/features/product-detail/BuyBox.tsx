@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useFormContext, useWatch } from "react-hook-form";
 import { AmountRow } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
-import { Button } from "@/components/ui";
+import { Button, Paragraph } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import { resolvePrice } from "@/lib/resolvePrice";
 import type { AddToCartDetails } from "@/schemas/cart.schema";
@@ -30,14 +30,14 @@ export default function BuyBox({ product, supplier }: BuyBoxProps) {
         {Number.isInteger(quantity) && quantity >= minOrder ? (
           <>
             <AmountRow label="Subtotal" value={formatMoney(totalCents / 100, currency)} />
-            <p className="text-right text-xs text-muted-foreground">
+            <Paragraph size="xs" tone="muted" className="text-right">
               {quantity} {unit}s at {formatMoney(unitPrice, currency)}
-            </p>
+            </Paragraph>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">
+          <Paragraph tone="muted">
             Choose {minOrder} or more {unit}s to see the subtotal.
-          </p>
+          </Paragraph>
         )}
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">

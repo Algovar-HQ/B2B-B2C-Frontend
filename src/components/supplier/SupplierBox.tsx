@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import { Building2 } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui";
+import { Badge, Paragraph, Text } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { countryName } from "@/lib/countryName";
 import type { Supplier } from "@/types/supplier";
@@ -34,15 +34,17 @@ export default function SupplierBox({ supplier, detailed = false }: SupplierBoxP
           <Building2 aria-hidden="true" className="size-5 text-primary" />
         </span>
         <div className="min-w-0 flex-1">
-          <Link
-            href={`/suppliers/${slug}`}
-            className="font-semibold underline focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            {name}
-          </Link>
-          <p className="text-xs text-muted-foreground">
+          <Text strong>
+            <Link
+              href={`/suppliers/${slug}`}
+              className="underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {name}
+            </Link>
+          </Text>
+          <Paragraph size="xs" tone="muted">
             {countryName(country)}, {years}, {type}
-          </p>
+          </Paragraph>
         </div>
         <Badge variant="outline">Sample data</Badge>
       </div>
@@ -55,8 +57,8 @@ export default function SupplierBox({ supplier, detailed = false }: SupplierBoxP
       >
         {facts.slice(0, detailed ? undefined : 4).map(({ label, value }) => (
           <div key={label} className="flex min-w-0 flex-col-reverse justify-end">
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="font-semibold">{value}</dd>
+            <Text as="dt" size="xs" tone="muted">{label}</Text>
+            <Text as="dd" strong>{value}</Text>
           </div>
         ))}
       </dl>

@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import Form from "next/form";
-import { Button, Checkbox, Input, Label, Select } from "@/components/ui";
+import { Button, Checkbox, Input, Label, Legend, Select } from "@/components/ui";
 import { countryName } from "@/lib/countryName";
 import type { SearchFacets } from "@/services/products";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
@@ -36,9 +36,9 @@ export default function FilterForm({ search, facets }: FilterFormProps) {
       </Label>
 
       <fieldset>
-        <legend className="mb-1.5 text-xs font-medium text-foreground">
+        <Legend className="mb-1.5">
           Price ({facets.currency})
-        </legend>
+        </Legend>
         <div className="flex items-center gap-2">
           <Input
             name="minPrice"
@@ -73,7 +73,7 @@ export default function FilterForm({ search, facets }: FilterFormProps) {
       </Label>
 
       <fieldset>
-        <legend className="text-xs font-medium text-foreground">Brand</legend>
+        <Legend>Brand</Legend>
         {facets.brands.map((brand) => (
           <Label key={brand} className={checkClassName}>
             <Checkbox

@@ -36,7 +36,7 @@ export {
 export { Input } from "./input";
 export type { InputProps } from "./input";
 
-export { Label } from "./label";
+export { Label, Legend } from "./label";
 export type { LabelProps } from "./label";
 
 export { Radio } from "./radio";
@@ -49,3 +49,5 @@ export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
 export { Textarea } from "./textarea";
 export type { TextareaProps } from "./textarea";
+
+export { Paragraph, Text, TextLink, Title } from "./typography";

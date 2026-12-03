@@ -28,6 +28,7 @@ This repository is strictly token-driven. Never invent ad-hoc visual values: eve
    - Flat commerce UI. Use `shadow-surface` for cards and `shadow-overlay` for popovers/dialogs/drawers. No stacked or arbitrary shadows.
 5. **Layout & typography**:
    - Max page width `1440px` via `max-w-page` (`--layout-page-max: 90rem`).
+   - Headings and text only through `Title`, `Paragraph`, `Text` and `TextLink` (`docs/design-rules.md` §6).
    - Body line length capped with `max-w-prose`.
    - `Inter` (`font-sans`) for UI, `Geist_Mono` (`font-mono`) for SKUs, prices, and tabular data.
 6. **Icons & primitives**:

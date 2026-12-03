@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import { BadgeCheck } from "lucide-react";
 import { AttributeTable } from "@/components/common";
-import { Badge } from "@/components/ui";
+import { Badge, Paragraph, Title } from "@/components/ui";
 import type { ProductDetail } from "@/types/product";
 
 type ProductAttributesProps = {
@@ -34,9 +34,13 @@ export default function ProductAttributes({ product, attributes }: ProductAttrib
       />
 
       <details className="border-y border-border py-4">
-        <summary className="cursor-pointer text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+        <Title
+          level={4}
+          as="summary"
+          className="cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
+        >
           Lead time <Badge>Sample data</Badge>
-        </summary>
+        </Title>
         <div className="mt-3">
           <AttributeTable
             title="Estimated days from order to dispatch"
@@ -50,9 +54,9 @@ export default function ProductAttributes({ product, attributes }: ProductAttrib
 
       {certificates.length > 0 && (
         <>
-          <h3 className="mt-6 text-base font-semibold text-foreground">
+          <Title level={4} as="h3" className="mt-6">
             Certificates <Badge>Sample data</Badge>
-          </h3>
+          </Title>
           <ul className="mt-3 flex flex-wrap gap-3">
             {certificates.map(({ name, description }) => (
               <li
@@ -61,8 +65,8 @@ export default function ProductAttributes({ product, attributes }: ProductAttrib
               >
                 <BadgeCheck aria-hidden="true" className="size-6 text-primary" />
                 <div>
-                  <p className="font-semibold text-foreground">{name}</p>
-                  <p className="text-xs text-muted-foreground">{description}</p>
+                  <Paragraph strong>{name}</Paragraph>
+                  <Paragraph size="xs" tone="muted">{description}</Paragraph>
                 </div>
               </li>
             ))}

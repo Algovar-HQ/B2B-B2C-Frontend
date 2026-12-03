@@ -2,6 +2,7 @@
 import { ArrowRight, Globe, User } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { TextLink } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
 import CartLink, { iconLinkClassName } from "./CartLink";
@@ -67,13 +68,9 @@ export default function SiteHeader() {
               <span className="sr-only lg:not-sr-only">{siteData.signIn.label}</span>
             </Link>
             {siteData.accountLinks.map(({ label, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="hidden font-semibold text-primary-text hover:underline lg:inline"
-              >
+              <TextLink key={label} href={href} className="hidden lg:inline">
                 {label}
-              </Link>
+              </TextLink>
             ))}
             <CartLink />
             <div className="hidden lg:block">

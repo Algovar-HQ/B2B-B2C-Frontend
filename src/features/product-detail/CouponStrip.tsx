@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import { ChevronRight, TicketPercent } from "lucide-react";
 import { Popover } from "@/components/common";
+import { Paragraph, Text } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import type { ProductDetail } from "@/types/product";
 
@@ -23,10 +24,10 @@ export default function CouponStrip({ coupon, currency }: Pick<ProductDetail, "c
         </>
       }
     >
-      <p className="text-sm">
-        Code <span className="font-mono font-semibold">{coupon.code}</span>: {amount} off when the
+      <Paragraph>
+        Code <Text strong className="font-mono">{coupon.code}</Text>: {amount} off when the
         subtotal is {minimum} or more. Coupons cannot be used at checkout yet.
-      </p>
+      </Paragraph>
     </Popover>
   );
 }

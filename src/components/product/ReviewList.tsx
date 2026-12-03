@@ -6,11 +6,14 @@ import { Rating } from "@/components/common";
 import {
   Badge,
   Label,
+  Paragraph,
   Select,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
+  Text,
+  Title,
 } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import type { Review } from "@/types/review";
@@ -31,16 +34,16 @@ function Reviews({ reviews }: { reviews: Review[] }) {
     );
 
   if (reviews.length === 0) {
-    return <p className="text-sm text-muted-foreground">No reviews yet.</p>;
+    return <Paragraph tone="muted">No reviews yet.</Paragraph>;
   }
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="text-2xl font-semibold text-foreground">{averageRating(reviews)}</span>
+        <Paragraph tone="muted" className="flex items-center gap-2">
+          <Title level={1} as="span">{averageRating(reviews)}</Title>
           <Rating value={Number(averageRating(reviews))} />
           {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
-        </p>
+        </Paragraph>
         <div className="flex gap-3">
           <Label className="flex flex-col gap-1">
             Rating
@@ -67,26 +70,26 @@ function Reviews({ reviews }: { reviews: Review[] }) {
         {shown.map((review) => (
           <li key={review.buyer} className="grid gap-2 py-4 text-sm sm:grid-cols-[10rem_1fr]">
             <div>
-              <p className="font-semibold text-foreground">{review.buyer}</p>
-              <p className="text-xs text-muted-foreground">{review.country}</p>
+              <Paragraph strong>{review.buyer}</Paragraph>
+              <Paragraph size="xs" tone="muted">{review.country}</Paragraph>
             </div>
             <div>
               <div className="flex items-center justify-between gap-3">
                 <Rating value={review.rating} />
-                <time dateTime={review.date} className="text-xs text-muted-foreground">
-                  {dateFormat.format(new Date(review.date))}
-                </time>
+                <Text size="xs" tone="muted">
+                  <time dateTime={review.date}>{dateFormat.format(new Date(review.date))}</time>
+                </Text>
               </div>
               {review.options && (
-                <p className="mt-1 text-xs text-muted-foreground">{review.options}</p>
+                <Paragraph size="xs" tone="muted" className="mt-1">{review.options}</Paragraph>
               )}
-              <p className="mt-1 text-foreground">{review.text}</p>
+              <Paragraph className="mt-1">{review.text}</Paragraph>
             </div>
           </li>
         ))}
       </ul>
       {shown.length === 0 && (
-        <p className="py-4 text-sm text-muted-foreground">No reviews with this rating.</p>
+        <Paragraph tone="muted" className="py-4">No reviews with this rating.</Paragraph>
       )}
     </>
   );

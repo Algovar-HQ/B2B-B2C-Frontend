@@ -79,13 +79,28 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
   - Always put `min-w-0` on grid/flex parents containing `overflow-x-auto` tables or `<pre>` blocks so they scroll internally instead of widening the page.
   - Stack multi-button rows/footers on mobile (`grid-cols-1 sm:grid-cols-2` or `flex-wrap`) so buttons with `whitespace-nowrap` never clip on `320px`.
   - Constrain modal/drawer bodies (`max-h-[90dvh] overflow-y-auto`) so short mobile viewports can always reach submit buttons.
-  - Wrap wide data tables inside `overflow-x-auto` and use responsive heading steps (`text-2xl sm:text-3xl`).
+  - Wrap wide data tables inside `overflow-x-auto`.
 - Breakpoints: `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), `2xl` (`1536px`).
 
 ---
 
 ## 6. Typography
 
+All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, `Text`, `TextLink`. Raw `<h1>`-`<h6>` and `<p>` are lint errors.
+
+| `Title` level | Size | Use |
+| --- | --- | --- |
+| 1 | `24px` | Page title |
+| 2 | `20px` | Section of a page, product name on its page |
+| 3 | `18px` | Card, dialog, form section |
+| 4 | `16px` | Panel inside a section |
+| 5 | `14px` | Footer column, small list, product card |
+
+- **Level is the look, `as` is the tag.** One `h1` per page and no skipped heading tags: `<Title level={4} as="h2">`. `as="p"` when it is not a heading of the page, as in an `Alert`.
+- **`Paragraph`** is `14px`, or `12px` with `size="xs"`. **`Text`** and **`TextLink`** take the size of their parent unless `size` is set. `size="xl"` is for large prices only. `<Text as="dt">` and `<Text as="dd">` in a list of names and values.
+- **`tone`**: `muted` for secondary text, `subtle` for the least important, `accent` for errors and sale, `primary` for highlights. Without it, the color of the parent. `strong` is the only emphasis.
+- **`className` is for spacing and layout**, `font-mono` and `line-through`. Never set a size or color there. `font-normal` only where bold would compete, as in the name on a product card.
+- **Not through these components:** controls and their labels (`Button`, `Label`, `Legend`, `Badge`), the logo, navigation links and tabs, table cells. A container may set `text-xs` / `text-sm` and a text color token for everything inside it.
 - **UI font**: `Inter` via `font-sans` (`--font-inter` loaded in root layout).
 - **Mono font**: `Geist_Mono` via `font-mono` for prices, MOQs, order IDs, SKU codes, and code snippets. Use `tabular-nums` on aligned prices/tables.
 - **Body prose**: Keep readable line length with `max-w-prose` (`65ch`).

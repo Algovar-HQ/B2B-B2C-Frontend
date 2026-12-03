@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import type { ReactNode } from "react";
+import { Paragraph, Title } from "@/components/ui";
 
 type SourcingPanelProps = { title: string; description: string; children: ReactNode };
 
@@ -8,8 +9,8 @@ export default function SourcingPanel({ title, description, children }: Sourcing
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">{title}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+        <Title level={1}>{title}</Title>
+        <Paragraph tone="muted" className="mt-1">{description}</Paragraph>
       </div>
       {children}
     </div>

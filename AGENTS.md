@@ -300,9 +300,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 |---|---|---|
 | Button | `Button` (`variant`, `size`, `isLoading`; one `default` per view) | `@/components/ui` |
 | Link that looks like a button | `<Button asChild><Link href></Link></Button>` | `@/components/ui` |
-| Low-emphasis action that navigates | `Link` with `text-primary-text hover:underline` | `next/link` |
+| Heading | `Title` (`<Title level as?>`; `level` 1-5 is the look, `as` the tag) | `@/components/ui` |
+| Block of text / styled text inside a line | `Paragraph` / `Text` (`size`, `tone`, `strong`) | `@/components/ui` |
+| Low-emphasis action that navigates, link in text | `TextLink` (`<TextLink href size?>`) | `@/components/ui` |
 | Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
-| Field label, checkbox, radio | `Label` / `Checkbox` / `Radio` | `@/components/ui` |
+| Field label, title of a `fieldset`, checkbox, radio | `Label` / `Legend` / `Checkbox` / `Radio` | `@/components/ui` |
 | Titled panel | `Card` with `CardHeader`, `CardTitle`, `CardContent` | `@/components/ui` |
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
@@ -354,8 +356,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Saved products | `getWishlist()` | `@/services/wishlist` |
 | Product type | `Product` | `@/types/product` |
 
-**Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
-`src/components/ui/`.
+**Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<h1>`-`<h6>` or `<p>` outside
+`src/components/ui/`. Lint rejects raw headings and paragraphs. Levels and rules: `docs/design-rules.md` §6.
 
 ## Env files
 

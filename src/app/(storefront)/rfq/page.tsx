@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
 import { RfqView } from "@/features/rfq";
-import { Alert } from "@/components/ui";
+import { Alert, Paragraph, Title } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Request a quote",
@@ -14,10 +14,10 @@ export default function RfqPage({ searchParams }: PageProps<"/rfq">) {
   return (
     <div className="flex max-w-4xl flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold text-foreground">Request a quote</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <Title level={1}>Request a quote</Title>
+        <Paragraph tone="muted" className="mt-1">
           Describe what you need. Suppliers reply with a price, terms and how long the quote is valid.
-        </p>
+        </Paragraph>
       </div>
       <Alert title="Requests cannot be sent yet">
         You can fill in and check your request. Nothing is saved.

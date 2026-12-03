@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import { Check } from "lucide-react";
+import { Paragraph } from "@/components/ui";
 import type { Benefit } from "@/types/homepage";
 
 export default function BenefitsStrip({ items }: { items: Benefit[] }) {
@@ -13,8 +14,8 @@ export default function BenefitsStrip({ items }: { items: Benefit[] }) {
           <div key={item.title} className="flex items-start gap-2">
             <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />
             <div>
-              <p className="font-semibold text-foreground">{item.title}</p>
-              <p className="text-muted-foreground">{item.description}</p>
+              <Paragraph size="xs" strong>{item.title}</Paragraph>
+              <Paragraph size="xs" tone="muted">{item.description}</Paragraph>
             </div>
           </div>
         ))}

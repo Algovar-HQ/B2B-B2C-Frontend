@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductList, ReviewList } from "@/components/product";
 import { SupplierBox } from "@/components/supplier";
-import { Badge, Button } from "@/components/ui";
+import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { countryName } from "@/lib/countryName";
 import { searchHref } from "@/lib/searchHref";
@@ -82,7 +82,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
               <div className="min-w-0 divide-y divide-border rounded-surface border border-border bg-surface px-4 shadow-surface">
                 <div className="py-4">
-                  <h1 className="text-xl font-semibold text-foreground">{product.title}</h1>
+                  <Title level={2} as="h1">{product.title}</Title>
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
                     {reviews.length > 0 && (
                       <SeeReviews average={averageRating(reviews)} count={reviews.length} />
@@ -95,10 +95,10 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                 </div>
                 <div className="py-4">
                   {product.discountLabel && (
-                    <p className="mb-3 flex items-center gap-2 text-sm">
+                    <Paragraph className="mb-3 flex items-center gap-2">
                       <Badge variant="accent">{product.discountLabel}</Badge>
-                      <span className="text-subtle line-through">{product.originalPrice}</span>
-                    </p>
+                      <Text tone="subtle" className="line-through">{product.originalPrice}</Text>
+                    </Paragraph>
                   )}
                   <PriceTiers product={product} />
                   <div className="mt-4">
@@ -109,12 +109,12 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                   <OptionFields product={product} />
                 </div>
                 <div className="py-4">
-                  <h2 className="text-base font-semibold text-foreground">Key attributes</h2>
+                  <Title level={4} as="h2">Key attributes</Title>
                   <dl className="mt-3 grid grid-cols-2 gap-4 rounded-surface bg-surface-muted p-4 text-sm xl:grid-cols-3">
                     {attributes.slice(0, 6).map(({ name, value }) => (
                       <div key={name} className="min-w-0">
-                        <dt className="text-muted-foreground">{name}</dt>
-                        <dd className="font-semibold text-foreground">{value}</dd>
+                        <Text as="dt" tone="muted">{name}</Text>
+                        <Text as="dd" strong>{value}</Text>
                       </div>
                     ))}
                   </dl>
@@ -158,7 +158,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                   label: "Description",
                   title: "Product description",
                   content: (
-                    <p className="max-w-prose text-sm text-foreground">{product.description}</p>
+                    <Paragraph className="max-w-prose">{product.description}</Paragraph>
                   ),
                 },
               ]}
@@ -170,11 +170,11 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
             className="contents lg:sticky lg:top-(--layout-header-height) lg:block lg:max-h-[calc(100dvh-var(--layout-header-height)-1rem)] lg:overflow-y-auto lg:rounded-surface lg:border lg:border-border lg:bg-surface lg:p-4 lg:shadow-surface"
           >
             <div className="text-sm lg:mb-4">
-              <h2 className="text-base font-semibold text-foreground">Shipping</h2>
-              <p className="mt-2 text-muted-foreground">
+              <Title level={4} as="h2">Shipping</Title>
+              <Paragraph tone="muted" className="mt-2">
                 Shipping fee, tax and delivery date are not available yet. Request a quote to ask the
                 supplier.
-              </p>
+              </Paragraph>
               <div className="mt-4 border-t border-border pt-4">
                 <OrderProtection />
               </div>
@@ -189,9 +189,9 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
       {supplier && moreFromSupplier.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-4 text-xl font-semibold text-foreground">
+          <Title level={2} className="mb-4">
             More from {supplier.name}
-          </h2>
+          </Title>
           <ProductList products={moreFromSupplier} />
         </section>
       )}

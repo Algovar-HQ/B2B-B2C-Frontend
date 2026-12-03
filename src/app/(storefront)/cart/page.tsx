@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CartView } from "@/features/cart";
 import { LoadingText } from "@/components/common";
+import { Title } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Cart",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function CartPage() {
   return (
     <>
-      <h1 className="mb-4 text-xl font-semibold text-foreground">Cart</h1>
+      <Title level={1} className="mb-4">Cart</Title>
       <Suspense fallback={<LoadingText>Loading your cart</LoadingText>}>
         <CartView />
       </Suspense>

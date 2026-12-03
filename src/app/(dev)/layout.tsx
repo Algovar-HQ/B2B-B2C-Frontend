@@ -1,9 +1,11 @@
+// coding-standard: maintained
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter, ThemeToggle } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
+import { TextLink } from "@/components/ui/typography";
 import { devNavigation } from "@/lib/navigation";
 
 export const metadata: Metadata = { robots: { index: false } };
@@ -18,13 +20,10 @@ export default function DevReferenceLayout({
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-            >
+            <TextLink href="/" size="sm" className="inline-flex min-h-9 items-center gap-1.5">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Back to storefront
-            </Link>
+            </TextLink>
             <Badge variant="outline">Internal reference</Badge>
           </div>
           <nav aria-label="Reference sections" className="flex items-center gap-4 text-sm">

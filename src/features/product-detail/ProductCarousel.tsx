@@ -4,7 +4,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { ProductCard } from "@/components/product";
-import { Button } from "@/components/ui";
+import { Button, Title } from "@/components/ui";
 import type { Product } from "@/types/product";
 
 type ProductCarouselProps = { title: string; products: Product[] };
@@ -22,7 +22,7 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
   return (
     <section>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold text-foreground">{title}</h2>
+        <Title level={2}>{title}</Title>
         <div className="flex gap-2">
           <Button
             variant="outline"

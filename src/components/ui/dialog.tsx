@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
+import { Paragraph, Title, type ParagraphProps, type TitleProps } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
 export const Dialog = RadixDialog.Root;
@@ -69,29 +70,19 @@ export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function DialogTitle({
-  className,
-  ...props
-}: ComponentProps<typeof RadixDialog.Title>) {
+export function DialogTitle(props: Omit<TitleProps, "level">) {
   return (
-    <RadixDialog.Title
-      data-slot="dialog-title"
-      className={cn("text-lg font-semibold text-foreground", className)}
-      {...props}
-    />
+    <RadixDialog.Title asChild>
+      <Title level={3} as="h2" data-slot="dialog-title" {...props} />
+    </RadixDialog.Title>
   );
 }
 
-export function DialogDescription({
-  className,
-  ...props
-}: ComponentProps<typeof RadixDialog.Description>) {
+export function DialogDescription(props: ParagraphProps) {
   return (
-    <RadixDialog.Description
-      data-slot="dialog-description"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
+    <RadixDialog.Description asChild>
+      <Paragraph tone="muted" data-slot="dialog-description" {...props} />
+    </RadixDialog.Description>
   );
 }
 

@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import Link from "next/link";
+import { Title } from "@/components/ui";
 import { footerNavigation } from "@/lib/navigation";
 import Logo from "./Logo";
 
@@ -11,7 +12,7 @@ export default function SiteFooter() {
         <Logo />
         {footerNavigation.map(({ title, links }) => (
           <nav key={title} aria-label={title}>
-            <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+            <Title level={5} as="h2">{title}</Title>
             <ul>
               {links.map(({ label, href }) => (
                 <li key={href}>

@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import Image from "next/image";
-import Link from "next/link";
+import { Badge, Paragraph, Text, TextLink, Title } from "@/components/ui";
 import type { Product } from "@/types/product";
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -17,28 +17,26 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       {product.badge && (
-        <p className="mt-2 text-xs font-medium text-accent-foreground">
+        <Paragraph size="xs" tone="accent" strong className="mt-2">
           {product.badge}
-        </p>
+        </Paragraph>
       )}
 
-      <h3 className="mt-2 line-clamp-2 text-sm leading-normal text-foreground">
+      <Title level={5} as="h3" className="mt-2 line-clamp-2 font-normal">
         {product.title}
-      </h3>
+      </Title>
 
       <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-sm font-semibold text-foreground">
+        <Text size="sm" strong>
           {product.price}
-        </span>
+        </Text>
         {product.originalPrice && (
-          <span className="text-xs text-subtle line-through">
+          <Text size="xs" tone="subtle" className="line-through">
             {product.originalPrice}
-          </span>
+          </Text>
         )}
         {product.discountLabel && (
-          <span className="rounded-xs bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-foreground">
-            {product.discountLabel}
-          </span>
+          <Badge variant="accent">{product.discountLabel}</Badge>
         )}
       </div>
 
@@ -48,13 +46,13 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       {product.inStock === false && (
-        <p className="mt-1 text-xs font-medium text-accent-foreground">
+        <Paragraph size="xs" tone="accent" strong className="mt-1">
           Out of stock
-        </p>
+        </Paragraph>
       )}
 
       {product.supplier && (
-        <p className="mt-2 truncate text-xs text-muted-foreground">{product.supplier}</p>
+        <Paragraph size="xs" tone="muted" className="mt-2 truncate">{product.supplier}</Paragraph>
       )}
 
       <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-subtle">
@@ -62,13 +60,14 @@ export default function ProductCard({ product }: { product: Product }) {
         <span>{product.country}</span>
       </div>
 
-      <Link
+      <TextLink
         href={`/products/${product.slug}`}
+        size="xs"
         aria-label={`View ${product.title}`}
-        className="mt-3 text-xs font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+        className="mt-3"
       >
         View product
-      </Link>
+      </TextLink>
     </article>
   );
 }

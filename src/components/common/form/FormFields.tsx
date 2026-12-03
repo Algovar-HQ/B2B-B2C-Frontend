@@ -3,6 +3,7 @@
 
 import { useFormContext, useWatch, type FieldValues } from "react-hook-form";
 import type { ZodType } from "zod";
+import { Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import FormField from "./FormField";
 import type { FieldConfig, FormSection } from "./types";
@@ -32,7 +33,7 @@ export default function FormFields<Values extends FieldValues>({
   return sections.map(({ title, columns, fields }, sectionIndex) => (
     <fieldset key={title ?? sectionIndex}>
       {title && (
-        <legend className="mb-4 text-lg font-semibold text-foreground">{title}</legend>
+        <Title level={3} as="legend" className="mb-4">{title}</Title>
       )}
       <div className={cn("grid gap-4", columns === 2 && "sm:grid-cols-2")}>
         {fields.map((field, index) =>

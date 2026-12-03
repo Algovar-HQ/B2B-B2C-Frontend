@@ -1,3 +1,4 @@
+import { Paragraph } from "@/components/ui";
 import ShowcaseSection from "./ShowcaseSection";
 
 const colorTokens = [
@@ -38,61 +39,61 @@ export default function TokensShowcase() {
       description="Live tokens from src/styles/tokens.css — constrained to 3 color families and 8px maximum radius."
     >
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           3-color palette &amp; semantic surfaces
-        </p>
+        </Paragraph>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {colorTokens.map((item) => (
             <div key={item.name} className="space-y-1.5">
               <div className={`h-10 w-full rounded-control ${item.swatch}`} />
-              <p className="text-xs font-medium text-foreground">{item.label}</p>
-              <p className="font-mono text-xs text-muted-foreground">{item.name}</p>
+              <Paragraph size="xs" strong>{item.label}</Paragraph>
+              <Paragraph size="xs" tone="muted" className="font-mono">{item.name}</Paragraph>
             </div>
           ))}
         </div>
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Semantic text &amp; border hierarchy
-        </p>
+        </Paragraph>
         <div className="grid gap-3 sm:grid-cols-2">
           {textAndBorderTokens.map((item) => (
             <div
               key={item.label}
               className="rounded-control border border-border bg-surface p-3"
             >
-              <p className={`text-sm ${item.cls}`}>{item.sample}</p>
-              <p className="mt-1 font-mono text-xs text-subtle">{item.label}</p>
+              <Paragraph className={item.cls}>{item.sample}</Paragraph>
+              <Paragraph size="xs" tone="subtle" className="mt-1 font-mono">{item.label}</Paragraph>
             </div>
           ))}
         </div>
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Signature section surfaces (buttons stay solid)
-        </p>
+        </Paragraph>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="hero-gradient rounded-surface border border-border p-4">
-            <p className="text-sm font-semibold text-foreground">.hero-gradient</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <Paragraph strong>.hero-gradient</Paragraph>
+            <Paragraph size="xs" tone="muted" className="mt-1">
               Discovery hero background wash from --surface-hero.
-            </p>
+            </Paragraph>
           </div>
           <div className="promo-gradient rounded-surface p-4 text-promo-foreground">
-            <p className="text-sm font-semibold">.promo-gradient</p>
-            <p className="mt-1 text-xs opacity-90">
+            <Paragraph strong>.promo-gradient</Paragraph>
+            <Paragraph size="xs" className="mt-1 opacity-90">
               Top announcement banner using --surface-promo &amp; --promo-foreground.
-            </p>
+            </Paragraph>
           </div>
         </div>
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Radius scale (tight geometry, 8px max)
-        </p>
+        </Paragraph>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {radiusTokens.map((radius) => (
             <div
@@ -106,17 +107,17 @@ export default function TokensShowcase() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Controlled elevation
-        </p>
+        </Paragraph>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-surface border border-border bg-surface p-4 text-xs shadow-surface">
-            <p className="font-semibold text-foreground">shadow-surface</p>
-            <p className="mt-1 text-muted-foreground">Used for cards and panels.</p>
+            <Paragraph size="xs" strong>shadow-surface</Paragraph>
+            <Paragraph size="xs" tone="muted" className="mt-1">Used for cards and panels.</Paragraph>
           </div>
           <div className="rounded-surface border border-border bg-surface p-4 text-xs shadow-overlay">
-            <p className="font-semibold text-foreground">shadow-overlay</p>
-            <p className="mt-1 text-muted-foreground">Used for popovers, drawers, and dialogs.</p>
+            <Paragraph size="xs" strong>shadow-overlay</Paragraph>
+            <Paragraph size="xs" tone="muted" className="mt-1">Used for popovers, drawers, and dialogs.</Paragraph>
           </div>
         </div>
       </div>

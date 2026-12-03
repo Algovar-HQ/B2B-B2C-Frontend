@@ -2,6 +2,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type ProductSectionsProps = { sections: { label: string; title: string; content: ReactNode }[] };
@@ -40,7 +41,7 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
           data-section={sections[index].label}
           className="border-b border-border py-8 last:border-b-0"
         >
-          <h2 className="mb-4 text-xl font-semibold text-foreground">{title}</h2>
+          <Title level={2} className="mb-4">{title}</Title>
           {content}
         </section>
       ))}

@@ -1,8 +1,7 @@
 // coding-standard: maintained
-import Link from "next/link";
 import { Sheet } from "@/components/common";
 import { ProductList } from "@/components/product";
-import { Alert } from "@/components/ui";
+import { Alert, Paragraph, TextLink, Title } from "@/components/ui";
 import { getSearchFacets, searchProducts } from "@/services/products";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
 import { searchHref } from "@/lib/searchHref";
@@ -21,22 +20,23 @@ export default async function ProductResults({ search }: { search: ProductSearch
     <>
       <QuickFilters search={search} facets={facets} />
       <div className="my-2 flex flex-wrap items-center gap-x-6">
-        <p role="status" className="text-sm text-muted-foreground">
+        <Paragraph tone="muted" role="status">
           {total} {total === 1 ? "product" : "products"}
-        </p>
+        </Paragraph>
         <SortMenu search={search} />
         <Sheet triggerLabel="More filters" title="Filters">
           <FilterForm search={search} facets={facets} />
         </Sheet>
-        <Link
+        <TextLink
           href={searchHref({ q: search.q, tab: search.tab, sort: search.sort })}
-          className="inline-flex min-h-11 items-center text-sm font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+          size="sm"
+          className="inline-flex min-h-11 items-center"
         >
           Clear filters
-        </Link>
+        </TextLink>
       </div>
 
-      <h2 className="sr-only">Products</h2>
+      <Title level={2} className="sr-only">Products</Title>
       {total > 0 ? (
         <ProductList products={products} />
       ) : (

@@ -1,7 +1,9 @@
+// coding-standard: maintained
 import { ArrowRight, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Paragraph, Title } from "@/components/ui/typography";
 import ShowcaseSection from "./ShowcaseSection";
 
 export default function ActionsShowcase() {
@@ -12,7 +14,7 @@ export default function ActionsShowcase() {
       description="Solid primary & secondary button hierarchy constrained to our 3-color palette (no gradients)."
     >
       <div className="space-y-3">
-        <p className="text-xs font-semibold text-muted-foreground">Variants</p>
+        <Paragraph size="xs" tone="muted" strong>Variants</Paragraph>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="default">
             <ShoppingCart className="size-4" aria-hidden="true" />
@@ -35,7 +37,7 @@ export default function ActionsShowcase() {
       </div>
 
       <div className="space-y-3">
-        <p className="text-xs font-semibold text-muted-foreground">Sizes & states</p>
+        <Paragraph size="xs" tone="muted" strong>Sizes & states</Paragraph>
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm" variant="secondary">
             Small (36px)
@@ -51,9 +53,9 @@ export default function ActionsShowcase() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Badges (tight 2px radius — no pill badges)
-        </p>
+        </Paragraph>
         <div className="flex flex-wrap gap-2">
           <Badge variant="default">In stock</Badge>
           <Badge variant="primary">Verified supplier</Badge>
@@ -63,12 +65,12 @@ export default function ActionsShowcase() {
       </div>
 
       <details className="rounded-control border border-border bg-surface p-3.5">
-        <summary className="cursor-pointer text-sm font-medium text-foreground">
+        <Title level={5} as="summary" className="cursor-pointer">
           More options
-        </summary>
-        <p className="mt-2 text-sm text-muted-foreground">
+        </Title>
+        <Paragraph tone="muted" className="mt-2">
           Native details and summary work without client JavaScript.
-        </p>
+        </Paragraph>
       </details>
     </ShowcaseSection>
   );

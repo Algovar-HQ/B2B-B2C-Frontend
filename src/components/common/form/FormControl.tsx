@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
-import { Checkbox, Input, Label, Radio, Select, Textarea } from "@/components/ui";
+import { Checkbox, Input, Label, Radio, Select, Text, Textarea } from "@/components/ui";
 import type { FieldConfig } from "./types";
 
 type FormControlProps<Values extends FieldValues> = {
@@ -95,9 +95,9 @@ export default function FormControl<Values extends FieldValues>({
           <span>
             {option.label}
             {option.description && (
-              <span className="block text-xs font-normal text-muted-foreground">
+              <Text size="xs" tone="muted" className="block font-normal">
                 {option.description}
-              </span>
+              </Text>
             )}
           </span>
         </Label>

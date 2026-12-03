@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
+import { Title } from "@/components/ui";
 import { ManufacturersView } from "@/features/manufacturers";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function ManufacturersPage({ searchParams }: PageProps<"/manufacturers">) {
   return (
     <>
-      <h1 className="mb-2 text-xl font-semibold text-foreground">Manufacturers</h1>
+      <Title level={1} className="mb-2">Manufacturers</Title>
       <Suspense fallback={<LoadingText>Loading manufacturers</LoadingText>}>
         <ManufacturersView searchParams={searchParams} />
       </Suspense>

@@ -4,6 +4,7 @@
 import { useId, type ReactNode } from "react";
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
 import { Popover as PopoverRoot, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Title } from "@/components/ui/typography";
 
 type PopoverProps = {
   triggerLabel: ReactNode;
@@ -31,9 +32,9 @@ export default function Popover({
         <OverlayTrigger className={triggerClassName}>{triggerLabel}</OverlayTrigger>
       </PopoverTrigger>
       <PopoverContent align="start" aria-labelledby={titleId}>
-        <p id={titleId} className="mb-3 text-sm font-semibold">
+        <Title level={5} as="p" id={titleId} className="mb-3">
           {title}
-        </p>
+        </Title>
         {children}
       </PopoverContent>
     </PopoverRoot>

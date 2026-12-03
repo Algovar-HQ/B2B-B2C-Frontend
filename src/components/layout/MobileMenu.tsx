@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import { Menu } from "lucide-react";
 import { Sheet } from "@/components/common";
+import { Paragraph } from "@/components/ui";
 import { getCategoryLinks } from "@/services/homepage";
 import { navigation } from "@/lib/navigation";
 import { siteData } from "@/lib/site";
@@ -24,13 +25,13 @@ export default async function MobileMenu() {
       <div className="flex flex-col gap-6 text-foreground">
         {groups.map(({ title, items }) => (
           <div key={title}>
-            <p className="text-xs font-medium text-muted-foreground">{title}</p>
+            <Paragraph size="xs" tone="muted" strong>{title}</Paragraph>
             <HeaderLinks vertical label={title} items={items} />
           </div>
         ))}
         <div className="text-sm">
           <Destination />
-          <p className="mb-4 text-muted-foreground">{siteData.language}</p>
+          <Paragraph tone="muted" className="mb-4">{siteData.language}</Paragraph>
           <ThemeToggle />
         </div>
       </div>

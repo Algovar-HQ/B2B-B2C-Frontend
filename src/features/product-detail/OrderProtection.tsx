@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import { RotateCcw, ShieldCheck } from "lucide-react";
+import { Paragraph, Title } from "@/components/ui";
 
 const points = [
   {
@@ -18,14 +19,14 @@ const points = [
 export default function OrderProtection() {
   return (
     <>
-      <h2 className="text-base font-semibold text-foreground">Order protection</h2>
+      <Title level={4} as="h2">Order protection</Title>
       <ul className="mt-2 flex flex-col gap-3">
         {points.map(({ Icon, title, text }) => (
           <li key={title} className="flex gap-2">
             <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
             <div>
-              <p className="font-medium text-foreground">{title}</p>
-              <p className="text-xs text-muted-foreground">{text}</p>
+              <Paragraph strong>{title}</Paragraph>
+              <Paragraph size="xs" tone="muted">{text}</Paragraph>
             </div>
           </li>
         ))}

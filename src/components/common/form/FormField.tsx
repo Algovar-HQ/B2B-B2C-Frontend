@@ -3,8 +3,7 @@
 
 import { useId, useLayoutEffect } from "react";
 import { useFormContext, type FieldValues } from "react-hook-form";
-import { Label } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { Label, Legend, Paragraph, Text } from "@/components/ui";
 import FormControl from "./FormControl";
 import type { FieldConfig } from "./types";
 
@@ -34,9 +33,9 @@ export default function FormField<Values extends FieldValues>({
     <>
       {field.label}
       {required && (
-        <span aria-hidden="true" className="text-accent-foreground">
+        <Text aria-hidden="true" tone="accent">
           {" *"}
-        </span>
+        </Text>
       )}
     </>
   );
@@ -50,18 +49,15 @@ export default function FormField<Values extends FieldValues>({
     />
   );
   const message = (
-    <p
-      id={messageId}
-      className={cn("text-xs", error ? "text-accent-foreground" : "text-muted-foreground")}
-    >
+    <Paragraph id={messageId} size="xs" tone={error ? "accent" : "muted"}>
       {error ?? field.description}
-    </p>
+    </Paragraph>
   );
 
   if (type === "radio") {
     return (
       <fieldset aria-describedby={messageId}>
-        <legend className="mb-1.5 text-xs font-medium text-foreground">{label}</legend>
+        <Legend className="mb-1.5">{label}</Legend>
         {control}
         {message}
       </fieldset>

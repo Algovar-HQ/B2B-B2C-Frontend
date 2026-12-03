@@ -3,7 +3,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, type KeyboardEvent } from "react";
-import { Input, Label } from "@/components/ui";
+import { Input, Label, Text } from "@/components/ui";
 import { useSearchSuggestions } from "@/hooks/use-search-suggestions";
 import { cn, sanitize } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ export default function SearchInput({ placeholder, className }: SearchInputProps
             )}
           >
             <span className="truncate">{suggestion.label}</span>
-            <span className="text-xs text-muted-foreground">{suggestion.kind}</span>
+            <Text size="xs" tone="muted">{suggestion.kind}</Text>
           </li>
         ))}
       </ul>

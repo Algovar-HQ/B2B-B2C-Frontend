@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import Link from "next/link";
+import { Text } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type HeaderLinksProps = {
@@ -28,9 +29,9 @@ export default function HeaderLinks({ label, items, vertical = false }: HeaderLi
             {item.label}
           </Link>
         ) : (
-          <span key={item.label} className={cn("text-muted-foreground", itemClassName)}>
+          <Text key={item.label} tone="muted" className={itemClassName}>
             {item.label}
-          </span>
+          </Text>
         ),
       )}
     </nav>

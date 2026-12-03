@@ -4,9 +4,8 @@
 import { Info } from "lucide-react";
 import Link from "next/link";
 import { ConfirmDialog, DropdownMenu, Modal, Popover, Sheet, Tooltip } from "@/components/common";
+import { Paragraph } from "@/components/ui";
 import ShowcaseSection from "./ShowcaseSection";
-
-const textClassName = "text-sm text-muted-foreground";
 
 export default function OverlayShowcase() {
   return (
@@ -17,7 +16,7 @@ export default function OverlayShowcase() {
     >
       <div className="flex flex-wrap items-center gap-x-6">
         <Modal triggerLabel="Modal" title="Size guide" description="Measured flat, in centimeters.">
-          <p className={textClassName}>Chest 52, length 70.</p>
+          <Paragraph tone="muted">Chest 52, length 70.</Paragraph>
         </Modal>
         <ConfirmDialog
           triggerLabel="Confirm dialog"
@@ -27,7 +26,7 @@ export default function OverlayShowcase() {
           onConfirm={async () => {}}
         />
         <Sheet triggerLabel="Sheet" title="Filters">
-          <p className={textClassName}>Side panel.</p>
+          <Paragraph tone="muted">Side panel.</Paragraph>
         </Sheet>
         <DropdownMenu
           triggerLabel="Dropdown menu"
@@ -37,7 +36,7 @@ export default function OverlayShowcase() {
           ]}
         />
         <Popover triggerLabel="Popover" title="Minimum order">
-          <p className={textClassName}>A few controls or an explanation.</p>
+          <Paragraph tone="muted">A few controls or an explanation.</Paragraph>
         </Popover>
         <Tooltip content="Names an icon on hover and focus">
           <Link

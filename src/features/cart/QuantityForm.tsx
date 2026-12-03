@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { Input } from "@/components/ui";
+import { Input, Paragraph } from "@/components/ui";
 import { useUpdateCartQuantity } from "@/hooks/use-cart";
 import { ActionError } from "@/lib/callAction";
 
@@ -43,9 +43,9 @@ export default function QuantityForm({
           if (event.target.value !== String(quantity)) event.target.form?.requestSubmit();
         }}
       />
-      <p role="status" className="mt-1 text-xs text-accent-foreground">
+      <Paragraph size="xs" tone="accent" role="status" className="mt-1">
         {error instanceof ActionError && error.fieldErrors.quantity}
-      </p>
+      </Paragraph>
     </form>
   );
 }

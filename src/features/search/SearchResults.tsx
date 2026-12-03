@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import { LinkTabs } from "@/components/common";
 import { SupplierList } from "@/components/supplier";
+import { Title } from "@/components/ui";
 import { getSuppliers } from "@/services/suppliers";
 import { productSearchSchema, type ProductSearch } from "@/schemas/productSearch.schema";
 import { searchHref } from "@/lib/searchHref";
@@ -30,13 +31,13 @@ export default async function SearchResults({ searchParams }: SearchResultsProps
           })),
         ]}
       />
-      <h1 className="my-2 text-xl font-semibold wrap-break-word text-foreground">
+      <Title level={1} className="my-2 wrap-break-word">
         {search.q
           ? `Results for "${search.q}"`
           : search.tab === "suppliers"
             ? "All suppliers"
             : "All products"}
-      </h1>
+      </Title>
       {search.tab === "suppliers" ? (
         <SupplierList suppliers={await getSuppliers({ q: search.q })} />
       ) : (

@@ -6,6 +6,7 @@ import { Toast as ToastPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { OverlayTrigger } from "./overlay-trigger";
+import { Title } from "./typography";
 
 export const ToastProvider = ToastPrimitive.Provider;
 export const ToastAction = ToastPrimitive.Action;
@@ -41,7 +42,9 @@ export function Toast({ tone, title, children, ...props }: ToastProps) {
         )}
       />
       <div className="min-w-0 flex-1 py-3 text-sm">
-        <ToastPrimitive.Title className="font-medium">{title}</ToastPrimitive.Title>
+        <ToastPrimitive.Title asChild>
+          <Title level={5} as="p">{title}</Title>
+        </ToastPrimitive.Title>
         {children}
       </div>
       <ToastPrimitive.Close asChild>

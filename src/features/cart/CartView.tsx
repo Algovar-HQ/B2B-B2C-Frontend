@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import Link from "next/link";
 import { AmountRow } from "@/components/common";
-import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { Button, Card, CardContent, CardHeader, CardTitle, Paragraph } from "@/components/ui";
 import { getCart } from "@/services/cart";
 import { formatMoney } from "@/lib/formatMoney";
 import CartLineItem from "./CartLineItem";
@@ -12,7 +12,7 @@ export default async function CartView() {
   if (!currency) {
     return (
       <div className="flex flex-col items-start gap-4">
-        <p className="text-sm text-muted-foreground">Your cart is empty.</p>
+        <Paragraph tone="muted">Your cart is empty.</Paragraph>
         <Button asChild>
           <Link href="/search">Browse products</Link>
         </Button>
@@ -30,13 +30,13 @@ export default async function CartView() {
 
       <Card className="lg:sticky lg:top-(--layout-header-height)">
         <CardHeader>
-          <CardTitle>Summary</CardTitle>
+          <CardTitle as="h2">Summary</CardTitle>
         </CardHeader>
         <CardContent>
           <AmountRow label={`Subtotal (${currency})`} value={formatMoney(subtotal, currency)} />
-          <p className="mt-2 text-xs text-muted-foreground">
+          <Paragraph size="xs" tone="muted" className="mt-2">
             Shipping, tax and duties are not included.
-          </p>
+          </Paragraph>
           {items.every((item) => item.product.inStock) ? (
             <Button asChild className="mt-4 w-full">
               <Link href="/checkout">Go to checkout</Link>
@@ -46,9 +46,9 @@ export default async function CartView() {
               <Button disabled className="mt-4 w-full">
                 Go to checkout
               </Button>
-              <p className="mt-2 text-xs text-accent-foreground">
+              <Paragraph size="xs" tone="accent" className="mt-2">
                 Remove the out-of-stock items to continue.
-              </p>
+              </Paragraph>
             </>
           )}
         </CardContent>

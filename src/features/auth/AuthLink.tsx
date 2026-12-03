@@ -1,5 +1,5 @@
 // coding-standard: maintained
-import Link from "next/link";
+import { Paragraph, TextLink } from "@/components/ui";
 
 type AuthLinkProps = {
   question?: string;
@@ -10,14 +10,9 @@ type AuthLinkProps = {
 /** Link to another auth page, with an optional question before it. */
 export default function AuthLink({ question, label, href }: AuthLinkProps) {
   return (
-    <p className="text-sm text-muted-foreground">
+    <Paragraph tone="muted">
       {question}{" "}
-      <Link
-        href={href}
-        className="font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        {label}
-      </Link>
-    </p>
+      <TextLink href={href}>{label}</TextLink>
+    </Paragraph>
   );
 }

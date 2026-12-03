@@ -3,6 +3,7 @@
 
 import { useWatch } from "react-hook-form";
 import { FormFields, type FieldConfig } from "@/components/common";
+import { Text } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import { resolvePrice } from "@/lib/resolvePrice";
 import { addToCartSchema, type AddToCartDetails } from "@/schemas/cart.schema";
@@ -41,9 +42,9 @@ export default function OptionFields({ product }: { product: ProductDetail }) {
               description: `Minimum order ${minOrder}${steps}`,
               render: ({ value, ...control }) => (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-sm text-foreground">
+                  <Text size="sm">
                     {formatMoney(resolvePrice(tiers, Number(value)).unitPrice, currency)} per {unit}
-                  </span>
+                  </Text>
                   <QuantityStepper
                     value={String(value)}
                     minOrder={minOrder}

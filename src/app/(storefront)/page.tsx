@@ -6,6 +6,8 @@ import {
   PromoBanner,
 } from "@/features/home";
 import { ProductGrid } from "@/components/product";
+import { Title } from "@/components/ui";
+import { env } from "@/lib/env";
 import { getHomepage } from "@/services/homepage";
 
 export default async function Home() {
@@ -13,6 +15,7 @@ export default async function Home() {
 
   return (
     <div className="space-y-8">
+      <Title level={1} className="sr-only">{env.NEXT_PUBLIC_APP_NAME}</Title>
       <BenefitsStrip items={benefits} />
       <div className="grid gap-3 lg:grid-cols-[var(--layout-sidebar-width)_2fr_1fr]">
         <CategoryStrip items={categories} />
