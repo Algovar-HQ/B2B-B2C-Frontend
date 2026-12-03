@@ -1,8 +1,10 @@
 // coding-standard: maintained
 import Link from "next/link";
+import { AmountRow } from "@/components/common";
 import { Button, Card, buttonClassName } from "@/components/ui";
 import { getCart } from "@/lib/data/cart";
 import { formatMoney } from "@/lib/formatMoney";
+import { cn } from "@/lib/utils";
 import CartLineItem from "./CartLineItem";
 
 export default async function CartView() {
@@ -28,19 +30,24 @@ export default async function CartView() {
       </ul>
 
       <Card title="Summary" className="lg:sticky lg:top-6">
-        <div className="flex justify-between gap-4 text-sm text-foreground">
-          <span>Subtotal ({currency})</span>
-          <span className="font-mono font-semibold">{formatMoney(subtotal, currency)}</span>
-        </div>
+        <AmountRow label={`Subtotal (${currency})`} value={formatMoney(subtotal, currency)} />
         <p className="mt-2 text-xs text-muted-foreground">
           Shipping, tax and duties are not included.
         </p>
-        <Button disabled className="mt-4 w-full">
-          Go to checkout
-        </Button>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Checkout is not available yet.
-        </p>
+        {items.every((item) => item.product.inStock) ? (
+          <Link href="/checkout" className={cn(buttonClassName, "mt-4 w-full")}>
+            Go to checkout
+          </Link>
+        ) : (
+          <>
+            <Button disabled className="mt-4 w-full">
+              Go to checkout
+            </Button>
+            <p className="mt-2 text-xs text-accent-foreground">
+              Remove the out-of-stock items to continue.
+            </p>
+          </>
+        )}
       </Card>
     </div>
   );

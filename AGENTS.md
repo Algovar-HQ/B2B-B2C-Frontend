@@ -67,8 +67,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 ### Current state
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`; quote request is
-  disabled until RFQ exists), cart (`/cart`; checkout is disabled), shared header / footer / search box,
-  design system, `/style-guide`.
+  disabled until RFQ exists), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  order), shared header / footer / search box, design system, `/style-guide`.
 - The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - Not built: every other page and flow below.
@@ -110,7 +110,8 @@ saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor auth
 Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
 shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
 
-Zod validates input. Installed but not used yet: TanStack Query, Zustand, React Hook Form. Use these for their jobs;
+Zod validates input, React Hook Form runs the larger forms. Installed but not used yet: TanStack Query,
+Zustand. Use these for their jobs;
 do not add alternatives.
 
 ## Commands
@@ -285,8 +286,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
+| Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
+| Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside

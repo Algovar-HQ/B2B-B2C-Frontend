@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import Form from "next/form";
 import { Button, Checkbox, Input, Label, Select } from "@/components/ui";
+import { countryName } from "@/lib/countryName";
 import type { SearchFacets } from "@/lib/data/products";
 import type { ProductSearch } from "@/lib/schemas/productSearch";
 
@@ -13,8 +14,6 @@ const fieldClassName = "flex flex-col gap-1.5";
 const checkClassName = "flex min-h-11 items-center gap-2 text-sm font-normal lg:min-h-8";
 
 export default function FilterForm({ search, facets }: FilterFormProps) {
-  const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
   return (
     // The key resets the uncontrolled fields when the URL changes.
     <Form
@@ -92,7 +91,7 @@ export default function FilterForm({ search, facets }: FilterFormProps) {
           <option value="">All countries</option>
           {facets.countries.map((country) => (
             <option key={country} value={country}>
-              {regionNames.of(country)}
+              {countryName(country)}
             </option>
           ))}
         </Select>

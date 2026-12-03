@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { countryName } from "@/lib/countryName";
 import { getProduct } from "@/lib/data/products";
 import { searchHref } from "@/lib/searchHref";
 import ProductJsonLd from "./ProductJsonLd";
@@ -19,7 +20,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
   const specifications = [
     { name: "Brand", value: product.brand },
-    { name: "Supplier country", value: product.country },
+    { name: "Supplier country", value: countryName(product.country) },
     ...product.specifications,
   ];
 

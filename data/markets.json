@@ -1,0 +1,30 @@
+[
+  {
+    "country": "AE",
+    "region": { "label": "Emirate", "required": true }
+  },
+  {
+    "country": "BD",
+    "region": { "label": "District", "required": true },
+    "postalCode": { "label": "Postcode", "required": true, "pattern": "[0-9]{4}", "example": "1207" }
+  },
+  {
+    "country": "DE",
+    "postalCode": { "label": "Postal code", "required": true, "pattern": "[0-9]{5}", "example": "10115" }
+  },
+  {
+    "country": "GB",
+    "region": { "label": "County", "required": false },
+    "postalCode": {
+      "label": "Postcode",
+      "required": true,
+      "pattern": "[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}",
+      "example": "SW1A 1AA"
+    }
+  },
+  {
+    "country": "US",
+    "region": { "label": "State", "required": true },
+    "postalCode": { "label": "ZIP code", "required": true, "pattern": "[0-9]{5}(-[0-9]{4})?", "example": "10001" }
+  }
+]
