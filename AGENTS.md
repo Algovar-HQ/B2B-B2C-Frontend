@@ -69,15 +69,16 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
   no accounts yet), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
-  order), shared header / footer / search box, design system, `/style-guide`.
+  order), shared header / footer / search box, light and dark theme, design system. Reference pages for
+  developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
   `/ai-mode`, `/image-search`, `/file-search`. The last three are not in the PRD, only check the input and say
   they are not available: they need a backend service.
-- The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
+- The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
 - Not built: every other page and flow below.
-- No backend API is connected yet, so pages read placeholder content from `data/`.
+- No backend API is connected yet, so pages read placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
   checkout, missing status columns). Do not copy types or rules from it without asking.
 
@@ -113,7 +114,8 @@ saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor auth
 ## Stack
 
 Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
-shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
+shadcn/ui on Radix with `class-variance-authority`, Lucide icons. ESLint flat config (`eslint.config.mjs`).
+Node.js 22 or newer.
 
 Zod validates input, React Hook Form runs the forms, TanStack Query runs every write and the reads in the
 browser, Zustand holds the notifications. Use these for their jobs; do not add alternatives.
@@ -125,52 +127,57 @@ npm run dev       # dev server, http://localhost:6001
 npm run build     # production build, includes the type check
 npm run build:rc  # staging build, uses .env.staging
 npm run lint      # ESLint
+npm run typecheck # TypeScript
+npm run verify    # lint, type check and build
 npm run start     # serve the production build
 npm run start:rc  # serve the staging build, uses .env.staging
 ```
 
-No test runner is configured. Type check alone: `npx next typegen`, then `npx tsc --noEmit`
+No test runner is configured. Type check alone: `npx next typegen`, then `npm run typecheck`
 (without `typegen` first, `LayoutProps` / `PageProps` are unknown).
 
 ## Project structure (project rule)
 
-Use npm. Put new code here; do not invent other top-level folders:
+Use npm. All source is in `src/`, and `@/` points to it. Put new code here; do not invent other top-level
+folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 
 | Code | Location |
 | --- | --- |
-| Public storefront route (home, search, product, cart) | `app/(marketplace)/<route>/page.tsx` |
-| Sign in / register route | `app/(auth)/<route>/page.tsx` |
-| Customer area route | `app/account/…` * |
-| Business (seller) area route | `app/business/…` * |
-| Generic primitive, no business meaning | `components/ui/` |
-| Composite built from `ui`, reused across features | `components/common/` |
-| Header, footer, search box and other shared chrome | `components/layout/` |
-| Product UI used on more than one page | `components/product/` |
-| Supplier UI used on more than one page | `components/supplier/` |
-| UI for one feature | `components/<feature>/` (e.g. `home/`) |
-| Style guide sections (`/style-guide`) | `components/showcase/` |
-| Domain type shared by features | `types/<entity>.ts` |
-| Helpers, no JSX | `lib/` |
-| Backend endpoint calls, one file per domain | `lib/api/<domain>.ts` * |
-| Server-only reads, cached or per user | `lib/data/<domain>.ts` |
-| Server Actions | `lib/actions/<domain>.ts` |
-| Route Handler | `app/api/<name>/route.ts` |
-| Zod schemas | `lib/schemas/` |
-| Client hooks; TanStack Query hooks, one file per domain | `hooks/use<Domain>.ts` |
-| Zustand stores (client state only, never server data) | `stores/` |
-| Static placeholder content until the API exists | `data/` |
+| Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
+| Sign in / register route | `src/app/(auth)/<route>/page.tsx` |
+| Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
+| Customer area route | `src/app/account/…` * |
+| Business (seller) area route | `src/app/business/…` * |
+| Generic primitive, no business meaning | `src/components/ui/` |
+| Composite built from `ui`, reused across features | `src/components/common/` |
+| Header, footer, search box and other shared chrome | `src/components/layout/` |
+| Product UI used by more than one feature | `src/components/product/` |
+| Supplier UI used by more than one feature | `src/components/supplier/` |
+| UI for one feature | `src/features/<feature>/` (e.g. `home/`) |
+| Sections of `/components` | `src/components/showcase/` |
+| Client root providers | `src/providers/` |
+| Domain type shared by features | `src/types/<entity>.ts` |
+| Helpers, no JSX | `src/lib/` |
+| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
+| Server-only reads, cached or per user | `src/services/<domain>.ts` |
+| Server Actions | `src/lib/actions/<domain>.ts` |
+| Route Handler | `src/app/api/<name>/route.ts` |
+| Zod schemas | `src/schemas/<domain>.schema.ts` |
+| Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
+| Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
+| Static placeholder content until the API exists | `src/data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
 
 \* Does not exist yet. Create it with the first real file; never commit empty folders.
 
 Rules:
 
-- `app/` is routing only: pages stay thin and pass data to components as props.
-- The root layout holds only `<html>`/`<body>` and `QueryProvider`. Each area owns its chrome in its own `layout.tsx`.
-- Imports point one way: `app` → feature components → `product` / `supplier` / `layout` → `common` → `ui` → `hooks` / `stores` → `lib` / `types`.
+- `src/app/` is routing only: pages stay thin and pass data to components as props.
+- The root layout holds only `<html>`/`<body>` and the providers. Each area owns its chrome in its own `layout.tsx`.
+- Imports point one way: `app` → `features` → `product` / `supplier` / `layout` → `common` → `ui` → `hooks` / `stores` → `lib` / `types`.
   Never import one feature folder from another; move the shared part up instead.
-- `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
-  generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
+- `src/components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
+  generates. Other components: one per PascalCase file, default export, folder `index.ts`.
 - Do not run `shadcn add` with `--overwrite` on an existing primitive.
 - Import across folders with `@/`.
 
@@ -192,7 +199,7 @@ first (search `llms.txt` there).
 | Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
 | Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
-| Endpoint for browser reads or webhooks | Route Handler: `app/api/<name>/route.ts` |
+| Endpoint for browser reads or webhooks | Route Handler: `src/app/api/<name>/route.ts` |
 | Redirect before rendering | `proxy.ts` in the project root |
 | Links and navigation | `next/link`, `next/navigation` |
 | Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
@@ -226,13 +233,12 @@ Do not use:
 ## File size & single responsibility
 
 One file = one responsibility. A source file past **~300 lines** (or a React component past **~250**)
-is a smell — split it: sub-components → `components/<feature>/`, hooks → `hooks/`, helpers → `lib/`,
-API glue → `lib/api/`.
+is a smell — split it: sub-components → `src/features/<feature>/`, hooks → `src/hooks/`, helpers → `src/lib/`,
+API glue → `src/lib/api/`.
 
 ## Working agreement (mandatory)
 
-Applies to every `.ts` / `.tsx` file you touch in `app/`, `components/`, `lib/`, `types/`, `hooks/`
-and `stores/`. The repo reaches this standard **file by file as touched**, never in one sweep.
+Applies to every `.ts` / `.tsx` file you touch in `src/`. The repo reaches this standard **file by file as touched**, never in one sweep.
 
 ### Coding standard on touch
 - Look at the file's **first line**. If it is `// coding-standard: maintained`, the file conforms:
@@ -255,19 +261,20 @@ Write only what the current task needs. This applies to every agent and every ch
 - Unused code you find in files you did not write: report it, remove it only when asked.
 
 ### Reusability without over-engineering
-- **Search for an existing home first**: `components/*`, `lib/*`, `hooks/*`. Reuse it.
+- **Search for an existing home first**: `src/components/*`, `src/lib/*`, `src/hooks/*`. Reuse it.
 - If the same logic or JSX would live in **2+ files**, extract one shared piece. Never copy-paste
   markup between files.
 - **Wrap multi-part Radix primitives** (Dialog, Tooltip, Popover, DropdownMenu…) into one composite
-  in `components/common/` with a flat prop API. Features use the composite, never the raw parts.
-  The styled raw parts are in `components/ui/` (`dialog`, `dropdown-menu`, `popover`, `tooltip`,
-  `overlay-trigger`), left out of its `index.ts`. Only composites import them.
+  in `src/components/common/` with a flat prop API. Features use the composite, never the raw parts.
+  The styled raw parts are in `src/components/ui/` (`dialog`, `dropdown-menu`, `popover`, `toast`, `tooltip`,
+  `overlay-trigger`). Only composites and the showcase import them.
 - Prefer the simplest thing that works. Abstract on the **second** use, not the first.
 - When you add shared code, add a row to the component index below in the same change.
 
 ### Lint, type-check & build (ask first)
-Do **not** run `npm run lint`, `npx tsc`, `npm run build` or `npm run build:rc` automatically. Ask first; if declined,
-skip and say they were not run. This also applies to the verify steps in `docs/design-rules.md` and
+Do **not** run `npm run verify`, `npm run lint`, `npm run typecheck`, `npx tsc`, `npm run build` or
+`npm run build:rc` automatically. Ask first; if declined,
+skip and say they were not run. This also applies to the verify steps in `docs/` and
 the `design-system` skill.
 
 ### Never change existing formatting
@@ -285,13 +292,14 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 
 | Need | Use | Import |
 |---|---|---|
-| Button | `Button` (one style, no variants) | `@/components/ui` |
-| Link that looks like the button | `<Link className={buttonClassName}>` | `@/components/ui` |
-| Low-emphasis action that navigates | `Link` with `text-primary hover:underline` | `next/link` |
+| Button | `Button` (`variant`, `size`, `isLoading`; one `default` per view) | `@/components/ui` |
+| Link that looks like a button | `<Button asChild><Link href></Link></Button>` | `@/components/ui` |
+| Low-emphasis action that navigates | `Link` with `text-primary-text hover:underline` | `next/link` |
 | Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
 | Field label, checkbox, radio | `Label` / `Checkbox` / `Radio` | `@/components/ui` |
-| Titled panel | `Card` (`<Card title description?>`) | `@/components/ui` |
-| Small status label | `Badge` | `@/components/ui` |
+| Titled panel | `Card` with `CardHeader`, `CardTitle`, `CardContent` | `@/components/ui` |
+| Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
+| Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
 | Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
@@ -303,11 +311,13 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
-| Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
+| Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
+| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu) | `@/components/layout` |
+| Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
 | Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label items>`) | `@/components/common` |
-| TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/components/common` |
+| TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
@@ -315,6 +325,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
+| Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
@@ -323,28 +334,28 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
-| Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
-| Delivery country chosen in the header (may be missing) | `getDestination()` | `@/lib/data/destination` |
+| Destination countries and address fields | `getMarkets()` | `@/services/markets` |
+| Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
-| Units of measure | `getUnits()` | `@/lib/data/units` |
-| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplierOf(productSlug)` | `@/lib/data/suppliers` |
+| Units of measure | `getUnits()` | `@/services/units` |
+| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplierOf(productSlug)` | `@/services/suppliers` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
-`components/ui/`.
+`src/components/ui/`.
 
 ## Env files
 
 Only three, all committed, **same variable names, different values**: `.env.development`
 (`npm run dev`), `.env.staging` (`npm run build:rc`), `.env.production` (`npm run build`).
-No `.env` / `.env.example`.
+No `.env`. `.env.example` only lists the optional public values of `src/lib/env.ts`, which have defaults.
 
 | Variable | Meaning |
 |---|---|
 | `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
 | `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
 
-- Read env values **only** in `lib/config.ts` (public) and `lib/server-config.ts` (server only);
+- Read env values **only** in `src/lib/config.ts`, `src/lib/env.ts` (public) and `src/lib/server-config.ts` (server only);
   everything else imports from there.
 - Variables without `NEXT_PUBLIC_` are read when the server **starts**. Run a staging build with
   `npm run start:rc`, or set them on the host: plain `npm run start` uses the production values.
@@ -358,15 +369,15 @@ No `.env` / `.env.example`.
 
 ## Data & API
 
-- **Every endpoint is a function in `lib/api/<domain>.ts`**, called only from the server.
-- **Reads:** Server Components call `lib/data/<domain>.ts` (`import "server-only"`, with `"use cache"`
+- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server.
+- **Reads:** Server Components call `src/services/<domain>.ts` (`import "server-only"`, with `"use cache"`
   for shared data), which calls `lib/api`.
-- **Writes:** a Server Action in `lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
+- **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
   Components call it through a mutation hook, see below.
 - **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
-  in `hooks/` that calls a Route Handler. Set it up as in
+  in `src/hooks/` that calls a Route Handler. Set it up as in
   `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
-- Client Components never import `lib/api`, `lib/data` or `lib/actions`.
+- Client Components never import `lib/api`, `services` or `lib/actions`.
 - Zustand holds client UI state only, never server data.
 - **Always guard API data** with `sanitize` and `?.`, see below.
 - Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
@@ -374,7 +385,7 @@ No `.env` / `.env.example`.
 ### Writes and notifications (mandatory)
 
 ```
-component → hooks/use<Domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
+component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
                      ↓ answer
             QueryProvider (MutationCache) → notification
 ```
@@ -397,7 +408,7 @@ component → hooks/use<Domain>.ts (useMutation) → lib/actions/<domain>.ts →
   errors, do not throw them: Next.js hides the text of thrown errors in production.
 - Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
 - Failed reads show no notification. The component that needs the data shows its own error state.
-- With the second query key, put all keys in `lib/queryKeys.ts`.
+- With the second query key, put all keys in `src/lib/queryKeys.ts`.
 
 ### API data: always `sanitize` + optional chaining (mandatory, unasked)
 
@@ -411,7 +422,7 @@ Apply this to every change that reads API data. The user should never have to as
 
 | Use it | Do not use it |
 |---|---|
-| In `lib/data/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `data/` |
+| In `src/services/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `src/data/` |
 | On TanStack Query data in a Client Component | Form input, cookies, URL params: validate with Zod |
 | On a nested array or object of an API response | To hide a failed request: let it throw, `error.tsx` shows it |
 | | Against XSS: it does not clean HTML |
@@ -420,13 +431,13 @@ A missing price, tax or stock value stays missing: never add `?? 0`, say in the 
 
 ## Forms
 
-Build **every** form with the schema-driven `Form` from `components/common/`: a Zod schema plus a list of
+Build **every** form with the schema-driven `Form` from `src/components/common/`: a Zod schema plus a list of
 fields. If `Form` lacks something a form needs, extend `Form`; do not build a second one.
 Never hand-write form, label and error markup. **Read the skill `form` first** (`.claude/skills/form`).
 
-- The Zod schema is in `lib/schemas/` and reuses the rules in `lib/schemas/fields.ts`.
-- The Server Action validates again with `validateForm` (`lib/validateForm.ts`) and returns a `FormResult`
-  (`types/form.ts`).
+- The Zod schema is in `src/schemas/` and reuses the rules in `src/schemas/fields.schema.ts`.
+- The Server Action validates again with `validateForm` (`src/lib/validateForm.ts`) and returns a `FormResult`
+  (`src/types/form.ts`).
 - `Form` takes a mutation hook and owns the pending state; no separate `loading` / `error` `useState`.
 - The only exceptions: the search box and filters, which write to the URL (`next/form`), and a single control
   without its own label or submit button, such as the cart quantity (`<form action>`). Ask before adding another.
@@ -438,21 +449,23 @@ For **any** UI, styling, layout, theme, color, typography, radius, shadow, font,
 container, spacing, motion, or frontend design work in this repository:
 
 1. Load the `design-system` skill (`.claude/skills/design-system`) before making any design decision.
-2. Read `docs/design-rules.md` and `styles/tokens.css` before editing a component or CSS.
+2. Read `docs/design-rules.md`, `docs/tokens-reference.md` and `src/styles/tokens.css` before editing a
+   component or CSS.
 3. Use only token-backed utilities. Never hardcode colors, hex values, palette names,
    pixel radii, shadows, font sizes, or container widths in components or pages.
-4. Add new values as semantic tokens in `styles/tokens.css` (light and `.dark`), then
-   map them in `app/globals.css` if a utility is needed. Update `docs/design-rules.md`.
-5. Follow the review checklist in `docs/design-rules.md` §14, including states,
+4. Add new values as semantic tokens in `src/styles/tokens.css` (light and `.dark`), then
+   map them in `src/app/globals.css` if a utility is needed. Update `docs/tokens-reference.md`.
+5. Follow the review checklist in `docs/design-rules.md` §10, including states,
    accessibility, dark mode, responsive behavior, motion, and copy.
 6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
-   `#FA6400`, accent red `#FF2D0D`), one gradient button style, 1440px max page width,
-   tight radii (8px max), sticky header with search, and four tabs with a wide search on landing pages.
-7. Verify with `npm run build` and `npm run lint` (ask first).
+   `#FA6400`, accent red `#FF2D0D`), solid buttons and never a gradient button, `text-primary-text` for orange
+   text, Lucide icons instead of text glyphs, mobile first from 320px, 1440px max page width, tight radii (8px max), sticky header with search, and four tabs with a wide search on landing pages.
+7. Verify with `npm run verify` (ask first).
 
 ## Skills
 
 - `.claude/skills/`: **`design-system`**, required for UI work, and **`form`**, required for any form.
+  `.agents/skills` is a symlink to this folder for other agents.
 - `.opencode/skills/`: **`frontend-design`**, **`find-skills`**. If one disagrees with
   `docs/design-rules.md`, the design rules win.
 

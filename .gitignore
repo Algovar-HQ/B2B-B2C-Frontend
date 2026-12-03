@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files: only these three are committed, and they never hold secrets
+# env files: only these are committed, and they never hold secrets
 .env*
+!.env.example
 !.env.development
 !.env.staging
 !.env.production

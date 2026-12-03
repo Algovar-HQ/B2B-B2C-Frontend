@@ -5,20 +5,20 @@ description: How to build forms in this project with the schema-driven Form comp
 
 # Form (schema-driven)
 
-`import { Form } from "@/components/common"`. Source and types: `components/common/form/`.
-Live example of the field types: `/style-guide#schema-form`.
+`import { Form } from "@/components/common"`. Source and types: `src/components/common/form/`.
+Live example of the field types: `/components#schema-form`.
 
 **Rule:** do not hand-write `<form>` + `Label` + `Input` + error markup. Write a Zod schema and a list
 of fields. `Form` renders, validates and submits. The result is a notification.
 
 **Use it for every form.** The only exceptions are the search box and filters, which write to the URL
-(`next/form`, see `components/search/FilterForm.tsx`), and a single control in a row, such as the cart quantity
+(`next/form`, see `src/features/search/FilterForm.tsx`), and a single control in a row, such as the cart quantity
 (`<form action>`). Ask before adding another exception. If `Form` lacks something, extend it.
 
 ## Steps for a new form
 
-**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText`, `emailText`,
-`destinationCountry` and `wholeNumberText` from `lib/schemas/fields.ts`.
+**1. Schema** in `src/schemas/<domain>.schema.ts`. Reuse `requiredText`, `optionalText`, `emailText`,
+`destinationCountry` and `wholeNumberText` from `src/schemas/fields.schema.ts`.
 
 ```ts
 export const contactSchema = z.object({
@@ -29,7 +29,7 @@ export const contactSchema = z.object({
 export type ContactDetails = z.infer<typeof contactSchema>;
 ```
 
-**2. Server Action** in `lib/actions/<domain>.ts`. It validates again with the same schema, because an
+**2. Server Action** in `src/lib/actions/<domain>.ts`. It validates again with the same schema, because an
 action is a public endpoint. Check the user and their permission here too, once accounts exist.
 
 ```ts
@@ -45,13 +45,13 @@ export async function sendContact(input: ContactDetails): Promise<FormResult<Con
 
 What it returns decides the notification, see "Writes and notifications" in `AGENTS.md`.
 
-**3. Mutation hook** in `hooks/use<Domain>.ts`.
+**3. Mutation hook** in `src/hooks/use-<domain>.ts`.
 
 ```ts
 export const useSendContact = () => useMutation({ mutationFn: callAction(sendContact) });
 ```
 
-**4. Form** in `components/<feature>/`, as a Client Component: the fields can hold functions.
+**4. Form** in `src/features/<feature>/`, as a Client Component: the fields can hold functions.
 
 ```tsx
 "use client";
@@ -88,9 +88,9 @@ export const useSendContact = () => useMutation({ mutationFn: callAction(sendCon
 />
 ```
 
-Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, radio, dependent field),
-`components/rfq/RfqForm.tsx` (sections), `components/checkout/CheckoutForm.tsx` (fields from server data),
-`components/product-detail/AddToCartForm.tsx` (array values, sticky button).
+Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, radio, dependent field),
+`src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data),
+`src/features/product-detail/AddToCartForm.tsx` (array values, sticky button).
 
 ## `Form` props
 
@@ -122,7 +122,7 @@ and `onChange`.
 - **Required mark:** the `*` is automatic. A field is required when its schema rejects the empty value. Set
   `required` only when the rule is in `superRefine`. Do not write "(optional)" in labels.
 - **Numbers and money:** `type: "text"` with `inputProps: { inputMode: "numeric" }` (or `"decimal"`) and a
-  string schema: `wholeNumberText` from `lib/schemas/fields.ts`, or a regex as in `lib/schemas/rfq.ts`. Strings stay exact, floats do not.
+  string schema: `wholeNumberText` from `src/schemas/fields.schema.ts`, or a regex as in `src/schemas/rfq.schema.ts`. Strings stay exact, floats do not.
 - **`inputProps`:** always set `autoComplete` for personal details and passwords.
 - **`description`** is the hint below the control. The error replaces it.
 - **`fullWidth`** takes the whole row in a two-column section.
@@ -134,7 +134,7 @@ and `onChange`.
 - A hidden field **keeps its value and is still validated**. Allow `""` in its schema, require it in
   `superRefine` only when it is visible, and reset it when it must not be sent.
 - One name may appear several times with exclusive `showWhen` rules, for example one region field per
-  country with its own label. See `components/checkout/addressFields.ts`.
+  country with its own label. See `src/features/checkout/addressFields.ts`.
 - When options or rules come from the server, build the schema with a function that takes them
   (`createCheckoutSchema(markets)`) and use it in both the form and the action.
 
@@ -161,7 +161,7 @@ and `onChange`.
 
 Do not call hooks inside `render`. Return a component and call them there; it can read sibling fields with
 `useFormContext()`. When a second form needs the same control, add a field type to
-`components/common/form/` instead.
+`src/components/common/form/` instead.
 
 ## What `Form` does for you
 
@@ -178,4 +178,4 @@ Do not call hooks inside `render`. Return a component and call them there; it ca
 - Never log form values. Keep `logging.serverFunctions: false` in `next.config.ts`.
 - Never claim success for something that did not happen. Return `error` while the API is missing.
 - Add a field type or prop only when a real form needs it, then update this file and
-  `components/showcase/SchemaFormShowcase.tsx`.
+  `src/components/showcase/SchemaFormShowcase.tsx`.
