@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { Paragraph, Text } from "@/components/ui/typography";
 import ShowcaseSection from "./ShowcaseSection";
 
 const containers = [
@@ -71,21 +72,21 @@ export default function LayoutAndControlShowcase() {
     >
       {/* Container Scale */}
       <div className="space-y-3">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Page &amp; content containers
-        </p>
+        </Paragraph>
         <div className="space-y-2.5">
           {containers.map((item) => (
             <div key={item.name} className="space-y-1">
               <div
                 className={`${item.widthClass} rounded-control border border-border-strong bg-surface-muted px-3 py-2 text-xs`}
               >
-                <span className="font-mono font-semibold text-primary-text">
+                <Text tone="primary" strong className="font-mono">
                   {item.name}
-                </span>{" "}
-                <span className="text-muted-foreground">({item.token})</span>
+                </Text>{" "}
+                <Text tone="muted">({item.token})</Text>
               </div>
-              <p className="text-xs text-subtle">{item.usage}</p>
+              <Paragraph size="xs" tone="subtle">{item.usage}</Paragraph>
             </div>
           ))}
         </div>
@@ -93,9 +94,9 @@ export default function LayoutAndControlShowcase() {
 
       {/* Product Grid Token Preview */}
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Responsive product grid (minmax(var(--layout-product-min), 1fr))
-        </p>
+        </Paragraph>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(var(--layout-product-min),100%),1fr))] gap-3">
           {gridDemoItems.map((slot) => (
             <div
@@ -120,9 +121,9 @@ export default function LayoutAndControlShowcase() {
 
       {/* How to Control Everything Table */}
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <Paragraph size="xs" tone="muted" strong>
           Where &amp; how to change design system controls
-        </p>
+        </Paragraph>
         <div className="overflow-x-auto rounded-control border border-border">
           <table className="w-full border-collapse text-left text-xs">
             <thead>

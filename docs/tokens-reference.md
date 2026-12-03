@@ -15,6 +15,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--surface` | `#ffffff` | `#1a1a1a` | `bg-surface` | Cards, inputs, header, dialogs |
 | `--surface-muted` | `#f7f7f7` | `#222222` | `bg-surface-muted` | Subtle section backgrounds, image wells |
 | `--surface-inverse` | `#1a1a1a` | `#f7f7f7` | `bg-surface-inverse` | High-contrast chips / tooltips |
+| `--media` | `#f7f7f7` | `#f5f5f5` | `bg-media` | Behind product images, light in both themes |
 | `--card` / `--card-foreground` | `--surface` / `--foreground` | `--surface` / `--foreground` | `bg-card text-card-foreground` | Card containers (shadcn compat) |
 | `--popover` / `--popover-foreground` | `--surface` / `--foreground` | `--surface` / `--foreground` | `bg-popover text-popover-foreground` | Dropdowns, popovers, dialogs |
 | `--muted` / `--muted-foreground` | `#f5f5f5` / `#666666` | `#222222` / `#a3a3a3` | `bg-muted text-muted-foreground` | Secondary text, subtle badges, hover fills |
@@ -98,6 +99,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
+| Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
 | Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
 | Easing | `ease-standard`, `ease-out`, `ease-in-out` | `--ease-*` | Controlled cubic-bezier curves |

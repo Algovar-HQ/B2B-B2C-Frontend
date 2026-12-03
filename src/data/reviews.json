@@ -1,0 +1,234 @@
+{
+  "custom-cotton-oversized-t-shirt": [
+    {
+      "buyer": "Buyer 1",
+      "country": "DE",
+      "rating": 5,
+      "date": "2026-11-12",
+      "options": "Black, L",
+      "text": "Thick cotton and clean seams. The logo print matched our file."
+    },
+    {
+      "buyer": "Buyer 2",
+      "country": "US",
+      "rating": 4,
+      "date": "2026-10-03",
+      "options": "White, M",
+      "text": "Good fit. Two shirts had loose threads."
+    },
+    {
+      "buyer": "Buyer 3",
+      "country": "GB",
+      "rating": 3,
+      "date": "2026-08-21",
+      "options": "Black, S",
+      "text": "Nice fabric, but smaller than the size chart."
+    }
+  ],
+  "windproof-soft-shell-jacket": [
+    {
+      "buyer": "Buyer 4",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-11-02",
+      "options": "Black, XL",
+      "text": "Our field team wears these every day. Warm and windproof."
+    },
+    {
+      "buyer": "Buyer 5",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-09-14",
+      "options": "Black, M",
+      "text": "Solid jacket. The zipper is a little stiff at first."
+    }
+  ],
+  "5g-smartphone-amoled": [
+    {
+      "buyer": "Buyer 6",
+      "country": "AE",
+      "rating": 4,
+      "date": "2026-11-20",
+      "options": "Black",
+      "text": "Bright screen and fast enough for daily work."
+    },
+    {
+      "buyer": "Buyer 7",
+      "country": "US",
+      "rating": 2,
+      "date": "2026-10-11",
+      "options": "White",
+      "text": "The battery lasts shorter than I expected."
+    }
+  ],
+  "fitness-smart-watch": [
+    {
+      "buyer": "Buyer 8",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-08",
+      "options": "Black",
+      "text": "Easy to set up, and the custom strap looks great."
+    },
+    {
+      "buyer": "Buyer 9",
+      "country": "BD",
+      "rating": 4,
+      "date": "2026-09-30",
+      "options": "White",
+      "text": "Good value. The step count is close to my phone."
+    },
+    {
+      "buyer": "Buyer 10",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-07-18",
+      "options": "Black",
+      "text": "Comfortable strap. The manual could be clearer."
+    }
+  ],
+  "custom-logo-canvas-tote-bag": [
+    {
+      "buyer": "Buyer 11",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-11-15",
+      "options": "Natural",
+      "text": "Strong handles and a sharp print. We reordered."
+    },
+    {
+      "buyer": "Buyer 12",
+      "country": "US",
+      "rating": 4,
+      "date": "2026-08-09",
+      "options": "Black",
+      "text": "Good bags. The color is slightly lighter than the photo."
+    }
+  ],
+  "modern-lounge-chair": [
+    {
+      "buyer": "Buyer 13",
+      "country": "AE",
+      "rating": 4,
+      "date": "2026-10-22",
+      "options": "Beige",
+      "text": "Comfortable and easy to assemble in our cafe."
+    },
+    {
+      "buyer": "Buyer 14",
+      "country": "DE",
+      "rating": 5,
+      "date": "2026-06-27",
+      "options": "Black",
+      "text": "Stable frame and well packed."
+    }
+  ],
+  "adjustable-led-desk-lamp": [
+    {
+      "buyer": "Buyer 15",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-05",
+      "options": "White",
+      "text": "The arm stays where you put it. Good light for reading."
+    },
+    {
+      "buyer": "Buyer 16",
+      "country": "GB",
+      "rating": 3,
+      "date": "2026-09-01",
+      "options": "Black",
+      "text": "Works well, but the cable is short."
+    }
+  ],
+  "custom-plush-toy": [
+    {
+      "buyer": "Buyer 17",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-18",
+      "options": "",
+      "text": "Soft, and the mascot looks just like our drawing."
+    },
+    {
+      "buyer": "Buyer 18",
+      "country": "BD",
+      "rating": 4,
+      "date": "2026-10-06",
+      "options": "",
+      "text": "Children love it. Sampling took one extra round."
+    }
+  ],
+  "embroidered-kurta-set": [
+    {
+      "buyer": "Buyer 19",
+      "country": "BD",
+      "rating": 5,
+      "date": "2026-10-29",
+      "options": "M",
+      "text": "Detailed embroidery and comfortable fabric."
+    },
+    {
+      "buyer": "Buyer 20",
+      "country": "GB",
+      "rating": 4,
+      "date": "2026-08-15",
+      "options": "L",
+      "text": "Lovely set. Wash it cold to keep the color."
+    }
+  ],
+  "portable-bluetooth-speaker": [
+    {
+      "buyer": "Buyer 21",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-11-10",
+      "options": "Black",
+      "text": "Clear sound for its size."
+    },
+    {
+      "buyer": "Buyer 22",
+      "country": "US",
+      "rating": 4,
+      "date": "2026-09-23",
+      "options": "White",
+      "text": "Pairs quickly. The bass is light."
+    }
+  ],
+  "leather-crossbody-bag": [
+    {
+      "buyer": "Buyer 23",
+      "country": "AE",
+      "rating": 5,
+      "date": "2026-10-17",
+      "options": "Brown",
+      "text": "Neat stitching and a good strap length."
+    },
+    {
+      "buyer": "Buyer 24",
+      "country": "US",
+      "rating": 3,
+      "date": "2026-07-30",
+      "options": "Black",
+      "text": "Nice bag, with a strong smell in the first days."
+    }
+  ],
+  "wooden-building-block-set": [
+    {
+      "buyer": "Buyer 25",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-11-21",
+      "options": "",
+      "text": "Smooth edges and bright colors."
+    },
+    {
+      "buyer": "Buyer 26",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-09-09",
+      "options": "",
+      "text": "Good quality. The storage box is thin."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export default function MediaShowcase() {
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="overflow-hidden rounded-surface border border-border bg-surface">
-          <div className="relative aspect-square bg-surface-muted">
+          <div className="relative aspect-square bg-media">
             <Image
               src="/products/shirt.svg"
               alt="Cotton t-shirt product illustration"

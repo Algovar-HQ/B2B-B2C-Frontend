@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react";
 import type { ReactNode } from "react";
+import { Title } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
@@ -62,7 +63,7 @@ export function Alert({
         aria-hidden="true"
       />
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-foreground">{title}</p>
+        <Title level={5} as="p">{title}</Title>
         {children && (
           <div className="mt-0.5 text-sm text-muted-foreground">{children}</div>
         )}

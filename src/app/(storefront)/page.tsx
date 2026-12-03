@@ -1,27 +1,28 @@
+// coding-standard: maintained
 import {
   BenefitsStrip,
   CategoryStrip,
   FrequentlySearched,
-  HomeSearchHero,
-  ProductGrid,
   PromoBanner,
 } from "@/features/home";
-import { getHomepageData } from "@/services/homepage";
+import { ProductGrid } from "@/components/product";
+import { Title } from "@/components/ui";
+import { env } from "@/lib/env";
+import { getHomepage } from "@/services/homepage";
 
-export default function HomePage() {
-  const { shell, benefits, categories, trending, promotion, featured } =
-    getHomepageData();
+export default async function Home() {
+  const { benefits, categories, trending, promotion, featured } = await getHomepage();
 
   return (
-    <>
-      <HomeSearchHero tabs={shell.tabs} search={shell.search} />
-      <div className="mx-auto w-full max-w-page space-y-8 px-4 py-6 sm:px-6">
-        <BenefitsStrip items={benefits} />
-        <FrequentlySearched items={trending} />
+    <div className="space-y-8">
+      <Title level={1} className="sr-only">{env.NEXT_PUBLIC_APP_NAME}</Title>
+      <BenefitsStrip items={benefits} />
+      <div className="grid gap-3 lg:grid-cols-[var(--layout-sidebar-width)_2fr_1fr]">
         <CategoryStrip items={categories} />
+        <FrequentlySearched items={trending} />
         <PromoBanner promotion={promotion} />
-        <ProductGrid {...featured} />
       </div>
-    </>
+      <ProductGrid {...featured} />
+    </div>
   );
 }

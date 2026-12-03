@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Label, Legend } from "@/components/ui/label";
 import { Radio } from "@/components/ui/radio";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Paragraph } from "@/components/ui/typography";
 import ShowcaseSection from "./ShowcaseSection";
 
 export default function FormShowcase() {
@@ -18,7 +19,7 @@ export default function FormShowcase() {
         <div className="space-y-1.5">
           <Label htmlFor="full-name">Full name</Label>
           <Input id="full-name" name="name" placeholder="Your name" />
-          <p className="text-xs text-muted-foreground">Helper text.</p>
+          <Paragraph size="xs" tone="muted">Helper text.</Paragraph>
         </div>
 
         <div className="space-y-1.5">
@@ -31,9 +32,9 @@ export default function FormShowcase() {
             aria-invalid={true}
             aria-describedby="email-error-msg"
           />
-          <p id="email-error-msg" className="text-xs text-accent-foreground">
+          <Paragraph size="xs" tone="accent" id="email-error-msg">
             Enter a valid business email address.
-          </p>
+          </Paragraph>
         </div>
 
         <div className="space-y-1.5">
@@ -69,9 +70,9 @@ export default function FormShowcase() {
         </div>
 
         <fieldset className="space-y-2">
-          <legend className="text-xs font-medium text-foreground">
+          <Legend>
             Contact preference
-          </legend>
+          </Legend>
           <div className="flex items-center gap-2 text-sm text-foreground">
             <Radio id="contact-email" name="contact" defaultChecked />
             <Label htmlFor="contact-email">Email</Label>
@@ -83,7 +84,7 @@ export default function FormShowcase() {
         </fieldset>
 
         <fieldset className="space-y-2">
-          <legend className="text-xs font-medium text-foreground">Options</legend>
+          <Legend>Options</Legend>
           <div className="flex items-center gap-2 text-sm text-foreground">
             <Checkbox id="sample" name="sample" defaultChecked />
             <Label htmlFor="sample">Request a sample</Label>

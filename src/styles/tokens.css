@@ -99,7 +99,7 @@
   --layout-page-max: 90rem;     /* 1440px max storefront width */
   --layout-prose-max: 65ch;
   --layout-gutter: 1.5rem;
-  --layout-header-height: 4rem;
+  --layout-header-height: 8rem; /* sticky header on large screens, with some space below */
   --layout-sidebar-width: 15rem;
   --layout-product-min: 14rem;  /* 224px minimum grid card width */
 
@@ -129,6 +129,7 @@
   --surface: var(--palette-neutral-0);
   --surface-muted: var(--palette-neutral-50);
   --surface-inverse: var(--palette-neutral-900);
+  --media: var(--palette-neutral-50); /* behind product images, light in both themes */
   --muted: var(--palette-neutral-100);
   --muted-foreground: var(--palette-neutral-600);
   --subtle: var(--palette-neutral-500);
@@ -205,6 +206,8 @@
 /* ------------------------------------------------------------------------ */
 /* Dark theme — overrides semantic tokens only                              */
 /* ------------------------------------------------------------------------ */
+/* Paper is always light. */
+@media not print {
 .dark {
   --surface-hero: linear-gradient(
     105deg,
@@ -224,6 +227,7 @@
   --surface: var(--palette-neutral-900);
   --surface-muted: var(--palette-neutral-800);
   --surface-inverse: var(--palette-neutral-50);
+  --media: var(--palette-neutral-100);
   --muted: var(--palette-neutral-800);
   --muted-foreground: var(--palette-neutral-400);
   --subtle: var(--palette-neutral-500);
@@ -272,6 +276,7 @@
 
   --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-overlay: 0 14px 32px rgb(0 0 0 / 0.55);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

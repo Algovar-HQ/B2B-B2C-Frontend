@@ -1,0 +1,29 @@
+{
+  "topBanner": {
+    "message": "Compare wholesale prices by quantity",
+    "ctaLabel": "Browse products",
+    "href": "/search"
+  },
+  "language": "English-USD",
+  "signIn": { "label": "Sign in", "href": "/sign-in" },
+  "accountLinks": [{ "label": "Create account", "href": "/register" }],
+  "primaryLinks": [
+    { "label": "Manufacturers", "href": "/manufacturers" },
+    { "label": "Dropshipping" }
+  ],
+  "secondaryLinks": [
+    { "label": "About the marketplace" },
+    { "label": "Help Center" },
+    { "label": "Sell with us", "href": "/business-account" }
+  ],
+  "tabs": [
+    { "label": "AI Mode", "href": "/ai-mode" },
+    { "label": "Products", "href": "/search" },
+    { "label": "Manufacturers", "href": "/manufacturers" },
+    { "label": "Worldwide", "href": "/worldwide" }
+  ],
+  "search": {
+    "placeholder": "What are you looking for?",
+    "buttonLabel": "Search"
+  }
+}

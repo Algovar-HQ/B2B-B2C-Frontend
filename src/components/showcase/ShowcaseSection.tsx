@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Title } from "@/components/ui/typography";
 
 export type ShowcaseSectionProps = {
   id: string;
@@ -18,7 +19,7 @@ export default function ShowcaseSection({
     <section id={id} className="scroll-mt-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">{title}</CardTitle>
+          <Title level={2}>{title}</Title>
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <CardContent className="space-y-4">{children}</CardContent>

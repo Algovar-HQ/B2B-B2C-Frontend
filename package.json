@@ -6,9 +6,11 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 6001",
     "build": "next build",
+    "build:rc": "node -e \"process.loadEnvFile('.env.staging');require('child_process').execSync('next build',{stdio:'inherit'})\"",
     "start": "next start",
+    "start:rc": "node -e \"process.loadEnvFile('.env.staging');require('child_process').execSync('next start',{stdio:'inherit'})\"",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "npm run lint && npm run typecheck && npm run build"

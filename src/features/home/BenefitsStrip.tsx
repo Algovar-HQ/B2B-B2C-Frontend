@@ -1,22 +1,21 @@
+// coding-standard: maintained
 import { Check } from "lucide-react";
-import type { Benefit } from "@/types";
+import { Paragraph } from "@/components/ui";
+import type { Benefit } from "@/types/homepage";
 
 export default function BenefitsStrip({ items }: { items: Benefit[] }) {
   return (
     <section
       aria-label="Buyer benefits"
-      className="rounded-surface border border-border bg-surface-muted px-4 py-3 sm:px-6"
+      className="border-b border-border bg-surface-muted"
     >
-      <div className="grid gap-3 text-xs sm:grid-cols-3">
+      <div className="mx-auto grid max-w-page gap-2 px-6 py-3 text-xs sm:grid-cols-3">
         {items.map((item) => (
-          <div key={item.title} className="flex items-start gap-2.5">
-            <Check
-              className="mt-0.5 size-4 shrink-0 text-primary"
-              aria-hidden="true"
-            />
+          <div key={item.title} className="flex items-start gap-2">
+            <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />
             <div>
-              <p className="font-semibold text-foreground">{item.title}</p>
-              <p className="text-muted-foreground">{item.description}</p>
+              <Paragraph size="xs" strong>{item.title}</Paragraph>
+              <Paragraph size="xs" tone="muted">{item.description}</Paragraph>
             </div>
           </div>
         ))}

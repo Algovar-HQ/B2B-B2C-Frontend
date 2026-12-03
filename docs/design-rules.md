@@ -1,6 +1,6 @@
 # Design Rules (B2B / B2C Ecommerce)
 
-This document is the visual and component contract for all frontend work in this repository. Load `design-system` skill (`.opencode/skills/design-system/SKILL.md` / `.agents/skills/design-system/SKILL.md`), check [tokens-reference.md](tokens-reference.md), and inspect [src/styles/tokens.css](../src/styles/tokens.css) before editing UI.
+This document is the visual and component contract for all frontend work in this repository. Load `design-system` skill (`.claude/skills/design-system/SKILL.md`), check [tokens-reference.md](tokens-reference.md), and inspect [src/styles/tokens.css](../src/styles/tokens.css) before editing UI.
 
 ---
 
@@ -65,6 +65,7 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 - **`icon` (`size-11`, 44px)** / **`icon-sm` (`size-9`, 36px)**: Square icon-only buttons (must include `aria-label`).
 - **`asChild`**: Use `<Button asChild><Link href="...">...</Link></Button>` instead of exporting raw class strings.
 - **`isLoading`**: Disables the button, sets `aria-busy`, and renders a spinner icon.
+- The text or icon that opens a dialog, menu, popover or sheet comes with the composite in `src/components/common/`.
 
 ---
 
@@ -78,13 +79,28 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
   - Always put `min-w-0` on grid/flex parents containing `overflow-x-auto` tables or `<pre>` blocks so they scroll internally instead of widening the page.
   - Stack multi-button rows/footers on mobile (`grid-cols-1 sm:grid-cols-2` or `flex-wrap`) so buttons with `whitespace-nowrap` never clip on `320px`.
   - Constrain modal/drawer bodies (`max-h-[90dvh] overflow-y-auto`) so short mobile viewports can always reach submit buttons.
-  - Wrap wide data tables inside `overflow-x-auto` and use responsive heading steps (`text-2xl sm:text-3xl`).
+  - Wrap wide data tables inside `overflow-x-auto`.
 - Breakpoints: `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), `2xl` (`1536px`).
 
 ---
 
 ## 6. Typography
 
+All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, `Text`, `TextLink`. Raw `<h1>`-`<h6>` and `<p>` are lint errors.
+
+| `Title` level | Size | Use |
+| --- | --- | --- |
+| 1 | `24px` | Page title |
+| 2 | `20px` | Section of a page, product name on its page |
+| 3 | `18px` | Card, dialog, form section |
+| 4 | `16px` | Panel inside a section |
+| 5 | `14px` | Footer column, small list, product card |
+
+- **Level is the look, `as` is the tag.** One `h1` per page and no skipped heading tags: `<Title level={4} as="h2">`. `as="p"` when it is not a heading of the page, as in an `Alert`.
+- **`Paragraph`** is `14px`, or `12px` with `size="xs"`. **`Text`** and **`TextLink`** take the size of their parent unless `size` is set. `size="xl"` is for large prices only. `<Text as="dt">` and `<Text as="dd">` in a list of names and values.
+- **`tone`**: `muted` for secondary text, `subtle` for the least important, `accent` for errors and sale, `primary` for highlights. Without it, the color of the parent. `strong` is the only emphasis.
+- **`className` is for spacing and layout**, `font-mono` and `line-through`. Never set a size or color there. `font-normal` only where bold would compete, as in the name on a product card.
+- **Not through these components:** controls and their labels (`Button`, `Label`, `Legend`, `Badge`), the logo, navigation links and tabs, table cells. A container may set `text-xs` / `text-sm` and a text color token for everything inside it.
 - **UI font**: `Inter` via `font-sans` (`--font-inter` loaded in root layout).
 - **Mono font**: `Geist_Mono` via `font-mono` for prices, MOQs, order IDs, SKU codes, and code snippets. Use `tabular-nums` on aligned prices/tables.
 - **Body prose**: Keep readable line length with `max-w-prose` (`65ch`).
@@ -105,6 +121,7 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 
 - **Interactive states**: Every button, link, input, and card trigger must visibly style `default`, `hover`, `focus-visible`, `active`, `disabled`, and `loading` / `aria-invalid`.
 - **Data view states**: Every data block defines `loading`, `empty` (with next action), `error` (explaining what happened + how to retry, never apologizing), and `success`.
+- **Result of a write**: a notification (`src/components/ui/toast.tsx`): top right, below the header from `lg`, success for 5 seconds, errors for 10. `Alert` is for messages that belong to the page. Add-to-cart must show confirmation.
 - **Motion**: Use `duration-fast` (`120ms`), `duration-base` (`200ms`), or `duration-slow` (`320ms`) with `ease-standard` / `ease-out`. Avoid decorative entrance animations on every card. `prefers-reduced-motion: reduce` collapses motion automatically.
 - **Accessibility**: Semantic HTML first (`<button>`, `<a>`, `<nav>`, `<main>`), explicit `<label>` for inputs, descriptive `alt` on product images, `44px` minimum touch targets on primary interactive elements, and `lucide-react` icons with `aria-hidden="true"` when paired with text (or `aria-label` when standalone).
 
@@ -112,9 +129,17 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 
 ## 9. Ecommerce Patterns
 
-- **Header**: Promo strip (using `promo-gradient text-promo-foreground`), brand/account utility bar with theme switcher, discovery links, and compact search. Keep the heavy 4-tab discovery hero (`AI Mode`, `Products`, `Manufacturers`, `Worldwide`) scoped to the storefront home page rather than checkout/auth pages.
-- **Product Cards**: Image (`aspect-square`), badge/tag (`Badge`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ/sold metadata, supplier tenure/country, and clear product action.
-- **Checkout & Cart**: Same solid `Button`, `Card`, `Input`, `Badge`, and `border-border` language; distraction-free `(checkout)` layout without discovery banners.
+- **Header**: Promo strip (using `promo-gradient text-promo-foreground`), a bar with brand, compact search, account links and theme switcher, then the category menu and link rows. From `lg` the bar and the links stay at the top while scrolling. Below `lg` the bar has a menu button, brand, sign-in and cart icons; all links and the theme switcher are in the menu sheet.
+- **Discovery hero**: Landing pages (home, manufacturers, worldwide) add four tabs (`AI Mode`, `Products`, `Manufacturers`, `Worldwide`) and a wide search below the header. The header search shows there only after the wide one has scrolled away: one visible search at a time. Never on checkout or auth pages.
+- **Search**: Box with a 2px primary border, image and file tools, one solid CTA, suggestions in a list below the field.
+- **Home**: Benefits strip, then one row with the category list, the frequently searched tiles and the banner (stacked on small screens), then the product grid.
+- **Search page**: Result tabs, quick filters as bordered chips, then a sort menu and a "More filters" sheet at every width. No sidebar.
+- **Product page**: Three columns from `lg`: images with thumbnails and the supplier; title, price ranges, options as boxes, quantity stepper and key attributes; a sticky order panel with shipping, order protection, subtotal, add to cart, request a quote and chat. Colors are boxes with an image, and choosing one shows its image. Wishlist and image search sit on the large image. Below: a row of other products, then tabs that jump to attributes, reviews, supplier and description, then more products of the supplier. Below `lg` the subtotal and both buttons stay at the bottom of the screen.
+- **Customer area** (`/account`): Side menu from `lg`, a menu panel below it. The header shows sign in and the main account links on hover. Overview with order counters, the newest orders, messages, quotes and all features. Orders have status tabs and a search above cards with the items, the total and the actions that fit the status. The order page shows the stages with their dates, items, shipments with tracking, amounts, payments and the address. Order status, payment status and return status are separate badges.
+- **Business application** (`/business-account`): Picture with one short text on the left from `lg`, the form on the right. Two steps: how to reach the company, then its numbers, contact person and documents. The dial code and the names of the numbers follow the country. Offers by email are off until the applicant turns them on.
+- **Product images** sit on `bg-media`, which stays light in dark mode.
+- **Product Cards**: Image (`aspect-square`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ, supplier, country, and clear product action.
+- **Checkout & Cart**: Same solid `Button`, `Card`, `Input`, `Badge`, and `border-border` language; no discovery hero.
 
 ---
 

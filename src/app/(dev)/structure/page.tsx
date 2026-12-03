@@ -1,11 +1,12 @@
+// coding-standard: maintained
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
+import { Paragraph, Title } from "@/components/ui/typography";
 
 const layers = [
   {
@@ -35,8 +36,8 @@ const layers = [
   {
     title: "src/providers/ & stores/",
     description:
-      "Root client providers (ThemeProvider, QueryProvider) and Zustand client state stores.",
-    tags: ["ThemeProvider", "QueryProvider", "useCartStore"],
+      "Root client provider (QueryProvider) and the Zustand store of the notifications.",
+    tags: ["QueryProvider", "useToastStore"],
   },
   {
     title: "src/schemas/, services/ & types/",
@@ -50,10 +51,10 @@ export default function StructurePage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <Title level={1}>
           Project architecture
-        </h1>
-        <p className="max-w-prose text-sm text-muted-foreground">
+        </Title>
+        <Paragraph tone="muted" className="max-w-prose">
           Application source lives under{" "}
           <code className="rounded-xs bg-muted px-1 font-mono">src/</code> with
           clear boundaries between routes, primitives, features, state, and
@@ -62,14 +63,14 @@ export default function StructurePage() {
             docs/architecture.md
           </code>{" "}
           for the full contract.
-        </p>
+        </Paragraph>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {layers.map((layer) => (
           <Card key={layer.title}>
             <CardHeader>
-              <CardTitle className="font-mono text-base">{layer.title}</CardTitle>
+              <Title level={4} as="h2" className="font-mono">{layer.title}</Title>
               <CardDescription>{layer.description}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">

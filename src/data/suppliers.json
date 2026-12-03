@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "supplier-a",
+    "name": "Supplier A",
+    "type": "Manufacturer",
+    "country": "PK",
+    "years": "3 yrs",
+    "buyersServed": 38,
+    "revenue": "$50K - $100K",
+    "responseTime": "2 hours",
+    "onTimeDispatch": "97.5%",
+    "averageDispatch": "3 days",
+    "productSlugs": [
+      "custom-cotton-oversized-t-shirt",
+      "leather-crossbody-bag"
+    ]
+  },
+  {
+    "slug": "supplier-b",
+    "name": "Supplier B",
+    "type": "Manufacturer",
+    "country": "CN",
+    "years": "6 yrs",
+    "buyersServed": 112,
+    "revenue": "$250K - $500K",
+    "responseTime": "3 hours",
+    "onTimeDispatch": "98.2%",
+    "averageDispatch": "5 days",
+    "productSlugs": [
+      "windproof-soft-shell-jacket",
+      "modern-lounge-chair",
+      "adjustable-led-desk-lamp"
+    ]
+  },
+  {
+    "slug": "supplier-c",
+    "name": "Supplier C",
+    "type": "Trading company",
+    "country": "CN",
+    "years": "4 yrs",
+    "buyersServed": 64,
+    "revenue": "$100K - $250K",
+    "responseTime": "1 hour",
+    "onTimeDispatch": "96.1%",
+    "averageDispatch": "2 days",
+    "productSlugs": [
+      "fitness-smart-watch",
+      "portable-bluetooth-speaker"
+    ]
+  },
+  {
+    "slug": "supplier-d",
+    "name": "Supplier D",
+    "type": "Trading company",
+    "country": "HK",
+    "years": "2 yrs",
+    "buyersServed": 21,
+    "revenue": "$10K - $50K",
+    "responseTime": "1 hour",
+    "onTimeDispatch": "99.0%",
+    "averageDispatch": "2 days",
+    "productSlugs": [
+      "5g-smartphone-amoled"
+    ]
+  },
+  {
+    "slug": "supplier-e",
+    "name": "Supplier E",
+    "type": "Manufacturer",
+    "country": "IN",
+    "years": "5 yrs",
+    "buyersServed": 87,
+    "revenue": "$100K - $250K",
+    "responseTime": "4 hours",
+    "onTimeDispatch": "95.4%",
+    "averageDispatch": "4 days",
+    "productSlugs": [
+      "custom-logo-canvas-tote-bag",
+      "embroidered-kurta-set"
+    ]
+  },
+  {
+    "slug": "supplier-f",
+    "name": "Supplier F",
+    "type": "Manufacturer",
+    "country": "CN",
+    "years": "8 yrs",
+    "buyersServed": 143,
+    "revenue": "$500K - $1M",
+    "responseTime": "2 hours",
+    "onTimeDispatch": "98.8%",
+    "averageDispatch": "4 days",
+    "productSlugs": [
+      "custom-plush-toy",
+      "wooden-building-block-set"
+    ]
+  }
+]

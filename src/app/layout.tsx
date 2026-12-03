@@ -1,6 +1,9 @@
+// coding-standard: maintained
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
-import { QueryProvider, ThemeProvider } from "@/providers";
+import { QueryProvider } from "@/providers";
+import { env } from "@/lib/env";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,8 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "B2B / B2C — Wholesale marketplace",
-  description: "Source products from verified suppliers.",
+  title: {
+    default: `${env.NEXT_PUBLIC_APP_NAME} — Wholesale marketplace`,
+    template: `%s — ${env.NEXT_PUBLIC_APP_NAME}`,
+  },
+  description: "Compare wholesale prices and request quotes from suppliers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,12 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased lg:scroll-pt-(--layout-header-height)`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <ThemeProvider>
-          <QueryProvider>{children}</QueryProvider>
-        </ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );

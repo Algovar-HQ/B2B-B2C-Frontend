@@ -1,3 +1,4 @@
+// coding-standard: maintained
 "use client";
 
 import { useEffect, useState } from "react";

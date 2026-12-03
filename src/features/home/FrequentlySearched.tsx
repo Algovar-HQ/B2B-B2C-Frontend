@@ -1,6 +1,9 @@
+// coding-standard: maintained
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
-import type { TrendingItem } from "@/types";
+import Link from "next/link";
+import { Paragraph } from "@/components/ui";
+import { searchHref } from "@/lib/searchHref";
+import type { TrendingItem } from "@/types/homepage";
 
 export default function FrequentlySearched({
   items,
@@ -10,24 +13,26 @@ export default function FrequentlySearched({
   return (
     <section
       aria-label="Frequently searched"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      className="grid gap-3 sm:grid-cols-3"
     >
       {items.map((item) => (
-        <Card key={item.title} className="p-0">
-          <CardContent className="p-3.5">
-            <p className="text-xs text-muted-foreground">{item.label}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {item.title}
-            </p>
-            <Image
-              src={item.image}
-              alt=""
-              width={64}
-              height={64}
-              className="mt-2 size-16 rounded-xs"
-            />
-          </CardContent>
-        </Card>
+        <Link
+          key={item.title}
+          href={searchHref({ q: item.title })}
+          className="flex flex-col rounded-surface border border-border bg-surface p-3 shadow-surface hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <Paragraph size="xs" tone="muted">{item.label}</Paragraph>
+          <Paragraph strong className="mt-1">
+            {item.title}
+          </Paragraph>
+          <Image
+            src={item.image}
+            alt=""
+            width={128}
+            height={128}
+            className="m-auto aspect-square w-full max-w-16 rounded-xs bg-media sm:max-w-32"
+          />
+        </Link>
       ))}
     </section>
   );

@@ -17,6 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Paragraph } from "@/components/ui/typography";
 import ShowcaseSection from "./ShowcaseSection";
 
 export default function PatternsShowcase() {
@@ -73,9 +74,9 @@ export default function PatternsShowcase() {
                 <Input id="rfq-qty" type="number" min={10} defaultValue={100} />
               </div>
               {rfqSent && (
-                <p className="text-xs font-medium text-primary-text">
+                <Paragraph size="xs" tone="primary" strong>
                   Quote draft prepared for supplier review.
-                </p>
+                </Paragraph>
               )}
             </div>
             <DialogFooter>
@@ -92,9 +93,9 @@ export default function PatternsShowcase() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Card>
           <CardContent className="space-y-3 p-4">
-            <p className="text-xs font-semibold text-muted-foreground">
+            <Paragraph size="xs" tone="muted" strong>
               Loading skeleton state
-            </p>
+            </Paragraph>
             <div className="h-28 animate-pulse rounded-xs bg-muted" />
             <div className="h-4 w-3/4 animate-pulse rounded-control bg-muted" />
             <div className="h-4 w-1/2 animate-pulse rounded-control bg-muted" />
@@ -106,12 +107,12 @@ export default function PatternsShowcase() {
             <div className="flex size-11 items-center justify-center rounded-control border border-border bg-surface-muted text-muted-foreground">
               <PackageOpen className="size-5" aria-hidden="true" />
             </div>
-            <p className="text-sm font-semibold text-foreground">
+            <Paragraph strong>
               No saved quotes yet
-            </p>
-            <p className="max-w-xs text-xs text-muted-foreground">
+            </Paragraph>
+            <Paragraph size="xs" tone="muted" className="max-w-xs">
               Empty states explain what is missing and offer one clear next action.
-            </p>
+            </Paragraph>
             <Button size="sm" variant="secondary">
               Browse products
             </Button>

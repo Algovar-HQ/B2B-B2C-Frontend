@@ -37,23 +37,470 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
-## Project Engineering & Design System Rules (Project-Owned)
+# Project rules (all AI agents)
 
-1. **Architecture & Next.js 16**:
-   - Read `docs/architecture.md` and `docs/adding-features.md` before adding routes, features, stores, or providers.
-   - All application source lives under `src/` (`@/*` resolves to `./src/*`). Keep `src/app/` thin and place domain UI under `src/features/<feature>/`.
-   - Server Components are the default; isolate `"use client"` to interactive leaves. Because `cacheComponents: true` is enabled in `next.config.ts`, wrap dynamic request reads (`cookies`, `headers`, `searchParams`, uncached fetches) in `<Suspense>` or cache explicitly with `"use cache"`.
+Everything below is project-owned and applies to every AI agent. Do not edit the managed Next.js
+blocks above.
 
-2. **Strict Design System (Zero Ad-Hoc Visual Values)**:
-   - Load `.opencode/skills/design-system/SKILL.md` (`.agents/skills/design-system/SKILL.md`) and read `docs/design-rules.md`, `docs/tokens-reference.md`, and `src/styles/tokens.css` before making any UI or CSS changes.
-   - **3 color families only**: `neutral`, `primary` (`#FA6400`), `accent` (`#FF2D0D`). Never hardcode hex values, palette classes (`slate-*`, `gray-*`, `orange-*`, `red-*`), `text-white`, raw shadows, or pixel radii in components.
-   - **Solid Button system**: Use `Button` from `@/components/ui/button` (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; `asChild` supported). **Do not use gradient buttons.**
-   - **Tight radii (`8px` max)**: `rounded-control` (`4px`), `rounded-surface` (`6px`), max `rounded-xl` (`8px`). Never use `rounded-full` on buttons, badges, or cards.
-   - **Mobile-first & responsive priority**: Design mobile-first (`320px` -> `sm` -> `md` -> `lg` -> `1440px`). Every new component, grid, modal, table, and navigation block must work smoothly on mobile with zero horizontal page overflow, comfortable `44px` touch targets, `min-w-0` on grid/flex children wrapping scroll areas, and stacked action pairs on narrow screens (`grid-cols-1 sm:grid-cols-2`).
-   - **Icons & Primitives**: Use `lucide-react` icons (no raw `"✓"`, `"!"`, `"i"`, `"→"` text glyphs). Use lowercase filenames under `src/components/ui/` (`shadcn` convention).
+## What is this
 
-3. **Token Workflow & Verification**:
-   - Edit visual values only in `src/styles/tokens.css` (both `:root` light and `.dark`). Map new utilities in `src/app/globals.css` only when needed, and update `docs/tokens-reference.md`.
-   - Always verify changes in light and `.dark` themes, across `320px` / `768px` / `1440px` viewports, and run `npm run verify` (`npm run lint && npm run typecheck && npm run build`).
+The frontend of a **hybrid B2B + B2C multi-vendor marketplace** for the global market: simple retail
+shopping (AliExpress-style) and structured business sourcing (Alibaba-style) on one shared catalog,
+inventory and order system. Responsive web only; native apps are future scope.
 
-Do not edit the managed Next.js blocks above; this section is project-owned.
+Two audiences only: **customers** who buy and **businesses** who source and sell. The admin
+panel is not part of this repository: never build the admin, support or warehouse staff tools from
+the PRD here.
+
+**Source:** [PRD v1.2](docs/Hybrid_B2B_B2C_Global_Market_PRD_Final_v1_2.pdf) (30 October 2026). Read the matching section before
+building a feature; if it does not answer the question, ask. Do not guess requirements.
+
+**Market:** global from launch. The Bangladesh defaults in the draft database schema do not apply here.
+
+**UX reference:** alibaba.com. Follow its page structure, navigation and buying flows when building a page.
+
+- If sources disagree: the PRD decides features, `docs/design-rules.md` decides visuals, alibaba.com the rest.
+  Retail keeps the simple cart and guest checkout from the PRD.
+- Follow the patterns only. Never copy its name, logo, product names (such as Trade Assurance), text,
+  images or code.
+
+### Current state
+
+- Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
+  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
+  no accounts yet), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  order), shared header / footer / search box, light and dark theme, design system. Reference pages for
+  developers: `/components` and `/structure`.
+- Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
+  `/ai-mode`, `/image-search`, `/file-search`. The last three are not in the PRD, only check the input and say
+  they are not available: they need a backend service.
+- The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
+  server; replace both with the API when it exists.
+- The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
+- Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
+  and a coupon that checkout does not take. Chat checks the message and sends nothing.
+- Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
+  invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
+  settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+  and suppliers) and the browsing history work; the last two are cookies until accounts exist.
+- Not built: every other page and flow below.
+- No backend API is connected yet, so pages read placeholder content from `src/data/`.
+- The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
+  checkout, missing status columns). Do not copy types or rules from it without asking.
+
+### Launch scope (P0)
+
+| Area | What the user can do |
+| --- | --- |
+| Storefront | Home, category, brand and listing pages with filters and sorting; search with autocomplete; product page with variants; CMS pages (About, FAQ, Terms…) |
+| Account | Register, login, password reset, email verification; profile, addresses, order history, invoices, reorder |
+| Business account | Apply with company details, wait for approval; company owner / buyer sub-users |
+| B2B buying | Wholesale and quantity-tier prices, MOQ, order increments, units; RFQ → quote → accept → order; PO reference; credit terms for approved companies |
+| Cart and checkout | Persistent cart, guest checkout (retail only), coupons, eligible payment methods, shipping, tax and duties shown before the order is placed |
+| Orders | Status and tracking, partial shipments, invoices, return / refund requests (RMA) |
+| Selling | Listings, stock, fulfillment, quotes and seller-side order tasks. The PRD has little detail here: ask first |
+| Global | Destination country, currency, country-specific address forms, translation-ready text (English first) |
+
+**Later (P1), do not build unless asked:** company-specific prices and catalogs, quick order by SKU / CSV,
+saved reorder lists, writing reviews, backorders / pre-orders, two-factor authentication.
+
+### Product rules
+
+- **Sample data** (see Current state) is only in `src/data/`, uses neutral names such as "Supplier A" and "Buyer 1",
+  and has a "Sample data" `Badge` next to it. Never put it in JSON-LD. Replace it with the API or remove it before
+  launch: made-up reviews, certificates and figures must not reach real customers. Add more only when the owner asks.
+- **Never invent** a price, tax, shipping fee, credit approval or refund promise. If the data is missing,
+  say so in the UI. Show conversions, duties and delivery dates as estimates unless the API says otherwise.
+- The backend resolves prices and totals; the frontend only displays them. Product page, cart, checkout
+  and quote must show the same resolved price.
+- Customer type (retail / approved business) decides prices and features. Whether prices
+  show before login or approval is configurable: follow the API, do not decide it in the UI.
+- Never hardcode a country, currency, tax rate, payment method or return window: they are configured per
+  market. Always show the currency clearly, and confirm the destination at checkout (not by IP alone).
+- Order status, payment status and refund status are separate values.
+- Use gateway-hosted or tokenized payment. Raw card data never touches our code.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
+shadcn/ui on Radix with `class-variance-authority`, Lucide icons. ESLint flat config (`eslint.config.mjs`).
+Node.js 22 or newer.
+
+Zod validates input, React Hook Form runs the forms, TanStack Query runs every write and the reads in the
+browser, Zustand holds the notifications. Use these for their jobs; do not add alternatives.
+
+## Commands
+
+```bash
+npm run dev       # dev server, http://localhost:6001
+npm run build     # production build, includes the type check
+npm run build:rc  # staging build, uses .env.staging
+npm run lint      # ESLint
+npm run typecheck # TypeScript
+npm run verify    # lint, type check and build
+npm run start     # serve the production build
+npm run start:rc  # serve the staging build, uses .env.staging
+```
+
+No test runner is configured. Type check alone: `npx next typegen`, then `npm run typecheck`
+(without `typegen` first, `LayoutProps` / `PageProps` are unknown).
+
+## Project structure (project rule)
+
+Use npm. All source is in `src/`, and `@/` points to it. Put new code here; do not invent other top-level
+folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
+
+| Code | Location |
+| --- | --- |
+| Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
+| Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
+| Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
+| Customer area route | `src/app/(storefront)/account/…` |
+| Business (seller) area route | `src/app/business/…` * |
+| Generic primitive, no business meaning | `src/components/ui/` |
+| Composite built from `ui`, reused across features | `src/components/common/` |
+| Header, footer, search box and other shared chrome | `src/components/layout/` |
+| Product UI used by more than one feature | `src/components/product/` |
+| Supplier UI used by more than one feature | `src/components/supplier/` |
+| UI for one feature | `src/features/<feature>/` (e.g. `home/`) |
+| Sections of `/components` | `src/components/showcase/` |
+| Client root providers | `src/providers/` |
+| Domain type shared by features | `src/types/<entity>.ts` |
+| Helpers, no JSX | `src/lib/` |
+| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
+| Server-only reads, cached or per user | `src/services/<domain>.ts` |
+| Server Actions | `src/lib/actions/<domain>.ts` |
+| Route Handler | `src/app/api/<name>/route.ts` |
+| Zod schemas | `src/schemas/<domain>.schema.ts` |
+| Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
+| Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
+| Static placeholder content until the API exists | `src/data/` |
+| Project agent skills | `.claude/skills/<name>/SKILL.md` |
+
+\* Does not exist yet. Create it with the first real file; never commit empty folders.
+
+Rules:
+
+- `src/app/` is routing only: pages stay thin and pass data to components as props.
+- The root layout holds only `<html>`/`<body>` and the providers. Each area owns its chrome in its own `layout.tsx`.
+- Imports point one way: `app` → `features` → `product` / `supplier` / `layout` → `common` → `ui` → `hooks` / `stores` → `lib` / `types`.
+  Never import one feature folder from another; move the shared part up instead.
+- `src/components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
+  generates. Other components: one per PascalCase file, default export, folder `index.ts`.
+- Do not run `shadcn add` with `--overwrite` on an existing primitive.
+- Import across folders with `@/`.
+
+## Next.js features (project rule)
+
+This is a Next.js 16 App Router project. **If Next.js has a built-in feature for the job, use it**
+before a custom solution or a new package. Open the matching page in `node_modules/next/dist/docs/`
+first (search `llms.txt` there).
+
+| Need | Use |
+| --- | --- |
+| Page, shared chrome, area with its own layout | `page.tsx`, `layout.tsx`, route groups |
+| Loading, error and missing states | `loading.tsx` or `<Suspense>`, `error.tsx` (props `error`, `retry`), `not-found.tsx` + `notFound()` |
+| Product, category or supplier page | Dynamic route (`[slug]`) + `generateStaticParams` for popular items |
+| Route props | `PageProps<"/products/[slug]">`, `LayoutProps`; `await` `params` and `searchParams` |
+| Search, filters, sorting, pagination | URL `searchParams` read in the page; `next/form` for the search form |
+| Read data for a page | `async` Server Component |
+| Shared data (catalog, categories) | `"use cache"` + `cacheLife` + `cacheTag` |
+| Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
+| Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
+| Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
+| Endpoint for browser reads or webhooks | Route Handler: `src/app/api/<name>/route.ts` |
+| Redirect before rendering | `proxy.ts` in the project root |
+| Links and navigation | `next/link`, `next/navigation` |
+| Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
+| SEO | `metadata` / `generateMetadata` (title without the site name: the root layout adds it), `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, JSON-LD on product pages |
+| Heavy client-only widget | `next/dynamic` |
+| Quick view modal with its own URL | Parallel + intercepting routes |
+
+- Server Components by default. Add `"use client"` only for state, events or browser APIs, on the
+  smallest component that needs it.
+- Never read `cookies()`, `headers()` or `searchParams` inside `"use cache"`. Never put one user's
+  data, or prices specific to one business, in a shared cache entry.
+- Server Actions are public endpoints: check the user, their permission and the Zod-validated input
+  inside **every** action. `proxy.ts` and layouts are not enough.
+- Start independent requests together (`Promise.all`), not one after another.
+- Server Components call data functions directly, never our own Route Handlers.
+- Modules that use secrets or cookies start with `import "server-only"`.
+
+Do not use:
+
+| Outdated or wrong here | Use instead |
+| --- | --- |
+| `pages/`, `getServerSideProps`, `getStaticProps` | App Router, Server Components |
+| `middleware.ts` | `proxy.ts` |
+| `next/router`, `next/head`, React Router | `next/navigation`, the Metadata API |
+| `export const dynamic` / `revalidate` / `fetchCache`, `unstable_cache` | `"use cache"`, `<Suspense>` |
+| `revalidateTag(tag)` with one argument | `updateTag(tag)` or `revalidateTag(tag, "max")` |
+| `<Image priority>` | `<Image preload>` |
+| `useEffect` to load data | Server Component, or TanStack Query for interactive data |
+| `<img>`, or `<a>` to another page of this site | `next/image`, `next/link` (`<a href="#id">` is fine) |
+
+## File size & single responsibility
+
+One file = one responsibility. A source file past **~300 lines** (or a React component past **~250**)
+is a smell — split it: sub-components → `src/features/<feature>/`, hooks → `src/hooks/`, helpers → `src/lib/`,
+API glue → `src/lib/api/`.
+
+## Working agreement (mandatory)
+
+Applies to every `.ts` / `.tsx` file you touch in `src/`. The repo reaches this standard **file by file as touched**, never in one sweep.
+
+### Coding standard on touch
+- Look at the file's **first line**. If it is `// coding-standard: maintained`, the file conforms:
+  skip the review and make your change.
+- If the marker is absent, review the file against this document (structure, naming, imports,
+  **no `any`**, comment density, no dead code or stray `console.log`). If it does **not** conform,
+  STOP and ask before rewriting it. A rewrite must keep behavior and rendered output identical.
+- Once it conforms, add the marker as the **first line**. New files start with it. In a Client
+  Component it goes above `"use client"` (only comments may precede the directive).
+- Never add it to JSON, CSS, Markdown, or root config files.
+
+### Never write unnecessary code (mandatory)
+Write only what the current task needs. This applies to every agent and every change.
+
+- **No caller, no code:** no prop, option, variant, export, helper, type, field type, token or package
+  "for later". Add it in the change that uses it. A style guide example does not count as a use.
+- No wrapper, helper or component that only passes something on. No comment that repeats the code.
+- When a change makes something unused (prop, export, file, data key, import), remove it in the same change.
+- Before you hand over, reread the whole diff and delete everything the task works without.
+- Unused code you find in files you did not write: report it, remove it only when asked.
+
+### Reusability without over-engineering
+- **Search for an existing home first**: `src/components/*`, `src/lib/*`, `src/hooks/*`. Reuse it.
+- If the same logic or JSX would live in **2+ files**, extract one shared piece. Never copy-paste
+  markup between files.
+- **Wrap multi-part Radix primitives** (Dialog, Tooltip, Popover, DropdownMenu…) into one composite
+  in `src/components/common/` with a flat prop API. Features use the composite, never the raw parts.
+  The styled raw parts are in `src/components/ui/` (`dialog`, `dropdown-menu`, `popover`, `toast`, `tooltip`,
+  `overlay-trigger`). Only composites and the showcase import them.
+- Prefer the simplest thing that works. Abstract on the **second** use, not the first.
+- When you add shared code, add a row to the component index below in the same change.
+
+### Lint, type-check & build (ask first)
+Do **not** run `npm run verify`, `npm run lint`, `npm run typecheck`, `npx tsc`, `npm run build` or
+`npm run build:rc` automatically. Ask first; if declined,
+skip and say they were not run. This also applies to the verify steps in `docs/` and
+the `design-system` skill.
+
+### Never change existing formatting
+- Do not reformat code you are not changing. No Prettier is configured; match the file: double
+  quotes, semicolons, trailing commas, 2 spaces.
+- Keep each existing line's shape; do not wrap or join lines you only extend.
+- The diff contains only the lines the change needs.
+
+### Naming
+Full variable names, never one letter or a clipped word: `(product) =>`, `(supplier) =>`, not `(p) =>`.
+
+## Component library (reuse before you build)
+
+**Check this index before writing a component or a raw HTML control.**
+
+| Need | Use | Import |
+|---|---|---|
+| Button | `Button` (`variant`, `size`, `isLoading`; one `default` per view) | `@/components/ui` |
+| Link that looks like a button | `<Button asChild><Link href></Link></Button>` | `@/components/ui` |
+| Heading | `Title` (`<Title level as?>`; `level` 1-5 is the look, `as` the tag) | `@/components/ui` |
+| Block of text / styled text inside a line | `Paragraph` / `Text` (`size`, `tone`, `strong`) | `@/components/ui` |
+| Low-emphasis action that navigates, link in text | `TextLink` (`<TextLink href size?>`) | `@/components/ui` |
+| Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
+| Field label, title of a `fieldset`, checkbox, radio | `Label` / `Legend` / `Checkbox` / `Radio` | `@/components/ui` |
+| Titled panel | `Card` with `CardHeader`, `CardTitle`, `CardContent` | `@/components/ui` |
+| Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
+| Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
+| Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
+| Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
+| Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
+| Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
+| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`; `trigger` for an own `Button`) | `@/components/common` |
+| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
+| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
+| Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
+| Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
+| Site name link | `Logo` | `@/components/layout` |
+| Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
+| Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
+| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
+| Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
+| Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
+| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items end?>`) | `@/components/common` |
+| TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
+| Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
+| Merge class names | `cn(...)` | `@/lib/utils` |
+| API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
+| Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
+| Titled block of a page | `Panel` (`<Panel title>`) | `@/components/common` |
+| Postal address as text / as form fields | `AddressText` / `addressFields(markets)` with `addressShape` from `@/schemas/address.schema` | `@/components/common` |
+| Path to the page | `Breadcrumb` (`<Breadcrumb items>`) | `@/components/common` |
+| Empty list with a next step | `EmptyState` (`<EmptyState text href linkLabel>`) | `@/components/common` |
+| Content of an `error.tsx` | `ErrorMessage` (`<ErrorMessage retry>`) | `@/components/common` |
+| Content of a `not-found.tsx` | `NotFoundMessage` (`<NotFoundMessage title text href linkLabel>`) | `@/components/common` |
+| Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
+| Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
+| Header and search content | `siteData` | `@/lib/site` |
+| Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
+| Environment mode | `envMode` | `@/lib/config` |
+| Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
+| Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
+| Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
+| Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
+| Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`), `ChatForm` in a page | `@/components/supplier` |
+| Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
+| Country name from its code | `countryName(code)` | `@/lib/countryName` |
+| Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
+| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
+| Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
+| Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
+| Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
+| Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
+| Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
+| `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
+| Destination countries and address fields | `getMarkets()` | `@/services/markets` |
+| Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
+| Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
+| Units of measure | `getUnits()` | `@/services/units` |
+| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplier(slug)`, `getSupplierOf(productSlug)` | `@/services/suppliers` |
+| Reviews of products | `getReviews(productSlugs)` | `@/services/reviews` |
+| Saved products or suppliers | `getWishlist(kind)` | `@/services/wishlist` |
+| Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
+| Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
+| Viewed products | `getHistory()` | `@/services/history` |
+| Product type | `Product` | `@/types/product` |
+
+**Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<h1>`-`<h6>` or `<p>` outside
+`src/components/ui/`. Lint rejects raw headings and paragraphs. Levels and rules: `docs/design-rules.md` §6.
+
+## Env files
+
+Only three, all committed, **same variable names, different values**: `.env.development`
+(`npm run dev`), `.env.staging` (`npm run build:rc`), `.env.production` (`npm run build`).
+No `.env`. `.env.example` only lists the optional public values of `src/lib/env.ts`, which have defaults.
+
+| Variable | Meaning |
+|---|---|
+| `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
+| `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
+
+- Read env values **only** in `src/lib/config.ts`, `src/lib/env.ts` (public) and `src/lib/server-config.ts` (server only);
+  everything else imports from there.
+- Variables without `NEXT_PUBLIC_` are read when the server **starts**. Run a staging build with
+  `npm run start:rc`, or set them on the host: plain `npm run start` uses the production values.
+- Add a new variable to **all three** files and to `REQUIRED_ENV` in `next.config.ts`: the build fails
+  if a file is missing one.
+- `NEXT_PUBLIC_*` values ship in the browser bundle: never put secrets there.
+- Personal overrides go in `.env.development.local` (gitignored). Do not use `.env.local`: it also
+  overrides production builds.
+- The committed files are public. A real secret never goes in them: set it on the host, without the
+  `NEXT_PUBLIC_` prefix.
+
+## Data & API
+
+- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server.
+- **Reads:** Server Components call `src/services/<domain>.ts` (`import "server-only"`, with `"use cache"`
+  for shared data), which calls `lib/api`.
+- **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
+  Components call it through a mutation hook, see below.
+- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
+  in `src/hooks/` that calls a Route Handler. Set it up as in
+  `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
+- Client Components never import `lib/api`, `services` or `lib/actions`.
+- Zustand holds client UI state only, never server data.
+- **Always guard API data** with `sanitize` and `?.`, see below.
+- Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
+
+### Writes and notifications (mandatory)
+
+```
+component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
+                     ↓ answer
+            QueryProvider (MutationCache) → notification
+```
+
+- **One hook per write:** `export const useSignIn = () => useMutation({ mutationFn: callAction(signIn) })`.
+  It may also update TanStack Query data in `onSuccess`. No notification or navigation inside.
+- A form gets the hook as `<Form mutation={useSignIn()}>`. Elsewhere call `mutate` or `mutateAsync`.
+- **Notifications come from one place:** `QueryProvider` reads the answer to every write. Never call `addToast`
+  in a component, hook or action, and never show the answer in an `Alert`. The action decides by what it returns:
+
+| The action returns | The user sees |
+|---|---|
+| `{ message }`, optionally with `link` | Success notification |
+| `{}` | Nothing. Use it when the page already shows the result, such as a new quantity |
+| `{ error }` | Error notification |
+| `{ fieldErrors }` | The message below each field, no notification |
+| Nothing: offline, or the action threw | Error notification with a general text |
+
+- The action turns the API's response into this result: its message, its error or its field errors. **Return**
+  errors, do not throw them: Next.js hides the text of thrown errors in production.
+- Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
+- Failed reads show no notification. The component that needs the data shows its own error state.
+- With the second query key, put all keys in `src/lib/queryKeys.ts`.
+
+### API data: always `sanitize` + optional chaining (mandatory, unasked)
+
+Apply this to every change that reads API data. The user should never have to ask for it.
+
+- `sanitize(value, "array" | "object")` the top level before using it: `sanitize(response?.data, "array")`.
+  The default is `"object"`. It returns `[]` / `{}` when the value is missing or the wrong type.
+- It guards only the top level. Use `?.` on **every** nested hop after it, also on the last property before
+  a method call: `order?.company?.name?.toLowerCase()`. Sanitize a nested array again before `.map`:
+  `sanitize(order?.items, "array").map((item) => item?.id)`.
+
+| Use it | Do not use it |
+|---|---|
+| In `src/services/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `src/data/` |
+| On TanStack Query data in a Client Component | Form input, cookies, URL params: validate with Zod |
+| On a nested array or object of an API response | To hide a failed request: let it throw, `error.tsx` shows it |
+| | Against XSS: it does not clean HTML |
+
+A missing price, tax or stock value stays missing: never add `?? 0`, say in the UI that it is not available.
+
+## Forms
+
+Build **every** form with the schema-driven `Form` from `src/components/common/`: a Zod schema plus a list of
+fields. If `Form` lacks something a form needs, extend `Form`; do not build a second one.
+Never hand-write form, label and error markup. **Read the skill `form` first** (`.claude/skills/form`).
+
+- The Zod schema is in `src/schemas/` and reuses the rules in `src/schemas/fields.schema.ts`.
+- The Server Action validates again with `validateForm` (`src/lib/validateForm.ts`) and returns a `FormResult`
+  (`src/types/form.ts`).
+- `Form` takes a mutation hook and owns the pending state; no separate `loading` / `error` `useState`.
+- The only exceptions: the search box and filters, which write to the URL (`next/form`), and a single control
+  without its own label or submit button, such as the cart quantity (`<form action>`). Ask before adding another.
+- Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.
+
+## Project design system (project rule)
+
+For **any** UI, styling, layout, theme, color, typography, radius, shadow, font,
+container, spacing, motion, or frontend design work in this repository:
+
+1. Load the `design-system` skill (`.claude/skills/design-system`) before making any design decision.
+2. Read `docs/design-rules.md`, `docs/tokens-reference.md` and `src/styles/tokens.css` before editing a
+   component or CSS.
+3. Use only token-backed utilities. Never hardcode colors, hex values, palette names,
+   pixel radii, shadows, font sizes, or container widths in components or pages.
+4. Add new values as semantic tokens in `src/styles/tokens.css` (light and `.dark`), then
+   map them in `src/app/globals.css` if a utility is needed. Update `docs/tokens-reference.md`.
+5. Follow the review checklist in `docs/design-rules.md` §10, including states,
+   accessibility, dark mode, responsive behavior, motion, and copy.
+6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
+   `#FA6400`, accent red `#FF2D0D`), solid buttons and never a gradient button, `text-primary-text` for orange
+   text, Lucide icons instead of text glyphs, mobile first from 320px, 1440px max page width, tight radii (8px max), sticky header with search, and four tabs with a wide search on landing pages.
+7. Verify with `npm run verify` (ask first).
+
+## Skills
+
+- `.claude/skills/`: **`design-system`**, required for UI work, and **`form`**, required for any form.
+  `.agents/skills` is a symlink to this folder for other agents.
+- `.opencode/skills/`: **`frontend-design`**, **`find-skills`**. If one disagrees with
+  `docs/design-rules.md`, the design rules win.
+
+A reusable component that is **>200 lines or feature-rich** ships its own
+`.claude/skills/<name>/SKILL.md`. Read the relevant one before using or extending that component.

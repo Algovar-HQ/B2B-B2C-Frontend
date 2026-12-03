@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 90 180 180" role="img" aria-label="Desk lamp, close-up">
+  <path d="M195 320 L195 170 L250 110" fill="none" stroke="#333333" stroke-width="12" stroke-linecap="round"/>
+  <path d="M225 90 L295 90 L310 140 L215 140 Z" fill="#ffe6d5" stroke="#333333" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="195" cy="330" rx="70" ry="14" fill="#333333"/>
+  <circle cx="265" cy="150" r="10" fill="#ff2d0d"/>
+</svg>
