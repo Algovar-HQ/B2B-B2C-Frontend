@@ -44,9 +44,55 @@ blocks above.
 
 ## What is this
 
-An Alibaba-style marketplace with two audiences only: **customers** who buy and **businesses** who
-source and sell. There is no admin area. This repository is the frontend; no backend API is
-connected yet, so pages read placeholder content from `data/`.
+The frontend of a **hybrid B2B + B2C multi-vendor marketplace** for the global market: simple retail
+shopping (AliExpress-style) and structured business sourcing (Alibaba-style) on one shared catalog,
+inventory and order system. Responsive web only; native apps are future scope.
+
+Two audiences only: **customers** who buy and **businesses** who source and sell. The admin
+panel is not part of this repository: never build the admin, support or warehouse staff tools from
+the PRD here.
+
+**Source:** [PRD v1.2](docs/Hybrid_B2B_B2C_Global_Market_PRD_Final_v1_2.pdf) (30 October 2026). Read the matching section before
+building a feature; if it does not answer the question, ask. Do not guess requirements.
+
+**Market:** global from launch. The Bangladesh defaults in the draft database schema do not apply here.
+
+### Current state
+
+- Built: home page, shared header / footer / search box, design system, `/style-guide`.
+- Not built: every other page and flow below.
+- No backend API is connected yet, so pages read placeholder content from `data/`.
+- The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
+  checkout, missing status columns). Do not copy types or rules from it without asking.
+
+### Launch scope (P0)
+
+| Area | What the user can do |
+| --- | --- |
+| Storefront | Home, category, brand and listing pages with filters and sorting; search with autocomplete; product page with variants; CMS pages (About, FAQ, Terms…) |
+| Account | Register, login, password reset, email verification; profile, addresses, order history, invoices, reorder |
+| Business account | Apply with company details, wait for approval; company owner / buyer sub-users |
+| B2B buying | Wholesale and quantity-tier prices, MOQ, order increments, units; RFQ → quote → accept → order; PO reference; credit terms for approved companies |
+| Cart and checkout | Persistent cart, guest checkout (retail only), coupons, eligible payment methods, shipping, tax and duties shown before the order is placed |
+| Orders | Status and tracking, partial shipments, invoices, return / refund requests (RMA) |
+| Selling | Listings, stock, fulfillment, quotes and seller-side order tasks. The PRD has little detail here: ask first |
+| Global | Destination country, currency, country-specific address forms, translation-ready text (English first) |
+
+**Later (P1), do not build unless asked:** company-specific prices and catalogs, quick order by SKU / CSV,
+saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor authentication.
+
+### Product rules
+
+- **Never invent** a price, tax, shipping fee, credit approval or refund promise. If the data is missing,
+  say so in the UI. Show conversions, duties and delivery dates as estimates unless the API says otherwise.
+- The backend resolves prices and totals; the frontend only displays them. Product page, cart, checkout
+  and quote must show the same resolved price.
+- Customer type (retail / approved business) decides prices and features. Whether prices
+  show before login or approval is configurable: follow the API, do not decide it in the UI.
+- Never hardcode a country, currency, tax rate, payment method or return window: they are configured per
+  market. Always show the currency clearly, and confirm the destination at checkout (not by IP alone).
+- Order status, payment status and refund status are separate values.
+- Use gateway-hosted or tokenized payment. Raw card data never touches our code.
 
 ## Stack
 
