@@ -66,9 +66,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 
 ### Current state
 
-- Built: home page, product listing (`/search`), product page (`/products/[slug]`; add to cart and quote
-  request are disabled until those flows exist), shared header / footer / search box, design system,
-  `/style-guide`.
+- Built: home page, product listing (`/search`), product page (`/products/[slug]`; quote request is
+  disabled until RFQ exists), cart (`/cart`; checkout is disabled), shared header / footer / search box,
+  design system, `/style-guide`.
+- The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
+  server; replace both with the API when it exists.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -145,7 +147,7 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Helpers, no JSX | `lib/` |
 | Backend endpoint calls, one file per domain | `lib/api/<domain>.ts` * |
 | Server-only reads, cached or per user | `lib/data/<domain>.ts` |
-| Server Actions | `lib/actions/<domain>.ts` * |
+| Server Actions | `lib/actions/<domain>.ts` |
 | Route Handler | `app/api/<name>/route.ts` * |
 | Zod schemas | `lib/schemas/` |
 | Client hooks, including React Query hooks | `hooks/` * |
@@ -283,6 +285,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Product type | `Product` | `@/types/product` |
 

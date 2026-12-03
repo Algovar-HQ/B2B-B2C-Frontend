@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
+import CartLink from "./CartLink";
 import SearchBar from "./SearchBar";
 
 /**
@@ -44,6 +45,7 @@ export default function SiteHeader() {
                 {label}
               </Link>
             ))}
+            <CartLink />
           </div>
         </div>
       </div>

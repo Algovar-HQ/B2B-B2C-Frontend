@@ -1,11 +1,10 @@
 // coding-standard: maintained
+import { formatMoney } from "@/lib/formatMoney";
 import type { ProductDetail } from "@/types/product";
 
 type PriceTiersProps = Pick<ProductDetail, "tiers" | "currency" | "unit">;
 
 export default function PriceTiers({ tiers, currency, unit }: PriceTiersProps) {
-  const money = new Intl.NumberFormat("en", { style: "currency", currency });
-
   return (
     <table className="w-full text-left text-sm">
       <caption className="mb-2 text-left text-xs text-muted-foreground">
@@ -28,7 +27,7 @@ export default function PriceTiers({ tiers, currency, unit }: PriceTiersProps) {
                   : `${tier.minQuantity} or more`}
               </td>
               <td className="py-2 text-right font-mono font-semibold text-foreground">
-                {money.format(tier.unitPrice)}
+                {formatMoney(tier.unitPrice, currency)}
               </td>
             </tr>
           );
