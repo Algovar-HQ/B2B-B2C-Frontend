@@ -37,15 +37,40 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
-## Working rules (project rule)
+# Project rules (all AI agents)
 
-Also read `CLAUDE.md` before any change. Its working agreement, component index, and data, API and
-form rules apply to every AI agent, not only Claude Code.
+Everything below is project-owned and applies to every AI agent. Do not edit the managed Next.js
+blocks above.
+
+## What is this
+
+An Alibaba-style marketplace with two audiences only: **customers** who buy and **businesses** who
+source and sell. There is no admin area. This repository is the frontend; no backend API is
+connected yet, so pages read placeholder content from `data/`.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
+shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
+
+Installed but not used yet: TanStack Query, Zustand, React Hook Form, Zod. Use these for their jobs;
+do not add alternatives.
+
+## Commands
+
+```bash
+npm run dev       # dev server, http://localhost:3000
+npm run build     # production build, includes the type check
+npm run build:rc  # staging build, uses .env.staging
+npm run lint      # ESLint
+npm run start     # serve the production build
+npm run start:rc  # serve the staging build, uses .env.staging
+```
+
+No test runner is configured. Type check alone: `npx next typegen`, then `npx tsc --noEmit`
+(without `typegen` first, `LayoutProps` / `PageProps` are unknown).
 
 ## Project structure (project rule)
-
-A B2B + B2C marketplace (Alibaba-style) with two audiences only: **customers** who buy and
-**businesses** who source and sell. This repository is the Next.js frontend.
 
 Use npm. Put new code here; do not invent other top-level folders:
 
@@ -62,7 +87,11 @@ Use npm. Put new code here; do not invent other top-level folders:
 | UI for one feature | `components/<feature>/` (e.g. `home/`) |
 | Style guide sections (`/style-guide`) | `components/showcase/` |
 | Domain type shared by features | `types/<entity>.ts` |
-| Helpers and data access, no JSX | `lib/` (API calls in `lib/api/` *) |
+| Helpers, no JSX | `lib/` |
+| Backend endpoint calls, one file per domain | `lib/api/<domain>.ts` * |
+| Server-only reads, cached or per user | `lib/data/<domain>.ts` * |
+| Server Actions | `lib/actions/<domain>.ts` * |
+| Route Handler | `app/api/<name>/route.ts` * |
 | Zod schemas | `lib/schemas/` * |
 | Client hooks, including React Query hooks | `hooks/` * |
 | Zustand stores (client state only, never server data) | `stores/` * |
@@ -80,8 +109,180 @@ Rules:
 - `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
   generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
 - Do not run `shadcn add` with `--overwrite` on an existing primitive.
-- Import across folders with `@/`. Server Components by default; add `"use client"` only for
-  state, events or browser APIs, on the smallest component that needs it.
+- Import across folders with `@/`.
+
+## Next.js features (project rule)
+
+This is a Next.js 16 App Router project. **If Next.js has a built-in feature for the job, use it**
+before a custom solution or a new package. Open the matching page in `node_modules/next/dist/docs/`
+first (search `llms.txt` there).
+
+| Need | Use |
+| --- | --- |
+| Page, shared chrome, area with its own layout | `page.tsx`, `layout.tsx`, route groups |
+| Loading, error and missing states | `loading.tsx` or `<Suspense>`, `error.tsx` (props `error`, `retry`), `not-found.tsx` + `notFound()` |
+| Product, category or supplier page | Dynamic route (`[slug]`) + `generateStaticParams` for popular items |
+| Route props | `PageProps<"/products/[slug]">`, `LayoutProps`; `await` `params` and `searchParams` |
+| Search, filters, sorting, pagination | URL `searchParams` read in the page; `next/form` for the search form |
+| Read data for a page | `async` Server Component |
+| Shared data (catalog, categories) | `"use cache"` + `cacheLife` + `cacheTag` |
+| Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
+| Create, update, delete, form submit | Server Action (`"use server"`) |
+| Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
+| Endpoint for browser reads or webhooks | Route Handler: `app/api/<name>/route.ts` |
+| Redirect before rendering | `proxy.ts` in the project root |
+| Links and navigation | `next/link`, `next/navigation` |
+| Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
+| SEO | `metadata` / `generateMetadata`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, JSON-LD on product pages |
+| Heavy client-only widget | `next/dynamic` |
+| Quick view modal with its own URL | Parallel + intercepting routes |
+
+- Server Components by default. Add `"use client"` only for state, events or browser APIs, on the
+  smallest component that needs it.
+- Never read `cookies()`, `headers()` or `searchParams` inside `"use cache"`. Never put one user's
+  data, or prices specific to one business, in a shared cache entry.
+- Server Actions are public endpoints: check the user, their permission and the Zod-validated input
+  inside **every** action. `proxy.ts` and layouts are not enough.
+- Start independent requests together (`Promise.all`), not one after another.
+- Server Components call data functions directly, never our own Route Handlers.
+- Modules that use secrets or cookies start with `import "server-only"`.
+
+Do not use:
+
+| Outdated or wrong here | Use instead |
+| --- | --- |
+| `pages/`, `getServerSideProps`, `getStaticProps` | App Router, Server Components |
+| `middleware.ts` | `proxy.ts` |
+| `next/router`, `next/head`, React Router | `next/navigation`, the Metadata API |
+| `export const dynamic` / `revalidate` / `fetchCache`, `unstable_cache` | `"use cache"`, `<Suspense>` |
+| `revalidateTag(tag)` with one argument | `updateTag(tag)` or `revalidateTag(tag, "max")` |
+| `<Image priority>` | `<Image preload>` |
+| `useEffect` to load data | Server Component, or TanStack Query for interactive data |
+| `<img>`, or `<a>` to another page of this site | `next/image`, `next/link` (`<a href="#id">` is fine) |
+
+## File size & single responsibility
+
+One file = one responsibility. A source file past **~300 lines** (or a React component past **~250**)
+is a smell — split it: sub-components → `components/<feature>/`, hooks → `hooks/`, helpers → `lib/`,
+API glue → `lib/api/`.
+
+## Working agreement (mandatory)
+
+Applies to every `.ts` / `.tsx` file you touch in `app/`, `components/`, `lib/`, `types/`, `hooks/`
+and `stores/`. The repo reaches this standard **file by file as touched**, never in one sweep.
+
+### Coding standard on touch
+- Look at the file's **first line**. If it is `// coding-standard: maintained`, the file conforms:
+  skip the review and make your change.
+- If the marker is absent, review the file against this document (structure, naming, imports,
+  **no `any`**, comment density, no dead code or stray `console.log`). If it does **not** conform,
+  STOP and ask before rewriting it. A rewrite must keep behavior and rendered output identical.
+- Once it conforms, add the marker as the **first line**. New files start with it. In a Client
+  Component it goes above `"use client"` (only comments may precede the directive).
+- Never add it to JSON, CSS, Markdown, or root config files.
+
+### Reusability without over-engineering
+- **Search for an existing home first**: `components/*`, `lib/*`, `hooks/*`. Reuse it.
+- If the same logic or JSX would live in **2+ files**, extract one shared piece. Never copy-paste
+  markup between files.
+- **Wrap multi-part Radix primitives** (Dialog, Tooltip, Popover, DropdownMenu…) into one composite
+  in `components/common/` with a flat prop API. Features use the composite, never the raw parts.
+- Prefer the simplest thing that works. Abstract on the **second** use, not the first.
+- When you add shared code, add a row to the component index below in the same change.
+
+### Lint, type-check & build (ask first)
+Do **not** run `npm run lint`, `npx tsc`, `npm run build` or `npm run build:rc` automatically. Ask first; if declined,
+skip and say they were not run. This also applies to the verify steps in `docs/design-rules.md` and
+the `design-system` skill.
+
+### Never change existing formatting
+- Do not reformat code you are not changing. No Prettier is configured; match the file: double
+  quotes, semicolons, trailing commas, 2 spaces.
+- Keep each existing line's shape; do not wrap or join lines you only extend.
+- The diff contains only the lines the change needs.
+
+### Naming
+Full variable names, never one letter or a clipped word: `(product) =>`, `(supplier) =>`, not `(p) =>`.
+
+## Component library (reuse before you build)
+
+**Check this index before writing a component or a raw HTML control.**
+
+| Need | Use | Import |
+|---|---|---|
+| Button | `Button` (one style, no variants) | `@/components/ui` |
+| Link that looks like the button | `<Link className={buttonClassName}>` | `@/components/ui` |
+| Low-emphasis action that navigates | `Link` with `text-primary hover:underline` | `next/link` |
+| Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
+| Field label, checkbox, radio | `Label` / `Checkbox` / `Radio` | `@/components/ui` |
+| Titled panel | `Card` (`<Card title description?>`) | `@/components/ui` |
+| Small status label | `Badge` | `@/components/ui` |
+| Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
+| Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
+| Titled product grid | `ProductGrid` (`<ProductGrid id title description products>`) | `@/components/product` |
+| Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
+| Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
+| Merge class names | `cn(...)` | `@/lib/utils` |
+| Header and search content | `siteData` | `@/lib/site` |
+| Environment mode | `envMode` | `@/lib/config` |
+| Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Product type | `Product` | `@/types/product` |
+
+**Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
+`components/ui/`. Known exception to fix when touched: `components/layout/SearchBar.tsx`
+(it should also use `next/form` once a search page exists).
+
+## Env files
+
+Only three, all committed, **same variable names, different values**: `.env.development`
+(`npm run dev`), `.env.staging` (`npm run build:rc`), `.env.production` (`npm run build`).
+No `.env` / `.env.example`.
+
+| Variable | Meaning |
+|---|---|
+| `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
+| `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
+
+- Read env values **only** in `lib/config.ts` (public) and `lib/server-config.ts` (server only);
+  everything else imports from there.
+- Variables without `NEXT_PUBLIC_` are read when the server **starts**. Run a staging build with
+  `npm run start:rc`, or set them on the host: plain `npm run start` uses the production values.
+- Add a new variable to **all three** files and to `REQUIRED_ENV` in `next.config.ts`: the build fails
+  if a file is missing one.
+- `NEXT_PUBLIC_*` values ship in the browser bundle: never put secrets there.
+- Personal overrides go in `.env.development.local` (gitignored). Do not use `.env.local`: it also
+  overrides production builds.
+- The committed files are public. A real secret never goes in them: set it on the host, without the
+  `NEXT_PUBLIC_` prefix.
+
+## Data & API
+
+- **Every endpoint is a function in `lib/api/<domain>.ts`**, called only from the server.
+- **Reads:** Server Components call `lib/data/<domain>.ts` (`import "server-only"`, with `"use cache"`
+  for shared data), which calls `lib/api`.
+- **Writes:** a Server Action in `lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
+- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
+  in `hooks/` that calls a Route Handler. Set it up as in
+  `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
+- Client Components never import `lib/api` or `lib/data`.
+- Use a mutation hook only when the write must also update TanStack Query data. It stays pure: just
+  `mutationFn` (a Server Action), no toast or navigation inside.
+- Zustand holds client UI state only, never server data.
+- **Always guard API data.** Pass the top level through `sanitize(value, 'array' | 'object')` and use
+  `?.` on every nested hop after it. `sanitize` is not written yet: add it to `lib/utils.ts` with the
+  first API call. It returns `[]` / `{}` when the value is missing or the wrong type.
+- Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
+
+## Forms
+
+- React Hook Form + a Zod schema from `lib/schemas/`, built from the `ui` controls. Every input has a
+  `Label`, and errors sit next to their field.
+- Submit to a Server Action that validates again with the same Zod schema and returns field errors.
+- Simple forms need no React Hook Form: `<form action>` + `useActionState`. Search and filter forms use
+  `next/form`.
+- Take the submit button's pending state from the form or action; no separate `loading` / `error` `useState`.
+- When the second form needs the same wiring, extract a shared `Form` into `components/common/` and
+  add it to the index.
 
 ## Project design system (project rule)
 
@@ -101,5 +302,11 @@ container, spacing, motion, or frontend design work in this repository:
    tight radii (8px max), four-tab header and wide bordered search section.
 7. Verify with `npm run build` and `npm run lint` (ask first).
 
-Do not edit the managed Next.js blocks above; the sections below them are project-owned.
+## Skills
 
+- `.claude/skills/`: **`design-system`**, required for UI work.
+- `.opencode/skills/`: **`frontend-design`**, **`find-skills`**. If one disagrees with
+  `docs/design-rules.md`, the design rules win.
+
+A reusable component that is **>200 lines or feature-rich** ships its own
+`.claude/skills/<name>/SKILL.md`. Read the relevant one before using or extending that component.
