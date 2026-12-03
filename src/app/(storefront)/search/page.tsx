@@ -1,0 +1,16 @@
+// coding-standard: maintained
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { SearchResults, SearchSkeleton } from "@/features/search";
+
+export const metadata: Metadata = {
+  title: "Search products",
+};
+
+export default function SearchPage({ searchParams }: PageProps<"/search">) {
+  return (
+    <Suspense fallback={<SearchSkeleton />}>
+      <SearchResults searchParams={searchParams} />
+    </Suspense>
+  );
+}

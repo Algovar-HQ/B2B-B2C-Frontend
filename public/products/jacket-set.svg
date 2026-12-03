@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Jacket, four pieces">
+  <g id="item">
+    <path d="M155 70 L200 95 L245 70 L295 110 L265 155 L250 140 L250 320 L150 320 L150 140 L135 155 L105 110 Z" fill="#333333"/>
+    <path d="M200 95 L200 320" stroke="#999999" stroke-width="6"/>
+    <path d="M170 150 L185 150 M170 190 L185 190 M215 150 L230 150 M215 190 L230 190" stroke="#999999" stroke-width="6"/>
+    <rect x="235" y="210" width="8" height="40" fill="#ff2d0d"/>
+  </g>
+  <use href="#item" x="400"/>
+  <use href="#item" y="400"/>
+  <use href="#item" x="400" y="400"/>
+</svg>

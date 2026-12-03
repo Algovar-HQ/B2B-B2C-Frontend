@@ -1,165 +1,155 @@
-# Design rules (wholesale ecommerce)
+# Design Rules (B2B / B2C Ecommerce)
 
-This document is the contract for all UI work in this project. The AI agent loads it
-through the `design-system` skill before writing or changing any UI.
+This document is the visual and component contract for all frontend work in this repository. Load `design-system` skill (`.claude/skills/design-system/SKILL.md`), check [tokens-reference.md](tokens-reference.md), and inspect [src/styles/tokens.css](../src/styles/tokens.css) before editing UI.
 
-## 1. Non-negotiable constraints
+---
 
-- **Exactly 3 color families**: neutral, primary orange `#FA6400`, accent red `#FF2D0D`. No others.
-- **One button style**: gradient primary CTA. No variant/color/type zoo.
-- **Max page width 1440px** (`--ds-layout-container-page: 90rem`).
-- **Tight radii**: 4px controls, 6px surfaces, 8px absolute max. No pill buttons/cards.
-- **Flat UI**: one subtle shadow level for cards, one for overlays. Only the three
-  token-defined signature gradients (CTA, hero, promo) are allowed.
-- **Change values in `styles/tokens.css` only** (breakpoints are the documented exception).
+## 1. Non-Negotiable Constraints
 
-## 2. Single source of truth
+- **Exactly 3 color families**: `neutral`, `primary` (orange `#FA6400`), `accent` (red `#FF2D0D`). No extra palettes (`slate-*`, `gray-*`, `green-*`, `blue-*`, or hardcoded `text-white` / hex values).
+- **Solid button hierarchy (no gradient buttons)**: Primary solid (`default`) and neutral `secondary` are the everyday actions, plus constrained `outline`, `ghost`, `destructive`, and `link` variants. Never apply gradients to buttons.
+- **Max page width `1440px`**: Controlled by `--layout-page-max: 90rem` via `max-w-page`.
+- **Tight radii (`8px` max)**: `4px` controls (`rounded-control`), `6px` surfaces (`rounded-surface`), `8px` max (`rounded-xl`). `rounded-full` is reserved strictly for avatars and status dots — never buttons, badges, or cards.
+- **Controlled elevation**: Neutral-tinted shadows (`rgb(17 17 17 / ...)`). Only `shadow-surface` (cards) and `shadow-overlay` (popovers/drawers/dialogs).
+- **Single source of truth**: Edit visual values only in `src/styles/tokens.css` (breakpoints in `src/app/globals.css` are the only CSS media-query exception).
 
-Every visual value lives in `styles/tokens.css`. `app/globals.css` only maps those tokens
-into Tailwind utilities. Components consume utilities; they never define visual values.
+---
 
+## 2. Two-Tier Token Architecture
+
+```text
+Primitive (--palette-*)  ->  Semantic (:root & .dark)  ->  Tailwind Utility (@theme inline)
+--palette-primary-600        --primary                    bg-primary / text-primary
 ```
-primitive token  ->  semantic token  ->  shadcn/Tailwind alias  ->  utility class
---ds-color-primary-600  --ds-color-primary  --primary  bg-primary
-```
 
-### Naming convention
+1. **Primitives (`--palette-*`)** in `src/styles/tokens.css`: Raw hex colors, radius stops, shadow scales, layout measurements, motion durations, and z-index levels. Never referenced directly in JSX.
+2. **Semantics (`:root` and `.dark`)** in `src/styles/tokens.css`: Purpose-driven names (`--background`, `--surface`, `--primary`, `--accent`, `--border`, `--radius-control`, etc.) mapped directly to Tailwind utilities in `src/app/globals.css`.
 
-`--ds-<category>-<item>-<variant>`
+See [tokens-reference.md](tokens-reference.md) for the complete token-to-utility table.
 
-| Category | Example | Purpose |
+---
+
+## 3. The 3-Color Palette & Semantic Rules
+
+| Family | Light / Dark Role | Used For | Never Used For |
+| --- | --- | --- | --- |
+| **neutral** | Ink, whitespace, surfaces, borders | Text, cards, inputs, secondary buttons, confirmation/success (`neutral-900` + check icon) | Primary CTAs, sale prices, errors |
+| **primary** (`#FA6400`) | Brand identity & main action | Solid primary buttons, active tabs, focus rings, brand marks, warnings (`primary` + alert icon) | Errors, destructive actions, sale tags |
+| **accent** (`#FF2D0D`) | Signal & urgency | Sale prices, discount badges, destructive buttons, form/system errors | Primary CTAs, passive decoration |
+
+### Accessibility & Contrast Rules
+- **Body text**: minimum `4.5:1` contrast; **large/bold UI text & icons**: minimum `3:1`.
+- **Orange links & small text**: `#FA6400` (`--palette-primary-600`) has `3.05:1` contrast against white (valid for large/bold UI and borders, insufficient for small body copy). Use `text-primary-text` (`#CC4900`, **`4.65:1`** contrast on white in light mode; `#FFA76B` in dark mode) for inline text links and small emphasis labels.
+- **Status clarity without extra colors**: Never use orange for "Success" (users read orange as warning). Pair **neutral** + `CheckCircle2` for success/info, **primary orange** + `AlertTriangle` for warning, and **accent red** + `AlertCircle` for errors.
+- **No color-only meaning**: Every state or discount must pair color with an icon or explicit label (`"Sale"`, `"40% off"`, `"Out of stock"`).
+
+---
+
+## 4. Button Rules (Solid Primary & Secondary First)
+
+Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never build custom clickable `<div className="cta-...">` or duplicate button classes.
+
+| Variant | Appearance | When to Use |
 | --- | --- | --- |
-| `color` | `--ds-color-primary-600` | Raw palette, never applied directly in UI |
-| `font` / `text` / `leading` / `tracking` | `--ds-font-sans`, `--ds-text-sm` | Type families, sizes, line heights, spacing |
-| `radius` | `--ds-radius-md` | Corner radius scale |
-| `shadow` | `--ds-shadow-lg` | Elevation scale |
-| `space` / `container` / `layout` / `breakpoint` | `--ds-space-unit`, `--ds-layout-gutter` | Spacing, page width, chrome dimensions |
-| `duration` / `ease` | `--ds-duration-base` | Motion timing |
-| `z` | `--ds-z-modal` | Stacking layers |
+| `default` *(Primary)* | Solid `bg-primary text-primary-foreground`, hover `bg-primary-hover` | **One primary CTA per view/card** (*Search, Add to cart, Checkout, Place order*) |
+| `secondary` | Neutral fill `bg-secondary text-secondary-foreground border border-border` | Secondary actions (*Request quote, Save for later, View supplier*) |
+| `outline` | Bordered `border-border-strong bg-surface hover:bg-muted` | Filters, pagination, cancel actions, quantity controls |
+| `ghost` | Transparent, hover `bg-muted` | Modal close `X`, header utility buttons, table icon actions |
+| `destructive` | Solid `bg-destructive text-destructive-foreground` (`#E62500`, `4.54:1`) | Irreversible actions (*Remove item, Delete address, Cancel order*) |
+| `link` | `text-primary-text hover:underline` | Inline action styled like a link |
 
-### The three tiers
+### Sizes & Link Composition
+- **`default` (`min-h-11`, 44px)**: Standard accessible touch target across desktop & mobile.
+- **`sm` (`min-h-9`, 36px)**: Compact actions inside dense tables or product cards.
+- **`lg` (`min-h-12`, 48px)**: High-emphasis checkout/hero CTAs.
+- **`icon` (`size-11`, 44px)** / **`icon-sm` (`size-9`, 36px)**: Square icon-only buttons (must include `aria-label`).
+- **`asChild`**: Use `<Button asChild><Link href="...">...</Link></Button>` instead of exporting raw class strings.
+- **`isLoading`**: Disables the button, sets `aria-busy`, and renders a spinner icon.
+- The text or icon that opens a dialog, menu, popover or sheet comes with the composite in `src/components/common/`.
 
-1. **Primitive** — raw values. Change a primitive to retheme the whole system.
-2. **Semantic** — purpose (`--ds-color-muted-foreground`). Components use semantic
-   tokens, never primitives. One `.dark` override block flips the theme.
-3. **Compatibility** — plain names (`--background`, `--radius`, `--primary`, …) kept so
-   generated shadcn components keep working. They alias semantic tokens.
+---
 
-## 3. The 3-color palette
+## 5. Spacing, Layout & Mobile-First Priority
 
-| Family | Role | Never used for |
-| --- | --- | --- |
-| **neutral** | text, borders, surfaces, white space | primary actions |
-| **primary** (orange `#FA6400`) | the one brand/action color: logo, CTA, links, focus, active tab | sale, errors |
-| **accent** (red `#FF2D0D`) | the one signal color: sale price, discount badges, warning, error, promo strip | primary actions |
+- **Mobile-first by default**: Every new component, section, modal, and data view must be designed mobile-first (`320px` upward) and verified at **`320px`**, **`768px`**, and **`1440px`** with **zero horizontal page overflow**.
+- Base spacing unit: `--space-unit: 0.25rem` (`4px` Tailwind scale).
+- Page container: `mx-auto w-full max-w-page px-4 sm:px-6` (`1440px` max).
+- Product grids: `grid-cols-[repeat(auto-fill,minmax(min(var(--layout-product-min),100%),1fr))]` (`224px` min card width, safely clamping at `< 224px` viewports).
+- Responsive rules for components:
+  - Always put `min-w-0` on grid/flex parents containing `overflow-x-auto` tables or `<pre>` blocks so they scroll internally instead of widening the page.
+  - Stack multi-button rows/footers on mobile (`grid-cols-1 sm:grid-cols-2` or `flex-wrap`) so buttons with `whitespace-nowrap` never clip on `320px`.
+  - Constrain modal/drawer bodies (`max-h-[90dvh] overflow-y-auto`) so short mobile viewports can always reach submit buttons.
+  - Wrap wide data tables inside `overflow-x-auto`.
+- Breakpoints: `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), `2xl` (`1536px`).
 
-- Success and info reuse **primary** or **neutral** plus an icon/label. There is no
-  fourth green or red family, so state is never conveyed by color alone.
-- One primary action per view. Low-emphasis actions are plain text links (`text-primary`),
-  not extra button styles.
-- Focus uses `--ds-color-ring` (primary); borders and dividers use neutral.
-- Body text contrast ≥ 4.5:1; large text ≥ 3:1. Orange is for emphasis on neutral,
-  not for small body text on white.
-
-## 4. Button rule
-
-Use `Button` from `@/components/ui` with **no props except handlers/labels**. It has one
-style: filled primary, 4px radius, 40px height, medium weight. Do not add `variant`,
-`size`, color classes, or a second button component. If an action is secondary, render a
-text link instead.
-
-## 5. Spacing, width and layout
-
-- All spacing is a multiple of `--ds-space-unit` (Tailwind spacing steps).
-- Page width is `--ds-layout-container-page` (1440px) via `max-w-page`; gutters come
-  from `--ds-layout-gutter`.
-- Product grids use `--ds-layout-product-min-width` as the minimum card width; filters
-  use `--ds-layout-sidebar-width`.
-- Mobile first. Breakpoints are fixed values in `app/globals.css` (CSS media queries
-  can't use `var()`); mirror edits in `styles/tokens.css`.
-- Test at 320 / 768 / 1440. No horizontal scrolling, no dead-end mobile layouts.
+---
 
 ## 6. Typography
 
-- UI uses Inter through `--ds-font-sans`, code/data uses `--ds-font-mono`, headings use
-  `--ds-font-heading`. No arbitrary sizes.
-- Sizing scale: 28px discovery tabs (`text-2xl`), 16px search/body (`text-base`),
-  20px benefit titles (`text-xl`), 14px product copy (`text-sm`).
-- Prices: tabular/mono figures, strongest weight in the card; original price muted and
-  struck through. Sale price uses the accent color with a "Sale" label.
-- Body line length under ~80 characters (`max-w-prose`). Sentence case everywhere.
-- Avoid all-caps eyebrows, decorative em dashes, and accenting a single heading word.
+All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, `Text`, `TextLink`. Raw `<h1>`-`<h6>` and `<p>` are lint errors.
 
-## 7. Radius, border and elevation
+| `Title` level | Size | Use |
+| --- | --- | --- |
+| 1 | `24px` | Page title |
+| 2 | `20px` | Section of a page, product name on its page |
+| 3 | `18px` | Card, dialog, form section |
+| 4 | `16px` | Panel inside a section |
+| 5 | `14px` | Footer column, small list, product card |
 
-- Radius utilities: `rounded-xs/sm/md` (2–4px), `rounded-control` (4px),
-  `rounded-surface` (6px), max `rounded-xl` (8px). `rounded-full` only for avatars/dots.
-- Borders: `border-border` for structure, `border-border-strong` for emphasis.
-- Elevation: `shadow-surface` for cards, `shadow-overlay` for popovers/dialogs.
-  No stacked shadows and no soft grey decoration.
-- Use `--ds-z-*` variables for stacking, never raw `z-50` guesses.
+- **Level is the look, `as` is the tag.** One `h1` per page and no skipped heading tags: `<Title level={4} as="h2">`. `as="p"` when it is not a heading of the page, as in an `Alert`.
+- **`Paragraph`** is `14px`, or `12px` with `size="xs"`. **`Text`** and **`TextLink`** take the size of their parent unless `size` is set. `size="xl"` is for large prices only. `<Text as="dt">` and `<Text as="dd">` in a list of names and values.
+- **`tone`**: `muted` for secondary text, `subtle` for the least important, `accent` for errors and sale, `primary` for highlights. Without it, the color of the parent. `strong` is the only emphasis.
+- **`className` is for spacing and layout**, `font-mono` and `line-through`. Never set a size or color there. `font-normal` only where bold would compete, as in the name on a product card.
+- **Not through these components:** controls and their labels (`Button`, `Label`, `Legend`, `Badge`), the logo, navigation links and tabs, table cells. A container may set `text-xs` / `text-sm` and a text color token for everything inside it.
+- **UI font**: `Inter` via `font-sans` (`--font-inter` loaded in root layout).
+- **Mono font**: `Geist_Mono` via `font-mono` for prices, MOQs, order IDs, SKU codes, and code snippets. Use `tabular-nums` on aligned prices/tables.
+- **Body prose**: Keep readable line length with `max-w-prose` (`65ch`).
+- **Copy style**: Sentence case, active voice, clear verbs (*"Add to cart"*, not *"Submit"*). No lorem ipsum.
 
-## 8. States (frequently missed)
+---
 
-Every interactive element defines: default, hover, focus-visible, active, disabled,
-loading. Every data view defines: loading, empty, error, success.
-Errors say what happened and how to fix it; they never apologize. Empty states invite
-an action. Add-to-cart must show confirmation; out-of-stock must be disabled with a
-text label, not just a grey button.
+## 7. Radius, Borders, Elevation & Z-Index
 
-## 9. Motion
+- **Radii**: `rounded-xs` (`2px`), `rounded-sm` (`3px`), `rounded-md` / `rounded-control` (`4px`), `rounded-lg` / `rounded-surface` (`6px`), `rounded-xl` (`8px` cap). `rounded-2xl` is capped at `8px`. Never use `rounded-full` on buttons, badges, or cards.
+- **Borders**: `border-border` for card/section dividers; `border-border-strong` for interactive inputs/hover states.
+- **Shadows**: `shadow-surface` for cards; `shadow-overlay` for popovers/modals/drawers.
+- **Z-index**: Use semantic utilities `z-dropdown`, `z-sticky`, `z-overlay`, `z-modal`, `z-toast`, `z-tooltip` instead of arbitrary `z-50` guesses.
 
-- Motion answers a user action (open cart, expand filter, confirm add-to-cart). Avoid
-  non-triggered animation and per-card entrance effects.
-- Use `--ds-duration-fast/base` and `--ds-ease-*`. `prefers-reduced-motion` collapses
-  durations to zero automatically.
+---
 
-## 10. Accessibility and content
+## 8. States, Motion & Accessibility
 
-- Semantic HTML before ARIA. Keyboard reachable and operable, visible focus ring, no
-  keyboard traps. Icon-only controls need accessible names; inputs need labels.
-- Minimum touch target 44px. No hover-only information. Never color-only meaning.
-- Product cards need meaningful image alt text; price and availability in text.
-- Copy: plain, sentence case, active voice, user-focused. Buttons say what happens
-  ("Add to cart", not "Submit"). No lorem ipsum.
+- **Interactive states**: Every button, link, input, and card trigger must visibly style `default`, `hover`, `focus-visible`, `active`, `disabled`, and `loading` / `aria-invalid`.
+- **Data view states**: Every data block defines `loading`, `empty` (with next action), `error` (explaining what happened + how to retry, never apologizing), and `success`.
+- **Result of a write**: a notification (`src/components/ui/toast.tsx`): top right, below the header from `lg`, success for 5 seconds, errors for 10. `Alert` is for messages that belong to the page. Add-to-cart must show confirmation.
+- **Motion**: Use `duration-fast` (`120ms`), `duration-base` (`200ms`), or `duration-slow` (`320ms`) with `ease-standard` / `ease-out`. Avoid decorative entrance animations on every card. `prefers-reduced-motion: reduce` collapses motion automatically.
+- **Accessibility**: Semantic HTML first (`<button>`, `<a>`, `<nav>`, `<main>`), explicit `<label>` for inputs, descriptive `alt` on product images, `44px` minimum touch targets on primary interactive elements, and `lucide-react` icons with `aria-hidden="true"` when paired with text (or `aria-label` when standalone).
 
-## 11. Ecommerce patterns
+---
 
-- Header order: promo strip, account bar, discovery/company link rows, four centered
-  tabs (`AI Mode`, `Products` active, `Manufacturers`, `Worldwide`), then the search.
-- Search: wide box with a 2px primary border, tools row, one gradient CTA. Only one
-  search button on the page; suggestions sit as quiet text, not extra buttons.
-- Product cards: image, title, price, rating, one CTA. Same structure everywhere.
-- Price hierarchy: sale price (accent + label) > current price > original price (muted).
-- One primary CTA per viewport; sticky add-to-cart on product detail pages.
-- Filters in a left sidebar on desktop, a single filter sheet on mobile.
-- Cart and checkout keep the same button and border language as the rest of the site.
+## 9. Ecommerce Patterns
 
-## 12. Changing or adding a token
+- **Header**: Promo strip (using `promo-gradient text-promo-foreground`), a bar with brand, compact search, account links and theme switcher, then the category menu and link rows. From `lg` the bar and the links stay at the top while scrolling. Below `lg` the bar has a menu button, brand, sign-in and cart icons; all links and the theme switcher are in the menu sheet.
+- **Discovery hero**: Landing pages (home, manufacturers, worldwide) add four tabs (`AI Mode`, `Products`, `Manufacturers`, `Worldwide`) and a wide search below the header. The header search shows there only after the wide one has scrolled away: one visible search at a time. Never on checkout or auth pages.
+- **Search**: Box with a 2px primary border, image and file tools, one solid CTA, suggestions in a list below the field.
+- **Home**: Benefits strip, then one row with the category list, the frequently searched tiles and the banner (stacked on small screens), then the product grid.
+- **Search page**: Result tabs, quick filters as bordered chips, then a sort menu and a "More filters" sheet at every width. No sidebar.
+- **Product page**: Three columns from `lg`: images with thumbnails and the supplier; title, price ranges, options as boxes, quantity stepper and key attributes; a sticky order panel with shipping, order protection, subtotal, add to cart, request a quote and chat. Colors are boxes with an image, and choosing one shows its image. Wishlist and image search sit on the large image. Below: a row of other products, then tabs that jump to attributes, reviews, supplier and description, then more products of the supplier. Below `lg` the subtotal and both buttons stay at the bottom of the screen.
+- **Customer area** (`/account`): Side menu from `lg`, a menu panel below it. The header shows sign in and the main account links on hover. Overview with order counters, the newest orders, messages, quotes and all features. Orders have status tabs and a search above cards with the items, the total and the actions that fit the status. The order page shows the stages with their dates, items, shipments with tracking, amounts, payments and the address. Order status, payment status and return status are separate badges.
+- **Business application** (`/business-account`): Picture with one short text on the left from `lg`, the form on the right. Two steps: how to reach the company, then its numbers, contact person and documents. The dial code and the names of the numbers follow the country. Offers by email are off until the applicant turns them on.
+- **Product images** sit on `bg-media`, which stays light in dark mode.
+- **Product Cards**: Image (`aspect-square`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ, supplier, country, and clear product action.
+- **Checkout & Cart**: Same solid `Button`, `Card`, `Input`, `Badge`, and `border-border` language; no discovery hero.
 
-1. Change/add the **primitive** in `styles/tokens.css`. Keep the palette at 3 families.
-2. Change/add the **semantic** token mapping to it; add both light and `.dark` values.
-3. Add an alias in `@theme inline` only if a new utility is needed.
-4. Update this document and the `design-system` skill if a rule changes.
-5. Replace hardcoded usages with the token-backed utility.
-6. Run `npm run build` and `npm run lint`; check light and dark themes.
+---
 
-## 13. shadcn/ui
+## 10. Pre-Commit Review Checklist
 
-Generated components are library code. Theme through tokens, not file edits; `Button`
-is the intentional exception — it is project-owned and deliberately simplified. If
-`shadcn init/apply` rewrites `app/globals.css`, restore the tokens import and theme
-mapping and remove any reintroduced `:root`/`.dark` value blocks.
-
-## 14. Review checklist
-
-- [ ] Only neutral, primary and accent colors; no extra palette.
-- [ ] One button component, one style, no variant props or color overrides.
-- [ ] Page width ≤ 1440 via `max-w-page`; radii ≤ 8px; no pill cards/buttons.
-- [ ] No hardcoded colors, radii, shadows, fonts, or container widths.
-- [ ] Light and dark semantic values exist; contrast checked.
-- [ ] Default/hover/focus/disabled/loading/empty/error/success states covered.
-- [ ] Keyboard access, labels, alt text, reduced motion, 44px touch targets.
-- [ ] Responsive at 320 / 768 / 1440 with no overflow.
-- [ ] One primary CTA per view; prices and availability are textual.
-- [ ] `npm run build` and `npm run lint` pass.
+- [ ] Only `neutral`, `primary` (`#FA6400`), and `accent` (`#FF2D0D`) colors used; zero hardcoded hex/palette/white classes.
+- [ ] `Button` uses solid variants (`default`/`secondary`/`outline`/`ghost`/`destructive`), zero gradient buttons.
+- [ ] Page width `<= 1440px` (`max-w-page`); radii `<= 8px`; no `rounded-full` on badges/buttons/cards.
+- [ ] Inline links use `text-primary-text` (`4.65:1` contrast); icons use `lucide-react`.
+- [ ] Both light and `.dark` themes verified visually; focus rings and `prefers-reduced-motion` respected.
+- [ ] `loading`, `empty`, `error`, `disabled`, and `success` states covered where applicable.
+- [ ] Responsive at `320px` / `768px` / `1440px` with zero horizontal scroll.
+- [ ] `npm run verify` (`lint` + `typecheck` + `build`) passes cleanly.

@@ -1,0 +1,183 @@
+{
+  "benefits": [
+    {
+      "title": "Prices by quantity",
+      "description": "See the unit price for each quantity"
+    },
+    {
+      "title": "Clear minimum orders",
+      "description": "Every product shows its minimum order"
+    },
+    {
+      "title": "Easy to compare",
+      "description": "Filter by price, brand and supplier country"
+    }
+  ],
+  "categories": [
+    { "name": "Apparel", "image": "/products/shirt.svg" },
+    { "name": "Jackets", "image": "/products/jacket.svg" },
+    { "name": "Electronics", "image": "/products/phone.svg" },
+    { "name": "Watches", "image": "/products/watch.svg" },
+    { "name": "Bags", "image": "/products/bag.svg" },
+    { "name": "Home", "image": "/products/chair.svg" },
+    { "name": "Lighting", "image": "/products/lamp.svg" },
+    { "name": "Toys", "image": "/products/toy.svg" }
+  ],
+  "trending": [
+    { "label": "Frequently searched", "title": "Smart watches", "image": "/products/watch.svg" },
+    { "label": "Frequently searched", "title": "5G smartphone", "image": "/products/phone.svg" },
+    { "label": "Frequently searched", "title": "Tote bags", "image": "/products/bag.svg" }
+  ],
+  "promotion": {
+    "eyebrow": "Custom orders",
+    "title": "Need a larger quantity?",
+    "description": "Describe the product and quantity you need for a supplier quote.",
+    "ctaLabel": "Request a quote",
+    "href": "/rfq"
+  },
+  "featured": {
+    "title": "Featured selections",
+    "description": "Wholesale products with prices by quantity.",
+    "products": [
+      {
+        "id": "p1",
+        "slug": "custom-cotton-oversized-t-shirt",
+        "title": "Custom cotton oversized t-shirts, blank wholesale tees with logo printing",
+        "image": "/products/shirt.svg",
+        "imageAlt": "Cotton t-shirt product illustration",
+        "price": "$4.20 - $5.60",
+        "originalPrice": "$7.10",
+        "discountLabel": "21% off",
+        "moq": "MOQ: 10 pieces",
+        "sold": "1,240 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p2",
+        "slug": "windproof-soft-shell-jacket",
+        "title": "Men's windproof soft shell jacket, custom logo outdoor workwear",
+        "image": "/products/jacket.svg",
+        "imageAlt": "Soft shell jacket product illustration",
+        "price": "$12.80 - $18.40",
+        "moq": "MOQ: 20 pieces",
+        "sold": "340 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p3",
+        "slug": "5g-smartphone-amoled",
+        "title": "5G smartphone, 7.3 inch AMOLED, 16GB + 1TB, unlocked global version",
+        "image": "/products/phone.svg",
+        "imageAlt": "Smartphone product illustration",
+        "price": "$128.00 - $146.00",
+        "moq": "MOQ: 1 piece",
+        "sold": "86 sold",
+        "country": "HK"
+      },
+      {
+        "id": "p4",
+        "slug": "fitness-smart-watch",
+        "title": "Wholesale smart watches, fitness tracker with customizable strap",
+        "image": "/products/watch.svg",
+        "imageAlt": "Smart watch product illustration",
+        "price": "$9.50 - $13.20",
+        "originalPrice": "$18.00",
+        "discountLabel": "26% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "512 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p5",
+        "slug": "custom-logo-canvas-tote-bag",
+        "title": "Custom logo canvas tote bags, wholesale reusable shopping bags",
+        "image": "/products/bag.svg",
+        "imageAlt": "Canvas tote bag product illustration",
+        "price": "$1.85 - $2.90",
+        "moq": "MOQ: 100 pieces",
+        "sold": "2,100 sold",
+        "country": "IN"
+      },
+      {
+        "id": "p6",
+        "slug": "modern-lounge-chair",
+        "title": "Modern lounge chair, wholesale furniture for cafes and offices",
+        "image": "/products/chair.svg",
+        "imageAlt": "Lounge chair product illustration",
+        "price": "$42.00 - $58.00",
+        "moq": "MOQ: 10 pieces",
+        "country": "CN"
+      },
+      {
+        "id": "p7",
+        "slug": "adjustable-led-desk-lamp",
+        "title": "LED desk lamp, adjustable wholesale lighting for home and office",
+        "image": "/products/lamp.svg",
+        "imageAlt": "LED desk lamp product illustration",
+        "price": "$6.40 - $9.10",
+        "originalPrice": "$11.50",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 50 pieces",
+        "sold": "780 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p8",
+        "slug": "custom-plush-toy",
+        "title": "Soft plush toy, custom mascot for kids and promotional gifts",
+        "image": "/products/toy.svg",
+        "imageAlt": "Plush toy product illustration",
+        "price": "$2.10 - $3.75",
+        "moq": "MOQ: 200 pieces",
+        "sold": "430 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p9",
+        "slug": "embroidered-kurta-set",
+        "title": "Ladies embroidered kurta set, wholesale ethnic wear collection",
+        "image": "/products/shirt.svg",
+        "imageAlt": "Embroidered apparel product illustration",
+        "price": "$8.90 - $12.40",
+        "moq": "MOQ: 5 sets",
+        "sold": "220 sold",
+        "country": "IN"
+      },
+      {
+        "id": "p10",
+        "slug": "portable-bluetooth-speaker",
+        "title": "Portable bluetooth speaker, custom logo wholesale electronics",
+        "image": "/products/phone.svg",
+        "imageAlt": "Portable speaker product illustration",
+        "price": "$14.00 - $19.50",
+        "moq": "MOQ: 10 pieces",
+        "sold": "690 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p11",
+        "slug": "leather-crossbody-bag",
+        "title": "Leather crossbody bag, custom wholesale handbags for women",
+        "image": "/products/bag.svg",
+        "imageAlt": "Crossbody bag product illustration",
+        "price": "$16.20 - $24.00",
+        "originalPrice": "$30.00",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 2 pieces",
+        "sold": "155 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p12",
+        "slug": "wooden-building-block-set",
+        "title": "Wooden building block set, educational toys for kids wholesale",
+        "image": "/products/toy.svg",
+        "imageAlt": "Building blocks product illustration",
+        "price": "$3.60 - $5.20",
+        "moq": "MOQ: 50 sets",
+        "sold": "980 sold",
+        "country": "CN"
+      }
+    ]
+  }
+}
