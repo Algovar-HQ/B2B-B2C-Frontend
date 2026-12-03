@@ -28,7 +28,6 @@ export function useSearchSuggestions(text: string) {
     queryKey: ["search-suggestions", query],
     queryFn: ({ signal }) => fetchSuggestions(query, signal),
     enabled: query.length >= 2,
-    staleTime: 60_000,
     retry: false,
   });
 }

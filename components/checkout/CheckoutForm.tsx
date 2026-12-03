@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { checkCheckoutDetails } from "@/lib/actions/checkout";
+import { useCheckCheckoutDetails } from "@/hooks/useCheckout";
 import { createCheckoutSchema } from "@/lib/schemas/checkout";
 import type { Market } from "@/types/market";
 import { addressFields } from "./addressFields";
@@ -29,10 +29,8 @@ export default function CheckoutForm({ markets, country = "" }: CheckoutFormProp
         postalCode: "",
         notes: "",
       }}
-      action={checkCheckoutDetails}
+      mutation={useCheckCheckoutDetails()}
       submitLabel="Check details"
-      successTitle="Your details are complete"
-      successText="No order was placed. Shipping, tax and payment are not available yet."
       sections={[
         {
           title: "Contact",

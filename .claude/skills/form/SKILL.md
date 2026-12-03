@@ -1,6 +1,6 @@
 ---
 name: form
-description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
+description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + mutation hook + Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
 ---
 
 # Form (schema-driven)
@@ -9,7 +9,7 @@ description: How to build forms in this project with the schema-driven Form comp
 Live example of the field types: `/style-guide#schema-form`.
 
 **Rule:** do not hand-write `<form>` + `Label` + `Input` + error markup. Write a Zod schema and a list
-of fields. `Form` renders, validates, submits and shows the result.
+of fields. `Form` renders, validates and submits. The result is a notification.
 
 **Use it for every form.** The only exceptions are the search box and filters, which write to the URL
 (`next/form`, see `components/search/FilterForm.tsx`), and a single control in a row, such as the cart quantity
@@ -38,12 +38,20 @@ action is a public endpoint. Check the user and their permission here too, once 
 export async function sendContact(input: ContactDetails): Promise<FormResult<ContactDetails>> {
   const { fieldErrors } = validateForm(contactSchema, input);
   if (fieldErrors) return { fieldErrors };
-  // Call lib/api here, then updateTag(...) or redirect(...).
-  return {};
+  // Call lib/api here, then updateTag(...).
+  return { message: "Message sent" };
 }
 ```
 
-**3. Form** in `components/<feature>/`, as a Client Component: the fields can hold functions.
+What it returns decides the notification, see "Writes and notifications" in `AGENTS.md`.
+
+**3. Mutation hook** in `hooks/use<Domain>.ts`.
+
+```ts
+export const useSendContact = () => useMutation({ mutationFn: callAction(sendContact) });
+```
+
+**4. Form** in `components/<feature>/`, as a Client Component: the fields can hold functions.
 
 ```tsx
 "use client";
@@ -51,9 +59,8 @@ export async function sendContact(input: ContactDetails): Promise<FormResult<Con
 <Form
   schema={contactSchema}
   defaultValues={{ email: "", topic: "order", orderNumber: "" }}
-  action={sendContact}
+  mutation={useSendContact()}
   submitLabel="Send message"
-  successTitle="Message sent"
   sections={[
     {
       title: "Your message",
@@ -83,7 +90,7 @@ export async function sendContact(input: ContactDetails): Promise<FormResult<Con
 
 Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, radio, dependent field),
 `components/rfq/RfqForm.tsx` (sections), `components/checkout/CheckoutForm.tsx` (fields from server data),
-`components/product-detail/AddToCartForm.tsx` (array values, sticky button, link after success).
+`components/product-detail/AddToCartForm.tsx` (array values, sticky button).
 
 ## `Form` props
 
@@ -91,12 +98,12 @@ Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, rad
 |---|---|
 | `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
 | `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox. When they change, fields the user has not touched follow |
-| `action` | Server Action that returns a `FormResult` (`types/form.ts`) |
+| `mutation` | The hook of step 3 |
+| `onSuccess?` | What else happens after success: close a panel, `router.push`. The action must not call `redirect()` |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
 | `submitDisabled?` | For a form that cannot be used now, such as a product that is out of stock |
-| `footerClassName?` | Layout of the area with the message and the button, for example sticky. Never for button styling |
-| `successTitle?`, `successText?` | `successText` can hold a link. Shown when the action returns `{}`. Leave out when it redirects |
+| `footerClassName?` | Layout of the area with the button, for example sticky. Never for button styling |
 
 ## Field config
 
@@ -159,10 +166,9 @@ Do not call hooks inside `render`. Return a component and call them there; it ca
 ## What `Form` does for you
 
 - Validates on submit, then again while the user corrects a field. Focuses the first invalid field.
-- Puts `fieldErrors` from the action on their fields and shows `error` above the button.
-- Shows an error when the request itself fails.
+- Puts `fieldErrors` from the action on their fields. `QueryProvider` shows `message`, `error` and a failed
+  request as a notification.
 - Disables the button while submitting. Do not add your own `loading` or `error` state.
-- Clears the result message after an edit and when the page is left.
 - Clears `password` fields when the page is left, because Next.js keeps that page hidden in the DOM.
 - Uses unique ids. Never find a field by `id`.
 

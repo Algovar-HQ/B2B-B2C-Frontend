@@ -1,6 +1,7 @@
 // coding-standard: maintained
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 import { Form } from "@/components/common";
 import { Input } from "@/components/ui";
@@ -35,9 +36,8 @@ export default function SchemaFormShowcase() {
           sample: false,
           confirmed: false,
         }}
-        action={async () => ({})}
+        mutation={useMutation({ mutationFn: async () => ({ message: "The form is valid" }) })}
         submitLabel="Check form"
-        successTitle="The form is valid"
         sections={[
           {
             columns: 2,

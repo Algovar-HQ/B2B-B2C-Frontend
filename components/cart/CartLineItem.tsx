@@ -1,11 +1,10 @@
 // coding-standard: maintained
 import Image from "next/image";
 import Link from "next/link";
-import { ConfirmDialog } from "@/components/common";
-import { removeFromCart } from "@/lib/actions/cart";
 import type { CartItem } from "@/lib/data/cart";
 import { formatMoney } from "@/lib/formatMoney";
 import QuantityForm from "./QuantityForm";
+import RemoveItem from "./RemoveItem";
 
 export default function CartLineItem({ item }: { item: CartItem }) {
   const { product } = item;
@@ -52,17 +51,7 @@ export default function CartLineItem({ item }: { item: CartItem }) {
         <p className="font-mono text-sm font-semibold text-foreground">
           {formatMoney(item.total, product.currency)}
         </p>
-        <ConfirmDialog
-          triggerLabel={
-            <>
-              Remove <span className="sr-only">{product.title}</span>
-            </>
-          }
-          title="Remove this item?"
-          description={`${product.title} will be removed from your cart.`}
-          confirmLabel="Remove"
-          onConfirm={removeFromCart.bind(null, item.key)}
-        />
+        <RemoveItem lineKey={item.key} title={product.title} />
       </div>
     </li>
   );

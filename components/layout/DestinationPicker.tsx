@@ -4,21 +4,15 @@
 import { MapPin } from "lucide-react";
 import { useState } from "react";
 import { Form, Popover } from "@/components/common";
-import { saveDestination } from "@/lib/actions/destination";
+import { useSaveDestination } from "@/hooks/useDestination";
 import { marketOptions } from "@/lib/marketOptions";
-import { createDestinationSchema, type DestinationDetails } from "@/lib/schemas/destination";
+import { createDestinationSchema } from "@/lib/schemas/destination";
 import type { Market } from "@/types/market";
 
 type DestinationPickerProps = { markets: Market[]; country?: string };
 
 export default function DestinationPicker({ markets, country }: DestinationPickerProps) {
   const [open, setOpen] = useState(false);
-
-  async function save(details: DestinationDetails) {
-    const result = await saveDestination(details);
-    if (!result.fieldErrors && !result.error) setOpen(false);
-    return result;
-  }
 
   return (
     <Popover
@@ -38,7 +32,8 @@ export default function DestinationPicker({ markets, country }: DestinationPicke
         <Form
           schema={createDestinationSchema(markets)}
           defaultValues={{ country: country ?? "" }}
-          action={save}
+          mutation={useSaveDestination()}
+          onSuccess={() => setOpen(false)}
           submitLabel="Save country"
           sections={[
             {

@@ -1,4 +1,5 @@
 // coding-standard: maintained
+import type { UseMutationResult } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import type { DefaultValues, FieldValues, Path, UseFormReturn } from "react-hook-form";
 import type { ZodType } from "zod";
@@ -71,15 +72,14 @@ export type FormProps<Values extends FieldValues> = {
   schema: ZodType<Values, Values>;
   /** Give every field a value: "" for text, false for a checkbox. */
   defaultValues: DefaultValues<Values>;
-  /** Server Action that validates again and returns a `FormResult`. */
-  action: (values: Values) => Promise<FormResult<Values>>;
+  /** A hook from `hooks/`, such as `useSignIn()`. Its answer becomes the notification. */
+  mutation: UseMutationResult<FormResult, Error, Values>;
+  /** What else happens after success, such as closing a panel or going to another page. */
+  onSuccess?: () => void;
   sections: FormSection<Values>[];
   submitLabel: string;
   /** For a form that cannot be used now, such as a product that is out of stock. */
   submitDisabled?: boolean;
-  /** Layout of the area with the message and the button. */
+  /** Layout of the area with the button. */
   footerClassName?: string;
-  /** Leave both out when the action never ends with a message, such as a redirect. */
-  successTitle?: string;
-  successText?: ReactNode;
 };

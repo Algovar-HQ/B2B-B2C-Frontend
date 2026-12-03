@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useTransition, type ReactNode } from "react";
-import { Alert, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
 import Modal from "./Modal";
 
@@ -13,11 +13,11 @@ type ConfirmDialogProps = {
   description: string;
   /** Says what the button does: "Remove", not "OK". */
   confirmLabel: string;
-  /** Often a Server Action, bound to its arguments. */
-  onConfirm: () => Promise<void>;
+  /** The `mutateAsync` of a hook. `QueryProvider` shows its answer. */
+  onConfirm: () => Promise<unknown>;
 };
 
-/** Asks before an action that removes something. Stays open, and locked, while it runs. */
+/** Asks before an action that removes something. Locked while it runs, open if it fails. */
 export default function ConfirmDialog({
   triggerLabel,
   title,
@@ -26,23 +26,19 @@ export default function ConfirmDialog({
   onConfirm,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
-  const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
 
   function changeOpen(next: boolean) {
-    if (pending) return;
-    setFailed(false);
-    setOpen(next);
+    if (!pending) setOpen(next);
   }
 
   function confirm() {
-    setFailed(false);
     startTransition(async () => {
       try {
         await onConfirm();
         setOpen(false);
       } catch {
-        setFailed(true);
+        // `QueryProvider` shows the error.
       }
     });
   }
@@ -64,10 +60,6 @@ export default function ConfirmDialog({
           </Button>
         </>
       }
-    >
-      {failed && (
-        <Alert tone="error" title="This did not work. Check your connection, then try again." />
-      )}
-    </Modal>
+    />
   );
 }

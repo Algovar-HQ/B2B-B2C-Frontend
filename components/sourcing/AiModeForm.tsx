@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { askAiMode } from "@/lib/actions/aiMode";
+import { useAskAiMode } from "@/hooks/useSourcing";
 import { aiModeSchema } from "@/lib/schemas/sourcing";
 
 export default function AiModeForm() {
@@ -10,7 +10,7 @@ export default function AiModeForm() {
     <Form
       schema={aiModeSchema}
       defaultValues={{ prompt: "" }}
-      action={askAiMode}
+      mutation={useAskAiMode()}
       submitLabel="Find products"
       sections={[
         {

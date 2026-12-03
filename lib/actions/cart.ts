@@ -15,8 +15,6 @@ import { validateForm } from "@/lib/validateForm";
 import type { FormResult } from "@/types/form";
 import type { ProductDetail } from "@/types/product";
 
-type CartActionState = { message: string } | undefined;
-
 /** Keeps the cookie below the browser's 4 KB limit. */
 const MAX_LINES = 20;
 
@@ -64,29 +62,34 @@ export async function addToCart(
       ? lines.map((line) => (line === existing ? { ...line, quantity } : line))
       : [...lines, added],
   );
-  return {};
+  return { message: "Added to cart", link: { href: "/cart", label: "View cart" } };
 }
 
-export async function updateCartQuantity(
-  previousState: CartActionState,
-  formData: FormData,
-): Promise<CartActionState> {
+export async function updateCartQuantity({
+  key,
+  quantity,
+}: {
+  key: string;
+  quantity: string;
+}): Promise<FormResult> {
   const lines = await readCartLines();
-  const current = lines.find((line) => cartLineKey(line) === formData.get("key"));
+  const current = lines.find((line) => cartLineKey(line) === key);
   const product = current && (await getProduct(current.slug));
-  if (!product) return { message: "This item is no longer in the cart." };
+  if (!product) return { error: "This item is no longer in the cart." };
 
-  const parsed = cartLineSchema.shape.quantity.safeParse(formData.get("quantity"));
-  if (!parsed.success) return { message: "Enter a whole number." };
+  const parsed = cartLineSchema.shape.quantity.safeParse(quantity);
+  if (!parsed.success) return { fieldErrors: { quantity: ["Enter a whole number."] } };
   const problem = quantityProblem(product, parsed.data);
-  if (problem) return { message: problem };
+  if (problem) return { fieldErrors: { quantity: [problem] } };
 
   await saveCartLines(
     lines.map((line) => (line === current ? { ...line, quantity: parsed.data } : line)),
   );
+  return {};
 }
 
-export async function removeFromCart(key: string) {
+export async function removeFromCart(key: string): Promise<FormResult> {
   const lines = await readCartLines();
   await saveCartLines(lines.filter((line) => cartLineKey(line) !== key));
+  return { message: "Item removed from cart" };
 }

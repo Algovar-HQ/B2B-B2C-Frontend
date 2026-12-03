@@ -3,6 +3,7 @@
 
 import { Form } from "@/components/common";
 import { Input } from "@/components/ui";
+import { useUploadSearch } from "@/hooks/useSourcing";
 import { createUploadSchema } from "@/lib/schemas/sourcing";
 
 // Windows reports a .csv file as application/vnd.ms-excel when Excel is installed.
@@ -32,11 +33,6 @@ const kinds = {
   },
 };
 
-/** The file stays in the browser until a search API exists. */
-async function notAvailable() {
-  return { error: "This search is not available yet. Your file was not uploaded." };
-}
-
 export default function UploadSearchForm({ kind }: { kind: keyof typeof kinds }) {
   const { schema, accept, label, description } = kinds[kind];
 
@@ -44,7 +40,7 @@ export default function UploadSearchForm({ kind }: { kind: keyof typeof kinds })
     <Form
       schema={schema}
       defaultValues={{}}
-      action={notAvailable}
+      mutation={useUploadSearch()}
       submitLabel="Find products"
       sections={[
         {

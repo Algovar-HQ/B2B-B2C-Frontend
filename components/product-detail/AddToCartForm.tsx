@@ -1,9 +1,8 @@
 // coding-standard: maintained
 "use client";
 
-import Link from "next/link";
 import { Form, type FieldConfig } from "@/components/common";
-import { addToCart } from "@/lib/actions/cart";
+import { useAddToCart } from "@/hooks/useCart";
 import { addToCartSchema, type AddToCartDetails } from "@/lib/schemas/cart";
 import type { ProductDetail } from "@/types/product";
 
@@ -31,19 +30,10 @@ export default function AddToCartForm({
         options: options.map((option) => option.values[0]),
         quantity: String(minOrder),
       }}
-      action={addToCart}
+      mutation={useAddToCart()}
       submitLabel={inStock ? "Add to cart" : "Out of stock"}
       submitDisabled={!inStock}
-      footerClassName="sticky bottom-0 items-stretch gap-2 bg-surface py-2"
-      successTitle="Added to cart"
-      successText={
-        <Link
-          href="/cart"
-          className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          View cart
-        </Link>
-      }
+      footerClassName="sticky bottom-0 items-stretch bg-surface py-2"
       sections={[
         {
           fields: [

@@ -2,7 +2,7 @@
 "use client";
 
 import { Form, type FieldConfig } from "@/components/common";
-import { register } from "@/lib/actions/auth";
+import { useRegister } from "@/hooks/useAuth";
 import { registerSchema, type RegisterDetails } from "@/lib/schemas/auth";
 
 const fields: FieldConfig<RegisterDetails>[] = [
@@ -57,7 +57,7 @@ export default function RegisterForm() {
         password: "",
         confirmPassword: "",
       }}
-      action={register}
+      mutation={useRegister()}
       submitLabel="Create account"
       sections={[{ fields }]}
     />

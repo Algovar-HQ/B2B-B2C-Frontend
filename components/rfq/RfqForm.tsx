@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { checkRfqDetails } from "@/lib/actions/rfq";
+import { useCheckRfqDetails } from "@/hooks/useRfq";
 import { marketOptions } from "@/lib/marketOptions";
 import { createRfqSchema, type RfqDetails } from "@/lib/schemas/rfq";
 import type { Market } from "@/types/market";
@@ -39,10 +39,8 @@ export default function RfqForm({
         email: "",
         ...initial,
       }}
-      action={checkRfqDetails}
+      mutation={useCheckRfqDetails()}
       submitLabel="Check request"
-      successTitle="Your request is complete"
-      successText="It was not sent. Sending requests to suppliers is not available yet."
       sections={[
         {
           title: "What you need",

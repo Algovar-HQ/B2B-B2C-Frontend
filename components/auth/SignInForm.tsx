@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { signIn } from "@/lib/actions/auth";
+import { useSignIn } from "@/hooks/useAuth";
 import { signInSchema } from "@/lib/schemas/auth";
 
 export default function SignInForm() {
@@ -10,7 +10,7 @@ export default function SignInForm() {
     <Form
       schema={signInSchema}
       defaultValues={{ email: "", password: "" }}
-      action={signIn}
+      mutation={useSignIn()}
       submitLabel="Sign in"
       sections={[
         {

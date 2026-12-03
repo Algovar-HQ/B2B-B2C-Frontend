@@ -20,5 +20,8 @@ export async function checkCheckoutDetails(
     return { error: "An item in your cart is out of stock. Remove it to continue." };
   }
 
-  return validateForm(createCheckoutSchema(markets), input);
+  const { fieldErrors } = validateForm(createCheckoutSchema(markets), input);
+  return fieldErrors
+    ? { fieldErrors }
+    : { message: "Your details are complete. No order was placed." };
 }

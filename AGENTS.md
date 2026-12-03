@@ -115,9 +115,8 @@ saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor auth
 Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
 shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
 
-Zod validates input, React Hook Form runs the larger forms, TanStack Query reads the search suggestions.
-Installed but not used yet: Zustand. Use these for their jobs;
-do not add alternatives.
+Zod validates input, React Hook Form runs the forms, TanStack Query runs every write and the reads in the
+browser, Zustand holds the notifications. Use these for their jobs; do not add alternatives.
 
 ## Commands
 
@@ -157,8 +156,8 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Server Actions | `lib/actions/<domain>.ts` |
 | Route Handler | `app/api/<name>/route.ts` |
 | Zod schemas | `lib/schemas/` |
-| Client hooks, including React Query hooks | `hooks/` |
-| Zustand stores (client state only, never server data) | `stores/` * |
+| Client hooks; TanStack Query hooks, one file per domain | `hooks/use<Domain>.ts` |
+| Zustand stores (client state only, never server data) | `stores/` |
 | Static placeholder content until the API exists | `data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
 
@@ -167,8 +166,8 @@ Use npm. Put new code here; do not invent other top-level folders:
 Rules:
 
 - `app/` is routing only: pages stay thin and pass data to components as props.
-- The root layout holds only `<html>`/`<body>`. Each area owns its chrome in its own `layout.tsx`.
-- Imports point one way: `app` → feature components → `product` / `supplier` / `layout` → `common` → `ui` → `lib` / `types`.
+- The root layout holds only `<html>`/`<body>` and `QueryProvider`. Each area owns its chrome in its own `layout.tsx`.
+- Imports point one way: `app` → feature components → `product` / `supplier` / `layout` → `common` → `ui` → `hooks` / `stores` → `lib` / `types`.
   Never import one feature folder from another; move the shared part up instead.
 - `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
   generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
@@ -191,7 +190,7 @@ first (search `llms.txt` there).
 | Read data for a page | `async` Server Component |
 | Shared data (catalog, categories) | `"use cache"` + `cacheLife` + `cacheTag` |
 | Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
-| Create, update, delete, form submit | Server Action (`"use server"`) |
+| Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
 | Endpoint for browser reads or webhooks | Route Handler: `app/api/<name>/route.ts` |
 | Redirect before rendering | `proxy.ts` in the project root |
@@ -308,7 +307,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
 | Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label items>`) | `@/components/common` |
-| TanStack Query in Client Components | `QueryProvider` (already in the marketplace layout) | `@/components/common` |
+| TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/components/common` |
+| Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
 | Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
@@ -362,15 +362,42 @@ No `.env` / `.env.example`.
 - **Reads:** Server Components call `lib/data/<domain>.ts` (`import "server-only"`, with `"use cache"`
   for shared data), which calls `lib/api`.
 - **Writes:** a Server Action in `lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
+  Components call it through a mutation hook, see below.
 - **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
   in `hooks/` that calls a Route Handler. Set it up as in
   `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
-- Client Components never import `lib/api` or `lib/data`.
-- Use a mutation hook only when the write must also update TanStack Query data. It stays pure: just
-  `mutationFn` (a Server Action), no toast or navigation inside.
+- Client Components never import `lib/api`, `lib/data` or `lib/actions`.
 - Zustand holds client UI state only, never server data.
 - **Always guard API data** with `sanitize` and `?.`, see below.
 - Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
+
+### Writes and notifications (mandatory)
+
+```
+component → hooks/use<Domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
+                     ↓ answer
+            QueryProvider (MutationCache) → notification
+```
+
+- **One hook per write:** `export const useSignIn = () => useMutation({ mutationFn: callAction(signIn) })`.
+  It may also update TanStack Query data in `onSuccess`. No notification or navigation inside.
+- A form gets the hook as `<Form mutation={useSignIn()}>`. Elsewhere call `mutate` or `mutateAsync`.
+- **Notifications come from one place:** `QueryProvider` reads the answer to every write. Never call `addToast`
+  in a component, hook or action, and never show the answer in an `Alert`. The action decides by what it returns:
+
+| The action returns | The user sees |
+|---|---|
+| `{ message }`, optionally with `link` | Success notification |
+| `{}` | Nothing. Use it when the page already shows the result, such as a new quantity |
+| `{ error }` | Error notification |
+| `{ fieldErrors }` | The message below each field, no notification |
+| Nothing: offline, or the action threw | Error notification with a general text |
+
+- The action turns the API's response into this result: its message, its error or its field errors. **Return**
+  errors, do not throw them: Next.js hides the text of thrown errors in production.
+- Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
+- Failed reads show no notification. The component that needs the data shows its own error state.
+- With the second query key, put all keys in `lib/queryKeys.ts`.
 
 ### API data: always `sanitize` + optional chaining (mandatory, unasked)
 
@@ -400,7 +427,7 @@ Never hand-write form, label and error markup. **Read the skill `form` first** (
 - The Zod schema is in `lib/schemas/` and reuses the rules in `lib/schemas/fields.ts`.
 - The Server Action validates again with `validateForm` (`lib/validateForm.ts`) and returns a `FormResult`
   (`types/form.ts`).
-- `Form` owns the pending, error and success state; no separate `loading` / `error` `useState`.
+- `Form` takes a mutation hook and owns the pending state; no separate `loading` / `error` `useState`.
 - The only exceptions: the search box and filters, which write to the URL (`next/form`), and a single control
   without its own label or submit button, such as the cart quantity (`<form action>`). Ask before adding another.
 - Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.

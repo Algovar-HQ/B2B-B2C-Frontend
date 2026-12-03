@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { requestPasswordReset } from "@/lib/actions/auth";
+import { useRequestPasswordReset } from "@/hooks/useAuth";
 import { forgotPasswordSchema } from "@/lib/schemas/auth";
 
 export default function ForgotPasswordForm() {
@@ -10,7 +10,7 @@ export default function ForgotPasswordForm() {
     <Form
       schema={forgotPasswordSchema}
       defaultValues={{ email: "" }}
-      action={requestPasswordReset}
+      mutation={useRequestPasswordReset()}
       submitLabel="Send reset link"
       sections={[
         {

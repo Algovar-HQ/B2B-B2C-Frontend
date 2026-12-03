@@ -104,7 +104,9 @@ text link instead. The text or icon that opens a dialog, menu or sheet comes wit
 Every interactive element defines: default, hover, focus-visible, active, disabled,
 loading. Every data view defines: loading, empty, error, success.
 Errors say what happened and how to fix it; they never apologize. Empty states invite
-an action. Add-to-cart must show confirmation; out-of-stock must be disabled with a
+an action. The result of a write is a notification (`components/ui/toast.tsx`): top right, below the header from
+`lg`, success for 5 seconds, errors for 10. `Alert` is for messages that belong to the page.
+Add-to-cart must show confirmation; out-of-stock must be disabled with a
 text label, not just a grey button.
 
 ## 9. Motion
