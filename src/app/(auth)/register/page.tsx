@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Create an account" };
 
 export default function RegisterPage() {
   return (
-    <AuthPanel title="Create an account" description="Buy for yourself, or source and sell as a business.">
+    <AuthPanel title="Create an account" description="Buy for yourself.">
       <RegisterForm />
       <div className="flex flex-col gap-2">
         <AuthLink question="Already have an account?" label="Sign in" href="/sign-in" />

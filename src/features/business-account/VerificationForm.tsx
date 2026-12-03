@@ -31,7 +31,6 @@ export default function VerificationForm({ contact, market }: VerificationFormPr
             {
               name: "role",
               type: "radio",
-              boxes: true,
               label: "What will your company do?",
               options: [
                 { value: "buy", label: "Buy" },

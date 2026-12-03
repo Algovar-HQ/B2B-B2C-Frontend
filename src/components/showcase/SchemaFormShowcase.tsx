@@ -64,7 +64,6 @@ export default function SchemaFormShowcase() {
               {
                 name: "size",
                 type: "radio",
-                boxes: true,
                 label: "Size",
                 fullWidth: true,
                 options: ["S", "M", "L"].map((size) => ({ value: size, label: size })),
@@ -75,7 +74,7 @@ export default function SchemaFormShowcase() {
                 label: "Contact preference",
                 options: [
                   { value: "email", label: "Email" },
-                  { value: "phone", label: "Phone", description: "Shows one more field" },
+                  { value: "phone", label: "Phone" },
                 ],
               },
               {

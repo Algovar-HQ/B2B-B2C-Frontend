@@ -11,9 +11,7 @@ export const forgotPasswordSchema = z.object({ email: emailText });
 
 export const registerSchema = z
   .object({
-    accountType: z.enum(["customer", "business"], "Choose an account type."),
     fullName: requiredText("Enter your name."),
-    company: z.string().trim().max(200, "Use 200 characters or fewer."),
     email: emailText,
     password: z
       .string()
@@ -22,13 +20,6 @@ export const registerSchema = z
     confirmPassword: z.string().min(1, "Enter the password again."),
   })
   .superRefine((details, context) => {
-    if (details.accountType === "business" && !details.company) {
-      context.addIssue({
-        code: "custom",
-        path: ["company"],
-        message: "Enter your company name.",
-      });
-    }
     if (details.confirmPassword && details.confirmPassword !== details.password) {
       context.addIssue({
         code: "custom",

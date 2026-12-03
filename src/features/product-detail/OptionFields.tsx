@@ -26,7 +26,6 @@ export default function OptionFields({ product }: { product: ProductDetail }) {
               (option, index): FieldConfig<AddToCartDetails> => ({
                 name: `options.${index}`,
                 type: "radio",
-                boxes: true,
                 label: `${option.name}: ${chosen[index]}`,
                 options: option.values.map((value) => ({
                   value,

@@ -8,9 +8,7 @@ import type { FormResult } from "@/types/form";
 type FieldOption = {
   value: string;
   label: string;
-  /** Second line, shown by `radio` only. */
-  description?: string;
-  /** Shown instead of the text by a `radio` with `boxes`, for example for a color. */
+  /** Shown instead of the text by a `radio`, for example for a color. */
   image?: string;
 };
 
@@ -56,12 +54,8 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
         placeholder?: string;
         inputProps?: ComponentProps<"select">;
       }
-    | {
-        type: "radio";
-        options: FieldOption[];
-        /** Shows short options side by side as boxes, such as sizes. */
-        boxes?: boolean;
-      }
+    /** Short options side by side as boxes, such as sizes. */
+    | { type: "radio"; options: FieldOption[] }
     | { type: "checkbox" }
     /** The value is a `File`, or undefined: leave it out of `defaultValues`. */
     | { type: "file"; accept: string }

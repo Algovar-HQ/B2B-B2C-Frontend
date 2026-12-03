@@ -88,7 +88,7 @@ export const useSendContact = () => useMutation({ mutationFn: callAction(sendCon
 />
 ```
 
-Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, radio, dependent field),
+Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
 `src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data),
 `src/features/product-detail/PurchaseForm.tsx` and `OptionFields.tsx` (array values, own layout),
 `src/features/business-account/` (two steps, files, labels per country).
@@ -125,7 +125,7 @@ and `onChange`.
 | `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
 | `textarea` | `inputProps?` |
 | `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
-| `radio` | `options`, each with an optional `description`; `boxes?` shows short options side by side, such as sizes; `image` in an option replaces its text there |
+| `radio` | `options`, shown side by side as boxes; `image` in an option replaces its text |
 | `checkbox` | none, the value is a boolean |
 | `file` | `accept`. Schema: `uploadedFile(mimeTypes, message)` from `src/schemas/fields.schema.ts`. Leave the field out of `defaultValues`. A Server Action takes 1 MB in total: do not send files through it |
 | `custom` | `render(props)`, see below |
