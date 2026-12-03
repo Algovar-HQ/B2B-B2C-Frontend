@@ -2,10 +2,9 @@
 "use client";
 
 import { MessageSquareText } from "lucide-react";
-import { Form, Modal } from "@/components/common";
+import { Modal } from "@/components/common";
 import { Button } from "@/components/ui";
-import { useSendChatMessage } from "@/hooks/use-chat";
-import { chatSchema } from "@/schemas/chat.schema";
+import ChatForm from "./ChatForm";
 
 type ChatButtonProps = {
   /** Supplier, or our own team. */
@@ -31,17 +30,5 @@ export default function ChatButton({ name, responseTime }: ChatButtonProps) {
         <ChatForm />
       </Modal>
     </div>
-  );
-}
-
-function ChatForm() {
-  return (
-    <Form
-      schema={chatSchema}
-      defaultValues={{ message: "" }}
-      mutation={useSendChatMessage()}
-      submitLabel="Send message"
-      sections={[{ fields: [{ name: "message", type: "textarea", label: "Your message" }] }]}
-    />
   );
 }

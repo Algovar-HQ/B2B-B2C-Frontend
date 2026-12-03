@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumb } from "@/components/common";
 import { ProductList, ReviewList } from "@/components/product";
+import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
 import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
@@ -14,6 +15,7 @@ import { getReviews } from "@/services/reviews";
 import { getSupplierOf } from "@/services/suppliers";
 import BuyBox from "./BuyBox";
 import CouponStrip from "./CouponStrip";
+import HistoryRecorder from "./HistoryRecorder";
 import OptionFields from "./OptionFields";
 import OrderProtection from "./OrderProtection";
 import PriceTiers from "./PriceTiers";
@@ -24,7 +26,6 @@ import ProductJsonLd from "./ProductJsonLd";
 import ProductSections from "./ProductSections";
 import PurchaseForm from "./PurchaseForm";
 import SeeReviews from "./SeeReviews";
-import WishlistToggle from "./WishlistToggle";
 
 type ProductDetailsProps = Pick<PageProps<"/products/[slug]">, "params">;
 
@@ -49,6 +50,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
   return (
     <article>
       <ProductJsonLd product={product} />
+      <HistoryRecorder slug={slug} />
       <Breadcrumb
         items={[
           { label: "All products", href: "/search" },
@@ -64,7 +66,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
               <div className="contents md:flex md:min-w-0 md:flex-col md:gap-4 lg:sticky lg:top-(--layout-header-height)">
                 <ProductGallery images={product.images}>
                   <Suspense>
-                    <WishlistToggle slug={slug} />
+                    <WishlistToggle kind="product" slug={slug} />
                   </Suspense>
                 </ProductGallery>
                 {supplier && (

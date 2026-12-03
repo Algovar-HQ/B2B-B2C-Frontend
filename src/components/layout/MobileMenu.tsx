@@ -3,7 +3,7 @@ import { Menu } from "lucide-react";
 import { Sheet } from "@/components/common";
 import { Paragraph } from "@/components/ui";
 import { getCategoryLinks } from "@/services/homepage";
-import { navigation } from "@/lib/navigation";
+import { accountMenu, navigation } from "@/lib/navigation";
 import { siteData } from "@/lib/site";
 import Destination from "./Destination";
 import HeaderLinks from "./HeaderLinks";
@@ -12,7 +12,7 @@ import ThemeToggle from "./ThemeToggle";
 /** Everything the header shows on large screens but has no room for on small ones. */
 export default async function MobileMenu() {
   const groups = [
-    { title: "Account", items: [siteData.signIn, ...siteData.accountLinks] },
+    { title: "Account", items: [siteData.signIn, ...siteData.accountLinks, ...accountMenu] },
     { title: "Categories", items: await getCategoryLinks() },
     {
       title: "Marketplace",

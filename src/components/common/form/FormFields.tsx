@@ -14,7 +14,8 @@ function isRequired<Values extends FieldValues>(schema: ZodType, field: FieldCon
   const { shape } = schema as ZodType & { shape?: Record<string, ZodType> };
   const fieldSchema = shape?.[field.name];
   if (!fieldSchema) return false;
-  return !fieldSchema.safeParse(field.type === "checkbox" ? false : "").success;
+  const emptyValues = { checkbox: false, file: undefined } as Record<string, unknown>;
+  return !fieldSchema.safeParse(field.type in emptyValues ? emptyValues[field.type] : "").success;
 }
 
 type FormFieldsProps<Values extends FieldValues> = {

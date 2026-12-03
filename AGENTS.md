@@ -78,8 +78,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
-  and a coupon that checkout does not take. Chat checks the message and sends nothing. The wishlist (`/wishlist`)
-  works and is a cookie until accounts exist.
+  and a coupon that checkout does not take. Chat checks the message and sends nothing.
+- Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
+  invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
+  settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+  and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -152,7 +155,7 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
 | Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
-| Customer area route | `src/app/account/…` * |
+| Customer area route | `src/app/(storefront)/account/…` |
 | Business (seller) area route | `src/app/business/…` * |
 | Generic primitive, no business meaning | `src/components/ui/` |
 | Composite built from `ui`, reused across features | `src/components/common/` |
@@ -319,17 +322,20 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
+| Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
 | Light / dark switch | `ThemeToggle` (already in the header and the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
-| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label items>`) | `@/components/common` |
+| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items end?>`) | `@/components/common` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
 | Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
+| Titled block of a page | `Panel` (`<Panel title>`) | `@/components/common` |
+| Postal address as text / as form fields | `AddressText` / `addressFields(markets)` with `addressShape` from `@/schemas/address.schema` | `@/components/common` |
 | Path to the page | `Breadcrumb` (`<Breadcrumb items>`) | `@/components/common` |
 | Empty list with a next step | `EmptyState` (`<EmptyState text href linkLabel>`) | `@/components/common` |
 | Content of an `error.tsx` | `ErrorMessage` (`<ErrorMessage retry>`) | `@/components/common` |
@@ -342,13 +348,16 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
-| Table of names and values | `AttributeTable` (`<AttributeTable title items>`) | `@/components/common` |
+| Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`) | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`), `ChatForm` in a page | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
+| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
+| Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
+| Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
@@ -359,7 +368,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Units of measure | `getUnits()` | `@/services/units` |
 | Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplier(slug)`, `getSupplierOf(productSlug)` | `@/services/suppliers` |
 | Reviews of products | `getReviews(productSlugs)` | `@/services/reviews` |
-| Saved products | `getWishlist()` | `@/services/wishlist` |
+| Saved products or suppliers | `getWishlist(kind)` | `@/services/wishlist` |
+| Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
+| Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
+| Viewed products | `getHistory()` | `@/services/history` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<h1>`-`<h6>` or `<p>` outside

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
-import { Title } from "@/components/ui";
+import { AccountHeading } from "@/components/layout";
 import { WishlistView } from "@/features/wishlist";
 
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function WishlistPage() {
+export default function WishlistPage({ searchParams }: PageProps<"/account/wishlist">) {
   return (
     <>
-      <Title level={1} className="mb-4">Wishlist</Title>
+      <AccountHeading title="Wishlist" />
       <Suspense fallback={<LoadingText>Loading your wishlist</LoadingText>}>
-        <WishlistView />
+        <WishlistView searchParams={searchParams} />
       </Suspense>
     </>
   );

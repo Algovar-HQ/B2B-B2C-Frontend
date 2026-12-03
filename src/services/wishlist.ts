@@ -3,11 +3,14 @@ import "server-only";
 import { cookies } from "next/headers";
 import { z } from "zod";
 
-export const WISHLIST_COOKIE = "wishlist";
+/** Cookie names. Cookies until accounts exist. */
+export const WISHLIST_COOKIES = { product: "wishlist", supplier: "savedSuppliers" };
 
-/** Slugs of the saved products, newest first. A cookie until accounts exist. */
-export async function getWishlist(): Promise<string[]> {
-  const value = (await cookies()).get(WISHLIST_COOKIE)?.value;
+type WishlistKind = keyof typeof WISHLIST_COOKIES;
+
+/** Slugs of the saved products or suppliers, newest first. */
+export async function getWishlist(kind: WishlistKind): Promise<string[]> {
+  const value = (await cookies()).get(WISHLIST_COOKIES[kind])?.value;
   if (!value) return [];
   try {
     return z.array(z.string()).parse(JSON.parse(value));

@@ -89,7 +89,7 @@ export const useSendContact = () => useMutation({ mutationFn: callAction(sendCon
 ```
 
 Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
-`src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data),
+`src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data, address),
 `src/features/product-detail/PurchaseForm.tsx` and `OptionFields.tsx` (array values, own layout),
 `src/features/business-account/` (two steps, files, labels per country).
 
@@ -145,7 +145,7 @@ and `onChange`.
 - A hidden field **keeps its value and is still validated**. Allow `""` in its schema, require it in
   `superRefine` only when it is visible, and reset it when it must not be sent.
 - One name may appear several times with exclusive `showWhen` rules, for example one region field per
-  country with its own label. See `src/features/checkout/addressFields.ts`.
+  country with its own label. See `src/components/common/addressFields.ts`.
 - When options or rules come from the server, build the schema with a function that takes them
   (`createCheckoutSchema(markets)`) and use it in both the form and the action.
 

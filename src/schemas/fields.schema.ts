@@ -36,6 +36,15 @@ export const destinationCountry = (
       message,
     );
 
+/** International number that starts with the country code. */
+export const phoneText = z
+  .string()
+  .trim()
+  .regex(
+    /^\+[1-9](?:[ ()-]*\d){6,14}$/,
+    "Start with + and the country code, for example +1 555 010 0000.",
+  );
+
 export const emailText = z
   .string()
   .trim()

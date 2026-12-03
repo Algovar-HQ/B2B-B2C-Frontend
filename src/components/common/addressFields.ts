@@ -1,13 +1,13 @@
 // coding-standard: maintained
-import type { FieldConfig } from "@/components/common";
 import { marketOptions } from "@/lib/marketOptions";
-import type { CheckoutDetails } from "@/schemas/checkout.schema";
+import type { AddressDetails } from "@/schemas/address.schema";
 import type { Market } from "@/types/market";
+import type { FieldConfig } from "./form/types";
 
 /** One region and one postal code field per country. Only those of the chosen country show. */
-function countryFields({ country, region, postalCode }: Market): FieldConfig<CheckoutDetails>[] {
-  const showWhen = (values: CheckoutDetails) => values.country === country;
-  const fields: FieldConfig<CheckoutDetails>[] = [];
+function countryFields({ country, region, postalCode }: Market): FieldConfig<AddressDetails>[] {
+  const showWhen = (values: AddressDetails) => values.country === country;
+  const fields: FieldConfig<AddressDetails>[] = [];
   if (region) {
     fields.push({
       name: "region",
@@ -32,8 +32,9 @@ function countryFields({ country, region, postalCode }: Market): FieldConfig<Che
   return fields;
 }
 
-export function addressFields(markets: Market[]): FieldConfig<CheckoutDetails>[] {
-  return [
+/** Address fields for any form whose schema uses `addressShape`. */
+export function addressFields<Values extends AddressDetails>(markets: Market[]) {
+  const fields: FieldConfig<AddressDetails>[] = [
     {
       name: "country",
       type: "select",
@@ -62,4 +63,6 @@ export function addressFields(markets: Market[]): FieldConfig<CheckoutDetails>[]
     { name: "city", type: "text", label: "City", inputProps: { autoComplete: "address-level2" } },
     ...markets.flatMap(countryFields),
   ];
+  // `Values` has all these fields, which TypeScript cannot follow through `FieldConfig`.
+  return fields as unknown as FieldConfig<Values>[];
 }

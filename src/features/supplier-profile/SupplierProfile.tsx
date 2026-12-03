@@ -1,8 +1,10 @@
 // coding-standard: maintained
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { AttributeTable, Breadcrumb } from "@/components/common";
 import { ProductList, ReviewList } from "@/components/product";
+import WishlistToggle from "@/components/product/WishlistToggle";
 import { ChatButton, SupplierBox } from "@/components/supplier";
 import { Button, Title } from "@/components/ui";
 import { countryName } from "@/lib/countryName";
@@ -23,6 +25,9 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Title level={1}>{name}</Title>
           <div className="flex flex-wrap gap-3">
+            <Suspense>
+              <WishlistToggle kind="supplier" slug={slug} />
+            </Suspense>
             <Button asChild>
               <Link href="/rfq">Request a quote</Link>
             </Button>

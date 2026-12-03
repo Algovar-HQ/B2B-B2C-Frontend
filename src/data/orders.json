@@ -1,0 +1,380 @@
+[
+  {
+    "id": "SAMPLE-1008",
+    "status": "pending",
+    "paymentStatus": "unpaid",
+    "lines": [
+      {
+        "slug": "adjustable-led-desk-lamp",
+        "options": [
+          "Black"
+        ],
+        "quantity": 50,
+        "unitPrice": 9.1
+      }
+    ],
+    "shipping": 38,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000"
+    },
+    "dates": {
+      "placed": "2026-12-01"
+    },
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1007",
+    "status": "processing",
+    "paymentStatus": "paid",
+    "poNumber": "PO-0007",
+    "lines": [
+      {
+        "slug": "custom-logo-canvas-tote-bag",
+        "options": [
+          "Natural"
+        ],
+        "quantity": 150,
+        "unitPrice": 2.9
+      },
+      {
+        "slug": "embroidered-kurta-set",
+        "options": [
+          "S"
+        ],
+        "quantity": 10,
+        "unitPrice": 12.4
+      }
+    ],
+    "shipping": 45,
+    "tax": 0,
+    "discount": 10,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000"
+    },
+    "dates": {
+      "placed": "2026-11-27",
+      "paid": "2026-11-27",
+      "processing": "2026-11-28"
+    },
+    "payments": [
+      {
+        "date": "2026-11-27",
+        "method": "Card ending in 0000",
+        "amount": 594,
+        "reference": "SAMPLE-PAY-07"
+      }
+    ],
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1006",
+    "status": "partially_shipped",
+    "paymentStatus": "partially_paid",
+    "poNumber": "PO-0006",
+    "note": "Call before delivery.",
+    "lines": [
+      {
+        "slug": "fitness-smart-watch",
+        "options": [
+          "Black"
+        ],
+        "quantity": 20,
+        "unitPrice": 13.2
+      },
+      {
+        "slug": "portable-bluetooth-speaker",
+        "options": [
+          "Black"
+        ],
+        "quantity": 10,
+        "unitPrice": 19.5
+      }
+    ],
+    "shipping": 52,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "Musterweg 1",
+      "city": "Musterstadt",
+      "region": "",
+      "postalCode": "10115",
+      "country": "DE",
+      "phone": "+49 30 0000000"
+    },
+    "dates": {
+      "placed": "2026-11-18",
+      "paid": "2026-11-19",
+      "processing": "2026-11-20",
+      "shipped": "2026-11-25"
+    },
+    "payments": [
+      {
+        "date": "2026-11-19",
+        "method": "Bank transfer",
+        "amount": 200,
+        "reference": "SAMPLE-PAY-06"
+      }
+    ],
+    "shipments": [
+      {
+        "carrier": "Carrier A",
+        "trackingNumber": "SAMPLE-TRACK-06",
+        "trackingUrl": "https://example.com/",
+        "shipped": "2026-11-25",
+        "lines": [
+          {
+            "slug": "fitness-smart-watch",
+            "quantity": 20
+          }
+        ]
+      }
+    ],
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1005",
+    "status": "shipped",
+    "paymentStatus": "paid",
+    "lines": [
+      {
+        "slug": "custom-cotton-oversized-t-shirt",
+        "options": [
+          "White",
+          "L"
+        ],
+        "quantity": 60,
+        "unitPrice": 4.9
+      }
+    ],
+    "shipping": 30,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000"
+    },
+    "dates": {
+      "placed": "2026-11-12",
+      "paid": "2026-11-12",
+      "processing": "2026-11-13",
+      "shipped": "2026-11-17"
+    },
+    "payments": [
+      {
+        "date": "2026-11-12",
+        "method": "Card ending in 0000",
+        "amount": 324,
+        "reference": "SAMPLE-PAY-05"
+      }
+    ],
+    "shipments": [
+      {
+        "carrier": "Carrier B",
+        "trackingNumber": "SAMPLE-TRACK-05",
+        "trackingUrl": "https://example.com/",
+        "shipped": "2026-11-17",
+        "lines": [
+          {
+            "slug": "custom-cotton-oversized-t-shirt",
+            "quantity": 60
+          }
+        ]
+      }
+    ],
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1004",
+    "status": "delivered",
+    "paymentStatus": "paid",
+    "returnable": true,
+    "lines": [
+      {
+        "slug": "windproof-soft-shell-jacket",
+        "options": [
+          "Black",
+          "S"
+        ],
+        "quantity": 20,
+        "unitPrice": 18.4
+      }
+    ],
+    "shipping": 41,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000"
+    },
+    "dates": {
+      "placed": "2026-11-03",
+      "paid": "2026-11-03",
+      "processing": "2026-11-04",
+      "shipped": "2026-11-09",
+      "delivered": "2026-11-28"
+    },
+    "payments": [
+      {
+        "date": "2026-11-03",
+        "method": "Card ending in 0000",
+        "amount": 409,
+        "reference": "SAMPLE-PAY-04"
+      }
+    ],
+    "shipments": [
+      {
+        "carrier": "Carrier A",
+        "trackingNumber": "SAMPLE-TRACK-04",
+        "trackingUrl": "https://example.com/",
+        "shipped": "2026-11-09",
+        "delivered": "2026-11-28",
+        "lines": [
+          {
+            "slug": "windproof-soft-shell-jacket",
+            "quantity": 20
+          }
+        ]
+      }
+    ],
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1003",
+    "status": "delivered",
+    "paymentStatus": "paid",
+    "lines": [
+      {
+        "slug": "5g-smartphone-amoled",
+        "options": [
+          "Black"
+        ],
+        "quantity": 2,
+        "unitPrice": 146
+      }
+    ],
+    "shipping": 24,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "Musterweg 1",
+      "city": "Musterstadt",
+      "region": "",
+      "postalCode": "10115",
+      "country": "DE",
+      "phone": "+49 30 0000000"
+    },
+    "dates": {
+      "placed": "2026-10-06",
+      "paid": "2026-10-06",
+      "processing": "2026-10-07",
+      "shipped": "2026-10-09",
+      "delivered": "2026-10-20"
+    },
+    "payments": [
+      {
+        "date": "2026-10-06",
+        "method": "Card ending in 0000",
+        "amount": 316,
+        "reference": "SAMPLE-PAY-03"
+      }
+    ],
+    "shipments": [
+      {
+        "carrier": "Carrier B",
+        "trackingNumber": "SAMPLE-TRACK-03",
+        "trackingUrl": "https://example.com/",
+        "shipped": "2026-10-09",
+        "delivered": "2026-10-20",
+        "lines": [
+          {
+            "slug": "5g-smartphone-amoled",
+            "quantity": 2
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "number": "SAMPLE-RMA-01",
+        "slug": "5g-smartphone-amoled",
+        "quantity": 1,
+        "reason": "Damaged",
+        "resolution": "Refund",
+        "status": "approved",
+        "opened": "2026-10-22",
+        "amount": 146
+      }
+    ],
+    "currency": "USD"
+  },
+  {
+    "id": "SAMPLE-1002",
+    "status": "cancelled",
+    "paymentStatus": "refunded",
+    "lines": [
+      {
+        "slug": "custom-plush-toy",
+        "options": [],
+        "quantity": 200,
+        "unitPrice": 3.75
+      }
+    ],
+    "shipping": 60,
+    "tax": 0,
+    "discount": 0,
+    "address": {
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000"
+    },
+    "dates": {
+      "placed": "2026-09-22",
+      "paid": "2026-09-22"
+    },
+    "payments": [
+      {
+        "date": "2026-09-22",
+        "method": "Card ending in 0000",
+        "amount": 810,
+        "reference": "SAMPLE-PAY-02"
+      },
+      {
+        "date": "2026-09-25",
+        "method": "Card ending in 0000",
+        "amount": -810,
+        "reference": "SAMPLE-REFUND-02"
+      }
+    ],
+    "currency": "USD"
+  }
+]

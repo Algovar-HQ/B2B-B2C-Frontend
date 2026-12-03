@@ -206,6 +206,8 @@
 /* ------------------------------------------------------------------------ */
 /* Dark theme — overrides semantic tokens only                              */
 /* ------------------------------------------------------------------------ */
+/* Paper is always light. */
+@media not print {
 .dark {
   --surface-hero: linear-gradient(
     105deg,
@@ -274,6 +276,7 @@
 
   --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-overlay: 0 14px 32px rgb(0 0 0 / 0.55);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,151 @@
+{
+  "profile": {
+    "fullName": "Buyer 1",
+    "email": "buyer@example.com",
+    "phone": "+1 555 010 0000",
+    "country": "US"
+  },
+  "addresses": [
+    {
+      "id": "address-1",
+      "fullName": "Buyer 1",
+      "line1": "1 Sample Street",
+      "city": "Sample City",
+      "region": "California",
+      "postalCode": "90001",
+      "country": "US",
+      "phone": "+1 555 010 0000",
+      "line2": "",
+      "defaultShipping": true,
+      "defaultBilling": false
+    },
+    {
+      "id": "address-2",
+      "fullName": "Buyer 1",
+      "line1": "Musterweg 1",
+      "city": "Musterstadt",
+      "region": "",
+      "postalCode": "10115",
+      "country": "DE",
+      "phone": "+49 30 0000000",
+      "line2": "",
+      "defaultShipping": false,
+      "defaultBilling": true
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "method-1",
+      "label": "Card ending in 0000",
+      "detail": "Expires 12/2028"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "SAMPLE10",
+      "amount": 10,
+      "minimumOrder": 200,
+      "validUntil": "2026-12-31",
+      "status": "available"
+    },
+    {
+      "code": "SAMPLE5",
+      "amount": 5,
+      "minimumOrder": 100,
+      "validUntil": "2027-01-31",
+      "status": "available",
+      "supplier": "supplier-a"
+    },
+    {
+      "code": "SAMPLE20",
+      "amount": 10,
+      "minimumOrder": 200,
+      "validUntil": "2026-11-30",
+      "status": "used"
+    },
+    {
+      "code": "SAMPLE15",
+      "amount": 15,
+      "minimumOrder": 300,
+      "validUntil": "2026-10-31",
+      "status": "expired"
+    }
+  ],
+  "conversations": [
+    {
+      "supplier": "supplier-b",
+      "unread": true,
+      "messages": [
+        {
+          "from": "buyer",
+          "date": "2026-12-01",
+          "text": "Can the desk lamp ship with a plug for the United States?"
+        },
+        {
+          "from": "supplier",
+          "date": "2026-12-02",
+          "text": "Yes. Please write it in the order notes."
+        }
+      ]
+    },
+    {
+      "supplier": "supplier-e",
+      "unread": false,
+      "messages": [
+        {
+          "from": "supplier",
+          "date": "2026-11-28",
+          "text": "We started to print the tote bags."
+        },
+        {
+          "from": "buyer",
+          "date": "2026-11-28",
+          "text": "Thank you."
+        }
+      ]
+    }
+  ],
+  "quoteRequests": [
+    {
+      "id": "SAMPLE-RFQ-02",
+      "product": "Cotton t-shirts with a two-color logo",
+      "quantity": 500,
+      "unit": "piece",
+      "details": "240 GSM cotton, black and white, logo on the chest, packed one by one.",
+      "country": "US",
+      "created": "2026-11-24",
+      "status": "quoted",
+      "quotes": [
+        {
+          "id": "quote-1",
+          "supplier": "supplier-a",
+          "unitPrice": 4.1,
+          "minQuantity": 500,
+          "leadTimeDays": 20,
+          "validUntil": "2026-12-24",
+          "terms": "30% before production, the rest before shipping."
+        },
+        {
+          "id": "quote-2",
+          "supplier": "supplier-e",
+          "unitPrice": 4.45,
+          "minQuantity": 300,
+          "leadTimeDays": 14,
+          "validUntil": "2026-12-15",
+          "terms": "Full payment before production."
+        }
+      ]
+    },
+    {
+      "id": "SAMPLE-RFQ-01",
+      "product": "Wooden building block sets in a gift box",
+      "quantity": 200,
+      "unit": "set",
+      "details": "Painted blocks, 50 parts, printed gift box with our logo.",
+      "country": "DE",
+      "created": "2026-11-30",
+      "status": "open",
+      "quotes": []
+    }
+  ]
+}

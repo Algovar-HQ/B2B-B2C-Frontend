@@ -1,11 +1,10 @@
 // coding-standard: maintained
 "use client";
 
-import { Form } from "@/components/common";
+import { addressFields, Form } from "@/components/common";
 import { useCheckCheckoutDetails } from "@/hooks/use-checkout";
-import { createCheckoutSchema } from "@/schemas/checkout.schema";
+import { createCheckoutSchema, type CheckoutDetails } from "@/schemas/checkout.schema";
 import type { Market } from "@/types/market";
-import { addressFields } from "./addressFields";
 
 type CheckoutFormProps = {
   markets: Market[];
@@ -46,7 +45,7 @@ export default function CheckoutForm({ markets, country = "" }: CheckoutFormProp
             },
           ],
         },
-        { title: "Delivery address", columns: 2, fields: addressFields(markets) },
+        { title: "Delivery address", columns: 2, fields: addressFields<CheckoutDetails>(markets) },
         { fields: [{ name: "notes", type: "textarea", label: "Order notes" }] },
       ]}
     />

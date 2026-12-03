@@ -16,9 +16,9 @@ import {
   Title,
 } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
+import { formatDate } from "@/lib/formatDate";
 import type { Review } from "@/types/review";
 
-const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 
 function Reviews({ reviews }: { reviews: Review[] }) {
   const [rating, setRating] = useState("");
@@ -77,7 +77,7 @@ function Reviews({ reviews }: { reviews: Review[] }) {
               <div className="flex items-center justify-between gap-3">
                 <Rating value={review.rating} />
                 <Text size="xs" tone="muted">
-                  <time dateTime={review.date}>{dateFormat.format(new Date(review.date))}</time>
+                  <time dateTime={review.date}>{formatDate(review.date)}</time>
                 </Text>
               </div>
               {review.options && (

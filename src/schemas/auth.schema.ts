@@ -9,14 +9,16 @@ export const signInSchema = z.object({
 
 export const forgotPasswordSchema = z.object({ email: emailText });
 
+export const newPassword = z
+  .string()
+  .min(8, "Use at least 8 characters.")
+  .max(128, "Use 128 characters or fewer.");
+
 export const registerSchema = z
   .object({
     fullName: requiredText("Enter your name."),
     email: emailText,
-    password: z
-      .string()
-      .min(8, "Use at least 8 characters.")
-      .max(128, "Use 128 characters or fewer."),
+    password: newPassword,
     confirmPassword: z.string().min(1, "Enter the password again."),
   })
   .superRefine((details, context) => {

@@ -1,4 +1,6 @@
 // coding-standard: maintained
+export { addressFields } from "./addressFields";
+export { default as AddressText } from "./AddressText";
 export { default as AmountRow } from "./AmountRow";
 export { default as AttributeTable } from "./AttributeTable";
 export { default as Breadcrumb } from "./Breadcrumb";
@@ -14,6 +16,7 @@ export { default as LoadingText } from "./LoadingText";
 export { default as Modal } from "./Modal";
 export { default as NavMenu } from "./NavMenu";
 export { default as NotFoundMessage } from "./NotFoundMessage";
+export { default as Panel } from "./Panel";
 export { default as Popover } from "./Popover";
 export { default as Rating } from "./Rating";
 export { default as Toaster } from "./Toaster";

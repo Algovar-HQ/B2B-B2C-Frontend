@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { TextLink } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
+import AccountMenu from "./AccountMenu";
 import CartLink, { iconLinkClassName } from "./CartLink";
 import CategoryMenu from "./CategoryMenu";
 import Destination from "./Destination";
@@ -25,7 +27,7 @@ import ThemeToggle from "./ThemeToggle";
 export default function SiteHeader() {
   return (
     <>
-      <aside aria-label="Announcement" className="promo-gradient text-promo-foreground">
+      <aside aria-label="Announcement" className="promo-gradient text-promo-foreground print:hidden">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-3 px-6 py-2 text-xs">
           <span>{siteData.topBanner.message}</span>
           <Link href={siteData.topBanner.href} className="inline-flex items-center gap-1 font-semibold hover:underline">
@@ -35,7 +37,7 @@ export default function SiteHeader() {
         </div>
       </aside>
 
-      <header className="z-sticky border-b border-border bg-surface lg:sticky lg:top-0">
+      <header className="z-sticky border-b border-border bg-surface lg:sticky lg:top-0 print:hidden">
         <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-1 gap-y-2 px-6 py-2 lg:min-h-18 lg:flex-nowrap lg:gap-6">
           <div className="-ml-3 lg:hidden">
             <MobileMenu />
@@ -60,13 +62,13 @@ export default function SiteHeader() {
               <Globe aria-hidden="true" className="size-4" />
               {siteData.language}
             </span>
-            <Link
-              href={siteData.signIn.href}
-              className={iconLinkClassName}
-            >
-              <User aria-hidden="true" className="size-5 lg:size-4" />
-              <span className="sr-only lg:not-sr-only">{siteData.signIn.label}</span>
+            <Link href="/account" className={cn(iconLinkClassName, "lg:hidden")}>
+              <User aria-hidden="true" className="size-5" />
+              <span className="sr-only">My account</span>
             </Link>
+            <div className="hidden lg:block">
+              <AccountMenu />
+            </div>
             {siteData.accountLinks.map(({ label, href }) => (
               <TextLink key={label} href={href} className="hidden lg:inline">
                 {label}
