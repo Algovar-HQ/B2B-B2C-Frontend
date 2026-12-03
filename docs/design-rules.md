@@ -126,7 +126,8 @@ text label, not just a grey button.
 ## 11. Ecommerce patterns
 
 - Header order: promo strip, then a bar with logo, search and account links, then the category menu
-  and link rows. From `lg` the bar and the links stay at the top while scrolling.
+  and link rows. From `lg` the bar and the links stay at the top while scrolling. Below `lg` the bar has a
+  menu button, logo, sign-in and cart icons, and all links are in the menu sheet.
 - Landing pages (home, manufacturers, worldwide) add four centered tabs (`AI Mode`, `Products`,
   `Manufacturers`, `Worldwide`) and a wide search below the header. The header search shows there only
   after the wide one has scrolled away: one visible search at a time.

@@ -13,9 +13,9 @@
     { "label": "Dropshipping" }
   ],
   "secondaryLinks": [
-    "About the marketplace",
-    "Help Center",
-    "Sell on B2B / B2C"
+    { "label": "About the marketplace" },
+    { "label": "Help Center" },
+    { "label": "Sell on B2B / B2C" }
   ],
   "tabs": [
     { "label": "AI Mode", "href": "/ai-mode" },

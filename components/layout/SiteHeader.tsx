@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
-import CartLink from "./CartLink";
+import CartLink, { iconLinkClassName } from "./CartLink";
 import CategoryMenu from "./CategoryMenu";
+import HeaderLinks from "./HeaderLinks";
 import HeaderSearch from "./HeaderSearch";
 import Logo from "./Logo";
+import MobileMenu from "./MobileMenu";
 import SearchBar from "./SearchBar";
 import SearchHero from "./SearchHero";
 import SearchTabs from "./SearchTabs";
@@ -15,13 +17,13 @@ import SearchTabs from "./SearchTabs";
 /**
  * Marketplace header:
  * promo strip, a sticky bar with account links and link rows, and on landing pages the large search.
- * Entries whose page does not exist yet are plain text, not links.
+ * Below `lg` the links move into `MobileMenu`.
  */
 export default function SiteHeader() {
   return (
     <>
       <aside aria-label="Announcement" className="promo-gradient text-primary-foreground">
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-3 px-6 py-2 text-xs">
+        <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-3 px-6 py-2 text-xs">
           <span>{siteData.topBanner.message}</span>
           <Link href={siteData.topBanner.href} className="font-semibold hover:underline">
             {siteData.topBanner.ctaLabel} →
@@ -30,7 +32,10 @@ export default function SiteHeader() {
       </aside>
 
       <header className="z-(--ds-z-sticky) border-b border-border bg-surface lg:sticky lg:top-0">
-        <div className="mx-auto flex max-w-page flex-wrap items-center gap-3 px-6 py-3 lg:min-h-18 lg:flex-nowrap lg:gap-6">
+        <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-1 gap-y-2 px-6 py-2 lg:min-h-18 lg:flex-nowrap lg:gap-6">
+          <div className="-ml-3 lg:hidden">
+            <MobileMenu />
+          </div>
           <Logo />
           <Suspense
             fallback={
@@ -43,27 +48,27 @@ export default function SiteHeader() {
               <SearchBar compact />
             </HeaderSearch>
           </Suspense>
-          <div className="ml-auto flex flex-wrap items-center gap-4 text-xs text-foreground">
-            <span className="inline-flex items-center gap-1">
+          <div className="ml-auto flex items-center text-xs text-foreground lg:gap-4">
+            <span className="hidden items-center gap-1 lg:inline-flex">
               <MapPin aria-hidden="true" className="size-4" />
               {siteData.deliverTo}
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="hidden items-center gap-1 lg:inline-flex">
               <Globe aria-hidden="true" className="size-4" />
               {siteData.language}
             </span>
             <Link
               href={siteData.signIn.href}
-              className="inline-flex items-center gap-1 hover:underline"
+              className={iconLinkClassName}
             >
-              <User aria-hidden="true" className="size-4" />
-              {siteData.signIn.label}
+              <User aria-hidden="true" className="size-5 lg:size-4" />
+              <span className="sr-only lg:not-sr-only">{siteData.signIn.label}</span>
             </Link>
             {siteData.accountLinks.map(({ label, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="font-semibold text-primary hover:underline"
+                className="hidden font-semibold text-primary hover:underline lg:inline"
               >
                 {label}
               </Link>
@@ -72,35 +77,12 @@ export default function SiteHeader() {
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-5 px-6 text-xs text-foreground">
-          <div className="flex flex-wrap items-center gap-x-5">
+        <div className="mx-auto hidden max-w-page items-center justify-between gap-x-5 px-6 text-xs text-foreground lg:flex">
+          <div className="flex items-center gap-x-5">
             <CategoryMenu />
-            <nav aria-label="Discovery" className="flex flex-wrap gap-5">
-              {siteData.primaryLinks.map(({ label, href }) =>
-                href ? (
-                  <Link key={label} href={href} className="hover:underline">
-                    {label}
-                  </Link>
-                ) : (
-                  <span key={label} className="text-muted-foreground">
-                    {label}
-                  </span>
-                ),
-              )}
-            </nav>
+            <HeaderLinks label="Discovery" items={siteData.primaryLinks} />
           </div>
-          <nav aria-label="Company" className="flex flex-wrap gap-5 py-2">
-            {navigation.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:underline">
-                {item.label}
-              </Link>
-            ))}
-            {siteData.secondaryLinks.map((label) => (
-              <span key={label} className="text-muted-foreground">
-                {label}
-              </span>
-            ))}
-          </nav>
+          <HeaderLinks label="Company" items={[...navigation, ...siteData.secondaryLinks]} />
         </div>
       </header>
 

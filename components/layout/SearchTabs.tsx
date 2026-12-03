@@ -15,7 +15,7 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
   return (
     <nav
       aria-label="Search tabs"
-      className="flex flex-wrap items-center justify-center gap-6 text-2xl font-semibold"
+      className="flex items-center gap-5 overflow-x-auto p-1 text-base font-semibold sm:justify-center sm:gap-6 sm:text-2xl"
     >
       {tabs.map(({ label, href }) => (
         <Link
@@ -23,7 +23,7 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
           href={href}
           aria-current={href === activeHref ? "true" : undefined}
           className={cn(
-            "focus-visible:outline-2 focus-visible:outline-ring",
+            "shrink-0 focus-visible:outline-2 focus-visible:outline-ring",
             href === activeHref
               ? "border-b-2 border-primary pb-1 text-primary"
               : "text-foreground hover:text-primary",
