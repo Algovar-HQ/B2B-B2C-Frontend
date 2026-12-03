@@ -1,0 +1,85 @@
+// coding-standard: maintained
+import "server-only";
+import catalog from "@/data/catalog.json";
+import details from "@/data/product-details.json";
+import { homepageData } from "@/lib/homepage";
+import type { ProductSearch } from "@/lib/schemas/productSearch";
+import type { CatalogProduct, Product, ProductDetail } from "@/types/product";
+
+const PAGE_SIZE = 8;
+
+// Placeholder until the API exists: it will do the filtering, sorting and paging.
+const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
+  catalog.products;
+const products: CatalogProduct[] = homepageData.featured.products.map(
+  (product) => ({ ...product, ...facts[product.id] }),
+);
+
+const unique = (values: string[]) => [...new Set(values)].sort();
+
+function matches(product: CatalogProduct, search: ProductSearch) {
+  const words = search.q.toLowerCase().split(/\s+/);
+  const searchable = `${product.title} ${product.category} ${product.brand}`.toLowerCase();
+  return (
+    words.every((word) => searchable.includes(word)) &&
+    (!search.category || product.category === search.category) &&
+    (!search.brand.length || search.brand.includes(product.brand)) &&
+    (!search.country || product.country === search.country) &&
+    (search.minPrice === undefined || product.maxPrice >= search.minPrice) &&
+    (search.maxPrice === undefined || product.minPrice <= search.maxPrice) &&
+    (search.maxOrder === undefined || product.minOrder <= search.maxOrder) &&
+    (!search.inStock || product.inStock)
+  );
+}
+
+const comparators = {
+  best: () => 0,
+  "price-asc": (first, second) => first.minPrice - second.minPrice,
+  "price-desc": (first, second) => second.minPrice - first.minPrice,
+  moq: (first, second) => first.minOrder - second.minOrder,
+} satisfies Record<
+  ProductSearch["sort"],
+  (first: CatalogProduct, second: CatalogProduct) => number
+>;
+
+export async function searchProducts(search: ProductSearch) {
+  const found = products
+    .filter((product) => matches(product, search))
+    .sort(comparators[search.sort]);
+  const pageCount = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+  const page = Math.min(search.page, pageCount);
+
+  return {
+    products: found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    total: found.length,
+    page,
+    pageCount,
+  };
+}
+
+export async function getProductSlugs() {
+  return products.map((product) => product.slug);
+}
+
+export async function getProduct(slug: string): Promise<ProductDetail | undefined> {
+  const product = products.find((item) => item.slug === slug);
+  return (
+    product && {
+      ...product,
+      ...details[product.id as keyof typeof details],
+      currency: catalog.currency,
+    }
+  );
+}
+
+/** Values the search filters offer. */
+export async function getSearchFacets() {
+  return {
+    currency: catalog.currency,
+    categories: unique(products.map((product) => product.category)),
+    brands: unique(products.map((product) => product.brand)),
+    countries: unique(products.map((product) => product.country)),
+  };
+}
+
+export type SearchFacets = Awaited<ReturnType<typeof getSearchFacets>>;

@@ -57,9 +57,18 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 
 **Market:** global from launch. The Bangladesh defaults in the draft database schema do not apply here.
 
+**UX reference:** alibaba.com. Follow its page structure, navigation and buying flows when building a page.
+
+- If sources disagree: the PRD decides features, `docs/design-rules.md` decides visuals, alibaba.com the rest.
+  Retail keeps the simple cart and guest checkout from the PRD.
+- Follow the patterns only. Never copy its name, logo, product names (such as Trade Assurance), text,
+  images or code.
+
 ### Current state
 
-- Built: home page, shared header / footer / search box, design system, `/style-guide`.
+- Built: home page, product listing (`/search`), product page (`/products/[slug]`; add to cart and quote
+  request are disabled until those flows exist), shared header / footer / search box, design system,
+  `/style-guide`.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -99,7 +108,7 @@ saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor auth
 Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
 shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
 
-Installed but not used yet: TanStack Query, Zustand, React Hook Form, Zod. Use these for their jobs;
+Zod validates input. Installed but not used yet: TanStack Query, Zustand, React Hook Form. Use these for their jobs;
 do not add alternatives.
 
 ## Commands
@@ -127,7 +136,7 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Customer area route | `app/account/…` * |
 | Business (seller) area route | `app/business/…` * |
 | Generic primitive, no business meaning | `components/ui/` |
-| Composite built from `ui`, reused across features | `components/common/` * |
+| Composite built from `ui`, reused across features | `components/common/` |
 | Header, footer, search box and other shared chrome | `components/layout/` |
 | Product UI used on more than one page | `components/product/` |
 | UI for one feature | `components/<feature>/` (e.g. `home/`) |
@@ -135,10 +144,10 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Domain type shared by features | `types/<entity>.ts` |
 | Helpers, no JSX | `lib/` |
 | Backend endpoint calls, one file per domain | `lib/api/<domain>.ts` * |
-| Server-only reads, cached or per user | `lib/data/<domain>.ts` * |
+| Server-only reads, cached or per user | `lib/data/<domain>.ts` |
 | Server Actions | `lib/actions/<domain>.ts` * |
 | Route Handler | `app/api/<name>/route.ts` * |
-| Zod schemas | `lib/schemas/` * |
+| Zod schemas | `lib/schemas/` |
 | Client hooks, including React Query hooks | `hooks/` * |
 | Zustand stores (client state only, never server data) | `stores/` * |
 | Static placeholder content until the API exists | `data/` |
@@ -266,17 +275,19 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
 | Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
 | Titled product grid | `ProductGrid` (`<ProductGrid id title description products>`) | `@/components/product` |
+| Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
+| Side panel (mobile filters) | `Sheet` (`<Sheet triggerLabel title>`; closes on form submit) | `@/components/common` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
-`components/ui/`. Known exception to fix when touched: `components/layout/SearchBar.tsx`
-(it should also use `next/form` once a search page exists).
+`components/ui/`.
 
 ## Env files
 

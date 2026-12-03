@@ -1,6 +1,7 @@
+// coding-standard: maintained
 import Link from "next/link";
 import type { Product } from "@/types/product";
-import ProductCard from "./ProductCard";
+import ProductList from "./ProductList";
 
 type ProductGridProps = {
   id: string;
@@ -30,11 +31,7 @@ export default function ProductGrid({
         </Link>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(var(--ds-layout-product-min-width),1fr))] gap-3">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      <ProductList products={products} />
     </section>
   );
 }

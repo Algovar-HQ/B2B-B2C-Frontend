@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/product";
@@ -46,13 +47,19 @@ export default function ProductCard({ product }: { product: Product }) {
         {product.sold && <span>{product.sold}</span>}
       </div>
 
+      {product.inStock === false && (
+        <p className="mt-1 text-xs font-medium text-accent-foreground">
+          Out of stock
+        </p>
+      )}
+
       <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-subtle">
         <span>{product.years}</span>
         <span>{product.country}</span>
       </div>
 
       <Link
-        href="#featured"
+        href={`/products/${product.slug}`}
         aria-label={`View ${product.title}`}
         className="mt-3 text-xs font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
       >

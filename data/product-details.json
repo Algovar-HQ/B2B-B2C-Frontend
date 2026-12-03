@@ -1,0 +1,450 @@
+{
+  "p1": {
+    "description": "Blank oversized cotton t-shirt that can be printed with your logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 5.6
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 4.9
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 4.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      },
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ]
+  },
+  "p2": {
+    "description": "Windproof soft shell jacket for outdoor work, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 20,
+        "unitPrice": 18.4
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 15.6
+      },
+      {
+        "minQuantity": 400,
+        "unitPrice": 12.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      },
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Feature",
+        "value": "Windproof"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo"
+      }
+    ]
+  },
+  "p3": {
+    "description": "Unlocked 5G smartphone with a 7.3 inch AMOLED screen.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 1,
+        "unitPrice": 146
+      },
+      {
+        "minQuantity": 5,
+        "unitPrice": 137
+      },
+      {
+        "minQuantity": 20,
+        "unitPrice": 128
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Screen",
+        "value": "7.3 inch AMOLED"
+      },
+      {
+        "name": "Memory",
+        "value": "16GB + 1TB"
+      }
+    ]
+  },
+  "p4": {
+    "description": "Smart watch with fitness tracking and a customizable strap.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 13.2
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 11.35
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 9.5
+      }
+    ],
+    "options": [
+      {
+        "name": "Strap color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Feature",
+        "value": "Fitness tracking"
+      },
+      {
+        "name": "Customization",
+        "value": "Strap"
+      }
+    ]
+  },
+  "p5": {
+    "description": "Reusable canvas shopping bag that can be printed with your logo.",
+    "unit": "piece",
+    "orderIncrement": 50,
+    "tiers": [
+      {
+        "minQuantity": 100,
+        "unitPrice": 2.9
+      },
+      {
+        "minQuantity": 500,
+        "unitPrice": 2.38
+      },
+      {
+        "minQuantity": 2000,
+        "unitPrice": 1.85
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Natural",
+          "Black"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Canvas"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ]
+  },
+  "p6": {
+    "description": "Modern lounge chair for cafes and offices.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 58
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 50
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 42
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Beige",
+          "Black"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Use",
+        "value": "Cafes and offices"
+      }
+    ]
+  },
+  "p7": {
+    "description": "Adjustable LED desk lamp for home and office.",
+    "unit": "piece",
+    "orderIncrement": 10,
+    "tiers": [
+      {
+        "minQuantity": 50,
+        "unitPrice": 9.1
+      },
+      {
+        "minQuantity": 250,
+        "unitPrice": 7.75
+      },
+      {
+        "minQuantity": 1000,
+        "unitPrice": 6.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Light source",
+        "value": "LED"
+      },
+      {
+        "name": "Feature",
+        "value": "Adjustable"
+      }
+    ]
+  },
+  "p8": {
+    "description": "Soft plush toy that can be made as a custom mascot.",
+    "unit": "piece",
+    "orderIncrement": 50,
+    "tiers": [
+      {
+        "minQuantity": 200,
+        "unitPrice": 3.75
+      },
+      {
+        "minQuantity": 1000,
+        "unitPrice": 2.93
+      },
+      {
+        "minQuantity": 4000,
+        "unitPrice": 2.1
+      }
+    ],
+    "options": [],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Plush"
+      },
+      {
+        "name": "Customization",
+        "value": "Custom mascot"
+      }
+    ]
+  },
+  "p9": {
+    "description": "Embroidered kurta set for women.",
+    "unit": "set",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 12.4
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 10.65
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 8.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Detail",
+        "value": "Embroidered"
+      }
+    ]
+  },
+  "p10": {
+    "description": "Portable bluetooth speaker, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 19.5
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 16.75
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 14
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Connection",
+        "value": "Bluetooth"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo"
+      }
+    ]
+  },
+  "p11": {
+    "description": "Leather crossbody bag for women.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 2,
+        "unitPrice": 24
+      },
+      {
+        "minQuantity": 10,
+        "unitPrice": 20.1
+      },
+      {
+        "minQuantity": 40,
+        "unitPrice": 16.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "Brown"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      }
+    ]
+  },
+  "p12": {
+    "description": "Wooden building blocks for children.",
+    "unit": "set",
+    "orderIncrement": 10,
+    "tiers": [
+      {
+        "minQuantity": 50,
+        "unitPrice": 5.2
+      },
+      {
+        "minQuantity": 250,
+        "unitPrice": 4.4
+      },
+      {
+        "minQuantity": 1000,
+        "unitPrice": 3.6
+      }
+    ],
+    "options": [],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Wood"
+      },
+      {
+        "name": "Use",
+        "value": "Educational toy"
+      }
+    ]
+  }
+}

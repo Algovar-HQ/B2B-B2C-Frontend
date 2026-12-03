@@ -1,4 +1,6 @@
-import { Button } from "@/components/ui";
+// coding-standard: maintained
+import Form from "next/form";
+import { Button, Input, Label } from "@/components/ui";
 
 type SearchBarProps = {
   placeholder: string;
@@ -14,17 +16,17 @@ export default function SearchBar({
   buttonLabel,
 }: SearchBarProps) {
   return (
-    <form action="/" role="search" className="mx-auto w-full max-w-3xl">
+    <Form action="/search" role="search" className="mx-auto w-full max-w-3xl">
       <div className="rounded-xl border-2 border-primary bg-surface p-3">
-        <label htmlFor="site-search" className="sr-only">
+        <Label htmlFor="site-search" className="sr-only">
           Search products
-        </label>
-        <input
+        </Label>
+        <Input
           id="site-search"
           name="q"
           type="search"
           placeholder={placeholder}
-          className="h-10 w-full min-w-0 bg-transparent px-1 text-base text-foreground placeholder:text-subtle focus-visible:outline-2 focus-visible:outline-ring"
+          className="min-w-0 border-0 bg-transparent px-1 text-base"
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-x-4 text-xs text-foreground">
@@ -40,6 +42,6 @@ export default function SearchBar({
           <span key={suggestion}>{suggestion}</span>
         ))}
       </div>
-    </form>
+    </Form>
   );
 }

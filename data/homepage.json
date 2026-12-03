@@ -43,6 +43,7 @@
     "products": [
       {
         "id": "p1",
+        "slug": "custom-cotton-oversized-t-shirt",
         "title": "Custom cotton oversized t-shirts, blank wholesale tees with logo printing",
         "image": "/products/shirt.svg",
         "imageAlt": "Cotton t-shirt product illustration",
@@ -57,6 +58,7 @@
       },
       {
         "id": "p2",
+        "slug": "windproof-soft-shell-jacket",
         "title": "Men's windproof soft shell jacket, custom logo outdoor workwear",
         "image": "/products/jacket.svg",
         "imageAlt": "Soft shell jacket product illustration",
@@ -69,6 +71,7 @@
       },
       {
         "id": "p3",
+        "slug": "5g-smartphone-amoled",
         "title": "5G smartphone, 7.3 inch AMOLED, 16GB + 1TB, unlocked global version",
         "image": "/products/phone.svg",
         "imageAlt": "Smartphone product illustration",
@@ -81,6 +84,7 @@
       },
       {
         "id": "p4",
+        "slug": "fitness-smart-watch",
         "title": "Wholesale smart watches, fitness tracker with customizable strap",
         "image": "/products/watch.svg",
         "imageAlt": "Smart watch product illustration",
@@ -94,6 +98,7 @@
       },
       {
         "id": "p5",
+        "slug": "custom-logo-canvas-tote-bag",
         "title": "Custom logo canvas tote bags, wholesale reusable shopping bags",
         "image": "/products/bag.svg",
         "imageAlt": "Canvas tote bag product illustration",
@@ -105,6 +110,7 @@
       },
       {
         "id": "p6",
+        "slug": "modern-lounge-chair",
         "title": "Modern lounge chair, wholesale furniture for cafes and offices",
         "image": "/products/chair.svg",
         "imageAlt": "Lounge chair product illustration",
@@ -116,6 +122,7 @@
       },
       {
         "id": "p7",
+        "slug": "adjustable-led-desk-lamp",
         "title": "LED desk lamp, adjustable wholesale lighting for home and office",
         "image": "/products/lamp.svg",
         "imageAlt": "LED desk lamp product illustration",
@@ -129,6 +136,7 @@
       },
       {
         "id": "p8",
+        "slug": "custom-plush-toy",
         "title": "Soft plush toy, custom mascot for kids and promotional gifts",
         "image": "/products/toy.svg",
         "imageAlt": "Plush toy product illustration",
@@ -140,6 +148,7 @@
       },
       {
         "id": "p9",
+        "slug": "embroidered-kurta-set",
         "title": "Ladies embroidered kurta set, wholesale ethnic wear collection",
         "image": "/products/shirt.svg",
         "imageAlt": "Embroidered apparel product illustration",
@@ -152,6 +161,7 @@
       },
       {
         "id": "p10",
+        "slug": "portable-bluetooth-speaker",
         "title": "Portable bluetooth speaker, custom logo wholesale electronics",
         "image": "/products/phone.svg",
         "imageAlt": "Portable speaker product illustration",
@@ -164,6 +174,7 @@
       },
       {
         "id": "p11",
+        "slug": "leather-crossbody-bag",
         "title": "Leather crossbody bag, custom wholesale handbags for women",
         "image": "/products/bag.svg",
         "imageAlt": "Crossbody bag product illustration",
@@ -177,6 +188,7 @@
       },
       {
         "id": "p12",
+        "slug": "wooden-building-block-set",
         "title": "Wooden building block set, educational toys for kids wholesale",
         "image": "/products/toy.svg",
         "imageAlt": "Building blocks product illustration",
