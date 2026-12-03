@@ -5,8 +5,8 @@
  *
  * Palette rule: exactly THREE color families.
  *   1. neutral  - structure, text, borders, surfaces
- *   2. primary  - the one brand/action color (blue)
- *   3. accent   - the one signal color (orange): sale, warning, error
+ *   2. primary  - the one brand/action color (orange)
+ *   3. accent   - the one signal color (red): sale, warning, error
  * No other color family may be added. Success/info reuse primary or neutral
  * plus an icon, so state is never communicated by color alone.
  *

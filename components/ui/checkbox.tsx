@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export type CheckboxProps = ComponentProps<"input">;
 
-export default function Checkbox({ className, ...props }: CheckboxProps) {
+export function Checkbox({ className, ...props }: CheckboxProps) {
   return (
     <input
       type="checkbox"

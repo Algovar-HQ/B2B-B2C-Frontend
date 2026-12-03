@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export type RadioProps = ComponentProps<"input">;
 
-export default function Radio({ className, ...props }: RadioProps) {
+export function Radio({ className, ...props }: RadioProps) {
   return (
     <input
       type="radio"

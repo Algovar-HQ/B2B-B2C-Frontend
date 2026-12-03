@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export type SelectProps = ComponentProps<"select">;
 
-export default function Select({ className, ...props }: SelectProps) {
+export function Select({ className, ...props }: SelectProps) {
   return (
     <select
       className={cn(

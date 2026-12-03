@@ -1,22 +1,20 @@
 import Link from "next/link";
-import SearchBar from "@/components/home/SearchBar";
-import { homepageData } from "@/lib/homepage";
+import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
+import SearchBar from "./SearchBar";
 
 /**
  * Marketplace header:
  * promo strip, account bar, link rows, four tabs, and the main search.
  */
 export default function SiteHeader() {
-  const { shell } = homepageData;
-
   return (
     <header className="border-b border-border bg-surface">
       <div className="promo-gradient text-white">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-3 px-6 py-2 text-xs">
-          <span>{shell.topBanner.message}</span>
+          <span>{siteData.topBanner.message}</span>
           <Link href="#featured" className="font-semibold hover:underline">
-            {shell.topBanner.ctaLabel} →
+            {siteData.topBanner.ctaLabel} →
           </Link>
         </div>
       </div>
@@ -30,14 +28,14 @@ export default function SiteHeader() {
             B2B / B2C
           </Link>
           <div className="flex flex-wrap items-center gap-4 text-xs text-foreground">
-            <span>{shell.deliverTo}</span>
-            <span>{shell.language}</span>
-            {shell.utilityLinks.map((label) => (
+            <span>{siteData.deliverTo}</span>
+            <span>{siteData.language}</span>
+            {siteData.utilityLinks.map((label) => (
               <Link key={label} href="#" className="hover:underline">
                 {label}
               </Link>
             ))}
-            {shell.accountLinks.map((label) => (
+            {siteData.accountLinks.map((label) => (
               <Link
                 key={label}
                 href="#"
@@ -52,7 +50,7 @@ export default function SiteHeader() {
 
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-6 py-2 text-xs text-foreground">
         <nav aria-label="Discovery" className="flex flex-wrap gap-5">
-          {shell.primaryLinks.map((label) => (
+          {siteData.primaryLinks.map((label) => (
             <Link key={label} href="#featured" className="hover:underline">
               {label}
             </Link>
@@ -64,7 +62,7 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {shell.secondaryLinks.map((label) => (
+          {siteData.secondaryLinks.map((label) => (
             <Link key={label} href="#" className="hover:underline">
               {label}
             </Link>
@@ -78,7 +76,7 @@ export default function SiteHeader() {
             aria-label="Search tabs"
             className="flex flex-wrap items-center justify-center gap-6 text-2xl font-semibold"
           >
-            {shell.tabs.map((tab, index) => (
+            {siteData.tabs.map((tab, index) => (
               <span
                 key={tab}
                 className={
@@ -93,10 +91,10 @@ export default function SiteHeader() {
           </nav>
           <div className="mt-6">
             <SearchBar
-              placeholder={shell.search.placeholder}
-              suggestions={shell.search.suggestions}
-              tools={shell.search.tools}
-              buttonLabel={shell.search.buttonLabel}
+              placeholder={siteData.search.placeholder}
+              suggestions={siteData.search.suggestions}
+              tools={siteData.search.tools}
+              buttonLabel={siteData.search.buttonLabel}
             />
           </div>
         </div>

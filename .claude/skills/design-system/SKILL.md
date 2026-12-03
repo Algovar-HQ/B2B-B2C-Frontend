@@ -1,5 +1,5 @@
 ---
-name: Project Design System
+name: design-system
 description: Use for any UI, styling, layout, theme, color, typography, shadow, radius, font, container, or ecommerce frontend design work in this project. Enforces the 3-color palette, single button style, 1440px width and token-only styling by loading docs/design-rules.md and styles/tokens.css first.
 ---
 

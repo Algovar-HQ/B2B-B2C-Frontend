@@ -1,28 +1,4 @@
 {
-  "shell": {
-    "topBanner": {
-      "message": "Get ready for 2027: up to 20% off 5M+ picks",
-      "ctaLabel": "Get now"
-    },
-    "deliverTo": "Deliver to: BD",
-    "language": "English-BDT",
-    "utilityLinks": ["Sign in"],
-    "accountLinks": ["Create account"],
-    "primaryLinks": ["All categories", "Verified manufacturers", "Dropshipping"],
-    "secondaryLinks": [
-      "About the marketplace",
-      "Help Center",
-      "Accio Work",
-      "Sell on B2B / B2C"
-    ],
-    "tabs": ["AI Mode", "Products", "Manufacturers", "Worldwide"],
-    "search": {
-      "placeholder": "What are you looking for?",
-      "suggestions": ["watch", "squishy toys", "hoodies"],
-      "tools": ["Image Search", "Search with File"],
-      "buttonLabel": "Search"
-    }
-  },
   "benefits": [
     {
       "title": "Verified suppliers",

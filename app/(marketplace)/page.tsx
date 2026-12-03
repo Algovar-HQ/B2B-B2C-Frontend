@@ -3,8 +3,8 @@ import {
   CategoryStrip,
   FrequentlySearched,
   PromoBanner,
-  ProductGrid,
 } from "@/components/home";
+import { ProductGrid } from "@/components/product";
 import { homepageData } from "@/lib/homepage";
 
 export default function Home() {

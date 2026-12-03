@@ -12,7 +12,7 @@ export const buttonClassName =
  * One shape, one color, one size — no variant/type decisions to make.
  * Use a plain text link for low-emphasis actions instead of adding a variant.
  */
-export default function Button({
+export function Button({
   className,
   type = "button",
   ...props

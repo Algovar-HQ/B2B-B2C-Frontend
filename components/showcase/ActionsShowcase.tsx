@@ -21,7 +21,7 @@ export default function ActionsShowcase() {
           Text link →
         </Link>
         <Link
-          href="/structure"
+          href="/style-guide"
           className="text-sm text-muted-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
         >
           Quiet link

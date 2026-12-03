@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
-import { SiteFooter, SiteHeader } from "@/components/layout";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,11 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-page flex-1 px-6 py-6">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

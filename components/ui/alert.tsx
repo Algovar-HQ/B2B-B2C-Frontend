@@ -24,7 +24,7 @@ const markStyles: Record<AlertTone, string> = {
   error: "text-accent-foreground",
 };
 
-export default function Alert({
+export function Alert({
   tone = "info",
   title,
   children,

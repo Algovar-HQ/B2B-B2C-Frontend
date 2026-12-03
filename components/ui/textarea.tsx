@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export type TextareaProps = ComponentProps<"textarea">;
 
-export default function Textarea({ className, ...props }: TextareaProps) {
+export function Textarea({ className, ...props }: TextareaProps) {
   return (
     <textarea
       className={cn(

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/lib/homepage";
+import type { Product } from "@/types/product";
 import ProductCard from "./ProductCard";
 
 type ProductGridProps = {

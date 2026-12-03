@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buttonClassName } from "@/components/ui/button";
+import { buttonClassName } from "@/components/ui";
 import type { Promotion } from "@/lib/homepage";
 
 export default function PromoBanner({ promotion }: { promotion: Promotion }) {

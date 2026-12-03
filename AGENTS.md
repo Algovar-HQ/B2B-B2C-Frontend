@@ -37,12 +37,52 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
+## Project structure (project rule)
+
+A B2B + B2C marketplace (Alibaba-style) with two audiences only: **customers** who buy and
+**businesses** who source and sell. This repository is the Next.js frontend.
+
+Use npm. Put new code here; do not invent other top-level folders:
+
+| Code | Location |
+| --- | --- |
+| Public storefront route (home, search, product, cart) | `app/(marketplace)/<route>/page.tsx` |
+| Sign in / register route | `app/(auth)/<route>/page.tsx` * |
+| Customer area route | `app/account/…` * |
+| Business (seller) area route | `app/business/…` * |
+| Generic primitive, no business meaning | `components/ui/` |
+| Header, footer, search box and other shared chrome | `components/layout/` |
+| Product UI used on more than one page | `components/product/` |
+| UI for one feature | `components/<feature>/` (e.g. `home/`) |
+| Style guide sections (`/style-guide`) | `components/showcase/` |
+| Domain type shared by features | `types/<entity>.ts` |
+| Helpers and data access, no JSX | `lib/` (API calls in `lib/api/` *) |
+| Zod schemas | `lib/schemas/` * |
+| Client hooks, including React Query hooks | `hooks/` * |
+| Zustand stores (client state only, never server data) | `stores/` * |
+| Static placeholder content until the API exists | `data/` |
+| Project agent skills | `.claude/skills/<name>/SKILL.md` |
+
+\* Does not exist yet. Create it with the first real file; never commit empty folders.
+
+Rules:
+
+- `app/` is routing only: pages stay thin and pass data to components as props.
+- The root layout holds only `<html>`/`<body>`. Each area owns its chrome in its own `layout.tsx`.
+- Imports point one way: `app` → feature components → `product` / `layout` → `ui` → `lib` / `types`.
+  Never import one feature folder from another; move the shared part up instead.
+- `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
+  generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
+- Do not run `shadcn add` with `--overwrite` on an existing primitive.
+- Import across folders with `@/`. Server Components by default; add `"use client"` only for
+  state, events or browser APIs, on the smallest component that needs it.
+
 ## Project design system (project rule)
 
 For **any** UI, styling, layout, theme, color, typography, radius, shadow, font,
 container, spacing, motion, or frontend design work in this repository:
 
-1. Load the `design-system` skill (`@design-system`) before making any design decision.
+1. Load the `design-system` skill (`.claude/skills/design-system`) before making any design decision.
 2. Read `docs/design-rules.md` and `styles/tokens.css` before editing a component or CSS.
 3. Use only token-backed utilities. Never hardcode colors, hex values, palette names,
    pixel radii, shadows, font sizes, or container widths in components or pages.
@@ -55,5 +95,5 @@ container, spacing, motion, or frontend design work in this repository:
    tight radii (8px max), four-tab header and wide bordered search section.
 7. Verify with `npm run build` and `npm run lint`.
 
-Do not edit the managed Next.js blocks above; this section is project-owned.
+Do not edit the managed Next.js blocks above; these two sections are project-owned.
 

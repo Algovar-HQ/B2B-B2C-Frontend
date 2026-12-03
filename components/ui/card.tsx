@@ -10,7 +10,7 @@ export type CardProps = ComponentProps<"div"> & {
  * Generic layout primitive for grouping content.
  * Server Component by default - add "use client" only when interactivity is needed.
  */
-export default function Card({
+export function Card({
   title,
   description,
   children,
