@@ -18,7 +18,7 @@ type BuyBoxProps = {
   supplier?: Pick<Supplier, "name" | "responseTime">;
 };
 
-/** Subtotal of the chosen quantity and the buttons of `PurchaseForm`. Stays at the bottom of small screens and of the order panel. */
+/** Subtotal of the chosen quantity and the buttons of `PurchaseForm`, shown below the product options. */
 export default function BuyBox({ product, supplier }: BuyBoxProps) {
   const { slug, inStock, minOrder, tiers, currency, unit } = product;
   const { isSubmitting } = useFormContext<AddToCartDetails>().formState;
@@ -27,7 +27,7 @@ export default function BuyBox({ product, supplier }: BuyBoxProps) {
   const valid = Number.isInteger(quantity) && quantity >= minOrder;
 
   return (
-    <div className="sticky bottom-0 z-sticky -mx-6 flex flex-col gap-3 border-t border-border bg-surface px-6 py-3 lg:-mx-4 lg:-mb-4 lg:p-4">
+    <div className="flex flex-col gap-3 border-t border-border py-3 lg:-mx-4 lg:-mb-4 lg:p-4">
       <div aria-live="polite">
         {valid ? (
           <>

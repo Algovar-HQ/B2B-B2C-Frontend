@@ -164,7 +164,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
           <aside
             aria-label="Order"
-            className="contents lg:sticky lg:top-(--layout-header-height) lg:block lg:max-h-[calc(100dvh-var(--layout-header-height)-1rem)] lg:overflow-y-auto lg:rounded-surface lg:border lg:border-border lg:bg-surface lg:p-4 lg:shadow-surface"
+            className="contents lg:block lg:rounded-surface lg:border lg:border-border lg:bg-surface lg:p-4 lg:shadow-surface"
           >
             <div className="text-sm lg:mb-4">
               <Title level={4} as="h2">Shipping</Title>
