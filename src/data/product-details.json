@@ -1,5 +1,29 @@
 {
   "p1": {
+    "images": [
+      {
+        "src": "/products/shirt.svg",
+        "alt": "Cotton t-shirt product illustration"
+      },
+      {
+        "src": "/products/shirt-close.svg",
+        "alt": "Cotton t-shirt product illustration, close-up"
+      },
+      {
+        "src": "/products/shirt-set.svg",
+        "alt": "Cotton t-shirt product illustration, four pieces"
+      },
+      {
+        "src": "/products/shirt-black.svg",
+        "alt": "Cotton t-shirt product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/shirt-white.svg",
+        "alt": "Cotton t-shirt product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Blank oversized cotton t-shirt that can be printed with your logo.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -44,9 +68,57 @@
         "name": "Customization",
         "value": "Logo printing"
       }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "30 x 25 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
+      }
     ]
   },
   "p2": {
+    "images": [
+      {
+        "src": "/products/jacket.svg",
+        "alt": "Soft shell jacket product illustration"
+      },
+      {
+        "src": "/products/jacket-close.svg",
+        "alt": "Soft shell jacket product illustration, close-up"
+      },
+      {
+        "src": "/products/jacket-set.svg",
+        "alt": "Soft shell jacket product illustration, four pieces"
+      },
+      {
+        "src": "/products/jacket-black.svg",
+        "alt": "Soft shell jacket product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/jacket-white.svg",
+        "alt": "Soft shell jacket product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Windproof soft shell jacket for outdoor work, available with a custom logo.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -91,9 +163,52 @@
         "name": "Customization",
         "value": "Logo"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 20,
+        "days": 7
+      },
+      {
+        "minQuantity": 100,
+        "days": 15
+      },
+      {
+        "minQuantity": 400,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "40 x 30 x 8 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
   },
   "p3": {
+    "images": [
+      {
+        "src": "/products/phone.svg",
+        "alt": "Smartphone product illustration"
+      },
+      {
+        "src": "/products/phone-close.svg",
+        "alt": "Smartphone product illustration, close-up"
+      },
+      {
+        "src": "/products/phone-set.svg",
+        "alt": "Smartphone product illustration, four pieces"
+      },
+      {
+        "src": "/products/phone-black.svg",
+        "alt": "Smartphone product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/phone-white.svg",
+        "alt": "Smartphone product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Unlocked 5G smartphone with a 7.3 inch AMOLED screen.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -129,9 +244,57 @@
         "name": "Memory",
         "value": "16GB + 1TB"
       }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 1,
+        "days": 7
+      },
+      {
+        "minQuantity": 5,
+        "days": 15
+      },
+      {
+        "minQuantity": 20,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "18 x 10 x 5 cm",
+      "weight": "0.4 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
+      }
     ]
   },
   "p4": {
+    "images": [
+      {
+        "src": "/products/watch.svg",
+        "alt": "Smart watch product illustration"
+      },
+      {
+        "src": "/products/watch-close.svg",
+        "alt": "Smart watch product illustration, close-up"
+      },
+      {
+        "src": "/products/watch-set.svg",
+        "alt": "Smart watch product illustration, four pieces"
+      },
+      {
+        "src": "/products/watch-black.svg",
+        "alt": "Smart watch product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/watch-white.svg",
+        "alt": "Smart watch product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Smart watch with fitness tracking and a customizable strap.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -167,9 +330,57 @@
         "name": "Customization",
         "value": "Strap"
       }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.2 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
+      }
     ]
   },
   "p5": {
+    "images": [
+      {
+        "src": "/products/bag.svg",
+        "alt": "Canvas tote bag product illustration"
+      },
+      {
+        "src": "/products/bag-close.svg",
+        "alt": "Canvas tote bag product illustration, close-up"
+      },
+      {
+        "src": "/products/bag-set.svg",
+        "alt": "Canvas tote bag product illustration, four pieces"
+      },
+      {
+        "src": "/products/bag-natural.svg",
+        "alt": "Canvas tote bag product illustration, natural",
+        "option": "Natural"
+      },
+      {
+        "src": "/products/bag-black.svg",
+        "alt": "Canvas tote bag product illustration, black",
+        "option": "Black"
+      }
+    ],
     "description": "Reusable canvas shopping bag that can be printed with your logo.",
     "unit": "piece",
     "orderIncrement": 50,
@@ -205,9 +416,52 @@
         "name": "Customization",
         "value": "Logo printing"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 100,
+        "days": 7
+      },
+      {
+        "minQuantity": 500,
+        "days": 15
+      },
+      {
+        "minQuantity": 2000,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "40 x 38 x 1 cm",
+      "weight": "0.2 kg"
+    },
+    "certificates": []
   },
   "p6": {
+    "images": [
+      {
+        "src": "/products/chair.svg",
+        "alt": "Lounge chair product illustration"
+      },
+      {
+        "src": "/products/chair-close.svg",
+        "alt": "Lounge chair product illustration, close-up"
+      },
+      {
+        "src": "/products/chair-set.svg",
+        "alt": "Lounge chair product illustration, four pieces"
+      },
+      {
+        "src": "/products/chair-beige.svg",
+        "alt": "Lounge chair product illustration, beige",
+        "option": "Beige"
+      },
+      {
+        "src": "/products/chair-black.svg",
+        "alt": "Lounge chair product illustration, black",
+        "option": "Black"
+      }
+    ],
     "description": "Modern lounge chair for cafes and offices.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -239,9 +493,52 @@
         "name": "Use",
         "value": "Cafes and offices"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "80 x 75 x 70 cm",
+      "weight": "14 kg"
+    },
+    "certificates": []
   },
   "p7": {
+    "images": [
+      {
+        "src": "/products/lamp.svg",
+        "alt": "LED desk lamp product illustration"
+      },
+      {
+        "src": "/products/lamp-close.svg",
+        "alt": "LED desk lamp product illustration, close-up"
+      },
+      {
+        "src": "/products/lamp-set.svg",
+        "alt": "LED desk lamp product illustration, four pieces"
+      },
+      {
+        "src": "/products/lamp-black.svg",
+        "alt": "LED desk lamp product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/lamp-white.svg",
+        "alt": "LED desk lamp product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Adjustable LED desk lamp for home and office.",
     "unit": "piece",
     "orderIncrement": 10,
@@ -277,9 +574,42 @@
         "name": "Feature",
         "value": "Adjustable"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 50,
+        "days": 7
+      },
+      {
+        "minQuantity": 250,
+        "days": 15
+      },
+      {
+        "minQuantity": 1000,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "45 x 20 x 12 cm",
+      "weight": "1.1 kg"
+    },
+    "certificates": []
   },
   "p8": {
+    "images": [
+      {
+        "src": "/products/toy.svg",
+        "alt": "Plush toy product illustration"
+      },
+      {
+        "src": "/products/toy-close.svg",
+        "alt": "Plush toy product illustration, close-up"
+      },
+      {
+        "src": "/products/toy-set.svg",
+        "alt": "Plush toy product illustration, four pieces"
+      }
+    ],
     "description": "Soft plush toy that can be made as a custom mascot.",
     "unit": "piece",
     "orderIncrement": 50,
@@ -307,9 +637,47 @@
         "name": "Customization",
         "value": "Custom mascot"
       }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 200,
+        "days": 7
+      },
+      {
+        "minQuantity": 1000,
+        "days": 15
+      },
+      {
+        "minQuantity": 4000,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "25 x 20 x 20 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
+      }
     ]
   },
   "p9": {
+    "images": [
+      {
+        "src": "/products/shirt.svg",
+        "alt": "Embroidered apparel product illustration"
+      },
+      {
+        "src": "/products/shirt-close.svg",
+        "alt": "Embroidered apparel product illustration, close-up"
+      },
+      {
+        "src": "/products/shirt-set.svg",
+        "alt": "Embroidered apparel product illustration, four pieces"
+      }
+    ],
     "description": "Embroidered kurta set for women.",
     "unit": "set",
     "orderIncrement": 1,
@@ -343,9 +711,52 @@
         "name": "Detail",
         "value": "Embroidered"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "35 x 28 x 4 cm",
+      "weight": "0.5 kg"
+    },
+    "certificates": []
   },
   "p10": {
+    "images": [
+      {
+        "src": "/products/phone.svg",
+        "alt": "Portable speaker product illustration"
+      },
+      {
+        "src": "/products/phone-close.svg",
+        "alt": "Portable speaker product illustration, close-up"
+      },
+      {
+        "src": "/products/phone-set.svg",
+        "alt": "Portable speaker product illustration, four pieces"
+      },
+      {
+        "src": "/products/phone-black.svg",
+        "alt": "Portable speaker product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/phone-white.svg",
+        "alt": "Portable speaker product illustration, white",
+        "option": "White"
+      }
+    ],
     "description": "Portable bluetooth speaker, available with a custom logo.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -381,9 +792,57 @@
         "name": "Customization",
         "value": "Logo"
       }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "15 x 12 x 12 cm",
+      "weight": "0.6 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
+      }
     ]
   },
   "p11": {
+    "images": [
+      {
+        "src": "/products/bag.svg",
+        "alt": "Crossbody bag product illustration"
+      },
+      {
+        "src": "/products/bag-close.svg",
+        "alt": "Crossbody bag product illustration, close-up"
+      },
+      {
+        "src": "/products/bag-set.svg",
+        "alt": "Crossbody bag product illustration, four pieces"
+      },
+      {
+        "src": "/products/bag-black.svg",
+        "alt": "Crossbody bag product illustration, black",
+        "option": "Black"
+      },
+      {
+        "src": "/products/bag-brown.svg",
+        "alt": "Crossbody bag product illustration, brown",
+        "option": "Brown"
+      }
+    ],
     "description": "Leather crossbody bag for women.",
     "unit": "piece",
     "orderIncrement": 1,
@@ -415,9 +874,42 @@
         "name": "Material",
         "value": "Leather"
       }
-    ]
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 2,
+        "days": 7
+      },
+      {
+        "minQuantity": 10,
+        "days": 15
+      },
+      {
+        "minQuantity": 40,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "28 x 22 x 10 cm",
+      "weight": "0.7 kg"
+    },
+    "certificates": []
   },
   "p12": {
+    "images": [
+      {
+        "src": "/products/toy.svg",
+        "alt": "Building blocks product illustration"
+      },
+      {
+        "src": "/products/toy-close.svg",
+        "alt": "Building blocks product illustration, close-up"
+      },
+      {
+        "src": "/products/toy-set.svg",
+        "alt": "Building blocks product illustration, four pieces"
+      }
+    ],
     "description": "Wooden building blocks for children.",
     "unit": "set",
     "orderIncrement": 10,
@@ -444,6 +936,30 @@
       {
         "name": "Use",
         "value": "Educational toy"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 50,
+        "days": 7
+      },
+      {
+        "minQuantity": 250,
+        "days": 15
+      },
+      {
+        "minQuantity": 1000,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 24 x 8 cm",
+      "weight": "1.2 kg"
+    },
+    "certificates": [
+      {
+        "name": "Certificate A",
+        "description": "Product safety"
       }
     ]
   }

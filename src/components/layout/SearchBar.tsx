@@ -40,7 +40,7 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
                   href={href}
                   className={cn(
                     "inline-flex items-center gap-1 hover:underline focus-visible:outline-2 focus-visible:outline-ring",
-                    compact ? "hidden size-10 justify-center sm:inline-flex" : "min-h-11",
+                    compact ? "hidden size-10 justify-center sm:inline-flex lg:hidden xl:inline-flex" : "min-h-11",
                   )}
                 >
                   <Icon aria-hidden="true" className="size-4" />

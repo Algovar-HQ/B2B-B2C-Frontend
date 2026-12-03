@@ -1,0 +1,49 @@
+// coding-standard: maintained
+"use client";
+
+import { useId, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+type ProductSectionsProps = { sections: { label: string; title: string; content: ReactNode }[] };
+
+/** Links to the sections below them, then the sections. */
+export default function ProductSections({ sections }: ProductSectionsProps) {
+  // Not the label: Next.js keeps the previous product hidden in the DOM, so ids could repeat.
+  const id = useId();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <div>
+      <nav
+        aria-label="Product information"
+        className="flex gap-6 overflow-x-auto border-b border-border text-base"
+      >
+        {sections.map(({ label }, index) => (
+          <a
+            key={label}
+            href={`#${id}-${index}`}
+            aria-current={index === activeIndex ? "location" : undefined}
+            onClick={() => setActiveIndex(index)}
+            className={cn(
+              "inline-flex min-h-12 items-center border-b-2 border-transparent text-foreground hover:text-primary-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+              index === activeIndex && "border-primary font-semibold",
+            )}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      {sections.map(({ title, content }, index) => (
+        <section
+          key={title}
+          id={`${id}-${index}`}
+          data-section={sections[index].label}
+          className="border-b border-border py-8 last:border-b-0"
+        >
+          <h2 className="mb-4 text-xl font-semibold text-foreground">{title}</h2>
+          {content}
+        </section>
+      ))}
+    </div>
+  );
+}

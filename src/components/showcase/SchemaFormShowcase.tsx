@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 import { Form } from "@/components/common";
 import { Input } from "@/components/ui";
+import type { FormResult } from "@/types/form";
 import ShowcaseSection from "./ShowcaseSection";
 
 const schema = z.object({
@@ -36,7 +37,9 @@ export default function SchemaFormShowcase() {
           sample: false,
           confirmed: false,
         }}
-        mutation={useMutation({ mutationFn: async () => ({ message: "The form is valid" }) })}
+        mutation={useMutation<FormResult, Error, z.infer<typeof schema>>({
+          mutationFn: async () => ({ message: "The form is valid" }),
+        })}
         submitLabel="Check form"
         sections={[
           {

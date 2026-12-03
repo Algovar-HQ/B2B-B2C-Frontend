@@ -90,7 +90,7 @@ export const useSendContact = () => useMutation({ mutationFn: callAction(sendCon
 
 Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, radio, dependent field),
 `src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data),
-`src/features/product-detail/AddToCartForm.tsx` (array values, sticky button).
+`src/features/product-detail/PurchaseForm.tsx` and `OptionFields.tsx` (array values, own layout).
 
 ## `Form` props
 
@@ -102,8 +102,16 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, r
 | `onSuccess?` | What else happens after success: close a panel, `router.push`. The action must not call `redirect()` |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
-| `submitDisabled?` | For a form that cannot be used now, such as a product that is out of stock |
-| `footerClassName?` | Layout of the area with the button, for example sticky. Never for button styling |
+| `children` | Own layout instead of `sections` and `submitLabel`, see below |
+
+## Own layout
+
+Only when fields and the submit button belong in different places, as on the product page. Pass `children`
+instead of `sections` and `submitLabel`, and render these inside:
+
+- `<FormFields schema sections>` from `@/components/common` for the fields.
+- One `<Button type="submit">`, disabled while `useFormContext().formState.isSubmitting`.
+- `useWatch({ name })` where another part of the page shows a value.
 
 ## Field config
 
@@ -115,7 +123,7 @@ and `onChange`.
 | `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
 | `textarea` | `inputProps?` |
 | `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
-| `radio` | `options`, each with an optional `description`; `boxes?` shows short options side by side, such as sizes |
+| `radio` | `options`, each with an optional `description`; `boxes?` shows short options side by side, such as sizes; `image` in an option replaces its text there |
 | `checkbox` | none, the value is a boolean |
 | `custom` | `render(props)`, see below |
 
@@ -140,7 +148,7 @@ and `onChange`.
 
 ## Custom controls
 
-`render` gets `id`, `value`, `onChange`, `onBlur`, `aria-invalid` and `aria-describedby`. Pass them all on.
+`render` gets `ref` (the focus when the field is invalid), `id`, `value`, `onChange`, `onBlur`, `aria-invalid` and `aria-describedby`. Pass them all on.
 
 ```tsx
 {
@@ -174,7 +182,7 @@ Do not call hooks inside `render`. Return a component and call them there; it ca
 
 ## Rules
 
-- One submit button, the shared `Button`. `Form` renders it.
+- One submit button, the shared `Button`. `Form` renders it, except with an own layout.
 - Never log form values. Keep `logging.serverFunctions: false` in `next.config.ts`.
 - Never claim success for something that did not happen. Return `error` while the API is missing.
 - Add a field type or prop only when a real form needs it, then update this file and

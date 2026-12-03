@@ -2,6 +2,7 @@
 import "server-only";
 import suppliers from "@/data/suppliers.json";
 import { getProduct, matchesQuery } from "@/services/products";
+import { getReviews } from "@/services/reviews";
 import type { SupplierSearch } from "@/schemas/supplierSearch.schema";
 import type { Supplier } from "@/types/supplier";
 
@@ -21,7 +22,12 @@ export async function getSuppliers({
           .filter((specification) => specification.name === "Customization")
           .map((specification) => specification.value),
       );
-      return { ...supplier, products, capabilities: [...new Set(customization)] };
+      return {
+        ...supplier,
+        products,
+        capabilities: [...new Set(customization)],
+        reviews: await getReviews(productSlugs),
+      };
     }),
   );
   return all.filter(
@@ -32,6 +38,10 @@ export async function getSuppliers({
           matchesQuery(product, q) && (!category || product.category === category),
       ),
   );
+}
+
+export async function getSupplier(slug: string) {
+  return (await getSuppliers()).find((supplier) => supplier.slug === slug);
 }
 
 export async function getSupplierOf(productSlug: string) {

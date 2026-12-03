@@ -1,5 +1,6 @@
 {
   "currency": "USD",
+  "coupon": { "code": "SAMPLE10", "amount": 10, "minimumOrder": 200 },
   "products": {
     "p1": { "category": "Apparel", "brand": "Brand A", "minPrice": 4.2, "maxPrice": 5.6, "minOrder": 10, "inStock": true },
     "p2": { "category": "Jackets", "brand": "Brand B", "minPrice": 12.8, "maxPrice": 18.4, "minOrder": 20, "inStock": true },

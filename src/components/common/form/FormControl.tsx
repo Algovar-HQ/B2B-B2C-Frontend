@@ -1,6 +1,7 @@
 // coding-standard: maintained
 "use client";
 
+import Image from "next/image";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
 import { Checkbox, Input, Label, Radio, Select, Textarea } from "@/components/ui";
 import type { FieldConfig } from "./types";
@@ -29,9 +30,10 @@ export default function FormControl<Values extends FieldValues>({
       <Controller
         control={form.control}
         name={field.name}
-        render={({ field: { value, onChange, onBlur } }) => (
+        render={({ field: { ref, value, onChange, onBlur } }) => (
           <>
             {field.render({
+              ref,
               id,
               value,
               onBlur,
@@ -74,7 +76,14 @@ export default function FormControl<Values extends FieldValues>({
                 className="relative inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-control border border-border px-3 text-sm font-normal hover:border-border-strong has-checked:border-primary has-checked:font-semibold has-checked:text-primary-text has-focus-visible:outline-2 has-focus-visible:outline-ring"
               >
                 <Radio value={option.value} className="sr-only" {...registration} />
-                {option.label}
+                {option.image ? (
+                  <>
+                    <Image src={option.image} alt="" width={40} height={40} className="bg-media" />
+                    <span className="sr-only">{option.label}</span>
+                  </>
+                ) : (
+                  option.label
+                )}
               </Label>
             ))}
           </div>

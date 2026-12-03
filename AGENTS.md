@@ -77,6 +77,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
+- Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
+  and a coupon that checkout does not take. Chat checks the message and sends nothing. The wishlist (`/wishlist`)
+  works and is a cookie until accounts exist.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -96,10 +99,13 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 | Global | Destination country, currency, country-specific address forms, translation-ready text (English first) |
 
 **Later (P1), do not build unless asked:** company-specific prices and catalogs, quick order by SKU / CSV,
-saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor authentication.
+saved reorder lists, writing reviews, backorders / pre-orders, two-factor authentication.
 
 ### Product rules
 
+- **Sample data** (see Current state) is only in `src/data/`, uses neutral names such as "Supplier A" and "Buyer 1",
+  and has a "Sample data" `Badge` next to it. Never put it in JSON-LD. Replace it with the API or remove it before
+  launch: made-up reviews, certificates and figures must not reach real customers. Add more only when the owner asks.
 - **Never invent** a price, tax, shipping fee, credit approval or refund promise. If the data is missing,
   say so in the UI. Show conversions, duties and delivery dates as estimates unless the API says otherwise.
 - The backend resolves prices and totals; the frontend only displays them. Product page, cart, checkout
@@ -330,15 +336,22 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
+| Table of names and values | `AttributeTable` (`<AttributeTable title items>`) | `@/components/common` |
+| Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
+| Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
+| Supplier with its figures / message to it | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
+| Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |
 | Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
 | Units of measure | `getUnits()` | `@/services/units` |
-| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplierOf(productSlug)` | `@/services/suppliers` |
+| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplier(slug)`, `getSupplierOf(productSlug)` | `@/services/suppliers` |
+| Reviews of products | `getReviews(productSlugs)` | `@/services/reviews` |
+| Saved products | `getWishlist()` | `@/services/wishlist` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside

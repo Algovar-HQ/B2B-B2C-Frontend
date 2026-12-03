@@ -11,6 +11,7 @@ import type { SearchSuggestion } from "@/types/searchSuggestion";
 
 const PAGE_SIZE = 10;
 const MAX_SUGGESTIONS = 8;
+const MAX_RELATED = 8;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
 const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
@@ -104,8 +105,19 @@ export async function getProduct(slug: string): Promise<ProductDetail | undefine
       ...product,
       ...details[product.id as keyof typeof details],
       currency: catalog.currency,
+      coupon: catalog.coupon,
     }
   );
+}
+
+/** Other products, those of the same category first. */
+export async function getRelatedProducts(slug: string): Promise<Product[]> {
+  const category = products.find((product) => product.slug === slug)?.category;
+  const others = products.filter((product) => product.slug !== slug);
+  return [
+    ...others.filter((product) => product.category === category),
+    ...others.filter((product) => product.category !== category),
+  ].slice(0, MAX_RELATED);
 }
 
 /** Values the search filters offer. */

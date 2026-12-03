@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import type { UseMutationResult } from "@tanstack/react-query";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode, RefCallback } from "react";
 import type { DefaultValues, FieldValues, Path, UseFormReturn } from "react-hook-form";
 import type { ZodType } from "zod";
 import type { FormResult } from "@/types/form";
@@ -10,9 +10,13 @@ type FieldOption = {
   label: string;
   /** Second line, shown by `radio` only. */
   description?: string;
+  /** Shown instead of the text by a `radio` with `boxes`, for example for a color. */
+  image?: string;
 };
 
 type CustomFieldProps = {
+  /** Puts the focus on the field when it is invalid. */
+  ref: RefCallback<HTMLElement>;
   id: string;
   value: unknown;
   onChange: (value: unknown) => void;
@@ -61,7 +65,7 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );
 
-type FormSection<Values extends FieldValues> = {
+export type FormSection<Values extends FieldValues> = {
   title?: string;
   /** Fields per row from the `sm` breakpoint. Default 1. */
   columns?: 1 | 2;
@@ -71,15 +75,13 @@ type FormSection<Values extends FieldValues> = {
 export type FormProps<Values extends FieldValues> = {
   schema: ZodType<Values, Values>;
   /** Give every field a value: "" for text, false for a checkbox. */
-  defaultValues: DefaultValues<Values>;
+  defaultValues: DefaultValues<NoInfer<Values>>;
   /** A hook from `hooks/`, such as `useSignIn()`. Its answer becomes the notification. */
   mutation: UseMutationResult<FormResult, Error, Values>;
   /** What else happens after success, such as closing a panel or going to another page. */
   onSuccess?: () => void;
-  sections: FormSection<Values>[];
-  submitLabel: string;
-  /** For a form that cannot be used now, such as a product that is out of stock. */
-  submitDisabled?: boolean;
-  /** Layout of the area with the button. */
-  footerClassName?: string;
-};
+} & (
+  | { sections: FormSection<Values>[]; submitLabel: string; children?: undefined }
+  /** Own layout, for fields and a submit button in different places. Render `FormFields` and the button in it. */
+  | { children: ReactNode; sections?: undefined; submitLabel?: undefined }
+);

@@ -1,6 +1,7 @@
 // coding-standard: maintained
 import "server-only";
 import { cookies } from "next/headers";
+import { resolvePrice } from "@/lib/resolvePrice";
 import { getProduct } from "@/services/products";
 import { cartLineSchema, type CartLine } from "@/schemas/cart.schema";
 
@@ -24,17 +25,13 @@ export async function readCartLines(): Promise<CartLine[]> {
 async function resolveLine(line: CartLine) {
   const product = await getProduct(line.slug);
   if (!product) return [];
-  const tier =
-    product.tiers.findLast((item) => line.quantity >= item.minQuantity) ??
-    product.tiers[0];
-  // Placeholder for the API's price resolution. Whole cents keep the sums exact.
-  const totalCents = Math.round(tier.unitPrice * 100) * line.quantity;
+  const { unitPrice, totalCents } = resolvePrice(product.tiers, line.quantity);
   return [
     {
       ...line,
       key: cartLineKey(line),
       product,
-      unitPrice: tier.unitPrice,
+      unitPrice,
       totalCents,
       total: totalCents / 100,
     },

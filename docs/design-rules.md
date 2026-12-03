@@ -119,7 +119,7 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 - **Search**: Box with a 2px primary border, image and file tools, one solid CTA, suggestions in a list below the field.
 - **Home**: Benefits strip, then one row with the category list, the frequently searched tiles and the banner (stacked on small screens), then the product grid.
 - **Search page**: Result tabs, quick filters as bordered chips, then a sort menu and a "More filters" sheet at every width. No sidebar.
-- **Product page**: Image and supplier, then price ranges, attributes and description, then a sticky panel with options as boxes, quantity and add to cart.
+- **Product page**: Three columns from `lg`: images with thumbnails and the supplier; title, price ranges, options as boxes, quantity stepper and key attributes; a sticky order panel with shipping, order protection, subtotal, add to cart, request a quote and chat. Colors are boxes with an image, and choosing one shows its image. Wishlist and image search sit on the large image. Below: a row of other products, then tabs that jump to attributes, reviews, supplier and description, then more products of the supplier. Below `lg` the subtotal and both buttons stay at the bottom of the screen.
 - **Product images** sit on `bg-media`, which stays light in dark mode.
 - **Product Cards**: Image (`aspect-square`), badge/tag (`Badge`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ/sold metadata, supplier tenure/country, and clear product action.
 - **Checkout & Cart**: Same solid `Button`, `Card`, `Input`, `Badge`, and `border-border` language; no discovery hero.
