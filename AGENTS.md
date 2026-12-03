@@ -37,6 +37,11 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
+## Working rules (project rule)
+
+Also read `CLAUDE.md` before any change. Its working agreement, component index, and data, API and
+form rules apply to every AI agent, not only Claude Code.
+
 ## Project structure (project rule)
 
 A B2B + B2C marketplace (Alibaba-style) with two audiences only: **customers** who buy and
@@ -51,6 +56,7 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Customer area route | `app/account/…` * |
 | Business (seller) area route | `app/business/…` * |
 | Generic primitive, no business meaning | `components/ui/` |
+| Composite built from `ui`, reused across features | `components/common/` * |
 | Header, footer, search box and other shared chrome | `components/layout/` |
 | Product UI used on more than one page | `components/product/` |
 | UI for one feature | `components/<feature>/` (e.g. `home/`) |
@@ -69,7 +75,7 @@ Rules:
 
 - `app/` is routing only: pages stay thin and pass data to components as props.
 - The root layout holds only `<html>`/`<body>`. Each area owns its chrome in its own `layout.tsx`.
-- Imports point one way: `app` → feature components → `product` / `layout` → `ui` → `lib` / `types`.
+- Imports point one way: `app` → feature components → `product` / `layout` → `common` → `ui` → `lib` / `types`.
   Never import one feature folder from another; move the shared part up instead.
 - `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
   generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
@@ -93,7 +99,7 @@ container, spacing, motion, or frontend design work in this repository:
 6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
    `#FA6400`, accent red `#FF2D0D`), one gradient button style, 1440px max page width,
    tight radii (8px max), four-tab header and wide bordered search section.
-7. Verify with `npm run build` and `npm run lint`.
+7. Verify with `npm run build` and `npm run lint` (ask first).
 
-Do not edit the managed Next.js blocks above; these two sections are project-owned.
+Do not edit the managed Next.js blocks above; the sections below them are project-owned.
 

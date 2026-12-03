@@ -15,8 +15,8 @@ npm run lint
 
 ## Where things are documented
 
-- [`AGENTS.md`](AGENTS.md): project structure, where new code goes, and rules for AI agents.
-  `CLAUDE.md` imports it, so edit only `AGENTS.md`.
+- [`AGENTS.md`](AGENTS.md): project structure and design rules, for every AI agent.
+- [`CLAUDE.md`](CLAUDE.md): working agreement, component index, data, API and form rules.
 - [`docs/design-rules.md`](docs/design-rules.md): design contract and review checklist.
 - [`styles/tokens.css`](styles/tokens.css): the only place visual values are defined.
 - [`.claude/skills/design-system`](.claude/skills/design-system/SKILL.md): skill that enforces

@@ -39,7 +39,7 @@ motion and z-index value must come from `styles/tokens.css`.
    `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`, `max-w-page`.
    Use `cn()` for conditional classes.
 6. **Audit with the checklist** in `docs/design-rules.md` §14, including missed items below.
-7. **Verify** with `npm run build` and `npm run lint`, and review light/dark themes.
+7. **Verify** with `npm run build` and `npm run lint` (ask first), and review light/dark themes.
 
 ## Things commonly missed — always check
 

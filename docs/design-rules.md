@@ -142,7 +142,7 @@ text label, not just a grey button.
 3. Add an alias in `@theme inline` only if a new utility is needed.
 4. Update this document and the `design-system` skill if a rule changes.
 5. Replace hardcoded usages with the token-backed utility.
-6. Run `npm run build` and `npm run lint`; check light and dark themes.
+6. Run `npm run build` and `npm run lint` (agents ask first); check light and dark themes.
 
 ## 13. shadcn/ui
 
@@ -162,4 +162,4 @@ mapping and remove any reintroduced `:root`/`.dark` value blocks.
 - [ ] Keyboard access, labels, alt text, reduced motion, 44px touch targets.
 - [ ] Responsive at 320 / 768 / 1440 with no overflow.
 - [ ] One primary CTA per view; prices and availability are textual.
-- [ ] `npm run build` and `npm run lint` pass.
+- [ ] `npm run build` and `npm run lint` pass (agents ask before running them).
