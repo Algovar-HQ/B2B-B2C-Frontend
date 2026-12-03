@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Dev logs would print Server Action arguments, including passwords and addresses.
+  logging: { serverFunctions: false },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

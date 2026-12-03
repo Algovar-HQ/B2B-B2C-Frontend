@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
 import CartLink from "./CartLink";
+import Logo from "./Logo";
 import SearchBar from "./SearchBar";
 
 /**
@@ -22,24 +23,19 @@ export default function SiteHeader() {
 
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-6 py-3">
-          <Link
-            href="/"
-            className="text-2xl font-bold tracking-tight text-primary"
-          >
-            B2B / B2C
-          </Link>
+          <Logo />
           <div className="flex flex-wrap items-center gap-4 text-xs text-foreground">
             <span>{siteData.deliverTo}</span>
             <span>{siteData.language}</span>
-            {siteData.utilityLinks.map((label) => (
-              <Link key={label} href="#" className="hover:underline">
+            {siteData.utilityLinks.map(({ label, href }) => (
+              <Link key={label} href={href} className="hover:underline">
                 {label}
               </Link>
             ))}
-            {siteData.accountLinks.map((label) => (
+            {siteData.accountLinks.map(({ label, href }) => (
               <Link
                 key={label}
-                href="#"
+                href={href}
                 className="font-semibold text-primary hover:underline"
               >
                 {label}

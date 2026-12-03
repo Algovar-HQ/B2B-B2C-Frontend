@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import {
   FormProvider,
   useForm,
@@ -18,8 +18,9 @@ type FormProps<Values extends FieldValues> = {
   defaultValues: DefaultValues<Values>;
   action: (values: Values) => Promise<FormResult<Values>>;
   submitLabel: string;
-  successTitle: string;
-  successText: string;
+  /** Leave both out when the action never ends with a message, such as a redirect. */
+  successTitle?: string;
+  successText?: string;
   children: ReactNode;
 };
 
@@ -35,6 +36,9 @@ export default function Form<Values extends FieldValues>({
 }: FormProps<Values>) {
   const form = useForm<Values>({ resolver, defaultValues });
   const [outcome, setOutcome] = useState<{ error?: string }>();
+
+  // Next.js keeps a page hidden after navigation. Coming back must not show an old message.
+  useLayoutEffect(() => () => setOutcome(undefined), []);
 
   const submit = form.handleSubmit(
     async (values) => {
@@ -63,7 +67,7 @@ export default function Form<Values extends FieldValues>({
         {children}
         <div className="flex flex-col items-start gap-4">
           {outcome?.error && <Alert tone="error" title={outcome.error} />}
-          {outcome && !outcome.error && (
+          {outcome && !outcome.error && successTitle && (
             <Alert tone="success" title={successTitle}>
               {successText}
             </Alert>

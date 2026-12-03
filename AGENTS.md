@@ -67,7 +67,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 ### Current state
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
-  (`/rfq`; checks the request, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
+  no accounts yet), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, design system, `/style-guide`.
 - The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
@@ -135,7 +136,7 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Code | Location |
 | --- | --- |
 | Public storefront route (home, search, product, cart) | `app/(marketplace)/<route>/page.tsx` |
-| Sign in / register route | `app/(auth)/<route>/page.tsx` * |
+| Sign in / register route | `app/(auth)/<route>/page.tsx` |
 | Customer area route | `app/account/…` * |
 | Business (seller) area route | `app/business/…` * |
 | Generic primitive, no business meaning | `components/ui/` |
@@ -280,13 +281,14 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Titled product grid | `ProductGrid` (`<ProductGrid id title description products>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (mobile filters) | `Sheet` (`<Sheet triggerLabel title>`; closes on form submit) | `@/components/common` |
+| Site name link | `Logo` | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
-| Form with a Server Action | `Form` (`<Form resolver defaultValues action submitLabel successTitle successText>`) | `@/components/common` |
+| Form with a Server Action | `Form` (`<Form resolver defaultValues action submitLabel successTitle? successText?>`) | `@/components/common` |
 | Labelled field in a `Form` | `FormField` (`<FormField name label hint?>{(control) => <Input {...control} />}`) | `@/components/common` |
 | Titled group of fields | `FormSection` (`<FormSection title>`) | `@/components/common` |
 | Destination country select | `MarketSelect` (`<MarketSelect markets>`) | `@/components/common` |
@@ -352,7 +354,9 @@ No `.env` / `.env.example`.
 - Take the submit button's pending state from the form or action; no separate `loading` / `error` `useState`.
 - Build them with `Form` and `FormField` from `components/common/`. They handle the labels, errors, pending
   state and the Server Action, which returns a `FormResult` (`types/form.ts`).
-- Shared text and email rules are in `lib/schemas/fields.ts`.
+- Shared text and email rules are in `lib/schemas/fields.ts`. Actions validate with `validateForm`
+  (`lib/validateForm.ts`).
+- Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.
 
 ## Project design system (project rule)
 

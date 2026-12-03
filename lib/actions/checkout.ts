@@ -1,10 +1,10 @@
 // coding-standard: maintained
 "use server";
 
-import { z } from "zod";
 import { getCart } from "@/lib/data/cart";
 import { getMarkets } from "@/lib/data/markets";
 import { createCheckoutSchema, type CheckoutDetails } from "@/lib/schemas/checkout";
+import { validateForm } from "@/lib/validateForm";
 import type { FormResult } from "@/types/form";
 
 /**
@@ -20,6 +20,5 @@ export async function checkCheckoutDetails(
     return { error: "An item in your cart is out of stock. Remove it to continue." };
   }
 
-  const parsed = createCheckoutSchema(markets).safeParse(input);
-  return parsed.success ? {} : { fieldErrors: z.flattenError(parsed.error).fieldErrors };
+  return validateForm(createCheckoutSchema(markets), input);
 }

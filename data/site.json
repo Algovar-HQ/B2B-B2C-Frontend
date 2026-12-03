@@ -5,8 +5,8 @@
   },
   "deliverTo": "Deliver to: US",
   "language": "English-USD",
-  "utilityLinks": ["Sign in"],
-  "accountLinks": ["Create account"],
+  "utilityLinks": [{ "label": "Sign in", "href": "/sign-in" }],
+  "accountLinks": [{ "label": "Create account", "href": "/register" }],
   "primaryLinks": ["All categories", "Verified manufacturers", "Dropshipping"],
   "secondaryLinks": [
     "About the marketplace",
