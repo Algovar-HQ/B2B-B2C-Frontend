@@ -17,7 +17,7 @@ export default function CartLineItem({ item }: { item: CartItem }) {
         alt=""
         width={80}
         height={80}
-        className="size-20 rounded-xs bg-surface-muted"
+        className="size-20 rounded-xs bg-media"
       />
 
       <div className="min-w-0 flex-1 basis-40 text-sm">

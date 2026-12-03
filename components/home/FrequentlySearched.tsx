@@ -29,7 +29,7 @@ export default function FrequentlySearched({
             alt=""
             width={128}
             height={128}
-            className="m-auto aspect-square w-full max-w-16 rounded-xs sm:max-w-32"
+            className="m-auto aspect-square w-full max-w-16 rounded-xs bg-media sm:max-w-32"
           />
         </Link>
       ))}

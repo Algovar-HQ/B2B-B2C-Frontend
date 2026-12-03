@@ -8,6 +8,8 @@ type ProductGridProps = {
   title: string;
   description: string;
   products: Product[];
+  /** Target of "View all". */
+  href?: string;
 };
 
 export default function ProductGrid({
@@ -15,6 +17,7 @@ export default function ProductGrid({
   title,
   description,
   products,
+  href = "/search",
 }: ProductGridProps) {
   return (
     <section id={id} className="scroll-mt-6">
@@ -24,7 +27,8 @@ export default function ProductGrid({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
         <Link
-          href="/search"
+          href={href}
+          aria-label={`View all: ${title}`}
           className="text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
         >
           View all

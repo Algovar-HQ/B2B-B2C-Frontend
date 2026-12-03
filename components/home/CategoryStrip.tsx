@@ -32,7 +32,7 @@ export default function CategoryStrip({ items }: { items: Category[] }) {
               alt=""
               width={40}
               height={40}
-              className="size-10 rounded-xs lg:size-6"
+              className="size-10 rounded-xs bg-media lg:size-6"
             />
             <span>{item.name}</span>
             <ChevronRight aria-hidden="true" className="ml-auto hidden size-4 lg:block" />

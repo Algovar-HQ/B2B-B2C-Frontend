@@ -6,7 +6,7 @@ import type { Product } from "@/types/product";
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="flex flex-col rounded-surface border border-border bg-surface p-3 shadow-surface">
-      <div className="relative aspect-square overflow-hidden rounded-xs bg-surface-muted">
+      <div className="relative aspect-square overflow-hidden rounded-xs bg-media">
         <Image
           src={product.image}
           alt={product.imageAlt}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Supplier A",
+    "country": "PK",
+    "years": "3 yrs",
+    "productSlugs": ["custom-cotton-oversized-t-shirt", "leather-crossbody-bag"]
+  },
+  {
+    "name": "Supplier B",
+    "country": "CN",
+    "years": "6 yrs",
+    "productSlugs": ["windproof-soft-shell-jacket", "modern-lounge-chair", "adjustable-led-desk-lamp"]
+  },
+  {
+    "name": "Supplier C",
+    "country": "CN",
+    "years": "4 yrs",
+    "productSlugs": ["fitness-smart-watch", "portable-bluetooth-speaker"]
+  },
+  {
+    "name": "Supplier D",
+    "country": "HK",
+    "years": "2 yrs",
+    "productSlugs": ["5g-smartphone-amoled"]
+  },
+  {
+    "name": "Supplier E",
+    "country": "IN",
+    "years": "5 yrs",
+    "productSlugs": ["custom-logo-canvas-tote-bag", "embroidered-kurta-set"]
+  },
+  {
+    "name": "Supplier F",
+    "country": "CN",
+    "years": "8 yrs",
+    "productSlugs": ["custom-plush-toy", "wooden-building-block-set"]
+  }
+]

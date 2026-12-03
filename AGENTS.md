@@ -70,6 +70,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
   no accounts yet), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, design system, `/style-guide`.
+- Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
+  `/ai-mode`, `/image-search`, `/file-search`. The last three are not in the PRD, only check the input and say
+  they are not available: they need a backend service.
 - The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - Not built: every other page and flow below.
@@ -278,7 +281,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Small status label | `Badge` | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
 | Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
-| Titled product grid | `ProductGrid` (`<ProductGrid id title description products>`) | `@/components/product` |
+| Titled product grid | `ProductGrid` (`<ProductGrid id title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (mobile filters) | `Sheet` (`<Sheet triggerLabel title>`; closes on form submit) | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
@@ -286,6 +289,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
+| Row of text links with one active (sort, category) | `LinkTabs` (`<LinkTabs label items>`) | `@/components/common` |
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header and footer links | `navigation` / `footerNavigation` (only pages that exist) | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
@@ -299,6 +303,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
 | Units of measure | `getUnits()` | `@/lib/data/units` |
+| Suppliers with their products | `getSuppliers(category?)` | `@/lib/data/suppliers` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside

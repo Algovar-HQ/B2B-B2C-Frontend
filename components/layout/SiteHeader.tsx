@@ -1,11 +1,14 @@
 // coding-standard: maintained
 import { Globe, MapPin, User } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
 import CartLink from "./CartLink";
 import Logo from "./Logo";
 import SearchBar from "./SearchBar";
+import SearchTabLinks from "./SearchTabLinks";
+import SearchTabs from "./SearchTabs";
 
 /**
  * Marketplace header:
@@ -87,28 +90,13 @@ export default function SiteHeader() {
 
       <div className="hero-gradient border-t border-border">
         <div className="mx-auto max-w-page px-6 pb-8 pt-6">
-          <nav
-            aria-label="Search tabs"
-            className="flex flex-wrap items-center justify-center gap-6 text-2xl font-semibold"
-          >
-            {siteData.tabs.map((tab, index) => (
-              <span
-                key={tab}
-                className={
-                  index === 1
-                    ? "border-b-2 border-primary pb-1 text-primary"
-                    : "text-foreground"
-                }
-              >
-                {tab}
-              </span>
-            ))}
-          </nav>
+          <Suspense fallback={<SearchTabLinks tabs={siteData.tabs} />}>
+            <SearchTabs tabs={siteData.tabs} />
+          </Suspense>
           <div className="mt-6">
             <SearchBar
               placeholder={siteData.search.placeholder}
               suggestions={siteData.search.suggestions}
-              tools={siteData.search.tools}
               buttonLabel={siteData.search.buttonLabel}
             />
           </div>

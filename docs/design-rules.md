@@ -131,6 +131,7 @@ text label, not just a grey button.
   search button on the page; suggestions sit as quiet text, not extra buttons.
 - Home: benefits strip, then one row with the category list, the frequently searched tiles and the
   banner (stacked on small screens), then the product grid.
+- Product images sit on `bg-media`, which stays light in dark mode.
 - Product cards: image, title, price, rating, one CTA. Same structure everywhere.
 - Price hierarchy: sale price (accent + label) > current price > original price (muted).
 - One primary CTA per viewport; sticky add-to-cart on product detail pages.
