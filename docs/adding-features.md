@@ -1,0 +1,48 @@
+# Adding Features Guide
+
+Follow this repeatable workflow whenever adding a new page, domain feature (e.g., `cart`, `catalog`, `rfq`, `checkout`, `auth`), or UI component.
+
+---
+
+## 1. Before You Write Code
+
+1. Read [design-rules.md](design-rules.md) and [tokens-reference.md](tokens-reference.md).
+2. Check if an existing UI primitive in `src/components/ui/` already covers your need (`Button`, `Card`, `Badge`, `Alert`, `Input`, `Select`, `Textarea`, `Checkbox`, `Radio`, `Label`).
+3. If you need an interactive Radix primitive (`Dialog`, `Sheet`, `DropdownMenu`, `Tabs`, `Tooltip`), install it with:
+   ```bash
+   npx shadcn@latest add <component>
+   ```
+   Verify afterwards that `src/app/globals.css` was not overwritten with raw `:root` / `.dark` hex blocks (see [design-rules.md](design-rules.md)).
+
+---
+
+## 2. Where Every File Goes (Example: `rfq` / Request for Quote)
+
+| Layer | File Path | Responsibility |
+| --- | --- | --- |
+| **Types** | `src/types/rfq.ts` | Request/response types |
+| **Schema** | `src/schemas/rfq.schema.ts` | `zod` schema + inferred form type |
+| **Service** | `src/services/rfq.ts` | Fetch / mutation functions |
+| **Store** *(if client state needed)* | `src/stores/rfq.store.ts` | `zustand` client state |
+| **Feature UI** | `src/features/rfq/RfqForm.tsx` | Feature-specific components (`"use client"` only if interactive) |
+| **Route Page** | `src/app/(storefront)/rfq/page.tsx` | Thin route wiring data + `<RfqForm />` |
+
+---
+
+## 3. Component Coding Standards
+
+- **Props & exports**: Export both the component and its props type (`export type FooProps = ...`).
+- **Styling**: Use token utilities (`bg-surface`, `text-foreground`, `text-muted-foreground`, `text-primary-text`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`). Use `cn()` from `@/lib/utils` for conditional or merged `className` props.
+- **Icons**: Import from `lucide-react`. Pair icons with text or provide `aria-label` for icon-only buttons.
+- **Forms**: Connect `react-hook-form` with `zodResolver` from `@hookform/resolvers/zod`, pass `aria-invalid={Boolean(error)}` to `Input`/`Select`/`Textarea`, and display explicit inline error messages using `text-accent-foreground`.
+- **States**: Every feature section must handle `loading`, `empty` (with call-to-action), `error` (clear recovery message), and `success`.
+
+---
+
+## 4. Verification Before Finishing
+
+Run the full check suite:
+```bash
+npm run verify
+```
+And visually check light mode, `.dark` mode (via the header theme toggle), and `320px` / `768px` / `1440px` viewports.

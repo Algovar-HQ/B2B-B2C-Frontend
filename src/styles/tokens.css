@@ -1,0 +1,282 @@
+/*
+ * DESIGN TOKENS — single source of truth (B2B / B2C ecommerce)
+ * ------------------------------------------------------------
+ * Palette constraint: exactly THREE color families.
+ *   1. neutral  - ink, whitespace, surfaces, borders, success
+ *   2. primary  - brand & main actions (orange #FA6400), warnings
+ *   3. accent   - signals, sales, discounts, errors (red #FF2D0D)
+ *
+ * Two tiers:
+ *   1. PRIMITIVES (--palette-*, --layout-*, --motion-*, --z-*) — raw values.
+ *   2. SEMANTICS (:root & .dark) — purpose-driven tokens mapped directly in globals.css.
+ *
+ * Change values here only. See docs/design-rules.md and docs/tokens-reference.md.
+ */
+
+:root {
+  /* ---------------------------------------------------------------------- */
+  /* 1. PRIMITIVES — 3 color families                                       */
+  /* ---------------------------------------------------------------------- */
+
+  /* Color 1/3: neutral — structure, text, surfaces, borders */
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #f7f7f7;
+  --palette-neutral-100: #f5f5f5;
+  --palette-neutral-200: #e5e7eb;
+  --palette-neutral-300: #d1d5db;
+  --palette-neutral-400: #a3a3a3;
+  --palette-neutral-500: #757575;
+  --palette-neutral-600: #555555;
+  --palette-neutral-700: #333333;
+  --palette-neutral-800: #222222;
+  --palette-neutral-900: #1a1a1a;
+  --palette-neutral-950: #111111;
+
+  /* Color 2/3: primary — brand orange (#FA6400) */
+  --palette-primary-50: #fff5ed;
+  --palette-primary-100: #ffe6d5;
+  --palette-primary-200: #ffc9a8;
+  --palette-primary-300: #ffa76b;
+  --palette-primary-400: #ff8a3d;
+  --palette-primary-500: #ff7a1a;
+  --palette-primary-600: #fa6400; /* brand primary */
+  --palette-primary-700: #cc4900; /* 4.65:1 WCAG AA with #ffffff */
+  --palette-primary-800: #9e3800;
+  --palette-primary-900: #752900;
+
+  /* Color 3/3: accent — sale & error red (#FF2D0D) */
+  --palette-accent-50: #fff1ef;
+  --palette-accent-100: #ffded8;
+  --palette-accent-200: #ffbcb0;
+  --palette-accent-300: #ff8f7d;
+  --palette-accent-400: #ff6045;
+  --palette-accent-500: #ff2d0d; /* brand signal red */
+  --palette-accent-600: #e62500; /* 4.54:1 WCAG AA with #ffffff */
+  --palette-accent-700: #b91e00;
+  --palette-accent-800: #8f1700;
+  --palette-accent-900: #6b1100;
+
+  /* Signature section surfaces (buttons remain solid — never gradient) */
+  --surface-hero: linear-gradient(
+    105deg,
+    var(--palette-primary-50) 0%,
+    var(--palette-neutral-0) 55%,
+    var(--palette-accent-50) 100%
+  );
+  --surface-promo: linear-gradient(
+    90deg,
+    var(--palette-accent-700) 0%,
+    var(--palette-accent-600) 55%,
+    var(--palette-primary-600) 100%
+  );
+
+  /* Typography */
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+  --text-display: clamp(2.25rem, 4vw, 3.25rem);
+
+  /* Radius — tight ecommerce geometry (8px max on surfaces) */
+  --palette-radius-none: 0;
+  --palette-radius-xs: 0.125rem;  /* 2px */
+  --palette-radius-sm: 0.1875rem; /* 3px */
+  --palette-radius-md: 0.25rem;   /* 4px */
+  --palette-radius-lg: 0.375rem;  /* 6px */
+  --palette-radius-xl: 0.5rem;    /* 8px maximum */
+  --palette-radius-full: 9999px;  /* avatars and status dots only */
+
+  /* Shadows — neutral ink tint (#111111), flat commerce separation */
+  --palette-shadow-none: none;
+  --palette-shadow-xs: 0 1px 2px rgb(17 17 17 / 0.05);
+  --palette-shadow-sm: 0 1px 3px rgb(17 17 17 / 0.08);
+  --palette-shadow-md: 0 4px 12px rgb(17 17 17 / 0.1);
+  --palette-shadow-lg: 0 12px 28px rgb(17 17 17 / 0.14);
+  --palette-shadow-xl: 0 24px 48px rgb(17 17 17 / 0.18);
+  --palette-shadow-inner: inset 0 1px 2px rgb(17 17 17 / 0.06);
+
+  /* Layout & spacing */
+  --space-unit: 0.25rem;
+  --layout-page-max: 90rem;     /* 1440px max storefront width */
+  --layout-prose-max: 65ch;
+  --layout-gutter: 1.5rem;
+  --layout-header-height: 4rem;
+  --layout-sidebar-width: 15rem;
+  --layout-product-min: 14rem;  /* 224px minimum grid card width */
+
+  /* Motion */
+  --motion-instant: 0ms;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Stacking order */
+  --z-base: 0;
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  /* ---------------------------------------------------------------------- */
+  /* 2. SEMANTICS — Light theme                                             */
+  /* ---------------------------------------------------------------------- */
+  --background: var(--palette-neutral-0);
+  --foreground: var(--palette-neutral-800);
+  --surface: var(--palette-neutral-0);
+  --surface-muted: var(--palette-neutral-50);
+  --surface-inverse: var(--palette-neutral-900);
+  --muted: var(--palette-neutral-100);
+  --muted-foreground: var(--palette-neutral-600);
+  --subtle: var(--palette-neutral-500);
+  --border: var(--palette-neutral-200);
+  --border-strong: var(--palette-neutral-300);
+  --input: var(--palette-neutral-300);
+  --ring: var(--palette-primary-500);
+
+  --primary: var(--palette-primary-600);
+  --primary-hover: var(--palette-primary-700);
+  --primary-foreground: var(--palette-neutral-0);
+  --primary-subtle: var(--palette-primary-50);
+  --primary-text: var(--palette-primary-700);
+
+  --secondary: var(--palette-neutral-100);
+  --secondary-hover: var(--palette-neutral-200);
+  --secondary-foreground: var(--palette-neutral-900);
+
+  --accent: var(--palette-accent-50);
+  --accent-solid: var(--palette-accent-600);
+  --accent-hover: var(--palette-accent-700);
+  --accent-foreground: var(--palette-accent-700);
+
+  /* Status tokens strictly reuse the 3 families + paired icons */
+  --info: var(--palette-neutral-800);
+  --info-subtle: var(--palette-neutral-100);
+  --info-foreground: var(--palette-neutral-800);
+
+  --success: var(--palette-neutral-900);
+  --success-subtle: var(--palette-neutral-100);
+  --success-foreground: var(--palette-neutral-900);
+
+  --warning: var(--palette-primary-700);
+  --warning-subtle: var(--palette-primary-50);
+  --warning-foreground: var(--palette-primary-800);
+
+  --destructive: var(--palette-accent-600);
+  --destructive-subtle: var(--palette-accent-50);
+  --destructive-foreground: var(--palette-neutral-0);
+
+  --promo-foreground: var(--palette-neutral-0);
+
+  /* shadcn / component surface compatibility */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  --chart-1: var(--palette-primary-600);
+  --chart-2: var(--palette-primary-400);
+  --chart-3: var(--palette-neutral-500);
+  --chart-4: var(--palette-accent-600);
+  --chart-5: var(--palette-neutral-300);
+
+  --sidebar: var(--surface-muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --radius-control: var(--palette-radius-md);
+  --radius-surface: var(--palette-radius-lg);
+  --radius: var(--radius-control);
+
+  --shadow-surface: var(--palette-shadow-xs);
+  --shadow-overlay: var(--palette-shadow-lg);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Dark theme — overrides semantic tokens only                              */
+/* ------------------------------------------------------------------------ */
+.dark {
+  --surface-hero: linear-gradient(
+    105deg,
+    var(--palette-neutral-900) 0%,
+    var(--palette-neutral-950) 55%,
+    color-mix(in srgb, var(--palette-accent-900) 45%, var(--palette-neutral-950)) 100%
+  );
+  --surface-promo: linear-gradient(
+    90deg,
+    var(--palette-accent-800) 0%,
+    var(--palette-accent-700) 55%,
+    var(--palette-primary-700) 100%
+  );
+
+  --background: var(--palette-neutral-950);
+  --foreground: var(--palette-neutral-50);
+  --surface: var(--palette-neutral-900);
+  --surface-muted: var(--palette-neutral-800);
+  --surface-inverse: var(--palette-neutral-50);
+  --muted: var(--palette-neutral-800);
+  --muted-foreground: var(--palette-neutral-400);
+  --subtle: var(--palette-neutral-500);
+  --border: var(--palette-neutral-800);
+  --border-strong: var(--palette-neutral-700);
+  --input: var(--palette-neutral-700);
+  --ring: var(--palette-primary-400);
+
+  --primary: var(--palette-primary-600);
+  --primary-hover: var(--palette-primary-500);
+  --primary-foreground: var(--palette-neutral-0);
+  --primary-subtle: color-mix(in srgb, var(--palette-primary-500) 18%, transparent);
+  --primary-text: var(--palette-primary-300);
+
+  --secondary: var(--palette-neutral-800);
+  --secondary-hover: var(--palette-neutral-700);
+  --secondary-foreground: var(--palette-neutral-50);
+
+  --accent: var(--palette-accent-900);
+  --accent-solid: var(--palette-accent-500);
+  --accent-hover: var(--palette-accent-400);
+  --accent-foreground: var(--palette-accent-200);
+
+  --info: var(--palette-neutral-300);
+  --info-subtle: var(--palette-neutral-800);
+  --info-foreground: var(--palette-neutral-100);
+
+  --success: var(--palette-neutral-100);
+  --success-subtle: var(--palette-neutral-800);
+  --success-foreground: var(--palette-neutral-50);
+
+  --warning: var(--palette-primary-400);
+  --warning-subtle: color-mix(in srgb, var(--palette-primary-500) 18%, transparent);
+  --warning-foreground: var(--palette-primary-200);
+
+  --destructive: var(--palette-accent-600);
+  --destructive-subtle: color-mix(in srgb, var(--palette-accent-600) 20%, transparent);
+  --destructive-foreground: var(--palette-neutral-0);
+
+  --promo-foreground: var(--palette-neutral-0);
+
+  --sidebar: var(--palette-neutral-900);
+  --sidebar-accent: var(--palette-neutral-800);
+  --sidebar-accent-foreground: var(--palette-neutral-50);
+
+  --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-overlay: 0 14px 32px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}

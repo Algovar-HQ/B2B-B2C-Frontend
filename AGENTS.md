@@ -37,23 +37,22 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
-## Project design system (project rule)
+## Project Engineering & Design System Rules (Project-Owned)
 
-For **any** UI, styling, layout, theme, color, typography, radius, shadow, font,
-container, spacing, motion, or frontend design work in this repository:
+1. **Architecture & Next.js 16**:
+   - Read `docs/architecture.md` and `docs/adding-features.md` before adding routes, features, stores, or providers.
+   - All application source lives under `src/` (`@/*` resolves to `./src/*`). Keep `src/app/` thin and place domain UI under `src/features/<feature>/`.
+   - Server Components are the default; isolate `"use client"` to interactive leaves. Because `cacheComponents: true` is enabled in `next.config.ts`, wrap dynamic request reads (`cookies`, `headers`, `searchParams`, uncached fetches) in `<Suspense>` or cache explicitly with `"use cache"`.
 
-1. Load the `design-system` skill (`@design-system`) before making any design decision.
-2. Read `docs/design-rules.md` and `styles/tokens.css` before editing a component or CSS.
-3. Use only token-backed utilities. Never hardcode colors, hex values, palette names,
-   pixel radii, shadows, font sizes, or container widths in components or pages.
-4. Add new values as semantic tokens in `styles/tokens.css` (light and `.dark`), then
-   map them in `app/globals.css` if a utility is needed. Update `docs/design-rules.md`.
-5. Follow the review checklist in `docs/design-rules.md` §14, including states,
-   accessibility, dark mode, responsive behavior, motion, and copy.
-6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
-   `#FA6400`, accent red `#FF2D0D`), one gradient button style, 1440px max page width,
-   tight radii (8px max), four-tab header and wide bordered search section.
-7. Verify with `npm run build` and `npm run lint`.
+2. **Strict Design System (Zero Ad-Hoc Visual Values)**:
+   - Load `.opencode/skills/design-system/SKILL.md` (`.agents/skills/design-system/SKILL.md`) and read `docs/design-rules.md`, `docs/tokens-reference.md`, and `src/styles/tokens.css` before making any UI or CSS changes.
+   - **3 color families only**: `neutral`, `primary` (`#FA6400`), `accent` (`#FF2D0D`). Never hardcode hex values, palette classes (`slate-*`, `gray-*`, `orange-*`, `red-*`), `text-white`, raw shadows, or pixel radii in components.
+   - **Solid Button system**: Use `Button` from `@/components/ui/button` (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; `asChild` supported). **Do not use gradient buttons.**
+   - **Tight radii (`8px` max)**: `rounded-control` (`4px`), `rounded-surface` (`6px`), max `rounded-xl` (`8px`). Never use `rounded-full` on buttons, badges, or cards.
+   - **Icons & Primitives**: Use `lucide-react` icons (no raw `"✓"`, `"!"`, `"i"`, `"→"` text glyphs). Use lowercase filenames under `src/components/ui/` (`shadcn` convention).
+
+3. **Token Workflow & Verification**:
+   - Edit visual values only in `src/styles/tokens.css` (both `:root` light and `.dark`). Map new utilities in `src/app/globals.css` only when needed, and update `docs/tokens-reference.md`.
+   - Always verify changes in light and `.dark` themes and run `npm run verify` (`npm run lint && npm run typecheck && npm run build`).
 
 Do not edit the managed Next.js blocks above; this section is project-owned.
-
