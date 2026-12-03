@@ -2,57 +2,53 @@
 import { Camera, FileText } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
-import { Button, Input, Label } from "@/components/ui";
-
-type SearchBarProps = {
-  placeholder: string;
-  suggestions: string[];
-  buttonLabel: string;
-};
+import { Button } from "@/components/ui";
+import { siteData } from "@/lib/site";
+import { cn } from "@/lib/utils";
+import SearchInput from "./SearchInput";
 
 const tools = [
   { label: "Image Search", href: "/image-search", Icon: Camera },
   { label: "Search with File", href: "/file-search", Icon: FileText },
 ];
 
-export default function SearchBar({
-  placeholder,
-  suggestions,
-  buttonLabel,
-}: SearchBarProps) {
+/** `compact` is the one-line version in the header bar, with the tools as icons. */
+export default function SearchBar({ compact = false }: { compact?: boolean }) {
+  const { placeholder, buttonLabel } = siteData.search;
+
   return (
-    <Form action="/search" role="search" className="mx-auto w-full max-w-3xl">
-      <div className="rounded-xl border-2 border-primary bg-surface p-3">
-        <Label htmlFor="site-search" className="sr-only">
-          Search products
-        </Label>
-        <Input
-          id="site-search"
-          name="q"
-          type="search"
-          placeholder={placeholder}
-          className="min-w-0 border-0 bg-transparent px-1 text-base"
-        />
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-x-4 text-xs text-foreground">
+    <Form action="/search" role="search" className={cn("w-full", !compact && "mx-auto max-w-3xl")}>
+      <div
+        className={cn(
+          "relative rounded-xl border-2 border-primary bg-surface",
+          compact ? "flex items-center gap-1 p-0.5" : "p-3",
+        )}
+      >
+        <SearchInput placeholder={placeholder} className={cn(compact && "px-3 text-sm")} />
+        <div
+          className={cn(
+            "flex items-center",
+            compact ? "gap-1" : "mt-2 flex-wrap justify-between gap-3",
+          )}
+        >
+          <div className={cn("flex text-xs text-foreground", !compact && "flex-wrap gap-x-4")}>
             {tools.map(({ label, href, Icon }) => (
               <Link
                 key={href}
                 href={href}
-                className="inline-flex min-h-11 items-center gap-1 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                title={compact ? label : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1 hover:underline focus-visible:outline-2 focus-visible:outline-ring",
+                  compact ? "hidden size-10 justify-center sm:inline-flex" : "min-h-11",
+                )}
               >
                 <Icon aria-hidden="true" className="size-4" />
-                {label}
+                <span className={cn(compact && "sr-only")}>{label}</span>
               </Link>
             ))}
           </div>
           <Button type="submit">{buttonLabel}</Button>
         </div>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-        {suggestions.map((suggestion) => (
-          <span key={suggestion}>{suggestion}</span>
-        ))}
       </div>
     </Form>
   );

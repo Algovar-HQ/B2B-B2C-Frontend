@@ -65,6 +65,21 @@ export default function FormControl<Values extends FieldValues>({
         </Select>
       );
     case "radio":
+      if (field.boxes) {
+        return (
+          <div className="flex flex-wrap gap-2">
+            {field.options.map((option) => (
+              <Label
+                key={option.value}
+                className="relative inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-control border border-border px-3 text-sm font-normal hover:border-border-strong has-checked:border-primary has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-ring"
+              >
+                <Radio value={option.value} className="sr-only" {...registration} />
+                {option.label}
+              </Label>
+            ))}
+          </div>
+        );
+      }
       return field.options.map((option) => (
         <Label key={option.value} className="flex min-h-11 items-center gap-3 py-1 text-sm">
           <Radio value={option.value} className="shrink-0" {...registration} />

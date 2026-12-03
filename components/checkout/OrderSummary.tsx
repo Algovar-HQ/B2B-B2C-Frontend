@@ -13,7 +13,7 @@ type OrderSummaryProps = {
 
 export default function OrderSummary({ items, currency, subtotal }: OrderSummaryProps) {
   return (
-    <Card title="Order summary" className="lg:sticky lg:top-6">
+    <Card title="Order summary" className="lg:sticky lg:top-(--ds-layout-header-height)">
       <ul className="flex flex-col gap-3 border-b border-border pb-4">
         {items.map((item) => (
           <li key={item.key}>

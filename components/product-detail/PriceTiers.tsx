@@ -4,35 +4,30 @@ import type { ProductDetail } from "@/types/product";
 
 type PriceTiersProps = Pick<ProductDetail, "tiers" | "currency" | "unit">;
 
+/** Unit price for each quantity range, side by side. */
 export default function PriceTiers({ tiers, currency, unit }: PriceTiersProps) {
   return (
-    <table className="w-full text-left text-sm">
-      <caption className="mb-2 text-left text-xs text-muted-foreground">
+    <section aria-label="Prices by quantity">
+      <p className="text-xs text-muted-foreground">
         Price per {unit} in {currency}
-      </caption>
-      <thead>
-        <tr className="border-b border-border text-xs text-muted-foreground">
-          <th scope="col" className="py-2 font-medium">Quantity</th>
-          <th scope="col" className="py-2 text-right font-medium">Unit price</th>
-        </tr>
-      </thead>
-      <tbody>
+      </p>
+      <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
         {tiers.map((tier, index) => {
           const next = tiers[index + 1];
           return (
-            <tr key={tier.minQuantity} className="border-b border-border">
-              <td className="py-2 text-foreground">
+            <div key={tier.minQuantity} className="flex flex-col-reverse">
+              <dt className="text-xs text-muted-foreground">
                 {next
-                  ? `${tier.minQuantity} - ${next.minQuantity - 1}`
-                  : `${tier.minQuantity} or more`}
-              </td>
-              <td className="py-2 text-right font-mono font-semibold text-foreground">
+                  ? `${tier.minQuantity} - ${next.minQuantity - 1} ${unit}s`
+                  : `${tier.minQuantity} or more ${unit}s`}
+              </dt>
+              <dd className="font-mono text-xl font-semibold text-foreground">
                 {formatMoney(tier.unitPrice, currency)}
-              </td>
-            </tr>
+              </dd>
+            </div>
           );
         })}
-      </tbody>
-    </table>
+      </dl>
+    </section>
   );
 }

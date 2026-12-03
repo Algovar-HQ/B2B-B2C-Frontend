@@ -7,7 +7,12 @@ export function searchHref(search: Partial<ProductSearch>) {
   for (const [key, value] of Object.entries(search)) {
     if (Array.isArray(value)) {
       value.forEach((item) => params.append(key, item));
-    } else if (value !== undefined && value !== "" && !(key === "page" && value === 1)) {
+    } else if (
+      value !== undefined &&
+      value !== "" &&
+      !(key === "page" && value === 1) &&
+      !(key === "tab" && value === "products")
+    ) {
       params.set(key, String(value));
     }
   }

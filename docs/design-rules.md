@@ -125,17 +125,23 @@ text label, not just a grey button.
 
 ## 11. Ecommerce patterns
 
-- Header order: promo strip, account bar, discovery/company link rows, four centered
-  tabs (`AI Mode`, `Products` active, `Manufacturers`, `Worldwide`), then the search.
-- Search: wide box with a 2px primary border, tools row, one gradient CTA. Only one
-  search button on the page; suggestions sit as quiet text, not extra buttons.
+- Header order: promo strip, then a bar with logo, search and account links, then the category menu
+  and link rows. From `lg` the bar and the links stay at the top while scrolling.
+- Landing pages (home, manufacturers, worldwide) add four centered tabs (`AI Mode`, `Products`,
+  `Manufacturers`, `Worldwide`) and a wide search below the header. The header search shows there only
+  after the wide one has scrolled away: one visible search at a time.
+- Search: box with a 2px primary border, image and file tools, one gradient CTA, suggestions in a
+  list below the field.
 - Home: benefits strip, then one row with the category list, the frequently searched tiles and the
   banner (stacked on small screens), then the product grid.
 - Product images sit on `bg-media`, which stays light in dark mode.
 - Product cards: image, title, price, rating, one CTA. Same structure everywhere.
 - Price hierarchy: sale price (accent + label) > current price > original price (muted).
 - One primary CTA per viewport; sticky add-to-cart on product detail pages.
-- Filters in a left sidebar on desktop, a single filter sheet on mobile.
+- Search page: result tabs, quick filters as bordered chips, then sorting and a "More filters" sheet at
+  every width. No sidebar.
+- Product page: image and supplier, then price ranges, attributes and description, then a sticky panel
+  with options as boxes, quantity and add to cart.
 - Cart and checkout keep the same button and border language as the rest of the site.
 
 ## 12. Changing or adding a token

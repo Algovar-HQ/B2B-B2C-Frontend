@@ -8,6 +8,7 @@ import ShowcaseSection from "./ShowcaseSection";
 
 const schema = z.object({
   name: z.string().min(1, "Enter your name."),
+  size: z.enum(["S", "M", "L"]),
   contact: z.enum(["email", "phone"]),
   phone: z.string(),
   amount: z.string(),
@@ -27,6 +28,7 @@ export default function SchemaFormShowcase() {
         schema={schema}
         defaultValues={{
           name: "",
+          size: "M",
           contact: "email",
           phone: "",
           amount: "50",
@@ -54,6 +56,14 @@ export default function SchemaFormShowcase() {
                     {...control}
                   />
                 ),
+              },
+              {
+                name: "size",
+                type: "radio",
+                boxes: true,
+                label: "Size",
+                fullWidth: true,
+                options: ["S", "M", "L"].map((size) => ({ value: size, label: size })),
               },
               {
                 name: "contact",

@@ -1,11 +1,16 @@
 // coding-standard: maintained
 import "server-only";
 import suppliers from "@/data/suppliers.json";
-import { getProduct } from "@/lib/data/products";
+import { getProduct, matchesQuery } from "@/lib/data/products";
+import type { SupplierSearch } from "@/lib/schemas/supplierSearch";
 import type { Supplier } from "@/types/supplier";
 
-/** Suppliers with at least one product in `category`. Placeholder until the API exists. */
-export async function getSuppliers(category?: string): Promise<Supplier[]> {
+/** Suppliers with at least one matching product. Placeholder until the API exists. */
+export async function getSuppliers({
+  q = "",
+  category,
+  capability,
+}: Partial<SupplierSearch> = {}): Promise<Supplier[]> {
   const all = await Promise.all(
     suppliers.map(async ({ productSlugs, ...supplier }) => {
       const products = (await Promise.all(productSlugs.map(getProduct))).filter(
@@ -21,6 +26,15 @@ export async function getSuppliers(category?: string): Promise<Supplier[]> {
   );
   return all.filter(
     (supplier) =>
-      !category || supplier.products.some((product) => product.category === category),
+      (!capability || supplier.capabilities.includes(capability)) &&
+      supplier.products.some(
+        (product) =>
+          matchesQuery(product, q) && (!category || product.category === category),
+      ),
   );
+}
+
+export async function getSupplierOf(productSlug: string) {
+  const all = await getSuppliers();
+  return all.find(({ products }) => products.some((product) => product.slug === productSlug));
 }

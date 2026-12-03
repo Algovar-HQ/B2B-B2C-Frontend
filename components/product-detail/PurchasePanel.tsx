@@ -2,18 +2,11 @@
 import Link from "next/link";
 import type { ProductDetail } from "@/types/product";
 import AddToCartForm from "./AddToCartForm";
-import PriceTiers from "./PriceTiers";
 
-/** Prices, options, quantity and the link to a quote request. */
+/** Options, quantity, shipping note and the link to a quote request. */
 export default function PurchasePanel({ product }: { product: ProductDetail }) {
   return (
-    <div className="flex flex-col gap-4 rounded-surface border border-border bg-surface p-4 shadow-surface lg:sticky lg:top-6">
-      <PriceTiers
-        tiers={product.tiers}
-        currency={product.currency}
-        unit={product.unit}
-      />
-
+    <div className="flex flex-col gap-4 rounded-surface border border-border bg-surface p-4 shadow-surface lg:sticky lg:top-(--ds-layout-header-height)">
       <p className="text-sm font-medium text-foreground">
         {product.inStock ? "In stock" : "Out of stock"}
       </p>
@@ -33,6 +26,9 @@ export default function PurchasePanel({ product }: { product: ProductDetail }) {
       >
         Request a quote
       </Link>
+      <p className="border-t border-border pt-4 text-xs text-muted-foreground">
+        Shipping, tax and delivery date are not available yet.
+      </p>
     </div>
   );
 }

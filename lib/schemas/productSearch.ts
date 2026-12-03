@@ -12,6 +12,8 @@ const limit = z.preprocess(
 /** URL search params of `/search`. Invalid values fall back instead of failing. */
 export const productSearchSchema = z.object({
   q: text,
+  /** Which results the page shows for the same words. */
+  tab: z.enum(["products", "suppliers", "worldwide"]).catch("products"),
   category: text,
   brand: z.preprocess(
     (value) => (typeof value === "string" ? [value] : value),

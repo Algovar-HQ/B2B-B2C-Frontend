@@ -22,6 +22,7 @@ export default function FilterForm({ search, facets }: FilterFormProps) {
       className="flex flex-col gap-5"
     >
       <Input type="hidden" name="q" value={search.q} />
+      <Input type="hidden" name="tab" value={search.tab} />
       <Input type="hidden" name="sort" value={search.sort} />
 
       <Label className={fieldClassName}>

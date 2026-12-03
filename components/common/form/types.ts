@@ -50,7 +50,12 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
         placeholder?: string;
         inputProps?: ComponentProps<"select">;
       }
-    | { type: "radio"; options: FieldOption[] }
+    | {
+        type: "radio";
+        options: FieldOption[];
+        /** Shows short options side by side as boxes, such as sizes. */
+        boxes?: boolean;
+      }
     | { type: "checkbox" }
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );

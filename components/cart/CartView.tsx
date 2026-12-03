@@ -29,7 +29,7 @@ export default async function CartView() {
         ))}
       </ul>
 
-      <Card title="Summary" className="lg:sticky lg:top-6">
+      <Card title="Summary" className="lg:sticky lg:top-(--ds-layout-header-height)">
         <AmountRow label={`Subtotal (${currency})`} value={formatMoney(subtotal, currency)} />
         <p className="mt-2 text-xs text-muted-foreground">
           Shipping, tax and duties are not included.

@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased lg:scroll-pt-(--ds-layout-header-height)`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}

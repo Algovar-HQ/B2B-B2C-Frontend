@@ -9,7 +9,6 @@
   "signIn": { "label": "Sign in", "href": "/sign-in" },
   "accountLinks": [{ "label": "Create account", "href": "/register" }],
   "primaryLinks": [
-    { "label": "All categories", "href": "/search" },
     { "label": "Manufacturers", "href": "/manufacturers" },
     { "label": "Dropshipping" }
   ],
@@ -26,7 +25,6 @@
   ],
   "search": {
     "placeholder": "What are you looking for?",
-    "suggestions": ["watch", "squishy toys", "hoodies"],
     "buttonLabel": "Search"
   }
 }

@@ -120,7 +120,7 @@
   --ds-layout-container-page: 90rem; /* 1440px ecommerce page width */
   --ds-layout-container-prose: 65ch;
   --ds-layout-gutter: 1.5rem;
-  --ds-layout-header-height: 4rem;
+  --ds-layout-header-height: 8rem; /* sticky header on large screens, with some space below */
   --ds-layout-sidebar-width: 15rem;
   --ds-layout-product-min-width: 14rem;
 

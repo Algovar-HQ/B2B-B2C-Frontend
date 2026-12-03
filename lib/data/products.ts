@@ -3,25 +3,40 @@ import "server-only";
 import catalog from "@/data/catalog.json";
 import homepage from "@/data/homepage.json";
 import details from "@/data/product-details.json";
+import suppliers from "@/data/suppliers.json";
 import type { ProductSearch } from "@/lib/schemas/productSearch";
+import { searchHref } from "@/lib/searchHref";
 import type { CatalogProduct, Product, ProductDetail } from "@/types/product";
+import type { SearchSuggestion } from "@/types/searchSuggestion";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 10;
+const MAX_SUGGESTIONS = 8;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
 const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
   catalog.products;
 const products: CatalogProduct[] = homepage.featured.products.map(
-  (product) => ({ ...product, ...facts[product.id] }),
+  (product) => ({
+    ...product,
+    ...facts[product.id],
+    supplier: suppliers.find(({ productSlugs }) => productSlugs.includes(product.slug))?.name,
+  }),
 );
 
 const unique = (values: string[]) => [...new Set(values)].sort();
 
-function matches(product: CatalogProduct, search: ProductSearch) {
-  const words = search.q.toLowerCase().split(/\s+/);
+/** True when every word of `query` is in the title, category or brand. */
+export function matchesQuery(product: CatalogProduct, query: string) {
   const searchable = `${product.title} ${product.category} ${product.brand}`.toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) => searchable.includes(word));
+}
+
+function matches(product: CatalogProduct, search: ProductSearch) {
   return (
-    words.every((word) => searchable.includes(word)) &&
+    matchesQuery(product, search.q) &&
     (!search.category || product.category === search.category) &&
     (!search.brand.length || search.brand.includes(product.brand)) &&
     (!search.country || product.country === search.country) &&
@@ -55,6 +70,27 @@ export async function searchProducts(search: ProductSearch) {
     page,
     pageCount,
   };
+}
+
+/** Categories and products for the search box. */
+export async function getSearchSuggestions(query: string): Promise<SearchSuggestion[]> {
+  const categories = unique(products.map((product) => product.category)).filter((category) =>
+    category.toLowerCase().includes(query.toLowerCase()),
+  );
+  return [
+    ...categories.map((category) => ({
+      label: category,
+      kind: "Category" as const,
+      href: searchHref({ category }),
+    })),
+    ...products
+      .filter((product) => matchesQuery(product, query))
+      .map((product) => ({
+        label: product.title,
+        kind: "Product" as const,
+        href: `/products/${product.slug}`,
+      })),
+  ].slice(0, MAX_SUGGESTIONS);
 }
 
 export async function getProductSlugs() {

@@ -53,6 +53,10 @@ export default function ProductCard({ product }: { product: Product }) {
         </p>
       )}
 
+      {product.supplier && (
+        <p className="mt-2 truncate text-xs text-muted-foreground">{product.supplier}</p>
+      )}
+
       <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-subtle">
         <span>{product.years}</span>
         <span>{product.country}</span>

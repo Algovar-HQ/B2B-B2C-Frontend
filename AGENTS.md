@@ -114,8 +114,8 @@ saved reorder lists, wishlist, reviews, backorders / pre-orders, two-factor auth
 Next.js 16 (App Router, Cache Components, Turbopack) + React 19 + TypeScript, **npm**. Tailwind v4,
 shadcn/ui on Radix, Lucide icons. ESLint flat config (`eslint.config.mjs`).
 
-Zod validates input, React Hook Form runs the larger forms. Installed but not used yet: TanStack Query,
-Zustand. Use these for their jobs;
+Zod validates input, React Hook Form runs the larger forms, TanStack Query reads the search suggestions.
+Installed but not used yet: Zustand. Use these for their jobs;
 do not add alternatives.
 
 ## Commands
@@ -146,6 +146,7 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Composite built from `ui`, reused across features | `components/common/` |
 | Header, footer, search box and other shared chrome | `components/layout/` |
 | Product UI used on more than one page | `components/product/` |
+| Supplier UI used on more than one page | `components/supplier/` |
 | UI for one feature | `components/<feature>/` (e.g. `home/`) |
 | Style guide sections (`/style-guide`) | `components/showcase/` |
 | Domain type shared by features | `types/<entity>.ts` |
@@ -153,9 +154,9 @@ Use npm. Put new code here; do not invent other top-level folders:
 | Backend endpoint calls, one file per domain | `lib/api/<domain>.ts` * |
 | Server-only reads, cached or per user | `lib/data/<domain>.ts` |
 | Server Actions | `lib/actions/<domain>.ts` |
-| Route Handler | `app/api/<name>/route.ts` * |
+| Route Handler | `app/api/<name>/route.ts` |
 | Zod schemas | `lib/schemas/` |
-| Client hooks, including React Query hooks | `hooks/` * |
+| Client hooks, including React Query hooks | `hooks/` |
 | Zustand stores (client state only, never server data) | `stores/` * |
 | Static placeholder content until the API exists | `data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
@@ -166,7 +167,7 @@ Rules:
 
 - `app/` is routing only: pages stay thin and pass data to components as props.
 - The root layout holds only `<html>`/`<body>`. Each area owns its chrome in its own `layout.tsx`.
-- Imports point one way: `app` → feature components → `product` / `layout` → `common` → `ui` → `lib` / `types`.
+- Imports point one way: `app` → feature components → `product` / `supplier` / `layout` → `common` → `ui` → `lib` / `types`.
   Never import one feature folder from another; move the shared part up instead.
 - `components/ui/` uses lowercase file names and named exports, matching what `shadcn add`
   generates. Everywhere else: one component per PascalCase file, default export, folder `index.ts`.
@@ -286,12 +287,15 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Side panel (mobile filters) | `Sheet` (`<Sheet triggerLabel title>`; closes on form submit) | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
-| Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
+| Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
+| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label items>`) | `@/components/common` |
+| TanStack Query in Client Components | `QueryProvider` (already in the marketplace layout) | `@/components/common` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
-| Row of text links with one active (sort, category) | `LinkTabs` (`<LinkTabs label items>`) | `@/components/common` |
+| Row of links with an active state (sort, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
-| Header and footer links | `navigation` / `footerNavigation` (only pages that exist) | `@/lib/navigation` |
+| Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
@@ -303,7 +307,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
 | Units of measure | `getUnits()` | `@/lib/data/units` |
-| Suppliers with their products | `getSuppliers(category?)` | `@/lib/data/suppliers` |
+| Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplierOf(productSlug)` | `@/lib/data/suppliers` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
@@ -396,7 +400,7 @@ container, spacing, motion, or frontend design work in this repository:
    accessibility, dark mode, responsive behavior, motion, and copy.
 6. Keep the ecommerce constraints: wholesale palette (neutral, primary orange
    `#FA6400`, accent red `#FF2D0D`), one gradient button style, 1440px max page width,
-   tight radii (8px max), four-tab header and wide bordered search section.
+   tight radii (8px max), sticky header with search, and four tabs with a wide search on landing pages.
 7. Verify with `npm run build` and `npm run lint` (ask first).
 
 ## Skills

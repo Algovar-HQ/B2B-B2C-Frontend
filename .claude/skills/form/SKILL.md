@@ -108,7 +108,7 @@ and `onChange`.
 | `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
 | `textarea` | `inputProps?` |
 | `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
-| `radio` | `options`, each with an optional `description` |
+| `radio` | `options`, each with an optional `description`; `boxes?` shows short options side by side, such as sizes |
 | `checkbox` | none, the value is a boolean |
 | `custom` | `render(props)`, see below |
 

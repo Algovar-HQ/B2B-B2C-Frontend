@@ -4,4 +4,6 @@ export { default as Form } from "./form/Form";
 export type { FieldConfig } from "./form/types";
 export { default as LinkTabs } from "./LinkTabs";
 export { default as LoadingText } from "./LoadingText";
+export { default as NavMenu } from "./NavMenu";
+export { default as QueryProvider } from "./QueryProvider";
 export { default as Sheet } from "./Sheet";

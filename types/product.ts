@@ -14,6 +14,7 @@ export type Product = {
   years: string;
   country: string;
   inStock?: boolean;
+  supplier?: string;
 };
 
 /** Product plus the plain values that search filters and sorts on. */

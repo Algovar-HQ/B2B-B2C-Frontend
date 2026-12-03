@@ -50,7 +50,8 @@ export default function AddToCartForm({
             ...options.map(
               (option, index): FieldConfig<AddToCartDetails> => ({
                 name: `options.${index}`,
-                type: "select",
+                type: "radio",
+                boxes: true,
                 label: option.name,
                 options: option.values.map((value) => ({ value, label: value })),
               }),

@@ -47,8 +47,8 @@ motion and z-index value must come from `styles/tokens.css`.
 - One primary CTA per view; add-to-cart confirmation; disabled out-of-stock with a label.
 - Price hierarchy: sale price (accent + "Sale" label) > current > original (muted).
 - Contrast (4.5:1 body, 3:1 large); never color-only meaning; red text only for labels/badges.
-- Header pattern: promo strip, account bar, two link rows, four centered tabs with the
-  active tab orange and underlined, then the wide bordered search with one gradient CTA.
+- Header pattern: promo strip, sticky bar with the bordered search, link rows. Landing pages add four
+  centered tabs (active one orange and underlined) and a wide search. See `docs/design-rules.md` §11.
 - Keyboard access, visible focus ring, accessible names, input labels, image alt text.
 - Reduced motion; 44px touch targets; no hover-only information.
 - Responsive at 320 / 768 / 1440; no horizontal overflow; line length under ~80ch.

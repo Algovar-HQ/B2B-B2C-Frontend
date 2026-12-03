@@ -1,46 +1,52 @@
 // coding-standard: maintained
 import { LinkTabs } from "@/components/common";
-import { Alert } from "@/components/ui";
+import { SupplierList } from "@/components/supplier";
 import { getSearchFacets } from "@/lib/data/products";
 import { getSuppliers } from "@/lib/data/suppliers";
-import SupplierCard from "./SupplierCard";
+import { supplierSearchSchema, type SupplierSearch } from "@/lib/schemas/supplierSearch";
 
 type ManufacturersViewProps = Pick<PageProps<"/manufacturers">, "searchParams">;
 
-/** `?category=` narrows the list, as the category links do. */
+function manufacturersHref(search: SupplierSearch) {
+  const filled = Object.entries(search).filter(([, value]) => value);
+  return `/manufacturers?${new URLSearchParams(filled)}`;
+}
+
+/** Category tabs and capability chips above the list. Both are kept in the URL. */
 export default async function ManufacturersView({ searchParams }: ManufacturersViewProps) {
-  const { category } = await searchParams;
-  const selected = typeof category === "string" ? category : undefined;
-  const [suppliers, { categories }] = await Promise.all([
-    getSuppliers(selected),
+  const search = supplierSearchSchema.parse(await searchParams);
+  const [found, all, { categories }] = await Promise.all([
+    getSuppliers(search),
+    getSuppliers(),
     getSearchFacets(),
   ]);
+  const capabilities = [...new Set(all.flatMap((supplier) => supplier.capabilities))].sort();
 
   return (
     <>
-      <LinkTabs
-        label="Categories"
-        items={[
-          { label: "All categories", href: "/manufacturers", active: !selected },
-          ...categories.map((name) => ({
-            label: name,
-            href: `/manufacturers?${new URLSearchParams({ category: name })}`,
-            active: name === selected,
-          })),
-        ]}
-      />
-      <p role="status" className="my-2 text-sm text-muted-foreground">
-        {suppliers.length} {suppliers.length === 1 ? "manufacturer" : "manufacturers"}
-      </p>
-      {suppliers.length > 0 ? (
-        <ul className="flex flex-col gap-3">
-          {suppliers.map((supplier) => (
-            <SupplierCard key={supplier.name} supplier={supplier} />
-          ))}
-        </ul>
-      ) : (
-        <Alert title="No manufacturers in this category">Choose another category.</Alert>
-      )}
+      <div className="rounded-surface border border-border bg-surface px-3 py-1">
+        <LinkTabs
+          label="Categories"
+          items={["", ...categories].map((category) => ({
+            label: category || "All categories",
+            href: manufacturersHref({ ...search, category }),
+            active: category === search.category,
+          }))}
+        />
+        <LinkTabs
+          chips
+          label="Customization"
+          items={capabilities.map((capability) => {
+            const active = capability === search.capability;
+            return {
+              label: capability,
+              href: manufacturersHref({ ...search, capability: active ? "" : capability }),
+              active,
+            };
+          })}
+        />
+      </div>
+      <SupplierList suppliers={found} />
     </>
   );
 }
