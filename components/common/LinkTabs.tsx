@@ -3,14 +3,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type LinkTabsProps = {
-  /** Names the group for screen readers, for example "Sort products". */
+  /** Names the group for screen readers, for example "Categories". */
   label: string;
   items: { label: string; href: string; active: boolean }[];
   /** Bordered filter chips in one row that scrolls sideways, instead of text links. */
   chips?: boolean;
 };
 
-/** Row of links that shows which are active, such as sorting, a category choice or quick filters. */
+/** Row of links that shows which are active, such as tabs, a category choice or quick filters. */
 export default function LinkTabs({ label, items, chips = false }: LinkTabsProps) {
   return (
     <nav

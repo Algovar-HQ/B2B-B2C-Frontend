@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { Info, Settings, Trash2 } from "lucide-react";
+import { Info } from "lucide-react";
 import Link from "next/link";
 import { ConfirmDialog, DropdownMenu, Modal, Popover, Sheet, Tooltip } from "@/components/common";
 import ShowcaseSection from "./ShowcaseSection";
@@ -26,17 +26,14 @@ export default function OverlayShowcase() {
           confirmLabel="Remove"
           onConfirm={async () => {}}
         />
-        <Sheet triggerLabel="Sheet" title="Filters" side="right">
-          <p className={textClassName}>Side panel from the left or the right.</p>
+        <Sheet triggerLabel="Sheet" title="Filters">
+          <p className={textClassName}>Side panel.</p>
         </Sheet>
         <DropdownMenu
           triggerLabel="Dropdown menu"
           items={[
-            { type: "label", label: "Order" },
-            { label: "Settings", icon: <Settings aria-hidden="true" className="size-4" />, selected: true },
-            { label: "Unavailable", disabled: true },
-            { type: "separator" },
-            { label: "Delete", icon: <Trash2 aria-hidden="true" className="size-4" />, destructive: true },
+            { label: "Newest", href: "#overlays", selected: true },
+            { label: "Oldest", href: "#schema-form", selected: false },
           ]}
         />
         <Popover triggerLabel="Popover" title="Minimum order">

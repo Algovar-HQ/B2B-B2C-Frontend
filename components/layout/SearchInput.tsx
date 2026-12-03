@@ -35,8 +35,7 @@ export default function SearchInput({ placeholder, className }: SearchInputProps
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter") {
       const active = expanded ? suggestions[activeIndex] : undefined;
-      close();
-      if (!active) return;
+      if (!active) return close();
       event.preventDefault();
       choose(active.href);
     } else if (event.key === "Escape" && expanded) {

@@ -2,7 +2,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type OverlayTriggerProps = ComponentProps<"button"> & {
+type OverlayTriggerProps = ComponentProps<"button"> & {
   /** Shown instead of the text, which then stays for screen readers only. */
   icon?: ReactNode;
 };

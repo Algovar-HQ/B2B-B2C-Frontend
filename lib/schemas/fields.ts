@@ -2,6 +2,9 @@
 import { z } from "zod";
 import type { Market } from "@/types/market";
 
+/** A text value in the URL. Missing or invalid becomes "", which means no limit. */
+export const urlText = z.string().trim().catch("");
+
 /** Text rules shared by the form schemas. */
 export const optionalText = z.string().trim().max(500, "Use 500 characters or fewer.");
 

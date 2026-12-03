@@ -4,14 +4,14 @@ import type { DefaultValues, FieldValues, Path, UseFormReturn } from "react-hook
 import type { ZodType } from "zod";
 import type { FormResult } from "@/types/form";
 
-export type FieldOption = {
+type FieldOption = {
   value: string;
   label: string;
   /** Second line, shown by `radio` only. */
   description?: string;
 };
 
-export type CustomFieldProps = {
+type CustomFieldProps = {
   id: string;
   value: unknown;
   onChange: (value: unknown) => void;
@@ -60,7 +60,7 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );
 
-export type FormSection<Values extends FieldValues> = {
+type FormSection<Values extends FieldValues> = {
   title?: string;
   /** Fields per row from the `sm` breakpoint. Default 1. */
   columns?: 1 | 2;

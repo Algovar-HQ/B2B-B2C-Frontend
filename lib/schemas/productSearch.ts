@@ -1,7 +1,6 @@
 // coding-standard: maintained
 import { z } from "zod";
-
-const text = z.string().trim().catch("");
+import { urlText } from "@/lib/schemas/fields";
 
 /** Empty form fields arrive as "", which must mean "no limit" and not 0. */
 const limit = z.preprocess(
@@ -11,15 +10,15 @@ const limit = z.preprocess(
 
 /** URL search params of `/search`. Invalid values fall back instead of failing. */
 export const productSearchSchema = z.object({
-  q: text,
+  q: urlText,
   /** Which results the page shows for the same words. */
   tab: z.enum(["products", "suppliers", "worldwide"]).catch("products"),
-  category: text,
+  category: urlText,
   brand: z.preprocess(
     (value) => (typeof value === "string" ? [value] : value),
     z.array(z.string()).catch([]),
   ),
-  country: text,
+  country: urlText,
   minPrice: limit,
   maxPrice: limit,
   maxOrder: limit,

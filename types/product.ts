@@ -27,15 +27,13 @@ export type CatalogProduct = Product & {
   inStock: boolean;
 };
 
-export type PriceTier = { minQuantity: number; unitPrice: number };
-
 /** Everything the product page shows. Prices are already resolved for the viewer. */
 export type ProductDetail = CatalogProduct & {
   currency: string;
   description: string;
   unit: string;
   orderIncrement: number;
-  tiers: PriceTier[];
+  tiers: { minQuantity: number; unitPrice: number }[];
   options: { name: string; values: string[] }[];
   specifications: { name: string; value: string }[];
 };

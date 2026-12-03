@@ -54,7 +54,6 @@ export default function ConfirmDialog({
       onOpenChange={changeOpen}
       title={title}
       description={description}
-      size="sm"
       footer={
         <>
           <OverlayTrigger disabled={pending} onClick={() => changeOpen(false)}>

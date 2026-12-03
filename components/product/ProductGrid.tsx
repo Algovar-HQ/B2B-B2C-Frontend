@@ -4,7 +4,6 @@ import type { Product } from "@/types/product";
 import ProductList from "./ProductList";
 
 type ProductGridProps = {
-  id: string;
   title: string;
   description: string;
   products: Product[];
@@ -13,14 +12,13 @@ type ProductGridProps = {
 };
 
 export default function ProductGrid({
-  id,
   title,
   description,
   products,
   href = "/search",
 }: ProductGridProps) {
   return (
-    <section id={id} className="scroll-mt-6">
+    <section>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-foreground">{title}</h2>

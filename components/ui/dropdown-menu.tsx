@@ -34,33 +34,9 @@ export function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       className={cn(
-        "flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm outline-none focus:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm outline-none focus:bg-muted",
         className,
       )}
-      {...props}
-    />
-  );
-}
-
-export function DropdownMenuLabel({
-  className,
-  ...props
-}: ComponentProps<typeof DropdownMenuPrimitive.Label>) {
-  return (
-    <DropdownMenuPrimitive.Label
-      className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
-
-export function DropdownMenuSeparator({
-  className,
-  ...props
-}: ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
-  return (
-    <DropdownMenuPrimitive.Separator
-      className={cn("my-1 h-px bg-border", className)}
       {...props}
     />
   );

@@ -1,9 +1,12 @@
 // coding-standard: maintained
 import { z } from "zod";
-
-const text = z.string().trim().catch("");
+import { urlText } from "@/lib/schemas/fields";
 
 /** Filters of a supplier list. Empty means no limit. */
-export const supplierSearchSchema = z.object({ q: text, category: text, capability: text });
+export const supplierSearchSchema = z.object({
+  q: urlText,
+  category: urlText,
+  capability: urlText,
+});
 
 export type SupplierSearch = z.infer<typeof supplierSearchSchema>;

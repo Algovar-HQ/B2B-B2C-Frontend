@@ -245,6 +245,16 @@ and `stores/`. The repo reaches this standard **file by file as touched**, never
   Component it goes above `"use client"` (only comments may precede the directive).
 - Never add it to JSON, CSS, Markdown, or root config files.
 
+### Never write unnecessary code (mandatory)
+Write only what the current task needs. This applies to every agent and every change.
+
+- **No caller, no code:** no prop, option, variant, export, helper, type, field type, token or package
+  "for later". Add it in the change that uses it. A style guide example does not count as a use.
+- No wrapper, helper or component that only passes something on. No comment that repeats the code.
+- When a change makes something unused (prop, export, file, data key, import), remove it in the same change.
+- Before you hand over, reread the whole diff and delete everything the task works without.
+- Unused code you find in files you did not write: report it, remove it only when asked.
+
 ### Reusability without over-engineering
 - **Search for an existing home first**: `components/*`, `lib/*`, `hooks/*`. Reuse it.
 - If the same logic or JSX would live in **2+ files**, extract one shared piece. Never copy-paste
@@ -285,12 +295,12 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Small status label | `Badge` | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
 | Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
-| Titled product grid | `ProductGrid` (`<ProductGrid id title description products href?>`) | `@/components/product` |
+| Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
-| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title side?>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer? size?>`, or `open` + `onOpenChange`) | `@/components/common` |
+| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`, or `open` + `onOpenChange`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
-| Menu of actions, or a picker such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `href` or `onSelect`, `selected`, label, separator) | `@/components/common` |
+| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |

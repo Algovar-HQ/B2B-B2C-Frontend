@@ -15,17 +15,13 @@ import { validateForm } from "@/lib/validateForm";
 import type { FormResult } from "@/types/form";
 import type { ProductDetail } from "@/types/product";
 
-export type CartActionState = { message: string } | undefined;
+type CartActionState = { message: string } | undefined;
 
 /** Keeps the cookie below the browser's 4 KB limit. */
 const MAX_LINES = 20;
 
 async function saveCartLines(lines: CartLine[]) {
   (await cookies()).set(CART_COOKIE, JSON.stringify(lines), cookieOptions(30));
-}
-
-function fail(message: string): CartActionState {
-  return { message };
 }
 
 function quantityProblem(product: ProductDetail, quantity: number) {
@@ -78,12 +74,12 @@ export async function updateCartQuantity(
   const lines = await readCartLines();
   const current = lines.find((line) => cartLineKey(line) === formData.get("key"));
   const product = current && (await getProduct(current.slug));
-  if (!product) return fail("This item is no longer in the cart.");
+  if (!product) return { message: "This item is no longer in the cart." };
 
   const parsed = cartLineSchema.shape.quantity.safeParse(formData.get("quantity"));
-  if (!parsed.success) return fail("Enter a whole number.");
+  if (!parsed.success) return { message: "Enter a whole number." };
   const problem = quantityProblem(product, parsed.data);
-  if (problem) return fail(problem);
+  if (problem) return { message: problem };
 
   await saveCartLines(
     lines.map((line) => (line === current ? { ...line, quantity: parsed.data } : line)),

@@ -36,7 +36,6 @@ export default async function WorldwideView({ searchParams }: WorldwideViewProps
       {sections.map(({ country, products, total }) => (
         <ProductGrid
           key={country}
-          id={country}
           title={countryName(country)}
           description={`${total} ${total === 1 ? "product" : "products"}`}
           products={products}

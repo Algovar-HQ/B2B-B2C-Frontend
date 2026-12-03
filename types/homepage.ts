@@ -31,7 +31,6 @@ export type HomepageData = {
   trending: TrendingItem[];
   promotion: Promotion;
   featured: {
-    id: string;
     title: string;
     description: string;
     products: Product[];

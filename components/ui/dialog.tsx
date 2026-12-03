@@ -9,9 +9,8 @@ import { OverlayTrigger } from "./overlay-trigger";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
-export const DialogClose = DialogPrimitive.Close;
 
-export type DialogContentProps = Omit<ComponentProps<typeof DialogPrimitive.Content>, "title"> & {
+type DialogContentProps = Omit<ComponentProps<typeof DialogPrimitive.Content>, "title"> & {
   title: string;
   description?: string;
 };
@@ -44,11 +43,11 @@ export function DialogContent({
               </DialogPrimitive.Description>
             )}
           </div>
-          <DialogClose asChild>
+          <DialogPrimitive.Close asChild>
             <OverlayTrigger icon={<X aria-hidden="true" className="size-5" />} className="-mt-2 -mr-3">
               Close
             </OverlayTrigger>
-          </DialogClose>
+          </DialogPrimitive.Close>
         </div>
         {children}
       </DialogPrimitive.Content>
