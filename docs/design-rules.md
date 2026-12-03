@@ -137,7 +137,7 @@ All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, 
 - **Product page**: Three columns from `lg`: images with thumbnails and the supplier; title, price ranges, options as boxes, quantity stepper and key attributes; a sticky order panel with shipping, order protection, subtotal, add to cart, request a quote and chat. Colors are boxes with an image, and choosing one shows its image. Wishlist and image search sit on the large image. Below: a row of other products, then tabs that jump to attributes, reviews, supplier and description, then more products of the supplier. Below `lg` the subtotal and both buttons stay at the bottom of the screen.
 - **Business application** (`/business-account`): Picture with one short text on the left from `lg`, the form on the right. Two steps: how to reach the company, then its numbers, contact person and documents. The dial code and the names of the numbers follow the country. Offers by email are off until the applicant turns them on.
 - **Product images** sit on `bg-media`, which stays light in dark mode.
-- **Product Cards**: Image (`aspect-square`), badge/tag (`Badge`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ/sold metadata, supplier tenure/country, and clear product action.
+- **Product Cards**: Image (`aspect-square`), 2-line title, price hierarchy (`price` bold tabular, `originalPrice` `line-through text-subtle`, `discountLabel` `<Badge variant="accent">`), MOQ, supplier, country, and clear product action.
 - **Checkout & Cart**: Same solid `Button`, `Card`, `Input`, `Badge`, and `border-border` language; no discovery hero.
 
 ---

@@ -1,1 +1,0 @@
-export { getHomepage } from "./homepage";

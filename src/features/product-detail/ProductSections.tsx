@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
@@ -12,9 +12,24 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
   // Not the label: Next.js keeps the previous product hidden in the DOM, so ids could repeat.
   const id = useId();
   const [activeIndex, setActiveIndex] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const elements = [...(container.current?.querySelectorAll("[data-section]") ?? [])];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.findLast(({ isIntersecting }) => isIntersecting);
+        if (entry) setActiveIndex(elements.indexOf(entry.target));
+      },
+      // A section is the current one while it crosses the part just below the sticky header.
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div>
+    <div ref={container}>
       <nav
         aria-label="Product information"
         className="flex gap-6 overflow-x-auto border-b border-border text-base"

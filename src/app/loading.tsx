@@ -1,3 +1,4 @@
+// coding-standard: maintained
 export default function Loading() {
   return (
     <div

@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function CartPage() {
   return (
-    <>
-      <Title level={1} className="mb-4">Cart</Title>
+    <div data-cart>
+      <Title level={1} tabIndex={-1} className="mb-4">Cart</Title>
       <Suspense fallback={<LoadingText>Loading your cart</LoadingText>}>
         <CartView />
       </Suspense>
-    </>
+    </div>
   );
 }

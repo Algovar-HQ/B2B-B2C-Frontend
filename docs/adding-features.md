@@ -18,6 +18,8 @@ Follow this repeatable workflow whenever adding a new page, domain feature (e.g.
 
 ## 2. Where Every File Goes (Example: `rfq` / Request for Quote)
 
+Create only the files the feature needs. `rfq` has no type, service or store of its own.
+
 | Layer | File Path | Responsibility |
 | --- | --- | --- |
 | **Types** | `src/types/rfq.ts` | Request/response types |
@@ -27,13 +29,13 @@ Follow this repeatable workflow whenever adding a new page, domain feature (e.g.
 | **Mutation hook** | `src/hooks/use-rfq.ts` | `useMutation` with `callAction` |
 | **Store** *(if client state needed)* | `src/stores/rfq.store.ts` | `zustand` client state |
 | **Feature UI** | `src/features/rfq/RfqForm.tsx` | Feature-specific components (`"use client"` only if interactive) |
-| **Route Page** | `src/app/(storefront)/rfq/page.tsx` | Thin route wiring data + `<RfqForm />` |
+| **Route Page** | `src/app/(storefront)/rfq/page.tsx` | Thin route that renders `<RfqView />` |
 
 ---
 
 ## 3. Component Coding Standards
 
-- **Props & exports**: Export both the component and its props type (`export type FooProps = ...`).
+- **Props & exports**: Export the component. Export its props type only when another file uses it.
 - **Responsive & mobile-first (priority)**: Build mobile-first (`320px` -> `sm` -> `md` -> `lg`). Stack side-by-side actions on mobile (`grid-cols-1 sm:grid-cols-2`), use `min-w-0` on flex/grid containers holding scroll areas/tables, wrap wide tables in `overflow-x-auto`, keep `44px` minimum touch targets on primary buttons/inputs, and verify zero horizontal overflow at `320px`.
 - **Styling**: Use token utilities (`bg-surface`, `text-foreground`, `text-muted-foreground`, `text-primary-text`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`). Use `cn()` from `@/lib/utils` for conditional or merged `className` props.
 - **Icons**: Import from `lucide-react`. Pair icons with text or provide `aria-label` for icon-only buttons.

@@ -21,6 +21,10 @@ export default function QuantityStepper({
   ...control
 }: QuantityStepperProps) {
   const quantity = Number(value) || 0;
+  const steps = (quantity - minOrder) / orderIncrement;
+  // A typed quantity between two steps goes to the nearest step in the chosen direction.
+  const change = (nextSteps: number) =>
+    onChange(String(minOrder + Math.max(0, nextSteps) * orderIncrement));
 
   return (
     <div className="flex">
@@ -29,7 +33,7 @@ export default function QuantityStepper({
         size="icon"
         aria-label="Decrease quantity"
         disabled={quantity <= minOrder}
-        onClick={() => onChange(String(Math.max(minOrder, quantity - orderIncrement)))}
+        onClick={() => change(Math.ceil(steps) - 1)}
         className="rounded-r-none"
       >
         <Minus aria-hidden="true" className="size-4" />
@@ -47,7 +51,7 @@ export default function QuantityStepper({
         variant="outline"
         size="icon"
         aria-label="Increase quantity"
-        onClick={() => onChange(String(Math.max(minOrder, quantity + orderIncrement)))}
+        onClick={() => change(Math.floor(steps) + 1)}
         className="rounded-l-none"
       >
         <Plus aria-hidden="true" className="size-4" />

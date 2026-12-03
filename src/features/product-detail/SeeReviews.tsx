@@ -16,7 +16,7 @@ export default function SeeReviews({ average, count }: SeeReviewsProps) {
         event.currentTarget
           .closest("article")
           ?.querySelector("[data-section=Reviews]")
-          ?.scrollIntoView({ behavior: "smooth" })
+          ?.scrollIntoView()
       }
       className="min-h-9 px-0"
     >

@@ -31,7 +31,8 @@ export function createRfqSchema(markets: Market[], units: string[]) {
       .literal("")
       .or(z.iso.date("Enter a valid date."))
       .refine(
-        (date) => !date || date >= new Date().toISOString().slice(0, 10),
+        // 12 hours behind UTC it can still be the day before.
+        (date) => !date || date >= new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString().slice(0, 10),
         "Choose today or a later date.",
       ),
     company: requiredText("Enter your company name."),

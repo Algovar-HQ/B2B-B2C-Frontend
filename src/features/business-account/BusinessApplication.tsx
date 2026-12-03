@@ -13,15 +13,23 @@ import VerificationForm from "./VerificationForm";
 export default function BusinessApplication({ markets }: { markets: Market[] }) {
   const [contact, setContact] = useState<ContactDetails>();
   const [step, setStep] = useState<1 | 2>(1);
+  const firstStep = useRef<HTMLElement>(null);
   const secondStep = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (step === 2) secondStep.current?.focus();
-  }, [step]);
+    // Not on the first visit, when nothing has been entered yet.
+    if (contact) (step === 1 ? firstStep : secondStep).current?.focus();
+  }, [step, contact]);
 
   return (
     <>
-      <section hidden={step !== 1} className="flex flex-col gap-6">
+      <section
+        ref={firstStep}
+        tabIndex={-1}
+        aria-label="Open a business account"
+        hidden={step !== 1}
+        className="flex flex-col gap-6 outline-none"
+      >
         <div>
           <Paragraph size="xs" tone="muted">Step 1 of 2</Paragraph>
           <Title level={1}>Open a business account</Title>

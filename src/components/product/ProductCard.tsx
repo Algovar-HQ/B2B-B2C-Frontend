@@ -16,12 +16,6 @@ export default function ProductCard({ product }: { product: Product }) {
         />
       </div>
 
-      {product.badge && (
-        <Paragraph size="xs" tone="accent" strong className="mt-2">
-          {product.badge}
-        </Paragraph>
-      )}
-
       <Title level={5} as="h3" className="mt-2 line-clamp-2 font-normal">
         {product.title}
       </Title>
@@ -40,10 +34,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-        <span>{product.moq}</span>
-        {product.sold && <span>{product.sold}</span>}
-      </div>
+      <Paragraph size="xs" tone="muted" className="mt-1">{product.moq}</Paragraph>
 
       {product.inStock === false && (
         <Paragraph size="xs" tone="accent" strong className="mt-1">
@@ -55,10 +46,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <Paragraph size="xs" tone="muted" className="mt-2 truncate">{product.supplier}</Paragraph>
       )}
 
-      <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-subtle">
-        <span>{product.years}</span>
-        <span>{product.country}</span>
-      </div>
+      <Paragraph size="xs" tone="subtle" className="mt-2">{product.country}</Paragraph>
 
       <TextLink
         href={`/products/${product.slug}`}

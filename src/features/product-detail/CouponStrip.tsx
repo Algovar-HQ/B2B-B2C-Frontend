@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import { ChevronRight, TicketPercent } from "lucide-react";
 import { Popover } from "@/components/common";
-import { Paragraph, Text } from "@/components/ui";
+import { Badge, Paragraph, Text } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import type { ProductDetail } from "@/types/product";
 
@@ -20,6 +20,7 @@ export default function CouponStrip({ coupon, currency }: Pick<ProductDetail, "c
           <span className="flex-1 text-left">
             {amount} off orders over {minimum}
           </span>
+          <Badge variant="outline">Sample data</Badge>
           <ChevronRight aria-hidden="true" className="size-4" />
         </>
       }

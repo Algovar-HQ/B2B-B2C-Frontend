@@ -20,6 +20,7 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
         <Paragraph tone="muted">
           {supplier.years}, {countryName(supplier.country)}
         </Paragraph>
+        <Badge variant="outline">Sample data</Badge>
         {supplier.capabilities.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             Customization:

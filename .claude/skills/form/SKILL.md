@@ -151,7 +151,7 @@ and `onChange`.
 
 ## Custom controls
 
-`render` gets `ref` (the focus when the field is invalid), `id`, `value`, `onChange`, `onBlur`, `aria-invalid` and `aria-describedby`. Pass them all on.
+`render` gets `ref` (the focus when the field is invalid), `id`, `value`, `onChange`, `onBlur`, `aria-invalid`, `aria-describedby` and `aria-required`. Pass them all on.
 
 ```tsx
 {

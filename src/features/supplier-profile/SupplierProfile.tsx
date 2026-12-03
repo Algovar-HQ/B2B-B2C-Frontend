@@ -1,8 +1,7 @@
 // coding-standard: maintained
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AttributeTable } from "@/components/common";
+import { AttributeTable, Breadcrumb } from "@/components/common";
 import { ProductList, ReviewList } from "@/components/product";
 import { ChatButton, SupplierBox } from "@/components/supplier";
 import { Button, Title } from "@/components/ui";
@@ -20,16 +19,7 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-foreground">
-          <Link
-            href="/manufacturers"
-            className="hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            Manufacturers
-          </Link>
-          <ChevronRight aria-hidden="true" className="size-4 text-muted-foreground" />
-          <span>{name}</span>
-        </nav>
+        <Breadcrumb items={[{ label: "Manufacturers", href: "/manufacturers" }, { label: name }]} />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Title level={1}>{name}</Title>
           <div className="flex flex-wrap gap-3">

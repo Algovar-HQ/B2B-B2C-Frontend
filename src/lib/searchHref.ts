@@ -11,10 +11,11 @@ export function searchHref(search: Partial<ProductSearch>) {
       value !== undefined &&
       value !== "" &&
       !(key === "page" && value === 1) &&
+      !(key === "sort" && value === "best") &&
       !(key === "tab" && value === "products")
     ) {
       params.set(key, String(value));
     }
   }
-  return `/search?${params}`;
+  return params.size ? `/search?${params}` : "/search";
 }

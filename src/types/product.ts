@@ -8,10 +8,9 @@ export type Product = {
   price: string;
   originalPrice?: string;
   discountLabel?: string;
-  badge?: string;
   moq: string;
+  /** Sample figure, shown on the product page only. */
   sold?: string;
-  years: string;
   country: string;
   inStock?: boolean;
   supplier?: string;

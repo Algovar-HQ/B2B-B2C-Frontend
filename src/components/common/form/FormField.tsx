@@ -1,8 +1,8 @@
 // coding-standard: maintained
 "use client";
 
-import { useId, useLayoutEffect } from "react";
-import { useFormContext, type FieldValues } from "react-hook-form";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import { useFormContext, useWatch, type FieldValues } from "react-hook-form";
 import { Label, Legend, Paragraph, Text } from "@/components/ui";
 import FormControl from "./FormControl";
 import type { FieldConfig } from "./types";
@@ -17,12 +17,22 @@ export default function FormField<Values extends FieldValues>({
   field,
   required,
 }: FormFieldProps<Values>) {
-  const { getFieldState, formState, resetField } = useFormContext<Values>();
+  const form = useFormContext<Values>();
+  const { getFieldState, formState, resetField } = form;
   // Not the field name: Next.js keeps the previous page hidden in the DOM, so names can repeat.
   const id = useId();
   const messageId = `${id}-message`;
   const { name, type } = field;
   const error = getFieldState(name, formState).error?.message;
+
+  const value = useWatch({ control: form.control, name });
+  const previousValue = useRef(value);
+  // Not the change event: new defaults from the server change the value without one.
+  useEffect(() => {
+    if (previousValue.current === value) return;
+    previousValue.current = value;
+    field.onChange?.(form);
+  });
 
   // Do not leave a typed password in a page that Next.js keeps hidden after navigation.
   useLayoutEffect(() => {

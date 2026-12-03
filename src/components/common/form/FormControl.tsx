@@ -23,7 +23,11 @@ export default function FormControl<Values extends FieldValues>({
   required,
 }: FormControlProps<Values>) {
   const form = useFormContext<Values>();
-  const describe = { "aria-invalid": invalid, "aria-describedby": messageId };
+  const describe = {
+    "aria-invalid": invalid,
+    "aria-describedby": messageId,
+    "aria-required": required || undefined,
+  };
 
   if (field.type === "custom") {
     return (
@@ -38,10 +42,7 @@ export default function FormControl<Values extends FieldValues>({
               value,
               onBlur,
               ...describe,
-              onChange: (next) => {
-                onChange(next);
-                field.onChange?.(form);
-              },
+              onChange,
             })}
           </>
         )}
@@ -63,7 +64,6 @@ export default function FormControl<Values extends FieldValues>({
             className="py-2"
             onBlur={onBlur}
             onChange={(event) => onChange(event.target.files?.[0])}
-            aria-required={required || undefined}
             {...describe}
           />
         )}
@@ -71,8 +71,8 @@ export default function FormControl<Values extends FieldValues>({
     );
   }
 
-  const registration = form.register(field.name, { onChange: () => field.onChange?.(form) });
-  const control = { ...registration, ...describe, id, "aria-required": required || undefined };
+  const registration = form.register(field.name);
+  const control = { ...registration, ...describe, id };
 
   switch (field.type) {
     case "textarea":

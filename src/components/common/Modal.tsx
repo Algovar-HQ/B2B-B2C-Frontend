@@ -14,8 +14,10 @@ import {
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
 
 type ModalProps = {
-  /** Text that opens the modal. Leave out when `open` is controlled from elsewhere. */
+  /** Text that opens the modal. */
   triggerLabel?: ReactNode;
+  /** Own `Button` that opens it, instead of `triggerLabel`. */
+  trigger?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   title: string;
@@ -28,6 +30,7 @@ type ModalProps = {
 /** Centered dialog. */
 export default function Modal({
   triggerLabel,
+  trigger = <OverlayTrigger>{triggerLabel}</OverlayTrigger>,
   open,
   onOpenChange,
   title,
@@ -37,11 +40,7 @@ export default function Modal({
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {triggerLabel && (
-        <DialogTrigger asChild>
-          <OverlayTrigger>{triggerLabel}</OverlayTrigger>
-        </DialogTrigger>
-      )}
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent {...(!description && { "aria-describedby": undefined })}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>

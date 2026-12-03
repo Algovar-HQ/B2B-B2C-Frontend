@@ -11,6 +11,7 @@ import {
   type AddToCartDetails,
   type CartLine,
 } from "@/schemas/cart.schema";
+import { wholeNumberText } from "@/schemas/fields.schema";
 import { validateForm } from "@/lib/validateForm";
 import type { FormResult } from "@/types/form";
 import type { ProductDetail } from "@/types/product";
@@ -77,13 +78,14 @@ export async function updateCartQuantity({
   const product = current && (await getProduct(current.slug));
   if (!product) return { error: "This item is no longer in the cart." };
 
-  const parsed = cartLineSchema.shape.quantity.safeParse(quantity);
+  const parsed = wholeNumberText.safeParse(quantity);
   if (!parsed.success) return { fieldErrors: { quantity: ["Enter a whole number."] } };
-  const problem = quantityProblem(product, parsed.data);
+  const newQuantity = Number(parsed.data);
+  const problem = quantityProblem(product, newQuantity);
   if (problem) return { fieldErrors: { quantity: [problem] } };
 
   await saveCartLines(
-    lines.map((line) => (line === current ? { ...line, quantity: parsed.data } : line)),
+    lines.map((line) => (line === current ? { ...line, quantity: newQuantity } : line)),
   );
   return {};
 }

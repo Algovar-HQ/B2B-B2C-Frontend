@@ -1,7 +1,7 @@
 // coding-standard: maintained
-import Link from "next/link";
+import { EmptyState } from "@/components/common";
 import { ProductList } from "@/components/product";
-import { Button, Paragraph } from "@/components/ui";
+import { Title } from "@/components/ui";
 import { getProduct } from "@/services/products";
 import { getWishlist } from "@/services/wishlist";
 
@@ -12,13 +12,17 @@ export default async function WishlistView() {
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-4">
-        <Paragraph tone="muted">You have not saved any products.</Paragraph>
-        <Button asChild>
-          <Link href="/search">Browse products</Link>
-        </Button>
-      </div>
+      <EmptyState
+        text="You have not saved any products."
+        href="/search"
+        linkLabel="Browse products"
+      />
     );
   }
-  return <ProductList products={products} />;
+  return (
+    <>
+      <Title level={2} className="sr-only">Saved products</Title>
+      <ProductList products={products} />
+    </>
+  );
 }

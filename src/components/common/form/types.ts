@@ -23,6 +23,7 @@ type CustomFieldProps = {
   onBlur: () => void;
   "aria-invalid": boolean;
   "aria-describedby": string;
+  "aria-required"?: true;
 };
 
 type BaseField<Values extends FieldValues> = {
@@ -37,7 +38,7 @@ type BaseField<Values extends FieldValues> = {
   fullWidth?: boolean;
   /** Shows the field only while this returns true. A hidden field keeps its value. */
   showWhen?: (values: Values) => boolean;
-  /** Runs after the value changed, for example to reset a dependent field. */
+  /** Runs after the value changed, by the user or by new `defaultValues`, for example to reset a dependent field. */
   onChange?: (form: UseFormReturn<Values>) => void;
 };
 

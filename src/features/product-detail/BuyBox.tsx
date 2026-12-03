@@ -7,6 +7,7 @@ import { AmountRow } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
 import { Button, Paragraph } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
+import { formatQuantity } from "@/lib/formatQuantity";
 import { resolvePrice } from "@/lib/resolvePrice";
 import type { AddToCartDetails } from "@/schemas/cart.schema";
 import type { ProductDetail } from "@/types/product";
@@ -23,15 +24,16 @@ export default function BuyBox({ product, supplier }: BuyBoxProps) {
   const { isSubmitting } = useFormContext<AddToCartDetails>().formState;
   const quantity = Number(useWatch<AddToCartDetails, "quantity">({ name: "quantity" }));
   const { unitPrice, totalCents } = resolvePrice(tiers, quantity);
+  const valid = Number.isInteger(quantity) && quantity >= minOrder;
 
   return (
     <div className="sticky bottom-0 z-sticky -mx-6 flex flex-col gap-3 border-t border-border bg-surface px-6 py-3 lg:-mx-4 lg:-mb-4 lg:p-4">
       <div aria-live="polite">
-        {Number.isInteger(quantity) && quantity >= minOrder ? (
+        {valid ? (
           <>
             <AmountRow label="Subtotal" value={formatMoney(totalCents / 100, currency)} />
             <Paragraph size="xs" tone="muted" className="text-right">
-              {quantity} {unit}s at {formatMoney(unitPrice, currency)}
+              {formatQuantity(quantity, unit)} at {formatMoney(unitPrice, currency)}
             </Paragraph>
           </>
         ) : (
@@ -45,7 +47,7 @@ export default function BuyBox({ product, supplier }: BuyBoxProps) {
           {inStock ? "Add to cart" : "Out of stock"}
         </Button>
         <Button asChild variant="outline" className="px-2">
-          <Link href={`/rfq?product=${slug}`}>Request a quote</Link>
+          <Link href={`/rfq?product=${slug}${valid ? `&quantity=${quantity}` : ""}`}>Request a quote</Link>
         </Button>
         {supplier && <ChatButton {...supplier} />}
       </div>

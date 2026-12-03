@@ -313,14 +313,14 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`, or `open` + `onOpenChange`) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`; `trigger` for an own `Button`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
-| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu) | `@/components/layout` |
+| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
@@ -330,6 +330,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
 | Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
+| Path to the page | `Breadcrumb` (`<Breadcrumb items>`) | `@/components/common` |
+| Empty list with a next step | `EmptyState` (`<EmptyState text href linkLabel>`) | `@/components/common` |
+| Content of an `error.tsx` | `ErrorMessage` (`<ErrorMessage retry>`) | `@/components/common` |
+| Content of a `not-found.tsx` | `NotFoundMessage` (`<NotFoundMessage title text href linkLabel>`) | `@/components/common` |
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
@@ -345,6 +349,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
+| Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
+| Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |

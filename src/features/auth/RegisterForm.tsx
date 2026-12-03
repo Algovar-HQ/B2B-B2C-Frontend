@@ -10,6 +10,8 @@ const fields: FieldConfig<RegisterDetails>[] = [
     name: "accountType",
     type: "radio",
     label: "Account type",
+    // A hidden company name would still be checked and sent.
+    onChange: (form) => form.resetField("company"),
     options: [
       { value: "customer", label: "Customer", description: "Buy for yourself" },
       {

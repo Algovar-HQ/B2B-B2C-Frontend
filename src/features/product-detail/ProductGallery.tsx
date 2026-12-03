@@ -25,7 +25,8 @@ export default function ProductGallery({ images, children }: ProductGalleryProps
   const [shownChoice, setShownChoice] = useState(chosenIndex);
   if (chosenIndex !== shownChoice) {
     setShownChoice(chosenIndex);
-    setIndex(chosenIndex);
+    // The first image when the chosen value has none of its own.
+    setIndex(Math.max(0, chosenIndex));
   }
   const current = images[index];
 

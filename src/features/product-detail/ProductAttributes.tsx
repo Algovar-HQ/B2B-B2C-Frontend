@@ -2,6 +2,7 @@
 import { BadgeCheck } from "lucide-react";
 import { AttributeTable } from "@/components/common";
 import { Badge, Paragraph, Title } from "@/components/ui";
+import { formatQuantity } from "@/lib/formatQuantity";
 import type { ProductDetail } from "@/types/product";
 
 type ProductAttributesProps = {
@@ -20,12 +21,12 @@ export default function ProductAttributes({ product, attributes }: ProductAttrib
         title="Ordering and packaging"
         items={[
           { name: "Selling unit", value: unit },
-          { name: "Minimum order", value: `${minOrder} ${unit}s` },
+          { name: "Minimum order", value: formatQuantity(minOrder, unit) },
           {
             name: "Order steps",
             value:
               orderIncrement > 1
-                ? `${orderIncrement} ${unit}s at a time`
+                ? `${formatQuantity(orderIncrement, unit)} at a time`
                 : "Any quantity from the minimum",
           },
           { name: "Package size", value: packaging.size },
@@ -45,7 +46,7 @@ export default function ProductAttributes({ product, attributes }: ProductAttrib
           <AttributeTable
             title="Estimated days from order to dispatch"
             items={leadTimes.map(({ minQuantity, days }) => ({
-              name: `From ${minQuantity} ${unit}s`,
+              name: `From ${formatQuantity(minQuantity, unit)}`,
               value: `${days} days`,
             }))}
           />

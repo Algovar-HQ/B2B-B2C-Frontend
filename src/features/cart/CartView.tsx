@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import Link from "next/link";
-import { AmountRow } from "@/components/common";
+import { AmountRow, EmptyState } from "@/components/common";
 import { Button, Card, CardContent, CardHeader, CardTitle, Paragraph } from "@/components/ui";
 import { getCart } from "@/services/cart";
 import { formatMoney } from "@/lib/formatMoney";
@@ -11,12 +11,7 @@ export default async function CartView() {
 
   if (!currency) {
     return (
-      <div className="flex flex-col items-start gap-4">
-        <Paragraph tone="muted">Your cart is empty.</Paragraph>
-        <Button asChild>
-          <Link href="/search">Browse products</Link>
-        </Button>
-      </div>
+      <EmptyState text="Your cart is empty." href="/search" linkLabel="Browse products" />
     );
   }
 

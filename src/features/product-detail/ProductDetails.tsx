@@ -1,8 +1,8 @@
 // coding-standard: maintained
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Breadcrumb } from "@/components/common";
 import { ProductList, ReviewList } from "@/components/product";
 import { SupplierBox } from "@/components/supplier";
 import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
@@ -28,9 +28,6 @@ import WishlistToggle from "./WishlistToggle";
 
 type ProductDetailsProps = Pick<PageProps<"/products/[slug]">, "params">;
 
-const linkClassName =
-  "hover:underline focus-visible:outline-2 focus-visible:outline-ring";
-
 export default async function ProductDetails({ params }: ProductDetailsProps) {
   const { slug } = await params;
   const [product, supplier, related, reviews] = await Promise.all([
@@ -52,15 +49,12 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
   return (
     <article>
       <ProductJsonLd product={product} />
-      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-foreground">
-        <Link href="/search" className={linkClassName}>
-          All products
-        </Link>
-        <ChevronRight aria-hidden="true" className="size-4 text-muted-foreground" />
-        <Link href={searchHref({ category: product.category })} className={linkClassName}>
-          {product.category}
-        </Link>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "All products", href: "/search" },
+          { label: product.category, href: searchHref({ category: product.category }) },
+        ]}
+      />
 
       <PurchaseForm product={product}>
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-6">
@@ -91,6 +85,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                     {product.certificates.map(({ name }) => (
                       <Badge key={name}>{name}</Badge>
                     ))}
+                    <Badge variant="outline">Sample data</Badge>
                   </div>
                 </div>
                 <div className="py-4">

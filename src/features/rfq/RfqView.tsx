@@ -3,13 +3,14 @@ import { getDestination } from "@/services/destination";
 import { getMarkets } from "@/services/markets";
 import { getProduct, getSearchFacets } from "@/services/products";
 import { getUnits } from "@/services/units";
+import { wholeNumberText } from "@/schemas/fields.schema";
 import RfqForm from "./RfqForm";
 
 type RfqViewProps = Pick<PageProps<"/rfq">, "searchParams">;
 
-/** `?product=<slug>` fills in the product the buyer was looking at. */
+/** `?product=<slug>&quantity=<number>` fills in what the buyer chose on the product page. */
 export default async function RfqView({ searchParams }: RfqViewProps) {
-  const { product: slug } = await searchParams;
+  const { product: slug, quantity } = await searchParams;
   const [markets, units, { currency }, destination, product] = await Promise.all([
     getMarkets(),
     getUnits(),
@@ -18,10 +19,12 @@ export default async function RfqView({ searchParams }: RfqViewProps) {
     typeof slug === "string" ? getProduct(slug) : undefined,
   ]);
 
+  const chosenQuantity = wholeNumberText.safeParse(quantity).data;
+
   return (
     <RfqForm
-      // The key starts a fresh form when the buyer arrives from another product.
-      key={product?.slug}
+      // The key starts a fresh form when the buyer arrives with another product or quantity.
+      key={`${product?.slug}-${chosenQuantity}`}
       markets={markets}
       units={units}
       currency={product?.currency ?? currency}
@@ -29,7 +32,7 @@ export default async function RfqView({ searchParams }: RfqViewProps) {
       initial={
         product && {
           product: product.title,
-          quantity: String(product.minOrder),
+          quantity: chosenQuantity ?? String(product.minOrder),
           unit: product.unit,
         }
       }

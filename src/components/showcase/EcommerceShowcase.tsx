@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Paragraph, Text, Title } from "@/components/ui/typography";
-import { useCartStore } from "@/stores/cart.store";
 import ShowcaseSection from "./ShowcaseSection";
 
 const wholesaleTiers = [
@@ -19,22 +18,13 @@ const wholesaleTiers = [
 export default function EcommerceShowcase() {
   const [quantity, setQuantity] = useState(10);
   const [justAdded, setJustAdded] = useState(false);
-  const { items, addItem, clearCart } = useCartStore();
+  const [summary, setSummary] = useState({ count: 0, subtotal: 0 });
 
   const unitPrice = quantity >= 200 ? 4.2 : quantity >= 50 ? 4.8 : 5.6;
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.unitPrice * item.quantity,
-    0,
-  );
+  const { count: totalCount, subtotal } = summary;
 
   function handleAddToCart() {
-    addItem({
-      productId: "demo-tee",
-      title: "Custom cotton oversized t-shirt",
-      unitPrice,
-      quantity,
-    });
+    setSummary({ count: totalCount + quantity, subtotal: subtotal + unitPrice * quantity });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1500);
   }
@@ -103,7 +93,7 @@ export default function EcommerceShowcase() {
                   variant="outline"
                   size="icon-sm"
                   aria-label="Decrease quantity"
-                  onClick={() => setQuantity((q) => Math.max(10, q - 10))}
+                  onClick={() => setQuantity((current) => Math.max(10, current - 10))}
                 >
                   <Minus className="size-3.5" aria-hidden="true" />
                 </Button>
@@ -114,7 +104,7 @@ export default function EcommerceShowcase() {
                   variant="outline"
                   size="icon-sm"
                   aria-label="Increase quantity"
-                  onClick={() => setQuantity((q) => q + 10)}
+                  onClick={() => setQuantity((current) => current + 10)}
                 >
                   <Plus className="size-3.5" aria-hidden="true" />
                 </Button>
@@ -196,7 +186,7 @@ export default function EcommerceShowcase() {
               </Badge>
             </div>
             <CardDescription>
-              Live Zustand cart preview showing B2B totals.
+              Live preview showing B2B totals.
             </CardDescription>
           </CardHeader>
 
@@ -227,7 +217,7 @@ export default function EcommerceShowcase() {
               variant="ghost"
               size="sm"
               disabled={totalCount === 0}
-              onClick={clearCart}
+              onClick={() => setSummary({ count: 0, subtotal: 0 })}
             >
               <Trash2 className="size-3.5" aria-hidden="true" />
               Clear summary

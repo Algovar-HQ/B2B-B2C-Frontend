@@ -36,8 +36,8 @@ const layers = [
   {
     title: "src/providers/ & stores/",
     description:
-      "Root client providers (ThemeProvider, QueryProvider) and Zustand client state stores.",
-    tags: ["ThemeProvider", "QueryProvider", "useCartStore"],
+      "Root client provider (QueryProvider) and the Zustand store of the notifications.",
+    tags: ["QueryProvider", "useToastStore"],
   },
   {
     title: "src/schemas/, services/ & types/",

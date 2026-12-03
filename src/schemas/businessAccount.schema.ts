@@ -23,7 +23,7 @@ export const createContactSchema = (markets: Market[]) =>
     phone: z
       .string()
       .trim()
-      .regex(/^\d[\d ()-]{4,18}$/, "Enter your phone number without the country code."),
+      .regex(/^(?:[ ()-]*\d){5,15}$/, "Enter your phone number without the country code."),
     news: z.boolean(),
   });
 

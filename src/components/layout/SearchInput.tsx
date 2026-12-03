@@ -1,11 +1,18 @@
 // coding-standard: maintained
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useId, useState, type KeyboardEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useState, type KeyboardEvent } from "react";
 import { Input, Label, Text } from "@/components/ui";
 import { useSearchSuggestions } from "@/hooks/use-search-suggestions";
 import { cn, sanitize } from "@/lib/utils";
+
+/** Puts the words of the current URL into the field, and empties it on other pages. */
+function QuerySync({ onChange }: { onChange: (query: string) => void }) {
+  const query = useSearchParams().get("q") ?? "";
+  useEffect(() => onChange(query), [query, onChange]);
+  return null;
+}
 
 type SearchInputProps = { placeholder: string; className?: string };
 
@@ -52,6 +59,10 @@ export default function SearchInput({ placeholder, className }: SearchInputProps
 
   return (
     <>
+      {/* The URL is unknown while the page is prerendered. */}
+      <Suspense>
+        <QuerySync onChange={setText} />
+      </Suspense>
       <Label htmlFor={id} className="sr-only">
         Search products
       </Label>

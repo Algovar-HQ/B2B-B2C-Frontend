@@ -12,7 +12,7 @@ export function createCheckoutSchema(markets: Market[]) {
         .string()
         .trim()
         .regex(
-          /^\+[1-9][\d -]{6,18}$/,
+          /^\+[1-9](?:[ ()-]*\d){6,14}$/,
           "Start with + and the country code, for example +1 555 010 0000.",
         ),
       fullName: requiredText("Enter the name of the person receiving the order."),

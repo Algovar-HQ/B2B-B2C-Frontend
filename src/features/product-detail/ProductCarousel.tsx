@@ -16,7 +16,7 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
 
   function move(direction: 1 | -1) {
     const list = listRef.current;
-    list?.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: "smooth" });
+    list?.scrollBy({ left: direction * list.clientWidth * 0.8 });
   }
 
   return (
@@ -51,7 +51,7 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
             scrollLeft <= 0 ? "start" : scrollLeft + clientWidth >= scrollWidth - 1 ? "end" : undefined,
           );
         }}
-        className="flex snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:none]"
+        className="flex snap-x gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none]"
       >
         {products.map((product) => (
           <li key={product.id} className="grid w-48 shrink-0 snap-start">
