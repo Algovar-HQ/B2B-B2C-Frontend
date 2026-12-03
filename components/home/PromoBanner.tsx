@@ -5,7 +5,7 @@ import type { Promotion } from "@/types/homepage";
 
 export default function PromoBanner({ promotion }: { promotion: Promotion }) {
   return (
-    <section className="flex flex-col gap-4 rounded-surface border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+    <section className="flex flex-col gap-4 rounded-surface hero-gradient border border-border p-5 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start lg:justify-center">
       <div>
         <p className="text-xs font-medium text-accent-foreground">
           {promotion.eyebrow}

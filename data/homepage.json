@@ -1,16 +1,16 @@
 {
   "benefits": [
     {
-      "title": "Verified suppliers",
-      "description": "Connect with checked manufacturers"
+      "title": "Prices by quantity",
+      "description": "See the unit price for each quantity"
     },
     {
-      "title": "Order protection",
-      "description": "Covered from payment to delivery"
+      "title": "Clear minimum orders",
+      "description": "Every product shows its minimum order"
     },
     {
-      "title": "Shipping deals",
-      "description": "Save on eligible wholesale orders"
+      "title": "Easy to compare",
+      "description": "Filter by price, brand and supplier country"
     }
   ],
   "categories": [
@@ -24,17 +24,16 @@
     { "name": "Toys", "image": "/products/toy.svg" }
   ],
   "trending": [
-    { "label": "Frequently searched", "title": "Smart Watches", "image": "/products/watch.svg" },
-    { "label": "Frequently searched", "title": "Laptops", "image": "/products/phone.svg" },
+    { "label": "Frequently searched", "title": "Smart watches", "image": "/products/watch.svg" },
     { "label": "Frequently searched", "title": "5G smartphone", "image": "/products/phone.svg" },
-    { "label": "Frequently searched", "title": "Hoodies", "image": "/products/shirt.svg" }
+    { "label": "Frequently searched", "title": "Tote bags", "image": "/products/bag.svg" }
   ],
   "promotion": {
-    "eyebrow": "Limited-time offer",
-    "title": "Free shipping on orders over $200",
-    "description": "Stock up on wholesale essentials and save on eligible orders this week.",
-    "ctaLabel": "Source now",
-    "href": "/search"
+    "eyebrow": "Custom orders",
+    "title": "Need a larger quantity?",
+    "description": "Describe the product and quantity you need for a supplier quote.",
+    "ctaLabel": "Request a quote",
+    "href": "/rfq"
   },
   "featured": {
     "id": "featured",
@@ -50,7 +49,6 @@
         "price": "$4.20 - $5.60",
         "originalPrice": "$7.10",
         "discountLabel": "40% off",
-        "badge": "180-day lowest price",
         "moq": "MOQ: 10 pieces",
         "sold": "1,240 sold",
         "years": "3 yrs",
@@ -76,7 +74,6 @@
         "image": "/products/phone.svg",
         "imageAlt": "Smartphone product illustration",
         "price": "$128.00 - $146.00",
-        "badge": "180-day lowest price",
         "moq": "MOQ: 1 piece",
         "sold": "86 sold",
         "years": "2 yrs",
@@ -166,7 +163,6 @@
         "image": "/products/phone.svg",
         "imageAlt": "Portable speaker product illustration",
         "price": "$14.00 - $19.50",
-        "badge": "180-day lowest price",
         "moq": "MOQ: 10 pieces",
         "sold": "690 sold",
         "years": "2 yrs",

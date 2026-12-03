@@ -129,6 +129,8 @@ text label, not just a grey button.
   tabs (`AI Mode`, `Products` active, `Manufacturers`, `Worldwide`), then the search.
 - Search: wide box with a 2px primary border, tools row, one gradient CTA. Only one
   search button on the page; suggestions sit as quiet text, not extra buttons.
+- Home: benefits strip, then one row with the category list, the frequently searched tiles and the
+  banner (stacked on small screens), then the product grid.
 - Product cards: image, title, price, rating, one CTA. Same structure everywhere.
 - Price hierarchy: sale price (accent + label) > current price > original price (muted).
 - One primary CTA per viewport; sticky add-to-cart on product detail pages.

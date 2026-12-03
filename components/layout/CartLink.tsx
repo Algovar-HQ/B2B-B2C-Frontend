@@ -1,4 +1,5 @@
 // coding-standard: maintained
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCart } from "@/lib/data/cart";
@@ -11,11 +12,14 @@ async function CartCount() {
 /** Header link with the number of different items in the cart. */
 export default function CartLink() {
   return (
-    <Link href="/cart" className="hover:underline">
-      Cart
-      <Suspense>
-        <CartCount />
-      </Suspense>
+    <Link href="/cart" className="inline-flex items-center gap-1 hover:underline">
+      <ShoppingCart aria-hidden="true" className="size-4" />
+      <span>
+        Cart
+        <Suspense>
+          <CartCount />
+        </Suspense>
+      </span>
     </Link>
   );
 }

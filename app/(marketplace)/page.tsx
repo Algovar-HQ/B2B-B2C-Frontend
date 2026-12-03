@@ -14,9 +14,11 @@ export default async function Home() {
   return (
     <div className="space-y-8">
       <BenefitsStrip items={benefits} />
-      <FrequentlySearched items={trending} />
-      <CategoryStrip items={categories} />
-      <PromoBanner promotion={promotion} />
+      <div className="grid gap-3 lg:grid-cols-[var(--ds-layout-sidebar-width)_2fr_1fr]">
+        <CategoryStrip items={categories} />
+        <FrequentlySearched items={trending} />
+        <PromoBanner promotion={promotion} />
+      </div>
       <ProductGrid {...featured} />
     </div>
   );

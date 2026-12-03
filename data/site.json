@@ -1,12 +1,12 @@
 {
   "topBanner": {
-    "message": "Get ready for 2027: up to 20% off 5M+ picks",
-    "ctaLabel": "Get now",
+    "message": "Compare wholesale prices by quantity",
+    "ctaLabel": "Browse products",
     "href": "/search"
   },
   "deliverTo": "Deliver to: US",
   "language": "English-USD",
-  "utilityLinks": [{ "label": "Sign in", "href": "/sign-in" }],
+  "signIn": { "label": "Sign in", "href": "/sign-in" },
   "accountLinks": [{ "label": "Create account", "href": "/register" }],
   "primaryLinks": [
     { "label": "All categories", "href": "/search" },

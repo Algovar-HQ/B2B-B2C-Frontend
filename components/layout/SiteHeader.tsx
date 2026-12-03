@@ -1,4 +1,5 @@
 // coding-standard: maintained
+import { Globe, MapPin, User } from "lucide-react";
 import Link from "next/link";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
@@ -27,13 +28,21 @@ export default function SiteHeader() {
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-6 py-3">
           <Logo />
           <div className="flex flex-wrap items-center gap-4 text-xs text-foreground">
-            <span>{siteData.deliverTo}</span>
-            <span>{siteData.language}</span>
-            {siteData.utilityLinks.map(({ label, href }) => (
-              <Link key={label} href={href} className="hover:underline">
-                {label}
-              </Link>
-            ))}
+            <span className="inline-flex items-center gap-1">
+              <MapPin aria-hidden="true" className="size-4" />
+              {siteData.deliverTo}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Globe aria-hidden="true" className="size-4" />
+              {siteData.language}
+            </span>
+            <Link
+              href={siteData.signIn.href}
+              className="inline-flex items-center gap-1 hover:underline"
+            >
+              <User aria-hidden="true" className="size-4" />
+              {siteData.signIn.label}
+            </Link>
             {siteData.accountLinks.map(({ label, href }) => (
               <Link
                 key={label}
