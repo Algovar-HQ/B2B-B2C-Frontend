@@ -1,7 +1,6 @@
 // coding-standard: maintained
 import { redirect } from "next/navigation";
 import { Alert } from "@/components/ui";
-import { countryName } from "@/lib/countryName";
 import { getCart } from "@/lib/data/cart";
 import { getMarkets } from "@/lib/data/markets";
 import CheckoutForm from "./CheckoutForm";
@@ -17,9 +16,7 @@ export default async function CheckoutView() {
         <Alert title="Orders cannot be placed yet">
           You can fill in and check your details. Nothing is saved.
         </Alert>
-        <CheckoutForm
-          markets={markets.map((market) => ({ ...market, name: countryName(market.country) }))}
-        />
+        <CheckoutForm markets={markets} />
       </div>
       <OrderSummary items={items} currency={currency} subtotal={subtotal} />
     </div>

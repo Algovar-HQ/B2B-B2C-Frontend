@@ -66,8 +66,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 
 ### Current state
 
-- Built: home page, product listing (`/search`), product page (`/products/[slug]`; quote request is
-  disabled until RFQ exists), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+- Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
+  (`/rfq`; checks the request, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, design system, `/style-guide`.
 - The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
@@ -286,11 +286,16 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Form with a Server Action | `Form` (`<Form resolver defaultValues action submitLabel successTitle successText>`) | `@/components/common` |
+| Labelled field in a `Form` | `FormField` (`<FormField name label hint?>{(control) => <Input {...control} />}`) | `@/components/common` |
+| Titled group of fields | `FormSection` (`<FormSection title>`) | `@/components/common` |
+| Destination country select | `MarketSelect` (`<MarketSelect markets>`) | `@/components/common` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
+| Units of measure | `getUnits()` | `@/lib/data/units` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
@@ -345,8 +350,9 @@ No `.env` / `.env.example`.
 - Simple forms need no React Hook Form: `<form action>` + `useActionState`. Search and filter forms use
   `next/form`.
 - Take the submit button's pending state from the form or action; no separate `loading` / `error` `useState`.
-- When the second form needs the same wiring, extract a shared `Form` into `components/common/` and
-  add it to the index.
+- Build them with `Form` and `FormField` from `components/common/`. They handle the labels, errors, pending
+  state and the Server Action, which returns a `FormResult` (`types/form.ts`).
+- Shared text and email rules are in `lib/schemas/fields.ts`.
 
 ## Project design system (project rule)
 

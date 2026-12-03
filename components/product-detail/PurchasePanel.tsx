@@ -1,4 +1,6 @@
 // coding-standard: maintained
+import Link from "next/link";
+import { useId } from "react";
 import { Input, Label, Select } from "@/components/ui";
 import type { ProductDetail } from "@/types/product";
 import AddToCartForm from "./AddToCartForm";
@@ -6,8 +8,11 @@ import PriceTiers from "./PriceTiers";
 
 const fieldClassName = "flex flex-col gap-1.5";
 
-/** Prices, options and quantity. The quote request stays disabled until RFQ exists. */
+/** Prices, options, quantity and the link to a quote request. */
 export default function PurchasePanel({ product }: { product: ProductDetail }) {
+  const quantityId = useId();
+  const hintId = useId();
+
   return (
     <div className="flex flex-col gap-4 rounded-surface border border-border bg-surface p-4 shadow-surface lg:sticky lg:top-6">
       <PriceTiers
@@ -29,17 +34,17 @@ export default function PurchasePanel({ product }: { product: ProductDetail }) {
         ))}
 
         <div className={fieldClassName}>
-          <Label htmlFor="quantity">Quantity ({product.unit}s)</Label>
+          <Label htmlFor={quantityId}>Quantity ({product.unit}s)</Label>
           <Input
-            id="quantity"
+            id={quantityId}
             name="quantity"
             type="number"
             min={product.minOrder}
             step={product.orderIncrement}
             defaultValue={product.minOrder}
-            aria-describedby="quantity-hint"
+            aria-describedby={hintId}
           />
-          <p id="quantity-hint" className="text-xs text-muted-foreground">
+          <p id={hintId} className="text-xs text-muted-foreground">
             Minimum order {product.minOrder}
             {product.orderIncrement > 1 && `, in steps of ${product.orderIncrement}`}
           </p>
@@ -50,18 +55,12 @@ export default function PurchasePanel({ product }: { product: ProductDetail }) {
         </p>
       </AddToCartForm>
 
-      <div className="text-center">
-        <span
-          role="link"
-          aria-disabled="true"
-          className="text-sm font-medium text-muted-foreground"
-        >
-          Request a quote
-        </span>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Quote requests are not available yet.
-        </p>
-      </div>
+      <Link
+        href={`/rfq?product=${product.slug}`}
+        className="inline-flex min-h-11 items-center justify-center text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        Request a quote
+      </Link>
     </div>
   );
 }
