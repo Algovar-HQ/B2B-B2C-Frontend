@@ -86,7 +86,7 @@ export default function SearchInput({ placeholder, className }: SearchInputProps
         onFocus={() => setOpen(true)}
         onBlur={close}
         onKeyDown={handleKeyDown}
-        className={cn("min-w-0 border-0 bg-transparent px-1 text-base", className)}
+        className={cn("min-w-0 border-0 bg-transparent px-1 text-base focus-visible:outline-none", className)}
       />
       <ul
         id={listId}
