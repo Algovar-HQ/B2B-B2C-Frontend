@@ -7,8 +7,8 @@ Follow this repeatable workflow whenever adding a new page, domain feature (e.g.
 ## 1. Before You Write Code
 
 1. Read [design-rules.md](design-rules.md) and [tokens-reference.md](tokens-reference.md).
-2. Check if an existing UI primitive in `src/components/ui/` already covers your need (`Button`, `Card`, `Badge`, `Alert`, `Input`, `Select`, `Textarea`, `Checkbox`, `Radio`, `Label`).
-3. If you need an interactive Radix primitive (`Dialog`, `Sheet`, `DropdownMenu`, `Tabs`, `Tooltip`), install it with:
+2. Check if an existing UI primitive in `src/components/ui/` already covers your need (`Button`, `Card`, `Badge`, `Alert`, `Dialog`, `Tabs`, `Input`, `Select`, `Textarea`, `Checkbox`, `Radio`, `Label`).
+3. If you need an additional interactive Radix primitive (`Sheet`, `DropdownMenu`, `Tooltip`, `Popover`), install it with:
    ```bash
    npx shadcn@latest add <component>
    ```

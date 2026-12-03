@@ -34,7 +34,7 @@ src/
   stores/                         # Zustand client state stores (cart.store.ts)
   schemas/                        # Zod validation schemas (search.schema.ts)
   services/                       # Data loaders / API clients (homepage.ts)
-  hooks/                          # Shared React hooks (useDebounce.ts)
+  hooks/                          # Shared React hooks (use-debounce.ts)
   types/                          # Shared TypeScript domain contracts (ecommerce.ts)
   data/                           # Static fixture data (homepage.json)
   lib/                            # Pure utilities (utils.ts -> cn, navigation.ts, env.ts)

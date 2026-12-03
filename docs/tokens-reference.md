@@ -96,7 +96,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | --- | --- | --- | --- |
 | Page width | `max-w-page` | `--layout-page-max` | `90rem` (`1440px`) |
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
-| Product card min | CSS grid `minmax(var(--layout-product-min),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
+| Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
 | Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |

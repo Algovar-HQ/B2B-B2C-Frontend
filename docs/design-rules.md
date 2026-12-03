@@ -1,6 +1,6 @@
 # Design Rules (B2B / B2C Ecommerce)
 
-This document is the visual and component contract for all frontend work in this repository. Load `design-system` skill (`.opencode/skills/design-system/SKILL.md`), check [tokens-reference.md](tokens-reference.md), and inspect [src/styles/tokens.css](../src/styles/tokens.css) before editing UI.
+This document is the visual and component contract for all frontend work in this repository. Load `design-system` skill (`.opencode/skills/design-system/SKILL.md` / `.agents/skills/design-system/SKILL.md`), check [tokens-reference.md](tokens-reference.md), and inspect [src/styles/tokens.css](../src/styles/tokens.css) before editing UI.
 
 ---
 
