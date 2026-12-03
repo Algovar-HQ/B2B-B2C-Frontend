@@ -8,6 +8,7 @@ Next.js 16 (App Router) frontend for a marketplace that serves customers and bus
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # includes the type check
+npm run build:rc  # same, with the .env.staging values
 npm run lint
 ```
 

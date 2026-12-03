@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:rc": "node -e \"process.loadEnvFile('.env.staging');require('child_process').execSync('next build',{stdio:'inherit'})\"",
     "start": "next start",
     "lint": "eslint"
   },

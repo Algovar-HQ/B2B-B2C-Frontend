@@ -26,6 +26,7 @@ do not add alternatives.
 ```bash
 npm run dev       # dev server, http://localhost:3000
 npm run build     # production build, includes the type check
+npm run build:rc  # staging build, uses .env.staging
 npm run lint      # ESLint
 npm run start     # serve the production build
 ```
@@ -64,7 +65,7 @@ and `stores/`. The repo reaches this standard **file by file as touched**, never
 - When you add shared code, add a row to the component index below in the same change.
 
 ### Lint, type-check & build (ask first)
-Do **not** run `npm run lint`, `npx tsc` or `npm run build` automatically. Ask first; if declined,
+Do **not** run `npm run lint`, `npx tsc`, `npm run build` or `npm run build:rc` automatically. Ask first; if declined,
 skip and say they were not run. This also applies to the verify steps in `docs/design-rules.md` and
 the `design-system` skill.
 
@@ -97,6 +98,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | Header and search content | `siteData` | `@/lib/site` |
+| Environment values | `apiBaseUrl`, `envMode` | `@/lib/config` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>` or `<button>` outside
@@ -110,7 +112,26 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
   data in `<Suspense>` with a fallback. Read `node_modules/next/dist/docs/app/getting-started/caching.md`
   before writing data fetching.
 - Use `next/image` for images and `next/link` for internal links.
-- `NEXT_PUBLIC_*` values ship in the browser bundle: never put secrets there. `.env*` is gitignored.
+- `NEXT_PUBLIC_*` values ship in the browser bundle: never put secrets there.
+
+## Env files
+
+Only three, all committed, **same variable names, different values**: `.env.development`
+(`npm run dev`), `.env.staging` (`npm run build:rc`), `.env.production` (`npm run build`).
+No `.env` / `.env.example`.
+
+| Variable | Meaning |
+|---|---|
+| `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
+| `NEXT_PUBLIC_API_BASE_URL` | Backend origin. Staging and production are placeholders until the API exists |
+
+- Read env values **only** in `lib/config.ts`; everything else imports from there.
+- Add a new variable to **all three** files and to `REQUIRED_ENV` in `next.config.ts`: the build fails
+  if a file is missing one.
+- Personal overrides go in `.env.development.local` (gitignored). Do not use `.env.local`: it also
+  overrides production builds.
+- The committed files are public. A real secret never goes in them: set it on the host, without the
+  `NEXT_PUBLIC_` prefix.
 
 ## Data & API
 
