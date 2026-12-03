@@ -2,6 +2,7 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { cookieOptions } from "@/lib/cookieOptions";
 import { CART_COOKIE, cartLineKey, readCartLines } from "@/lib/data/cart";
 import { getProduct } from "@/lib/data/products";
 import {
@@ -18,15 +19,9 @@ export type CartActionState = { message: string } | undefined;
 
 /** Keeps the cookie below the browser's 4 KB limit. */
 const MAX_LINES = 20;
-const THIRTY_DAYS = 60 * 60 * 24 * 30;
 
 async function saveCartLines(lines: CartLine[]) {
-  (await cookies()).set(CART_COOKIE, JSON.stringify(lines), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: THIRTY_DAYS,
-  });
+  (await cookies()).set(CART_COOKIE, JSON.stringify(lines), cookieOptions(30));
 }
 
 function fail(message: string): CartActionState {

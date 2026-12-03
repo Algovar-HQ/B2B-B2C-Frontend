@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import { z } from "zod";
+import type { Market } from "@/types/market";
 
 /** Text rules shared by the form schemas. */
 export const optionalText = z.string().trim().max(500, "Use 500 characters or fewer.");
@@ -12,6 +13,14 @@ export const wholeNumberText = z
   .string()
   .trim()
   .regex(/^[1-9]\d{0,8}$/, "Enter a whole number, 1 or more.");
+
+export const destinationCountry = (markets: Market[]) =>
+  z
+    .string()
+    .refine(
+      (country) => markets.some((market) => market.country === country),
+      "Choose the destination country.",
+    );
 
 export const emailText = z
   .string()

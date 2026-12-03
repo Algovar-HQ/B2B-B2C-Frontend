@@ -1,11 +1,12 @@
 // coding-standard: maintained
-import { Globe, MapPin, User } from "lucide-react";
+import { Globe, User } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
 import CartLink, { iconLinkClassName } from "./CartLink";
 import CategoryMenu from "./CategoryMenu";
+import Destination from "./Destination";
 import HeaderLinks from "./HeaderLinks";
 import HeaderSearch from "./HeaderSearch";
 import Logo from "./Logo";
@@ -49,10 +50,9 @@ export default function SiteHeader() {
             </HeaderSearch>
           </Suspense>
           <div className="ml-auto flex items-center text-xs text-foreground lg:gap-4">
-            <span className="hidden items-center gap-1 lg:inline-flex">
-              <MapPin aria-hidden="true" className="size-4" />
-              {siteData.deliverTo}
-            </span>
+            <div className="hidden lg:block">
+              <Destination />
+            </div>
             <span className="hidden items-center gap-1 lg:inline-flex">
               <Globe aria-hidden="true" className="size-4" />
               {siteData.language}

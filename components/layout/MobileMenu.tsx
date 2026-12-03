@@ -4,6 +4,7 @@ import { Sheet } from "@/components/common";
 import { getCategoryLinks } from "@/lib/data/homepage";
 import { navigation } from "@/lib/navigation";
 import { siteData } from "@/lib/site";
+import Destination from "./Destination";
 import HeaderLinks from "./HeaderLinks";
 
 /** Everything the header shows on large screens but has no room for on small ones. */
@@ -26,9 +27,10 @@ export default async function MobileMenu() {
             <HeaderLinks vertical label={title} items={items} />
           </div>
         ))}
-        <p className="text-sm text-muted-foreground">
-          {siteData.deliverTo}, {siteData.language}
-        </p>
+        <div className="text-sm">
+          <Destination />
+          <p className="text-muted-foreground">{siteData.language}</p>
+        </div>
       </div>
     </Sheet>
   );

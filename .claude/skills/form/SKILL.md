@@ -17,8 +17,8 @@ of fields. `Form` renders, validates, submits and shows the result.
 
 ## Steps for a new form
 
-**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText`, `emailText` and
-`wholeNumberText` from `lib/schemas/fields.ts`.
+**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText`, `emailText`,
+`destinationCountry` and `wholeNumberText` from `lib/schemas/fields.ts`.
 
 ```ts
 export const contactSchema = z.object({
@@ -90,7 +90,7 @@ Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, rad
 | Prop | Meaning |
 |---|---|
 | `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
-| `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox |
+| `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox. When they change, fields the user has not touched follow |
 | `action` | Server Action that returns a `FormResult` (`types/form.ts`) |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |

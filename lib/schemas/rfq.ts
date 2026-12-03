@@ -1,6 +1,11 @@
 // coding-standard: maintained
 import { z } from "zod";
-import { emailText, requiredText, wholeNumberText } from "@/lib/schemas/fields";
+import {
+  destinationCountry,
+  emailText,
+  requiredText,
+  wholeNumberText,
+} from "@/lib/schemas/fields";
 import type { Market } from "@/types/market";
 
 /** The same rules run in the form and again in the Server Action. */
@@ -21,12 +26,7 @@ export function createRfqSchema(markets: Market[], units: string[]) {
       .trim()
       .min(20, "Describe what you need in at least 20 characters.")
       .max(2000, "Use 2000 characters or fewer."),
-    country: z
-      .string()
-      .refine(
-        (country) => markets.some((market) => market.country === country),
-        "Choose the destination country.",
-      ),
+    country: destinationCountry(markets),
     neededBy: z
       .literal("")
       .or(z.iso.date("Enter a valid date."))

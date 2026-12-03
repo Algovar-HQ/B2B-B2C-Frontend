@@ -75,6 +75,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   they are not available: they need a backend service.
 - The cart is a cookie with product, options and quantity only. `lib/data/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
+- The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -290,7 +291,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? size?>`, or `open` + `onOpenChange`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu of actions, or a picker such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `href` or `onSelect`, `selected`, label, separator) | `@/components/common` |
-| Small panel next to its trigger | `Popover` (`<Popover triggerLabel>`) | `@/components/common` |
+| Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
@@ -313,6 +314,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/lib/data/markets` |
+| Delivery country chosen in the header (may be missing) | `getDestination()` | `@/lib/data/destination` |
+| Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
 | Units of measure | `getUnits()` | `@/lib/data/units` |
 | Suppliers with their products | `getSuppliers({ q, category, capability })`, `getSupplierOf(productSlug)` | `@/lib/data/suppliers` |
 | Product type | `Product` | `@/types/product` |

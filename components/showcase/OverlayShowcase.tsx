@@ -39,7 +39,7 @@ export default function OverlayShowcase() {
             { label: "Delete", icon: <Trash2 aria-hidden="true" className="size-4" />, destructive: true },
           ]}
         />
-        <Popover triggerLabel="Popover">
+        <Popover triggerLabel="Popover" title="Minimum order">
           <p className={textClassName}>A few controls or an explanation.</p>
         </Popover>
         <Tooltip content="Names an icon on hover and focus">

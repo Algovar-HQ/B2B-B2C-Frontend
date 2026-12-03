@@ -11,11 +11,19 @@ type RfqFormProps = {
   markets: Market[];
   units: string[];
   currency: string;
+  /** Chosen in the header. The buyer can still change it here. */
+  country?: string;
   /** Values taken from the product page the buyer came from. */
   initial?: Pick<RfqDetails, "product" | "quantity" | "unit">;
 };
 
-export default function RfqForm({ markets, units, currency, initial }: RfqFormProps) {
+export default function RfqForm({
+  markets,
+  units,
+  currency,
+  country = "",
+  initial,
+}: RfqFormProps) {
   return (
     <Form
       schema={createRfqSchema(markets, units)}
@@ -25,7 +33,7 @@ export default function RfqForm({ markets, units, currency, initial }: RfqFormPr
         unit: units[0],
         targetPrice: "",
         details: "",
-        country: "",
+        country,
         neededBy: "",
         company: "",
         email: "",

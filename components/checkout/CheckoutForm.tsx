@@ -7,7 +7,13 @@ import { createCheckoutSchema } from "@/lib/schemas/checkout";
 import type { Market } from "@/types/market";
 import { addressFields } from "./addressFields";
 
-export default function CheckoutForm({ markets }: { markets: Market[] }) {
+type CheckoutFormProps = {
+  markets: Market[];
+  /** Chosen in the header. The buyer can still change it here. */
+  country?: string;
+};
+
+export default function CheckoutForm({ markets, country = "" }: CheckoutFormProps) {
   return (
     <Form
       schema={createCheckoutSchema(markets)}
@@ -15,7 +21,7 @@ export default function CheckoutForm({ markets }: { markets: Market[] }) {
         email: "",
         phone: "",
         fullName: "",
-        country: "",
+        country,
         line1: "",
         line2: "",
         city: "",

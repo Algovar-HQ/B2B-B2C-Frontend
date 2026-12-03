@@ -41,6 +41,9 @@ export default function Form<Values extends FieldValues>({
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues,
+    // New defaults from the server reach the fields the user has not touched.
+    values: defaultValues as Values,
+    resetOptions: { keepDirtyValues: true },
   });
   const values = useWatch({ control: form.control }) as Values;
   const [outcome, setOutcome] = useState<{ error?: string }>();

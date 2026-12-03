@@ -4,7 +4,6 @@
     "ctaLabel": "Browse products",
     "href": "/search"
   },
-  "deliverTo": "Deliver to: US",
   "language": "English-USD",
   "signIn": { "label": "Sign in", "href": "/sign-in" },
   "accountLinks": [{ "label": "Create account", "href": "/register" }],
