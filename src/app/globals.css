@@ -52,6 +52,7 @@
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-promo-foreground: var(--promo-foreground);
+  --color-backdrop: var(--backdrop);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);

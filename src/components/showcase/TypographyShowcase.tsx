@@ -8,13 +8,13 @@ export default function TypographyShowcase() {
       description="Inter UI scale paired with Geist Mono for prices, SKUs, and technical tokens."
     >
       <div className="space-y-3">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
           Heading 1 — storefront title
         </h1>
-        <h2 className="text-3xl font-semibold text-foreground">
+        <h2 className="text-xl font-semibold text-foreground sm:text-3xl">
           Heading 2 — section
         </h2>
-        <h3 className="text-2xl font-semibold text-foreground">
+        <h3 className="text-lg font-semibold text-foreground sm:text-2xl">
           Heading 3 — subsection
         </h3>
         <h4 className="text-xl font-semibold text-foreground">

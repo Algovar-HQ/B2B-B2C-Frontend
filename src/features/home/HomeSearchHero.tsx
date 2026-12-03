@@ -16,7 +16,7 @@ export default function HomeSearchHero({ tabs, search }: HomeSearchHeroProps) {
       <div className="mx-auto max-w-page px-4 pb-8 pt-6 sm:px-6">
         <nav
           aria-label="Search modes"
-          className="flex flex-wrap items-center justify-center gap-6 text-xl font-semibold sm:text-2xl"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-lg font-semibold sm:gap-6 sm:text-2xl"
         >
           {tabs.map((tab, index) => (
             <span

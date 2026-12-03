@@ -49,10 +49,11 @@ Before the final response, run one reporting pass. If candidates remain, run `np
    - **3 color families only**: `neutral`, `primary` (`#FA6400`), `accent` (`#FF2D0D`). Never hardcode hex values, palette classes (`slate-*`, `gray-*`, `orange-*`, `red-*`), `text-white`, raw shadows, or pixel radii in components.
    - **Solid Button system**: Use `Button` from `@/components/ui/button` (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; `asChild` supported). **Do not use gradient buttons.**
    - **Tight radii (`8px` max)**: `rounded-control` (`4px`), `rounded-surface` (`6px`), max `rounded-xl` (`8px`). Never use `rounded-full` on buttons, badges, or cards.
+   - **Mobile-first & responsive priority**: Design mobile-first (`320px` -> `sm` -> `md` -> `lg` -> `1440px`). Every new component, grid, modal, table, and navigation block must work smoothly on mobile with zero horizontal page overflow, comfortable `44px` touch targets, `min-w-0` on grid/flex children wrapping scroll areas, and stacked action pairs on narrow screens (`grid-cols-1 sm:grid-cols-2`).
    - **Icons & Primitives**: Use `lucide-react` icons (no raw `"✓"`, `"!"`, `"i"`, `"→"` text glyphs). Use lowercase filenames under `src/components/ui/` (`shadcn` convention).
 
 3. **Token Workflow & Verification**:
    - Edit visual values only in `src/styles/tokens.css` (both `:root` light and `.dark`). Map new utilities in `src/app/globals.css` only when needed, and update `docs/tokens-reference.md`.
-   - Always verify changes in light and `.dark` themes and run `npm run verify` (`npm run lint && npm run typecheck && npm run build`).
+   - Always verify changes in light and `.dark` themes, across `320px` / `768px` / `1440px` viewports, and run `npm run verify` (`npm run lint && npm run typecheck && npm run build`).
 
 Do not edit the managed Next.js blocks above; this section is project-owned.

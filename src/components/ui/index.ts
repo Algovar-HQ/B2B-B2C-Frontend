@@ -20,6 +20,19 @@ export type { CardProps } from "./card";
 export { Checkbox } from "./checkbox";
 export type { CheckboxProps } from "./checkbox";
 
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "./dialog";
+
 export { Input } from "./input";
 export type { InputProps } from "./input";
 
@@ -31,6 +44,8 @@ export type { RadioProps } from "./radio";
 
 export { Select } from "./select";
 export type { SelectProps } from "./select";
+
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
 export { Textarea } from "./textarea";
 export type { TextareaProps } from "./textarea";

@@ -34,14 +34,17 @@ This repository is strictly token-driven. Never invent ad-hoc visual values: eve
    - Always use `lucide-react` icons instead of raw Unicode glyphs (`✓`, `!`, `i`, `→`).
    - Build interactive overlays (`Dialog`, `Select`, `Sheet`, `Tabs`, `DropdownMenu`) using Radix / shadcn primitives styled with our tokens rather than raw unstyled elements.
    - Use lowercase file names under `src/components/ui/` (`button.tsx`, `card.tsx`, `badge.tsx`).
+7. **Mobile-first & responsive priority (mandatory)**:
+   - Build mobile-first (`320px` baseline up to `1440px` `max-w-page`). Every new component or page must adapt cleanly to phone, tablet, and desktop with zero horizontal overflow.
+   - Stack multi-button footers on narrow screens (`grid-cols-1 sm:grid-cols-2` or `flex-wrap`), add `min-w-0` on grid/flex items containing scrollable tables/code, use `minmax(min(var(--layout-product-min),100%),1fr)` for responsive card grids, keep `max-h-[90dvh] overflow-y-auto` on modals/drawers, and ensure `44px` minimum touch targets for primary controls.
 
 ## Required Workflow Before Editing UI
 
 1. Read `docs/design-rules.md` (contract & ecommerce patterns) and `docs/tokens-reference.md` (exact utility classes).
 2. Inspect `src/styles/tokens.css` before creating any new token — reuse existing semantic tokens first.
 3. Inspect `src/components/ui/` and `src/components/showcase/` for established patterns.
-4. Implement with token-backed utilities only (`bg-surface`, `text-muted-foreground`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`, `max-w-page`, `duration-fast`). Use `cn()` from `@/lib/utils` for conditional/merged classes.
-5. Cover every state: default, hover, focus-visible, active, disabled, loading, empty, error, success — and verify both light and `.dark` themes.
+4. Implement mobile-first with token-backed utilities only (`bg-surface`, `text-muted-foreground`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`, `max-w-page`, `duration-fast`). Use `cn()` from `@/lib/utils` for conditional/merged classes.
+5. Cover every state: default, hover, focus-visible, active, disabled, loading, empty, error, success — and verify `320px` / `768px` / `1440px` plus both light and `.dark` themes.
 6. Verify with `npm run verify` (`npm run lint && npm run typecheck && npm run build`).
 
 ## Adding or Changing a Token

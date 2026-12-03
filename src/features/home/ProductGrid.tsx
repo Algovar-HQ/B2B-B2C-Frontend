@@ -30,7 +30,7 @@ export default function ProductGrid({
         </Link>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(var(--layout-product-min),1fr))] gap-3">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(var(--layout-product-min),100%),1fr))] gap-3">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

@@ -23,6 +23,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--border-strong` | `#d1d5db` | `#444444` | `border-border-strong` | Inputs, outline buttons, hover emphasis |
 | `--input` | `#d1d5db` | `#3a3a3a` | `border-input` | Form control borders |
 | `--ring` | `#ff7a1a` | `#ff8a3d` | `outline-ring ring-ring` | Keyboard focus ring |
+| `--backdrop` | `rgb(17 17 17 / 0.5)` | `rgb(0 0 0 / 0.72)` | `bg-backdrop` | Modal/drawer overlay scrim |
 
 ### Brand (`primary` — Orange `#FA6400`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |

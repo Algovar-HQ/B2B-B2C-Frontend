@@ -170,6 +170,7 @@
   --destructive-foreground: var(--palette-neutral-0);
 
   --promo-foreground: var(--palette-neutral-0);
+  --backdrop: rgb(17 17 17 / 0.5);
 
   /* shadcn / component surface compatibility */
   --card: var(--surface);
@@ -263,6 +264,7 @@
   --destructive-foreground: var(--palette-neutral-0);
 
   --promo-foreground: var(--palette-neutral-0);
+  --backdrop: rgb(0 0 0 / 0.72);
 
   --sidebar: var(--palette-neutral-900);
   --sidebar-accent: var(--palette-neutral-800);

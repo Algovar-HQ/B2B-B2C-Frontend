@@ -60,24 +60,24 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs text-foreground sm:px-6">
-        <nav aria-label="Discovery" className="flex flex-wrap gap-4 sm:gap-5">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-foreground sm:gap-3 sm:px-6">
+        <nav aria-label="Discovery" className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-5">
           {shell.primaryLinks.map((label) => (
             <Link
               key={label}
               href="/#featured"
-              className="py-1 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              className="inline-flex min-h-9 items-center hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
               {label}
             </Link>
           ))}
         </nav>
-        <nav aria-label="Marketplace info" className="flex flex-wrap gap-4 sm:gap-5">
+        <nav aria-label="Marketplace info" className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-5">
           {shell.secondaryLinks.map((label) => (
             <Link
               key={label}
               href="#"
-              className="py-1 text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              className="inline-flex min-h-9 items-center text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
             >
               {label}
             </Link>

@@ -32,6 +32,7 @@ Follow this repeatable workflow whenever adding a new page, domain feature (e.g.
 ## 3. Component Coding Standards
 
 - **Props & exports**: Export both the component and its props type (`export type FooProps = ...`).
+- **Responsive & mobile-first (priority)**: Build mobile-first (`320px` -> `sm` -> `md` -> `lg`). Stack side-by-side actions on mobile (`grid-cols-1 sm:grid-cols-2`), use `min-w-0` on flex/grid containers holding scroll areas/tables, wrap wide tables in `overflow-x-auto`, keep `44px` minimum touch targets on primary buttons/inputs, and verify zero horizontal overflow at `320px`.
 - **Styling**: Use token utilities (`bg-surface`, `text-foreground`, `text-muted-foreground`, `text-primary-text`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`). Use `cn()` from `@/lib/utils` for conditional or merged `className` props.
 - **Icons**: Import from `lucide-react`. Pair icons with text or provide `aria-label` for icon-only buttons.
 - **Forms**: Connect `react-hook-form` with `zodResolver` from `@hookform/resolvers/zod`, pass `aria-invalid={Boolean(error)}` to `Input`/`Select`/`Textarea`, and display explicit inline error messages using `text-accent-foreground`.

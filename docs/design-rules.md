@@ -68,13 +68,18 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 
 ---
 
-## 5. Spacing, Layout & Responsive Targets
+## 5. Spacing, Layout & Mobile-First Priority
 
+- **Mobile-first by default**: Every new component, section, modal, and data view must be designed mobile-first (`320px` upward) and verified at **`320px`**, **`768px`**, and **`1440px`** with **zero horizontal page overflow**.
 - Base spacing unit: `--space-unit: 0.25rem` (`4px` Tailwind scale).
 - Page container: `mx-auto w-full max-w-page px-4 sm:px-6` (`1440px` max).
-- Product grids: `grid-cols-[repeat(auto-fill,minmax(var(--layout-product-min),1fr))]` (`224px` min card width).
+- Product grids: `grid-cols-[repeat(auto-fill,minmax(min(var(--layout-product-min),100%),1fr))]` (`224px` min card width, safely clamping at `< 224px` viewports).
+- Responsive rules for components:
+  - Always put `min-w-0` on grid/flex parents containing `overflow-x-auto` tables or `<pre>` blocks so they scroll internally instead of widening the page.
+  - Stack multi-button rows/footers on mobile (`grid-cols-1 sm:grid-cols-2` or `flex-wrap`) so buttons with `whitespace-nowrap` never clip on `320px`.
+  - Constrain modal/drawer bodies (`max-h-[90dvh] overflow-y-auto`) so short mobile viewports can always reach submit buttons.
+  - Wrap wide data tables inside `overflow-x-auto` and use responsive heading steps (`text-2xl sm:text-3xl`).
 - Breakpoints: `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), `2xl` (`1536px`).
-- Test every screen at **`320px`**, **`768px`**, and **`1440px`** with zero horizontal overflow.
 
 ---
 
