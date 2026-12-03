@@ -285,6 +285,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the marketplace layout) | `@/components/layout` |
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
+| API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
@@ -337,10 +338,27 @@ No `.env` / `.env.example`.
 - Use a mutation hook only when the write must also update TanStack Query data. It stays pure: just
   `mutationFn` (a Server Action), no toast or navigation inside.
 - Zustand holds client UI state only, never server data.
-- **Always guard API data.** Pass the top level through `sanitize(value, 'array' | 'object')` and use
-  `?.` on every nested hop after it. `sanitize` is not written yet: add it to `lib/utils.ts` with the
-  first API call. It returns `[]` / `{}` when the value is missing or the wrong type.
+- **Always guard API data** with `sanitize` and `?.`, see below.
 - Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
+
+### API data: always `sanitize` + optional chaining (mandatory, unasked)
+
+Apply this to every change that reads API data. The user should never have to ask for it.
+
+- `sanitize(value, "array" | "object")` the top level before using it: `sanitize(response?.data, "array")`.
+  The default is `"object"`. It returns `[]` / `{}` when the value is missing or the wrong type.
+- It guards only the top level. Use `?.` on **every** nested hop after it, also on the last property before
+  a method call: `order?.company?.name?.toLowerCase()`. Sanitize a nested array again before `.map`:
+  `sanitize(order?.items, "array").map((item) => item?.id)`.
+
+| Use it | Do not use it |
+|---|---|
+| In `lib/data/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `data/` |
+| On TanStack Query data in a Client Component | Form input, cookies, URL params: validate with Zod |
+| On a nested array or object of an API response | To hide a failed request: let it throw, `error.tsx` shows it |
+| | Against XSS: it does not clean HTML |
+
+A missing price, tax or stock value stays missing: never add `?? 0`, say in the UI that it is not available.
 
 ## Forms
 
