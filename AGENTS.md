@@ -59,7 +59,7 @@ do not add alternatives.
 ## Commands
 
 ```bash
-npm run dev       # dev server, http://localhost:3000
+npm run dev       # dev server, http://localhost:6001
 npm run build     # production build, includes the type check
 npm run build:rc  # staging build, uses .env.staging
 npm run lint      # ESLint
