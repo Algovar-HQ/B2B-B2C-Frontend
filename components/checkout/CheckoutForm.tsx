@@ -1,51 +1,50 @@
 // coding-standard: maintained
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormField, FormSection } from "@/components/common";
-import { Input, Textarea } from "@/components/ui";
+import { Form } from "@/components/common";
 import { checkCheckoutDetails } from "@/lib/actions/checkout";
-import { createCheckoutSchema, type CheckoutDetails } from "@/lib/schemas/checkout";
+import { createCheckoutSchema } from "@/lib/schemas/checkout";
 import type { Market } from "@/types/market";
-import AddressFields from "./AddressFields";
-
-const emptyDetails: CheckoutDetails = {
-  email: "",
-  phone: "",
-  fullName: "",
-  country: "",
-  line1: "",
-  line2: "",
-  city: "",
-  region: "",
-  postalCode: "",
-  notes: "",
-};
+import { addressFields } from "./addressFields";
 
 export default function CheckoutForm({ markets }: { markets: Market[] }) {
   return (
-    <Form<CheckoutDetails>
-      resolver={zodResolver(createCheckoutSchema(markets))}
-      defaultValues={emptyDetails}
+    <Form
+      schema={createCheckoutSchema(markets)}
+      defaultValues={{
+        email: "",
+        phone: "",
+        fullName: "",
+        country: "",
+        line1: "",
+        line2: "",
+        city: "",
+        region: "",
+        postalCode: "",
+        notes: "",
+      }}
       action={checkCheckoutDetails}
       submitLabel="Check details"
       successTitle="Your details are complete"
       successText="No order was placed. Shipping, tax and payment are not available yet."
-    >
-      <FormSection title="Contact">
-        <FormField<CheckoutDetails> name="email" label="Email">
-          {(control) => <Input type="email" autoComplete="email" {...control} />}
-        </FormField>
-        <FormField<CheckoutDetails> name="phone" label="Phone" hint="Include the country code">
-          {(control) => <Input type="tel" autoComplete="tel" {...control} />}
-        </FormField>
-      </FormSection>
-
-      <AddressFields markets={markets} />
-
-      <FormField<CheckoutDetails> name="notes" label="Order notes (optional)">
-        {(control) => <Textarea {...control} />}
-      </FormField>
-    </Form>
+      sections={[
+        {
+          title: "Contact",
+          columns: 2,
+          fields: [
+            { name: "email", type: "email", label: "Email", inputProps: { autoComplete: "email" } },
+            {
+              name: "phone",
+              type: "tel",
+              label: "Phone",
+              description: "Include the country code",
+              inputProps: { autoComplete: "tel" },
+            },
+          ],
+        },
+        { title: "Delivery address", columns: 2, fields: addressFields(markets) },
+        { fields: [{ name: "notes", type: "textarea", label: "Order notes" }] },
+      ]}
+    />
   );
 }

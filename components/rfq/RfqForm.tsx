@@ -1,10 +1,9 @@
 // coding-standard: maintained
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormField, FormSection, MarketSelect } from "@/components/common";
-import { Input, Select, Textarea } from "@/components/ui";
+import { Form } from "@/components/common";
 import { checkRfqDetails } from "@/lib/actions/rfq";
+import { marketOptions } from "@/lib/marketOptions";
 import { createRfqSchema, type RfqDetails } from "@/lib/schemas/rfq";
 import type { Market } from "@/types/market";
 
@@ -18,8 +17,8 @@ type RfqFormProps = {
 
 export default function RfqForm({ markets, units, currency, initial }: RfqFormProps) {
   return (
-    <Form<RfqDetails>
-      resolver={zodResolver(createRfqSchema(markets, units))}
+    <Form
+      schema={createRfqSchema(markets, units)}
       defaultValues={{
         product: "",
         quantity: "",
@@ -36,59 +35,68 @@ export default function RfqForm({ markets, units, currency, initial }: RfqFormPr
       submitLabel="Check request"
       successTitle="Your request is complete"
       successText="It was not sent. Sending requests to suppliers is not available yet."
-    >
-      <FormSection title="What you need">
-        <div className="sm:col-span-2">
-          <FormField<RfqDetails> name="product" label="Product">
-            {(control) => <Input {...control} />}
-          </FormField>
-        </div>
-        <FormField<RfqDetails> name="quantity" label="Quantity">
-          {(control) => <Input inputMode="numeric" {...control} />}
-        </FormField>
-        <FormField<RfqDetails> name="unit" label="Unit">
-          {(control) => (
-            <Select {...control}>
-              {units.map((unit) => (
-                <option key={unit}>{unit}</option>
-              ))}
-            </Select>
-          )}
-        </FormField>
-        <div className="sm:col-span-2">
-          <FormField<RfqDetails>
-            name="details"
-            label="Requirements"
-            hint="Material, size, color, packaging, logo or certificates"
-          >
-            {(control) => <Textarea {...control} />}
-          </FormField>
-        </div>
-        <FormField<RfqDetails>
-          name="targetPrice"
-          label={`Target price per unit in ${currency} (optional)`}
-        >
-          {(control) => <Input inputMode="decimal" {...control} />}
-        </FormField>
-      </FormSection>
-
-      <FormSection title="Delivery">
-        <FormField<RfqDetails> name="country" label="Destination country">
-          {(control) => <MarketSelect markets={markets} {...control} />}
-        </FormField>
-        <FormField<RfqDetails> name="neededBy" label="Needed by (optional)">
-          {(control) => <Input type="date" {...control} />}
-        </FormField>
-      </FormSection>
-
-      <FormSection title="Your business">
-        <FormField<RfqDetails> name="company" label="Company name">
-          {(control) => <Input autoComplete="organization" {...control} />}
-        </FormField>
-        <FormField<RfqDetails> name="email" label="Email">
-          {(control) => <Input type="email" autoComplete="email" {...control} />}
-        </FormField>
-      </FormSection>
-    </Form>
+      sections={[
+        {
+          title: "What you need",
+          columns: 2,
+          fields: [
+            { name: "product", type: "text", label: "Product", fullWidth: true },
+            {
+              name: "quantity",
+              type: "text",
+              label: "Quantity",
+              inputProps: { inputMode: "numeric" },
+            },
+            {
+              name: "unit",
+              type: "select",
+              label: "Unit",
+              options: units.map((unit) => ({ value: unit, label: unit })),
+            },
+            {
+              name: "details",
+              type: "textarea",
+              label: "Requirements",
+              description: "Material, size, color, packaging, logo or certificates",
+              fullWidth: true,
+            },
+            {
+              name: "targetPrice",
+              type: "text",
+              label: `Target price per unit in ${currency}`,
+              inputProps: { inputMode: "decimal" },
+            },
+          ],
+        },
+        {
+          title: "Delivery",
+          columns: 2,
+          fields: [
+            {
+              name: "country",
+              type: "select",
+              label: "Destination country",
+              placeholder: "Choose a country",
+              options: marketOptions(markets),
+              inputProps: { autoComplete: "country" },
+            },
+            { name: "neededBy", type: "date", label: "Needed by" },
+          ],
+        },
+        {
+          title: "Your business",
+          columns: 2,
+          fields: [
+            {
+              name: "company",
+              type: "text",
+              label: "Company name",
+              inputProps: { autoComplete: "organization" },
+            },
+            { name: "email", type: "email", label: "Email", inputProps: { autoComplete: "email" } },
+          ],
+        },
+      ]}
+    />
   );
 }

@@ -23,3 +23,4 @@ npm run lint
 - [`styles/tokens.css`](styles/tokens.css): the only place visual values are defined.
 - [`.claude/skills/design-system`](.claude/skills/design-system/SKILL.md): skill that enforces
   the design rules. Both Claude Code and opencode read this folder.
+- [`.claude/skills/form`](.claude/skills/form/SKILL.md): how to build a form.

@@ -4,12 +4,14 @@ import {
   FeedbackShowcase,
   FormShowcase,
   MediaShowcase,
+  SchemaFormShowcase,
   TypographyShowcase,
 } from "@/components/showcase";
 
 const anchors = [
   { id: "typography", label: "Typography" },
   { id: "forms", label: "Forms" },
+  { id: "schema-form", label: "Schema-driven form" },
   { id: "actions", label: "Actions" },
   { id: "data", label: "Data" },
   { id: "media", label: "Media" },
@@ -43,6 +45,7 @@ export default function ComponentsPage() {
 
       <TypographyShowcase />
       <FormShowcase />
+      <SchemaFormShowcase />
       <ActionsShowcase />
       <DataShowcase />
       <MediaShowcase />

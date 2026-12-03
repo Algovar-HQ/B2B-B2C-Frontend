@@ -288,10 +288,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
-| Form with a Server Action | `Form` (`<Form resolver defaultValues action submitLabel successTitle? successText?>`) | `@/components/common` |
-| Labelled field in a `Form` | `FormField` (`<FormField name label hint?>{(control) => <Input {...control} />}`) | `@/components/common` |
-| Titled group of fields | `FormSection` (`<FormSection title>`) | `@/components/common` |
-| Destination country select | `MarketSelect` (`<MarketSelect markets>`) | `@/components/common` |
+| **Any form** except search and small actions | `Form` (schema-driven, see skill `form`) | `@/components/common` |
+| Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
@@ -346,16 +344,14 @@ No `.env` / `.env.example`.
 
 ## Forms
 
-- React Hook Form + a Zod schema from `lib/schemas/`, built from the `ui` controls. Every input has a
-  `Label`, and errors sit next to their field.
-- Submit to a Server Action that validates again with the same Zod schema and returns field errors.
-- Simple forms need no React Hook Form: `<form action>` + `useActionState`. Search and filter forms use
-  `next/form`.
-- Take the submit button's pending state from the form or action; no separate `loading` / `error` `useState`.
-- Build them with `Form` and `FormField` from `components/common/`. They handle the labels, errors, pending
-  state and the Server Action, which returns a `FormResult` (`types/form.ts`).
-- Shared text and email rules are in `lib/schemas/fields.ts`. Actions validate with `validateForm`
-  (`lib/validateForm.ts`).
+Build forms with the schema-driven `Form` from `components/common/`: a Zod schema plus a list of fields.
+Never hand-write form, label and error markup. **Read the skill `form` first** (`.claude/skills/form`).
+
+- The Zod schema is in `lib/schemas/` and reuses the rules in `lib/schemas/fields.ts`.
+- The Server Action validates again with `validateForm` (`lib/validateForm.ts`) and returns a `FormResult`
+  (`types/form.ts`).
+- `Form` owns the pending, error and success state; no separate `loading` / `error` `useState`.
+- Small actions need no `Form`: `<form action>` + `useActionState`. Search and filter forms use `next/form`.
 - Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.
 
 ## Project design system (project rule)
@@ -378,7 +374,7 @@ container, spacing, motion, or frontend design work in this repository:
 
 ## Skills
 
-- `.claude/skills/`: **`design-system`**, required for UI work.
+- `.claude/skills/`: **`design-system`**, required for UI work, and **`form`**, required for any form.
 - `.opencode/skills/`: **`frontend-design`**, **`find-skills`**. If one disagrees with
   `docs/design-rules.md`, the design rules win.
 

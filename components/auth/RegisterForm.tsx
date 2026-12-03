@@ -1,51 +1,65 @@
 // coding-standard: maintained
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormField } from "@/components/common";
-import { Input } from "@/components/ui";
+import { Form, type FieldConfig } from "@/components/common";
 import { register } from "@/lib/actions/auth";
 import { registerSchema, type RegisterDetails } from "@/lib/schemas/auth";
-import AccountTypeFields from "./AccountTypeFields";
-import PasswordField from "./PasswordField";
 
-const emptyDetails: RegisterDetails = {
-  accountType: "customer",
-  fullName: "",
-  company: "",
-  email: "",
-  password: "",
-  confirmPassword: "",
-};
+const fields: FieldConfig<RegisterDetails>[] = [
+  {
+    name: "accountType",
+    type: "radio",
+    label: "Account type",
+    options: [
+      { value: "customer", label: "Customer", description: "Buy for yourself" },
+      {
+        value: "business",
+        label: "Business",
+        description:
+          "Source or sell for a company. Business accounts are reviewed before approval.",
+      },
+    ],
+  },
+  {
+    name: "company",
+    type: "text",
+    label: "Company name",
+    required: true,
+    showWhen: (values) => values.accountType === "business",
+    inputProps: { autoComplete: "organization" },
+  },
+  { name: "fullName", type: "text", label: "Full name", inputProps: { autoComplete: "name" } },
+  { name: "email", type: "email", label: "Email", inputProps: { autoComplete: "email" } },
+  {
+    name: "password",
+    type: "password",
+    label: "Password",
+    description: "At least 8 characters",
+    inputProps: { autoComplete: "new-password" },
+  },
+  {
+    name: "confirmPassword",
+    type: "password",
+    label: "Confirm password",
+    inputProps: { autoComplete: "new-password" },
+  },
+];
 
 export default function RegisterForm() {
   return (
-    <Form<RegisterDetails>
-      resolver={zodResolver(registerSchema)}
-      defaultValues={emptyDetails}
+    <Form
+      schema={registerSchema}
+      defaultValues={{
+        accountType: "customer",
+        fullName: "",
+        company: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      }}
       action={register}
       submitLabel="Create account"
-    >
-      <div className="flex flex-col gap-4">
-        <AccountTypeFields />
-        <FormField<RegisterDetails> name="fullName" label="Full name">
-          {(control) => <Input autoComplete="name" {...control} />}
-        </FormField>
-        <FormField<RegisterDetails> name="email" label="Email">
-          {(control) => <Input type="email" autoComplete="email" {...control} />}
-        </FormField>
-        <PasswordField
-          name="password"
-          label="Password"
-          hint="At least 8 characters"
-          autoComplete="new-password"
-        />
-        <PasswordField
-          name="confirmPassword"
-          label="Confirm password"
-          autoComplete="new-password"
-        />
-      </div>
-    </Form>
+      sections={[{ fields }]}
+    />
   );
 }

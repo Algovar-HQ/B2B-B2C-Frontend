@@ -1,0 +1,171 @@
+---
+name: form
+description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
+---
+
+# Form (schema-driven)
+
+`import { Form } from "@/components/common"`. Source and types: `components/common/form/`.
+Live example of the field types: `/style-guide#schema-form`.
+
+**Rule:** do not hand-write `<form>` + `Label` + `Input` + error markup. Write a Zod schema and a list
+of fields. `Form` renders, validates, submits and shows the result.
+
+**Not for** search and filter forms (`next/form`, see `components/search/FilterForm.tsx`) or small actions
+such as the cart quantity (`<form action>` + `useActionState`).
+
+## Steps for a new form
+
+**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText` and `emailText` from
+`lib/schemas/fields.ts`.
+
+```ts
+export const contactSchema = z.object({
+  email: emailText,
+  topic: z.enum(["order", "other"], "Choose a topic."),
+  orderNumber: optionalText,
+});
+export type ContactDetails = z.infer<typeof contactSchema>;
+```
+
+**2. Server Action** in `lib/actions/<domain>.ts`. It validates again with the same schema, because an
+action is a public endpoint. Check the user and their permission here too, once accounts exist.
+
+```ts
+"use server";
+
+export async function sendContact(input: ContactDetails): Promise<FormResult<ContactDetails>> {
+  const { fieldErrors } = validateForm(contactSchema, input);
+  if (fieldErrors) return { fieldErrors };
+  // Call lib/api here, then updateTag(...) or redirect(...).
+  return {};
+}
+```
+
+**3. Form** in `components/<feature>/`, as a Client Component: the fields can hold functions.
+
+```tsx
+"use client";
+
+<Form
+  schema={contactSchema}
+  defaultValues={{ email: "", topic: "order", orderNumber: "" }}
+  action={sendContact}
+  submitLabel="Send message"
+  successTitle="Message sent"
+  sections={[
+    {
+      title: "Your message",
+      columns: 2,
+      fields: [
+        { name: "email", type: "email", label: "Email", inputProps: { autoComplete: "email" } },
+        {
+          name: "topic",
+          type: "select",
+          label: "Topic",
+          options: [
+            { value: "order", label: "Order" },
+            { value: "other", label: "Other" },
+          ],
+        },
+        {
+          name: "orderNumber",
+          type: "text",
+          label: "Order number",
+          showWhen: (values) => values.topic === "order",
+        },
+      ],
+    },
+  ]}
+/>
+```
+
+Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, radio, dependent field),
+`components/rfq/RfqForm.tsx` (sections), `components/checkout/CheckoutForm.tsx` (fields from server data).
+
+## `Form` props
+
+| Prop | Meaning |
+|---|---|
+| `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
+| `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox |
+| `action` | Server Action that returns a `FormResult` (`types/form.ts`) |
+| `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
+| `submitLabel` | Says what happens: "Create account", not "Submit" |
+| `successTitle?`, `successText?` | Shown when the action returns `{}`. Leave out when it redirects |
+
+## Field config
+
+Every field has `name`, `type`, `label`, and can have `description`, `required`, `fullWidth`, `showWhen`
+and `onChange`.
+
+| `type` | Extra |
+|---|---|
+| `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
+| `textarea` | `inputProps?` |
+| `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
+| `radio` | `options`, each with an optional `description` |
+| `checkbox` | none, the value is a boolean |
+| `custom` | `render(props)`, see below |
+
+- **Required mark:** the `*` is automatic. A field is required when its schema rejects the empty value. Set
+  `required` only when the rule is in `superRefine`. Do not write "(optional)" in labels.
+- **Numbers and money:** `type: "text"` with `inputProps: { inputMode: "numeric" }` (or `"decimal"`) and a
+  string schema with a regex, as in `lib/schemas/rfq.ts`. Strings stay exact, floats do not.
+- **`inputProps`:** always set `autoComplete` for personal details and passwords.
+- **`description`** is the hint below the control. The error replaces it.
+- **`fullWidth`** takes the whole row in a two-column section.
+
+## Dependent fields
+
+- `showWhen(values)` shows a field only while it returns true.
+- `onChange(form)` runs after a change, for example `form.resetField("region")`.
+- A hidden field **keeps its value and is still validated**. Allow `""` in its schema, require it in
+  `superRefine` only when it is visible, and reset it when it must not be sent.
+- One name may appear several times with exclusive `showWhen` rules, for example one region field per
+  country with its own label. See `components/checkout/addressFields.ts`.
+- When options or rules come from the server, build the schema with a function that takes them
+  (`createCheckoutSchema(markets)`) and use it in both the form and the action.
+
+## Custom controls
+
+`render` gets `id`, `value`, `onChange`, `onBlur`, `aria-invalid` and `aria-describedby`. Pass them all on.
+
+```tsx
+{
+  name: "amount",
+  type: "custom",
+  label: "Amount",
+  render: ({ value, onChange, ...control }) => (
+    <Input
+      type="range"
+      className="accent-primary"
+      value={String(value)}
+      onChange={(event) => onChange(event.target.value)}
+      {...control}
+    />
+  ),
+}
+```
+
+Do not call hooks inside `render`. Return a component and call them there; it can read sibling fields with
+`useFormContext()`. When a second form needs the same control, add a field type to
+`components/common/form/` instead.
+
+## What `Form` does for you
+
+- Validates on submit, then again while the user corrects a field. Focuses the first invalid field.
+- Puts `fieldErrors` from the action on their fields and shows `error` above the button.
+- Shows an error when the request itself fails.
+- Disables the button while submitting. Do not add your own `loading` or `error` state.
+- Clears the result message after an edit and when the page is left.
+- Clears `password` fields when the page is left, because Next.js keeps that page hidden in the DOM.
+- Uses unique ids. Never find a field by `id`.
+
+## Rules
+
+- One submit button, the shared `Button`. `Form` renders it.
+- Never log form values. Keep `logging.serverFunctions: false` in `next.config.ts`.
+- Never claim success for something that did not happen. Return `error` while the API is missing.
+- Add a field type or prop only when a real form needs it, then update this file and
+  `components/showcase/SchemaFormShowcase.tsx`.
