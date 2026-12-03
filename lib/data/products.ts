@@ -1,8 +1,8 @@
 // coding-standard: maintained
 import "server-only";
 import catalog from "@/data/catalog.json";
+import homepage from "@/data/homepage.json";
 import details from "@/data/product-details.json";
-import { homepageData } from "@/lib/homepage";
 import type { ProductSearch } from "@/lib/schemas/productSearch";
 import type { CatalogProduct, Product, ProductDetail } from "@/types/product";
 
@@ -11,7 +11,7 @@ const PAGE_SIZE = 8;
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
 const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
   catalog.products;
-const products: CatalogProduct[] = homepageData.featured.products.map(
+const products: CatalogProduct[] = homepage.featured.products.map(
   (product) => ({ ...product, ...facts[product.id] }),
 );
 

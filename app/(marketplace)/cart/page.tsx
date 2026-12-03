@@ -2,9 +2,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CartView } from "@/components/cart";
+import { LoadingText } from "@/components/common";
 
 export const metadata: Metadata = {
-  title: "Cart — B2B / B2C",
+  title: "Cart",
   robots: { index: false },
 };
 
@@ -12,13 +13,7 @@ export default function CartPage() {
   return (
     <>
       <h1 className="mb-4 text-xl font-semibold text-foreground">Cart</h1>
-      <Suspense
-        fallback={
-          <p role="status" className="text-sm text-muted-foreground">
-            Loading your cart
-          </p>
-        }
-      >
+      <Suspense fallback={<LoadingText>Loading your cart</LoadingText>}>
         <CartView />
       </Suspense>
     </>

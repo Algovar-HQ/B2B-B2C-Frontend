@@ -192,7 +192,7 @@ first (search `llms.txt` there).
 | Redirect before rendering | `proxy.ts` in the project root |
 | Links and navigation | `next/link`, `next/navigation` |
 | Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
-| SEO | `metadata` / `generateMetadata`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, JSON-LD on product pages |
+| SEO | `metadata` / `generateMetadata` (title without the site name: the root layout adds it), `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, JSON-LD on product pages |
 | Heavy client-only widget | `next/dynamic` |
 | Quick view modal with its own URL | Parallel + intercepting routes |
 
@@ -286,6 +286,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site search box | `SearchBar` (already in `SiteHeader`; one per page) | `@/components/layout/SearchBar` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
+| Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
+| Header and footer links | `navigation` / `footerNavigation` (only pages that exist) | `@/lib/navigation` |
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |

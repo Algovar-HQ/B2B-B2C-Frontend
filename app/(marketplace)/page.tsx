@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import {
   BenefitsStrip,
   CategoryStrip,
@@ -5,10 +6,10 @@ import {
   PromoBanner,
 } from "@/components/home";
 import { ProductGrid } from "@/components/product";
-import { homepageData } from "@/lib/homepage";
+import { getHomepage } from "@/lib/data/homepage";
 
-export default function Home() {
-  const { benefits, categories, trending, promotion, featured } = homepageData;
+export default async function Home() {
+  const { benefits, categories, trending, promotion, featured } = await getHomepage();
 
   return (
     <div className="space-y-8">

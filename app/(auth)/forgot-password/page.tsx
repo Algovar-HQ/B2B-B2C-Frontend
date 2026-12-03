@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { AuthLink, AuthPanel, ForgotPasswordForm } from "@/components/auth";
 
-export const metadata: Metadata = { title: "Reset your password — B2B / B2C" };
+export const metadata: Metadata = { title: "Reset your password" };
 
 export default function ForgotPasswordPage() {
   return (

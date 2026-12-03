@@ -1,3 +1,5 @@
+// coding-standard: maintained
+import type { Metadata } from "next";
 import {
   ActionsShowcase,
   DataShowcase,
@@ -7,6 +9,8 @@ import {
   SchemaFormShowcase,
   TypographyShowcase,
 } from "@/components/showcase";
+
+export const metadata: Metadata = { title: "Style guide", robots: { index: false } };
 
 const anchors = [
   { id: "typography", label: "Typography" },

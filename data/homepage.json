@@ -34,7 +34,7 @@
     "title": "Free shipping on orders over $200",
     "description": "Stock up on wholesale essentials and save on eligible orders this week.",
     "ctaLabel": "Source now",
-    "href": "#featured"
+    "href": "/search"
   },
   "featured": {
     "id": "featured",

@@ -24,7 +24,7 @@ export default function ProductGrid({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
         <Link
-          href="#featured"
+          href="/search"
           className="text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
         >
           View all

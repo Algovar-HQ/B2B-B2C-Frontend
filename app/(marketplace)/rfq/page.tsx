@@ -1,11 +1,12 @@
 // coding-standard: maintained
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { LoadingText } from "@/components/common";
 import { RfqView } from "@/components/rfq";
 import { Alert } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Request a quote — B2B / B2C",
+  title: "Request a quote",
   description: "Describe the product and quantity you need for a supplier quote.",
 };
 
@@ -21,13 +22,7 @@ export default function RfqPage({ searchParams }: PageProps<"/rfq">) {
       <Alert title="Requests cannot be sent yet">
         You can fill in and check your request. Nothing is saved.
       </Alert>
-      <Suspense
-        fallback={
-          <p role="status" className="text-sm text-muted-foreground">
-            Loading the form
-          </p>
-        }
-      >
+      <Suspense fallback={<LoadingText>Loading the form</LoadingText>}>
         <RfqView searchParams={searchParams} />
       </Suspense>
     </div>

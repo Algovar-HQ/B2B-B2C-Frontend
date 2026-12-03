@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { AuthLink, AuthPanel, SignInForm } from "@/components/auth";
 
-export const metadata: Metadata = { title: "Sign in — B2B / B2C" };
+export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage() {
   return (

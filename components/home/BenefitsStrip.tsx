@@ -1,4 +1,5 @@
-import type { Benefit } from "@/lib/homepage";
+// coding-standard: maintained
+import type { Benefit } from "@/types/homepage";
 
 export default function BenefitsStrip({ items }: { items: Benefit[] }) {
   return (

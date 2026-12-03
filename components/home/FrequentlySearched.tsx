@@ -1,5 +1,6 @@
+// coding-standard: maintained
 import Image from "next/image";
-import type { TrendingItem } from "@/lib/homepage";
+import type { TrendingItem } from "@/types/homepage";
 
 export default function FrequentlySearched({
   items,

@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import Link from "next/link";
 import { siteData } from "@/lib/site";
 import { navigation } from "@/lib/navigation";
@@ -8,14 +9,15 @@ import SearchBar from "./SearchBar";
 /**
  * Marketplace header:
  * promo strip, account bar, link rows, four tabs, and the main search.
+ * Entries whose page does not exist yet are plain text, not links.
  */
 export default function SiteHeader() {
   return (
     <header className="border-b border-border bg-surface">
-      <div className="promo-gradient text-white">
+      <div className="promo-gradient text-primary-foreground">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-3 px-6 py-2 text-xs">
           <span>{siteData.topBanner.message}</span>
-          <Link href="#featured" className="font-semibold hover:underline">
+          <Link href={siteData.topBanner.href} className="font-semibold hover:underline">
             {siteData.topBanner.ctaLabel} →
           </Link>
         </div>
@@ -48,11 +50,17 @@ export default function SiteHeader() {
 
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-6 py-2 text-xs text-foreground">
         <nav aria-label="Discovery" className="flex flex-wrap gap-5">
-          {siteData.primaryLinks.map((label) => (
-            <Link key={label} href="#featured" className="hover:underline">
-              {label}
-            </Link>
-          ))}
+          {siteData.primaryLinks.map(({ label, href }) =>
+            href ? (
+              <Link key={label} href={href} className="hover:underline">
+                {label}
+              </Link>
+            ) : (
+              <span key={label} className="text-muted-foreground">
+                {label}
+              </span>
+            ),
+          )}
         </nav>
         <nav aria-label="Company" className="flex flex-wrap gap-5">
           {navigation.map((item) => (
@@ -61,9 +69,9 @@ export default function SiteHeader() {
             </Link>
           ))}
           {siteData.secondaryLinks.map((label) => (
-            <Link key={label} href="#" className="hover:underline">
+            <span key={label} className="text-muted-foreground">
               {label}
-            </Link>
+            </span>
           ))}
         </nav>
       </div>

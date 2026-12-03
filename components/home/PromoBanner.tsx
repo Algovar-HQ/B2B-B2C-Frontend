@@ -1,6 +1,7 @@
+// coding-standard: maintained
 import Link from "next/link";
 import { buttonClassName } from "@/components/ui";
-import type { Promotion } from "@/lib/homepage";
+import type { Promotion } from "@/types/homepage";
 
 export default function PromoBanner({ promotion }: { promotion: Promotion }) {
   return (

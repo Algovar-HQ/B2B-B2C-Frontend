@@ -1,4 +1,4 @@
-import homepage from "@/data/homepage.json";
+// coding-standard: maintained
 import type { Product } from "@/types/product";
 
 export type Benefit = {
@@ -37,5 +37,3 @@ export type HomepageData = {
     products: Product[];
   };
 };
-
-export const homepageData: HomepageData = homepage;

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { SearchResults, SearchSkeleton } from "@/components/search";
 
 export const metadata: Metadata = {
-  title: "Search products — B2B / B2C",
+  title: "Search products",
 };
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {

@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
@@ -13,7 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "B2B / B2C — Wholesale marketplace",
+  title: {
+    default: "B2B / B2C — Wholesale marketplace",
+    template: "%s — B2B / B2C",
+  },
   description: "Source products from verified suppliers.",
 };
 

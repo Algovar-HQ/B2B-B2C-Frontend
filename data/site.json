@@ -1,13 +1,18 @@
 {
   "topBanner": {
     "message": "Get ready for 2027: up to 20% off 5M+ picks",
-    "ctaLabel": "Get now"
+    "ctaLabel": "Get now",
+    "href": "/search"
   },
   "deliverTo": "Deliver to: US",
   "language": "English-USD",
   "utilityLinks": [{ "label": "Sign in", "href": "/sign-in" }],
   "accountLinks": [{ "label": "Create account", "href": "/register" }],
-  "primaryLinks": ["All categories", "Verified manufacturers", "Dropshipping"],
+  "primaryLinks": [
+    { "label": "All categories", "href": "/search" },
+    { "label": "Verified manufacturers" },
+    { "label": "Dropshipping" }
+  ],
   "secondaryLinks": [
     "About the marketplace",
     "Help Center",

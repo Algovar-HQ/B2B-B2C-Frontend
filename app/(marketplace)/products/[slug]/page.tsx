@@ -14,9 +14,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
-  if (!product) return { title: "Product not found — B2B / B2C" };
+  if (!product) return { title: "Product not found" };
   return {
-    title: `${product.title} — B2B / B2C`,
+    title: product.title,
     description: product.description,
   };
 }
