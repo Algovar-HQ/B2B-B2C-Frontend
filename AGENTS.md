@@ -289,7 +289,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header and search content | `siteData` | `@/lib/site` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
-| **Any form** except search and small actions | `Form` (schema-driven, see skill `form`) | `@/components/common` |
+| **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
@@ -362,14 +362,16 @@ A missing price, tax or stock value stays missing: never add `?? 0`, say in the 
 
 ## Forms
 
-Build forms with the schema-driven `Form` from `components/common/`: a Zod schema plus a list of fields.
+Build **every** form with the schema-driven `Form` from `components/common/`: a Zod schema plus a list of
+fields. If `Form` lacks something a form needs, extend `Form`; do not build a second one.
 Never hand-write form, label and error markup. **Read the skill `form` first** (`.claude/skills/form`).
 
 - The Zod schema is in `lib/schemas/` and reuses the rules in `lib/schemas/fields.ts`.
 - The Server Action validates again with `validateForm` (`lib/validateForm.ts`) and returns a `FormResult`
   (`types/form.ts`).
 - `Form` owns the pending, error and success state; no separate `loading` / `error` `useState`.
-- Small actions need no `Form`: `<form action>` + `useActionState`. Search and filter forms use `next/form`.
+- The only exceptions: the search box and filters, which write to the URL (`next/form`), and a single control
+  without its own label or submit button, such as the cart quantity or Remove (`<form action>`). Ask before adding another.
 - Keep `logging.serverFunctions: false` in `next.config.ts`: dev logs would print passwords.
 
 ## Project design system (project rule)

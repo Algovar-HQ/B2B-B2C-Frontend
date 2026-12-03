@@ -1,5 +1,6 @@
 // coding-standard: maintained
 import { z } from "zod";
+import { wholeNumberText } from "@/lib/schemas/fields";
 
 /** One cart line. `options` holds the chosen values in the product's option order. */
 export const cartLineSchema = z.object({
@@ -9,3 +10,8 @@ export const cartLineSchema = z.object({
 });
 
 export type CartLine = z.infer<typeof cartLineSchema>;
+
+/** What the product page form sends. The server checks the order rules of the product. */
+export const addToCartSchema = cartLineSchema.extend({ quantity: wholeNumberText });
+
+export type AddToCartDetails = z.infer<typeof addToCartSchema>;

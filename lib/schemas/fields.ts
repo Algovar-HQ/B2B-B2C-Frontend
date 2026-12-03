@@ -7,6 +7,12 @@ export const optionalText = z.string().trim().max(500, "Use 500 characters or fe
 export const requiredText = (message: string) =>
   z.string().trim().min(1, message).max(200, "Use 200 characters or fewer.");
 
+/** A count typed into a text field. It stays a string until the server uses it. */
+export const wholeNumberText = z
+  .string()
+  .trim()
+  .regex(/^[1-9]\d{0,8}$/, "Enter a whole number, 1 or more.");
+
 export const emailText = z
   .string()
   .trim()

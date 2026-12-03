@@ -1,16 +1,13 @@
 // coding-standard: maintained
 import { z } from "zod";
-import { emailText, requiredText } from "@/lib/schemas/fields";
+import { emailText, requiredText, wholeNumberText } from "@/lib/schemas/fields";
 import type { Market } from "@/types/market";
 
 /** The same rules run in the form and again in the Server Action. */
 export function createRfqSchema(markets: Market[], units: string[]) {
   return z.object({
     product: requiredText("Enter the product you need."),
-    quantity: z
-      .string()
-      .trim()
-      .regex(/^[1-9]\d{0,8}$/, "Enter a whole number, 1 or more."),
+    quantity: wholeNumberText,
     unit: z.string().refine((unit) => units.includes(unit), "Choose a unit."),
     targetPrice: z
       .string()

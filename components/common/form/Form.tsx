@@ -33,6 +33,8 @@ export default function Form<Values extends FieldValues>({
   action,
   sections,
   submitLabel,
+  submitDisabled,
+  footerClassName,
   successTitle,
   successText,
 }: FormProps<Values>) {
@@ -91,14 +93,14 @@ export default function Form<Values extends FieldValues>({
           </fieldset>
         ))}
 
-        <div className="flex flex-col items-start gap-4">
+        <div className={cn("flex flex-col items-start gap-4", footerClassName)}>
           {outcome?.error && <Alert tone="error" title={outcome.error} />}
           {outcome && !outcome.error && successTitle && (
             <Alert tone="success" title={successTitle}>
               {successText}
             </Alert>
           )}
-          <Button type="submit" disabled={form.formState.isSubmitting}>
+          <Button type="submit" disabled={submitDisabled || form.formState.isSubmitting}>
             {submitLabel}
           </Button>
         </div>

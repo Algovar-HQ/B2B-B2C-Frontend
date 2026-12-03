@@ -4,12 +4,17 @@
 import { cookies } from "next/headers";
 import { CART_COOKIE, cartLineKey, readCartLines } from "@/lib/data/cart";
 import { getProduct } from "@/lib/data/products";
-import { cartLineSchema, type CartLine } from "@/lib/schemas/cart";
+import {
+  addToCartSchema,
+  cartLineSchema,
+  type AddToCartDetails,
+  type CartLine,
+} from "@/lib/schemas/cart";
+import { validateForm } from "@/lib/validateForm";
+import type { FormResult } from "@/types/form";
 import type { ProductDetail } from "@/types/product";
 
-export type CartActionState =
-  | { tone: "success" | "error"; message: string }
-  | undefined;
+export type CartActionState = { message: string } | undefined;
 
 /** Keeps the cookie below the browser's 4 KB limit. */
 const MAX_LINES = 20;
@@ -25,7 +30,7 @@ async function saveCartLines(lines: CartLine[]) {
 }
 
 function fail(message: string): CartActionState {
-  return { tone: "error", message };
+  return { message };
 }
 
 function quantityProblem(product: ProductDetail, quantity: number) {
@@ -38,24 +43,19 @@ function quantityProblem(product: ProductDetail, quantity: number) {
 }
 
 export async function addToCart(
-  previousState: CartActionState,
-  formData: FormData,
-): Promise<CartActionState> {
-  const parsed = cartLineSchema.safeParse({
-    slug: formData.get("slug"),
-    options: formData.getAll("option"),
-    quantity: formData.get("quantity"),
-  });
-  if (!parsed.success) return fail("Enter a whole number for the quantity.");
+  input: AddToCartDetails,
+): Promise<FormResult<AddToCartDetails>> {
+  const { fieldErrors } = validateForm(addToCartSchema, input);
+  if (fieldErrors) return { fieldErrors };
 
-  const added = parsed.data;
+  const added = cartLineSchema.parse(input);
   const product = await getProduct(added.slug);
-  if (!product?.inStock) return fail("This product is not available.");
+  if (!product?.inStock) return { error: "This product is not available." };
   if (
     added.options.length !== product.options.length ||
     !product.options.every((option, index) => option.values.includes(added.options[index]))
   ) {
-    return fail("Choose one of the listed options.");
+    return { error: "Choose one of the listed options." };
   }
 
   const lines = await readCartLines();
@@ -63,9 +63,9 @@ export async function addToCart(
   const quantity = added.quantity + (existing?.quantity ?? 0);
   const problem =
     quantityProblem(product, added.quantity) ?? quantityProblem(product, quantity);
-  if (problem) return fail(problem);
+  if (problem) return { fieldErrors: { quantity: [problem] } };
   if (!existing && lines.length >= MAX_LINES) {
-    return fail(`The cart holds up to ${MAX_LINES} different items. Remove one first.`);
+    return { error: `The cart holds up to ${MAX_LINES} different items. Remove one first.` };
   }
 
   await saveCartLines(
@@ -73,7 +73,7 @@ export async function addToCart(
       ? lines.map((line) => (line === existing ? { ...line, quantity } : line))
       : [...lines, added],
   );
-  return { tone: "success", message: "Added to cart" };
+  return {};
 }
 
 export async function updateCartQuantity(

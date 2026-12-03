@@ -11,13 +11,14 @@ Live example of the field types: `/style-guide#schema-form`.
 **Rule:** do not hand-write `<form>` + `Label` + `Input` + error markup. Write a Zod schema and a list
 of fields. `Form` renders, validates, submits and shows the result.
 
-**Not for** search and filter forms (`next/form`, see `components/search/FilterForm.tsx`) or small actions
-such as the cart quantity (`<form action>` + `useActionState`).
+**Use it for every form.** The only exceptions are the search box and filters, which write to the URL
+(`next/form`, see `components/search/FilterForm.tsx`), and a single control in a row, such as the cart quantity
+or Remove (`<form action>`). Ask before adding another exception. If `Form` lacks something, extend it.
 
 ## Steps for a new form
 
-**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText` and `emailText` from
-`lib/schemas/fields.ts`.
+**1. Schema** in `lib/schemas/<domain>.ts`. Reuse `requiredText`, `optionalText`, `emailText` and
+`wholeNumberText` from `lib/schemas/fields.ts`.
 
 ```ts
 export const contactSchema = z.object({
@@ -81,7 +82,8 @@ export async function sendContact(input: ContactDetails): Promise<FormResult<Con
 ```
 
 Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, radio, dependent field),
-`components/rfq/RfqForm.tsx` (sections), `components/checkout/CheckoutForm.tsx` (fields from server data).
+`components/rfq/RfqForm.tsx` (sections), `components/checkout/CheckoutForm.tsx` (fields from server data),
+`components/product-detail/AddToCartForm.tsx` (array values, sticky button, link after success).
 
 ## `Form` props
 
@@ -92,7 +94,9 @@ Existing forms to copy from: `components/auth/RegisterForm.tsx` (one column, rad
 | `action` | Server Action that returns a `FormResult` (`types/form.ts`) |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
-| `successTitle?`, `successText?` | Shown when the action returns `{}`. Leave out when it redirects |
+| `submitDisabled?` | For a form that cannot be used now, such as a product that is out of stock |
+| `footerClassName?` | Layout of the area with the message and the button, for example sticky. Never for button styling |
+| `successTitle?`, `successText?` | `successText` can hold a link. Shown when the action returns `{}`. Leave out when it redirects |
 
 ## Field config
 
@@ -111,7 +115,7 @@ and `onChange`.
 - **Required mark:** the `*` is automatic. A field is required when its schema rejects the empty value. Set
   `required` only when the rule is in `superRefine`. Do not write "(optional)" in labels.
 - **Numbers and money:** `type: "text"` with `inputProps: { inputMode: "numeric" }` (or `"decimal"`) and a
-  string schema with a regex, as in `lib/schemas/rfq.ts`. Strings stay exact, floats do not.
+  string schema: `wholeNumberText` from `lib/schemas/fields.ts`, or a regex as in `lib/schemas/rfq.ts`. Strings stay exact, floats do not.
 - **`inputProps`:** always set `autoComplete` for personal details and passwords.
 - **`description`** is the hint below the control. The error replaces it.
 - **`fullWidth`** takes the whole row in a two-column section.

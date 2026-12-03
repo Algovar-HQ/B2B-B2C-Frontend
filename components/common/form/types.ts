@@ -70,7 +70,11 @@ export type FormProps<Values extends FieldValues> = {
   action: (values: Values) => Promise<FormResult<Values>>;
   sections: FormSection<Values>[];
   submitLabel: string;
+  /** For a form that cannot be used now, such as a product that is out of stock. */
+  submitDisabled?: boolean;
+  /** Layout of the area with the message and the button. */
+  footerClassName?: string;
   /** Leave both out when the action never ends with a message, such as a redirect. */
   successTitle?: string;
-  successText?: string;
+  successText?: ReactNode;
 };
