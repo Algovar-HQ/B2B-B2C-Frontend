@@ -1,15 +1,15 @@
 // coding-standard: maintained
 "use client";
 
+import { z } from "zod";
 import { Form } from "@/components/common";
-import { Input } from "@/components/ui";
 import { useUploadSearch } from "@/hooks/use-sourcing";
-import { createUploadSchema } from "@/schemas/sourcing.schema";
+import { uploadedFile } from "@/schemas/fields.schema";
 
 // Windows reports a .csv file as application/vnd.ms-excel when Excel is installed.
 const kinds = {
   image: {
-    schema: createUploadSchema(
+    file: uploadedFile(
       ["image/jpeg", "image/png", "image/webp"],
       "Choose a JPG, PNG or WebP image.",
     ),
@@ -18,7 +18,7 @@ const kinds = {
     description: "JPG, PNG or WebP, up to 5 MB",
   },
   document: {
-    schema: createUploadSchema(
+    file: uploadedFile(
       [
         "application/pdf",
         "text/csv",
@@ -34,35 +34,18 @@ const kinds = {
 };
 
 export default function UploadSearchForm({ kind }: { kind: keyof typeof kinds }) {
-  const { schema, accept, label, description } = kinds[kind];
+  const { file, accept, label, description } = kinds[kind];
 
   return (
     <Form
-      schema={schema}
+      schema={z.object({ file })}
       defaultValues={{}}
       mutation={useUploadSearch()}
       submitLabel="Find products"
       sections={[
         {
           fields: [
-            {
-              name: "file",
-              type: "custom",
-              label,
-              description,
-              render: ({ id, onBlur, onChange, ...aria }) => (
-                <Input
-                  id={id}
-                  type="file"
-                  accept={accept}
-                  className="py-2"
-                  onBlur={onBlur}
-                  onChange={(event) => onChange(event.target.files?.[0])}
-                  aria-invalid={aria["aria-invalid"]}
-                  aria-describedby={aria["aria-describedby"]}
-                />
-              ),
-            },
+            { name: "file", type: "file", accept, label, description },
           ],
         },
       ]}

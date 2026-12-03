@@ -68,7 +68,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
-  no accounts yet), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  no accounts yet), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
@@ -150,7 +150,7 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Code | Location |
 | --- | --- |
 | Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
-| Sign in / register route | `src/app/(auth)/<route>/page.tsx` |
+| Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
 | Customer area route | `src/app/account/…` * |
 | Business (seller) area route | `src/app/business/…` * |
@@ -341,7 +341,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title items>`) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`) | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |

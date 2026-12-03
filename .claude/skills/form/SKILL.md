@@ -90,7 +90,8 @@ export const useSendContact = () => useMutation({ mutationFn: callAction(sendCon
 
 Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, radio, dependent field),
 `src/features/rfq/RfqForm.tsx` (sections), `src/features/checkout/CheckoutForm.tsx` (fields from server data),
-`src/features/product-detail/PurchaseForm.tsx` and `OptionFields.tsx` (array values, own layout).
+`src/features/product-detail/PurchaseForm.tsx` and `OptionFields.tsx` (array values, own layout),
+`src/features/business-account/` (two steps, files, labels per country).
 
 ## `Form` props
 
@@ -99,9 +100,10 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column, r
 | `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
 | `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox. When they change, fields the user has not touched follow |
 | `mutation` | The hook of step 3 |
-| `onSuccess?` | What else happens after success: close a panel, `router.push`. The action must not call `redirect()` |
+| `onSuccess?` | `(answer, values)`. What else happens after success: close a panel, next step, `router.push`. The action must not call `redirect()` |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
+| `wideSubmit?` | Submit button as wide as the form, for a narrow column |
 | `children` | Own layout instead of `sections` and `submitLabel`, see below |
 
 ## Own layout
@@ -125,6 +127,7 @@ and `onChange`.
 | `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
 | `radio` | `options`, each with an optional `description`; `boxes?` shows short options side by side, such as sizes; `image` in an option replaces its text there |
 | `checkbox` | none, the value is a boolean |
+| `file` | `accept`. Schema: `uploadedFile(mimeTypes, message)` from `src/schemas/fields.schema.ts`. Leave the field out of `defaultValues`. A Server Action takes 1 MB in total: do not send files through it |
 | `custom` | `render(props)`, see below |
 
 - **Required mark:** the `*` is automatic. A field is required when its schema rejects the empty value. Set

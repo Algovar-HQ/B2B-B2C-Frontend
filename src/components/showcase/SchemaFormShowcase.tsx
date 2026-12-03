@@ -15,6 +15,7 @@ const schema = z.object({
   phone: z.string(),
   amount: z.string(),
   sample: z.boolean(),
+  document: z.file().optional(),
   confirmed: z.boolean().refine((confirmed) => confirmed, "Confirm to continue."),
 });
 
@@ -83,6 +84,7 @@ export default function SchemaFormShowcase() {
                 label: "Phone",
                 showWhen: (values) => values.contact === "phone",
               },
+              { name: "document", type: "file", accept: ".pdf", label: "File", fullWidth: true },
               { name: "sample", type: "checkbox", label: "Request a sample", fullWidth: true },
               { name: "confirmed", type: "checkbox", label: "I checked the details", fullWidth: true },
             ],

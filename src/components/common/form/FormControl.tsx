@@ -49,6 +49,28 @@ export default function FormControl<Values extends FieldValues>({
     );
   }
 
+  if (field.type === "file") {
+    return (
+      <Controller
+        control={form.control}
+        name={field.name}
+        render={({ field: { ref, onChange, onBlur } }) => (
+          <Input
+            ref={ref}
+            id={id}
+            type="file"
+            accept={field.accept}
+            className="py-2"
+            onBlur={onBlur}
+            onChange={(event) => onChange(event.target.files?.[0])}
+            aria-required={required || undefined}
+            {...describe}
+          />
+        )}
+      />
+    );
+  }
+
   const registration = form.register(field.name, { onChange: () => field.onChange?.(form) });
   const control = { ...registration, ...describe, id, "aria-required": required || undefined };
 

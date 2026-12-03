@@ -47,7 +47,7 @@ export default function BuyBox({ product, supplier }: BuyBoxProps) {
         <Button asChild variant="outline" className="px-2">
           <Link href={`/rfq?product=${slug}`}>Request a quote</Link>
         </Button>
-        {supplier && <ChatButton supplier={supplier} />}
+        {supplier && <ChatButton {...supplier} />}
       </div>
     </div>
   );

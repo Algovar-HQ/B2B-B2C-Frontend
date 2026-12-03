@@ -36,7 +36,7 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
             <Button asChild>
               <Link href="/rfq">Request a quote</Link>
             </Button>
-            <ChatButton supplier={{ name, responseTime: supplier.responseTime }} />
+            <ChatButton name={name} responseTime={supplier.responseTime} />
           </div>
         </div>
         <SupplierBox detailed supplier={supplier} />

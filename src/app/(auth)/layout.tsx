@@ -10,7 +10,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           <Logo />
         </div>
       </header>
-      <main className="mx-auto w-full max-w-md flex-1 px-6 py-8">{children}</main>
+      <main className="flex flex-1 flex-col">{children}</main>
     </>
   );
 }

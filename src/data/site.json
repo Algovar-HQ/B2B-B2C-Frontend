@@ -14,7 +14,7 @@
   "secondaryLinks": [
     { "label": "About the marketplace" },
     { "label": "Help Center" },
-    { "label": "Sell on B2B / B2C" }
+    { "label": "Sell on B2B / B2C", "href": "/business-account" }
   ],
   "tabs": [
     { "label": "AI Mode", "href": "/ai-mode" },

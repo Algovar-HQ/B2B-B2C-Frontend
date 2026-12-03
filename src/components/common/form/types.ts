@@ -62,6 +62,8 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
         boxes?: boolean;
       }
     | { type: "checkbox" }
+    /** The value is a `File`, or undefined: leave it out of `defaultValues`. */
+    | { type: "file"; accept: string }
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );
 
@@ -79,9 +81,15 @@ export type FormProps<Values extends FieldValues> = {
   /** A hook from `hooks/`, such as `useSignIn()`. Its answer becomes the notification. */
   mutation: UseMutationResult<FormResult, Error, Values>;
   /** What else happens after success, such as closing a panel or going to another page. */
-  onSuccess?: () => void;
+  onSuccess?: (answer: FormResult, values: Values) => void;
 } & (
-  | { sections: FormSection<Values>[]; submitLabel: string; children?: undefined }
+  | {
+      sections: FormSection<Values>[];
+      submitLabel: string;
+      /** Submit button as wide as the form, for a narrow column. */
+      wideSubmit?: boolean;
+      children?: undefined;
+    }
   /** Own layout, for fields and a submit button in different places. Render `FormFields` and the button in it. */
-  | { children: ReactNode; sections?: undefined; submitLabel?: undefined }
+  | { children: ReactNode; sections?: undefined; submitLabel?: undefined; wideSubmit?: undefined }
 );

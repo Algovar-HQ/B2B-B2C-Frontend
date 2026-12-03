@@ -2,6 +2,14 @@
 import { z } from "zod";
 import type { Market } from "@/types/market";
 
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+export const uploadedFile = (mimeTypes: string[], typeMessage: string) =>
+  z
+    .file("Choose a file.")
+    .max(MAX_FILE_BYTES, "Choose a file of 5 MB or less.")
+    .mime(mimeTypes, typeMessage);
+
 /** A text value in the URL. Missing or invalid becomes "", which means no limit. */
 export const urlText = z.string().trim().catch("");
 
@@ -17,12 +25,15 @@ export const wholeNumberText = z
   .trim()
   .regex(/^[1-9]\d{0,8}$/, "Enter a whole number, 1 or more.");
 
-export const destinationCountry = (markets: Market[]) =>
+export const destinationCountry = (
+  markets: Market[],
+  message = "Choose the destination country.",
+) =>
   z
     .string()
     .refine(
       (country) => markets.some((market) => market.country === country),
-      "Choose the destination country.",
+      message,
     );
 
 export const emailText = z

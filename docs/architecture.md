@@ -14,7 +14,7 @@ src/
   app/
     (storefront)/                 # Public storefront shell (SiteHeader + SiteFooter): home, search, products,
                                   # cart, checkout, rfq, manufacturers, worldwide, sourcing tools
-    (auth)/                       # Sign in, register, password reset, with a plain header
+    (auth)/                       # Sign in, register, password reset, business application, with a plain header
     api/                          # Route Handlers for reads in the browser
     (dev)/                        # Internal design-system & architecture reference pages
       layout.tsx

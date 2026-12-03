@@ -28,6 +28,7 @@ export const footerNavigation = [
     links: [
       { label: "Sign in", href: "/sign-in" },
       { label: "Create account", href: "/register" },
+      { label: "Business account", href: "/business-account" },
       { label: "Wishlist", href: "/wishlist" },
     ],
   },

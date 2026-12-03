@@ -1,19 +1,31 @@
 [
   {
     "country": "AE",
+    "dialCode": "+971",
+    "registrationLabel": "Trade license number",
+    "taxIdLabel": "Tax registration number (TRN)",
     "region": { "label": "Emirate", "required": true }
   },
   {
     "country": "BD",
+    "dialCode": "+880",
+    "registrationLabel": "Trade license number",
+    "taxIdLabel": "Business identification number (BIN)",
     "region": { "label": "District", "required": true },
     "postalCode": { "label": "Postcode", "required": true, "pattern": "[0-9]{4}", "example": "1207" }
   },
   {
     "country": "DE",
+    "dialCode": "+49",
+    "registrationLabel": "Commercial register number (HRB or HRA)",
+    "taxIdLabel": "VAT ID (USt-IdNr.)",
     "postalCode": { "label": "Postal code", "required": true, "pattern": "[0-9]{5}", "example": "10115" }
   },
   {
     "country": "GB",
+    "dialCode": "+44",
+    "registrationLabel": "Company number",
+    "taxIdLabel": "VAT number",
     "region": { "label": "County", "required": false },
     "postalCode": {
       "label": "Postcode",
@@ -24,6 +36,9 @@
   },
   {
     "country": "US",
+    "dialCode": "+1",
+    "registrationLabel": "State registration number",
+    "taxIdLabel": "Employer identification number (EIN)",
     "region": { "label": "State", "required": true },
     "postalCode": { "label": "ZIP code", "required": true, "pattern": "[0-9]{5}(-[0-9]{4})?", "example": "10001" }
   }

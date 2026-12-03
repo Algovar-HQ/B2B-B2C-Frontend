@@ -1,8 +1,6 @@
 // coding-standard: maintained
 import { z } from "zod";
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
-
 export const aiModeSchema = z.object({
   prompt: z
     .string()
@@ -12,11 +10,3 @@ export const aiModeSchema = z.object({
 });
 
 export type AiModeDetails = z.infer<typeof aiModeSchema>;
-
-export const createUploadSchema = (mimeTypes: string[], typeMessage: string) =>
-  z.object({
-    file: z
-      .file("Choose a file.")
-      .max(MAX_FILE_BYTES, "Choose a file of 5 MB or less.")
-      .mime(mimeTypes, typeMessage),
-  });

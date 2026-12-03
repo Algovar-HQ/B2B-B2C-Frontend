@@ -7,12 +7,15 @@ import { Form, Modal } from "@/components/common";
 import { Button } from "@/components/ui";
 import { useSendChatMessage } from "@/hooks/use-chat";
 import { chatSchema } from "@/schemas/chat.schema";
-import type { Supplier } from "@/types/supplier";
 
-type ChatButtonProps = { supplier: Pick<Supplier, "name" | "responseTime"> };
+type ChatButtonProps = {
+  /** Supplier, or our own team. */
+  name: string;
+  responseTime?: string;
+};
 
-/** Opens a message to the supplier. Sending needs the chat API. */
-export default function ChatButton({ supplier }: ChatButtonProps) {
+/** Opens a message form. Sending needs the chat API. */
+export default function ChatButton({ name, responseTime }: ChatButtonProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -26,8 +29,8 @@ export default function ChatButton({ supplier }: ChatButtonProps) {
         <Modal
           open={open}
           onOpenChange={setOpen}
-          title={`Chat with ${supplier.name}`}
-          description={`Usually answers within ${supplier.responseTime}. Messages cannot be sent yet.`}
+          title={`Chat with ${name}`}
+          description={`${responseTime ? `Usually answers within ${responseTime}. ` : ""}Messages cannot be sent yet.`}
         >
           <ChatForm />
         </Modal>
