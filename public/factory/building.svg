@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Factory building">
+  <rect width="400" height="300" fill="#eaf2fb"/>
+  <rect y="230" width="400" height="70" fill="#d9e4ee"/>
+  <path d="M40 230 V140 L110 105 V140 L180 105 V140 L250 105 V230 Z" fill="#ffe6d5" stroke="#333333" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="250" y="80" width="110" height="150" fill="#ffffff" stroke="#333333" stroke-width="6"/>
+  <rect x="290" y="30" width="22" height="50" fill="#333333"/>
+  <g fill="#333333">
+    <rect x="270" y="100" width="24" height="22"/><rect x="316" y="100" width="24" height="22"/>
+    <rect x="270" y="140" width="24" height="22"/><rect x="316" y="140" width="24" height="22"/>
+  </g>
+  <rect x="290" y="185" width="30" height="45" fill="#fa6400"/>
+  <rect x="70" y="170" width="40" height="60" fill="#333333"/>
+  <rect x="140" y="170" width="40" height="60" fill="#333333"/>
+</svg>

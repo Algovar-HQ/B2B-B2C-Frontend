@@ -15,14 +15,16 @@ import { cn } from "@/lib/utils";
 type DropdownMenuProps = {
   triggerLabel: string;
   items: { label: string; href: string; selected: boolean }[];
+  /** Another look for the trigger, such as a filter chip. */
+  triggerClassName?: string;
 };
 
 /** Menu that picks one link out of a list, such as sorting. */
-export default function DropdownMenu({ triggerLabel, items }: DropdownMenuProps) {
+export default function DropdownMenu({ triggerLabel, items, triggerClassName }: DropdownMenuProps) {
   return (
     <DropdownMenuRoot>
       <DropdownMenuTrigger asChild>
-        <OverlayTrigger>
+        <OverlayTrigger className={triggerClassName}>
           {triggerLabel}
           <ChevronDown aria-hidden="true" className="size-4" />
         </OverlayTrigger>

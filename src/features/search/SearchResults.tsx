@@ -1,5 +1,5 @@
 // coding-standard: maintained
-import { SupplierList } from "@/components/supplier";
+import SupplierList from "@/components/supplier/SupplierList";
 import { Title } from "@/components/ui";
 import { getSearchText } from "@/services/products";
 import { getSuppliers } from "@/services/suppliers";

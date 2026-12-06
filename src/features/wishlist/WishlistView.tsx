@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import { EmptyState, LinkTabs } from "@/components/common";
 import { ProductList } from "@/components/product";
-import { SupplierList } from "@/components/supplier";
+import SupplierList from "@/components/supplier/SupplierList";
 import { Title } from "@/components/ui";
 import { getProduct } from "@/services/products";
 import { getSupplier } from "@/services/suppliers";

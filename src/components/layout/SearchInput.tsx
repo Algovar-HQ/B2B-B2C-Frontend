@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent } from "react";
 import { Input, Label, Textarea } from "@/components/ui";
 import { useSearchSuggestions } from "@/hooks/use-search-suggestions";
@@ -16,6 +16,11 @@ function QuerySync({ onChange }: { onChange: (query: string) => void }) {
   const query = useSearchParams().get("q") ?? "";
   useEffect(() => onChange(query), [query, onChange]);
   return null;
+}
+
+/** On the manufacturers page the search looks for suppliers, as its tab of the results. */
+function SupplierTab() {
+  return usePathname() === "/manufacturers" && <Input type="hidden" name="tab" value="suppliers" />;
 }
 
 /** The typed words in grey, the rest of the suggestion in bold. */
@@ -152,6 +157,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
       {/* The URL is unknown while the page is prerendered. */}
       <Suspense>
         <QuerySync onChange={setText} />
+        <SupplierTab />
       </Suspense>
       <Label htmlFor={id} className="sr-only">
         Search products

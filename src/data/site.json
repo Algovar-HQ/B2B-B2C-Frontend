@@ -47,6 +47,12 @@
     },
     "upload": "Upload"
   },
+  "heroNotes": {
+    "/manufacturers": {
+      "title": "Connect with manufacturers ready to make your product",
+      "points": ["Factories in every category", "Prices by order quantity", "Custom logos, prints and packaging"]
+    }
+  },
   "signInPrompt": {
     "title": "Sign in or create account",
     "description": "Sign in to chat with AI Mode and keep your history."

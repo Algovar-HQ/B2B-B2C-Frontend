@@ -25,6 +25,8 @@ export type CatalogProduct = Product & {
   maxPrice: number;
   minOrder: number;
   inStock: boolean;
+  /** ISO date the product went on sale here. */
+  listedOn: string;
 };
 
 /** Product of the search results: its pictures and attributes, and what the card shows of the supplier. */

@@ -3,6 +3,9 @@ import type { Product } from "@/types/product";
 
 type HomeLink = { label: string; href: string };
 
+/** Greeting strip below the large search, with its quick links. */
+export type WelcomeData = { title: string; links: (HomeLink & { icon: "quote" | "customize" | "ranking" | "worldwide" })[] };
+
 type Category = {
   name: string;
   image: string;
@@ -41,7 +44,7 @@ export type Promotion = {
 };
 
 export type HomepageData = {
-  welcome: { title: string; quote: HomeLink; customize: HomeLink };
+  welcome: WelcomeData;
   categories: Category[];
   categoryList: { title: string; viewAll: string };
   discovery: { trending: string; history: string; keepLooking: string; previous: string; next: string };

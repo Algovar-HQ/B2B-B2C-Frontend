@@ -2,13 +2,13 @@
 import * as flags from "country-flag-icons/react/3x2";
 import { ScanSearch } from "lucide-react";
 import Link from "next/link";
+import { HoverGallery } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Text, Title } from "@/components/ui";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
 import type { ResultProduct } from "@/types/product";
 import type { SearchText } from "@/types/searchText";
-import CardGallery from "./CardGallery";
 import CompareToggle from "./CompareToggle";
 import FactTicker from "./FactTicker";
 
@@ -31,7 +31,12 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
 
   return (
     <article className="group relative flex w-full flex-col rounded-popup bg-(image:--surface-result-card) pb-3">
-      <CardGallery images={product.images} text={text}>
+      <HoverGallery
+        images={product.images}
+        text={text}
+        className="aspect-square rounded-popup"
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+      >
         <CompareToggle
           label={text.select}
           item={{ slug: product.slug, title: product.title, image: product.image, price: product.price }}
@@ -43,7 +48,7 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
         >
           <ScanSearch aria-hidden="true" className="size-5" />
         </Link>
-      </CardGallery>
+      </HoverGallery>
 
       <div className="flex flex-1 flex-col px-1">
         <Title level={5} as="h3" className="mt-2 line-clamp-3 h-13.5 leading-4.5 font-normal">
@@ -92,9 +97,8 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
           </>
         )}
 
-        {/* As wide as on the reference cards. */}
-        <div className="mt-auto pt-2 [&_button]:w-39">
-          <ChatButton pill name={supplier?.name ?? product.title} />
+        <div className="mt-auto pt-2">
+          <ChatButton pill name={supplier?.name ?? product.title} className="w-39" />
         </div>
       </div>
 

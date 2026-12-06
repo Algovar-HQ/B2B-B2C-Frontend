@@ -7,6 +7,7 @@ import HeaderActions from "./HeaderActions";
 import HeaderNav from "./HeaderNav";
 import HeaderSearch from "./HeaderSearch";
 import HeaderShell from "./HeaderShell";
+import HeroNote from "./HeroNote";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import ResultTabs from "./ResultTabs";
@@ -65,6 +66,7 @@ export default function SiteHeader() {
         <SearchHero>
           <SearchTabs tabs={siteData.tabs} />
           <SearchBar />
+          <HeroNote />
         </SearchHero>
       </Suspense>
     </>

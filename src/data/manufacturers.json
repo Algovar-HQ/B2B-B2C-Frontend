@@ -1,0 +1,31 @@
+{
+  "welcome": {
+    "title": "Welcome to",
+    "links": [
+      { "label": "Request a quote", "href": "/rfq", "icon": "quote" },
+      { "label": "Top manufacturers", "href": "#top-ranking", "icon": "ranking" },
+      { "label": "Suppliers worldwide", "href": "/worldwide", "icon": "worldwide" }
+    ]
+  },
+  "categories": { "title": "Source by category", "all": "All categories" },
+  "samples": { "title": "Get samples", "trending": "Trending", "newest": "Newly released" },
+  "live": { "title": "Factory LIVE Q&A", "label": "Q&A LIVE", "badge": "LIVE" },
+  "ranking": { "title": "Top-ranking manufacturers", "label": "Leading in" },
+  "guest": {
+    "welcome": "Welcome!",
+    "name": "Guest",
+    "signIn": { "label": "Sign in", "href": "/sign-in" },
+    "join": { "label": "Join for free", "href": "/register" },
+    "history": "Your browsing history",
+    "historyEmpty": "Products you open show up here."
+  },
+  "quote": { "title": "One request, multiple quotes", "label": "Request for quotation", "href": "/rfq" },
+  "list": {
+    "all": "All categories",
+    "capabilities": "Customization",
+    "more": "Show more",
+    "viewMore": "View more",
+    "country": "Country/Region",
+    "allCountries": "All countries/regions"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Warehouse with packed goods">
+  <rect width="400" height="300" fill="#fff8f2"/>
+  <path d="M30 120 L200 50 L370 120 V260 H30 Z" fill="#ffffff" stroke="#333333" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#ffe6d5" stroke="#333333" stroke-width="5">
+    <rect x="70" y="190" width="60" height="70"/><rect x="130" y="190" width="60" height="70"/><rect x="100" y="130" width="60" height="60"/>
+    <rect x="230" y="200" width="50" height="60"/><rect x="280" y="200" width="50" height="60"/>
+  </g>
+  <path d="M100 160 H160 M245 230 H265 M295 230 H315" stroke="#fa6400" stroke-width="6"/>
+</svg>

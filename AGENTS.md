@@ -77,6 +77,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
   tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
   as on the reference site for visitors; no AI service is connected. `/ai-mode?q=` fills the ask.
+- Manufacturers `/manufacturers`, built after alibaba.com: a line below the large search (its search looks in the Suppliers tab), the
+  greeting, a row of cards (categories, samples, live Q&A, best rated manufacturers, the visitor and a quote request), then
+  category tabs with View more, customization chips and the country above supplier cards that load while scrolling. Logos,
+  regions, Verified, staff, area, live sessions and factory pictures of suppliers are sample data (`suppliers.json`, `public/logos`,
+  `public/factory`). Text in `src/data/manufacturers.json`.
 - Search results `/search`, built after alibaba.com: the result tabs take the place of the header links, then chips of the
   attributes and of supplier filters, More filters in a side panel, cards with a compare box (the compare bar opens AI Mode with
   the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
@@ -339,7 +344,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
 | Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
-| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
+| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
@@ -356,7 +361,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
-| List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
+| List of suppliers with their figures, products and pictures (save, Chat now, Contact us) | `SupplierList` (`<SupplierList suppliers batch?>`; `batch`: more appear while scrolling; not in the barrel: its cards read the wishlist on the server) | `@/components/supplier/SupplierList` |
+| List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
+| Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
+| Gray greeting strip below the large search with quick links | `WelcomeBar` (`<WelcomeBar welcome className?>`; links: `label`, `href`, `icon`) | `@/features/home` (pages compose it) |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
@@ -377,6 +385,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
+| Line with points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
@@ -387,11 +396,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill?>`), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
-| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
+| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug className?>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
 | Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
 | Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |

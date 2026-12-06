@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Production line">
+  <rect width="400" height="300" fill="#f4f4f4"/>
+  <rect x="30" y="180" width="340" height="24" rx="12" fill="#333333"/>
+  <g fill="#ffffff" stroke="#333333" stroke-width="4">
+    <circle cx="60" cy="192" r="8"/><circle cx="140" cy="192" r="8"/><circle cx="220" cy="192" r="8"/><circle cx="300" cy="192" r="8"/>
+  </g>
+  <g fill="#ffe6d5" stroke="#333333" stroke-width="5">
+    <rect x="70" y="130" width="50" height="50"/><rect x="175" y="130" width="50" height="50"/><rect x="280" y="130" width="50" height="50"/>
+  </g>
+  <path d="M120 60 H280 V95 H120 Z" fill="#ffffff" stroke="#333333" stroke-width="5"/>
+  <path d="M200 95 V125" stroke="#333333" stroke-width="6"/>
+  <circle cx="200" cy="77" r="9" fill="#fa6400"/>
+  <path d="M30 204 L40 260 M370 204 L360 260" stroke="#333333" stroke-width="8"/>
+</svg>

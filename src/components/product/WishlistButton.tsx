@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils";
 import type { WishlistItem } from "@/schemas/wishlist.schema";
 
 /** `WishlistToggle` knows whether the item is saved. */
-export default function WishlistButton({ saved, ...item }: WishlistItem & { saved: boolean }) {
+export default function WishlistButton({
+  saved,
+  className,
+  ...item
+}: WishlistItem & { saved: boolean; className?: string }) {
   const { mutate, isPending } = useToggleWishlist();
 
   return (
@@ -19,6 +23,7 @@ export default function WishlistButton({ saved, ...item }: WishlistItem & { save
       aria-pressed={saved}
       disabled={isPending}
       onClick={() => mutate(item)}
+      className={className}
     >
       <Heart aria-hidden="true" className={cn("size-5", saved && "fill-primary text-primary")} />
     </Button>

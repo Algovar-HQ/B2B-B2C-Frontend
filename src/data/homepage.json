@@ -1,8 +1,10 @@
 {
   "welcome": {
     "title": "Welcome to",
-    "quote": { "label": "Request for quotation", "href": "/rfq" },
-    "customize": { "label": "Custom manufacturing", "href": "/manufacturers" }
+    "links": [
+      { "label": "Request for quotation", "href": "/rfq", "icon": "quote" },
+      { "label": "Custom manufacturing", "href": "/manufacturers", "icon": "customize" }
+    ]
   },
   "categories": [
     {
