@@ -40,6 +40,8 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
 | `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
 | `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
+| `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace only |
+| `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
 
 ### Neutral Action (`secondary`)
@@ -115,6 +117,10 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
 | Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
 | App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
+| Fine print | `text-fine` | `--text-fine` | `0.6875rem` (`11px`), line height `1rem`; note below the AI Mode workspace |
+| Titles of the page about AI Mode | `text-intro-lead`, `text-intro-strong`, `text-intro-section` | `--text-intro-*` | Up to `60px`, `88px` and `64px`, smaller on narrow screens |
+| AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
+| Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
 | Header search shadows | `shadow-search`, `shadow-search-panel` | `--shadow-search`, `--shadow-search-panel` | Box with the focus; panel below it |
 | Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows and the side toolbar |
 | Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |

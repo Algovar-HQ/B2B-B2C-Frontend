@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 type ModalProps = {
   /** Text that opens the modal. */
   triggerLabel?: ReactNode;
-  /** Own `Button` that opens it, instead of `triggerLabel`. */
+  /** Own `Button` that opens it, instead of `triggerLabel`. Leave both out when code opens it with `open`. */
   trigger?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -33,7 +33,7 @@ type ModalProps = {
 /** Centered dialog. */
 export default function Modal({
   triggerLabel,
-  trigger = <OverlayTrigger>{triggerLabel}</OverlayTrigger>,
+  trigger = triggerLabel && <OverlayTrigger>{triggerLabel}</OverlayTrigger>,
   open,
   onOpenChange,
   title,
@@ -44,7 +44,7 @@ export default function Modal({
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent
         {...(!description && { "aria-describedby": undefined })}
         className={cn(wide && "h-155 max-w-297.5 overflow-hidden p-0 sm:p-0")}

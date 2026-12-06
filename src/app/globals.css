@@ -86,6 +86,9 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --color-ai-prompt-border: var(--ai-prompt-border);
+  --color-ai-intro: var(--ai-intro);
+  --color-ai-intro-accent: var(--ai-intro-accent);
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Typography */
@@ -98,6 +101,14 @@
   --text-suggest: var(--text-suggest);
   --text-suggest--line-height: var(--text-suggest-leading);
   --text-badge: var(--text-badge);
+  --text-fine: var(--text-fine);
+  --text-fine--line-height: var(--text-fine-leading);
+  --text-intro-lead: var(--text-intro-lead);
+  --text-intro-lead--line-height: 1.5;
+  --text-intro-strong: var(--text-intro-strong);
+  --text-intro-strong--line-height: 1.15;
+  --text-intro-section: var(--text-intro-section);
+  --text-intro-section--line-height: 1.4;
 
   /* Radii — directly mapped to tokens.css (8px max) */
   --radius-none: var(--palette-radius-none);
@@ -112,6 +123,7 @@
   --radius-search: var(--radius-search);
   --radius-popup: var(--radius-popup);
   --radius-menu-media: var(--radius-menu-media);
+  --radius-prompt: var(--radius-prompt);
 
   /* Elevation */
   --shadow-none: var(--palette-shadow-none);
@@ -127,6 +139,7 @@
   --shadow-search: var(--shadow-search);
   --shadow-search-panel: var(--shadow-search-panel);
   --shadow-float: var(--shadow-float);
+  --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */
   --container-page: var(--layout-page-max);
@@ -226,6 +239,11 @@ body {
 
 .promo-gradient {
   background-image: var(--surface-promo);
+}
+
+/* Scrolls without a visible bar, such as a row of chips with its own arrow. */
+@utility scrollbar-none {
+  scrollbar-width: none;
 }
 
 /* Paints the muted surface out to the window edges while the content keeps the page width. */

@@ -72,8 +72,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
-  `/ai-mode`, `/image-search`, `/file-search`. The last three are not in the PRD, only check the input and say
+  `/image-search`, `/file-search`. The last two are not in the PRD, only check the input and say
   they are not available: they need a backend service.
+- AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
+  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
+  as on the reference site for visitors; no AI service is connected.
 - The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
@@ -162,6 +165,7 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Code | Location |
 | --- | --- |
 | Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
+| AI Mode, full screen with its own chrome | `src/app/ai-mode/` (`(workspace)/` and `intro/`, each with its layout) |
 | Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
 | Customer area route | `src/app/(storefront)/account/…` |
@@ -325,9 +329,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only) | `@/components/common` |
 | Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
+| Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
+| Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
@@ -335,6 +341,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site name link | `Logo` | `@/components/layout` |
 | Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
+| One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
+| Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |

@@ -17,7 +17,14 @@
     { "label": "Sell with us", "href": "/business-account", "menu": "sell" }
   ],
   "tabs": [
-    { "label": "AI Mode", "href": "/ai-mode" },
+    {
+      "label": "AI Mode",
+      "href": "/ai-mode",
+      "tip": {
+        "title": "Meet your AI sourcing assistant",
+        "text": "One assistant to research markets, design products, check suppliers and talk to them."
+      }
+    },
     { "label": "Products", "href": "/search" },
     { "label": "Manufacturers", "href": "/manufacturers" },
     { "label": "Worldwide", "href": "/worldwide" }
@@ -39,6 +46,10 @@
       "formats": "PDF, CSV, XLS and XLSX supported, up to 5 MB"
     },
     "upload": "Upload"
+  },
+  "signInPrompt": {
+    "title": "Sign in or create account",
+    "description": "Sign in to chat with AI Mode and keep your history."
   },
   "toolbar": {
     "label": "Shortcuts",
