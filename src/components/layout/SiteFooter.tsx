@@ -110,7 +110,7 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
-          <Paragraph tone="muted">© {env.NEXT_PUBLIC_APP_NAME}. All rights reserved.</Paragraph>
+          <Paragraph tone="muted">&copy; {env.NEXT_PUBLIC_APP_NAME}. All rights reserved.</Paragraph>
         </div>
       </div>
     </footer>
