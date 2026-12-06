@@ -98,6 +98,10 @@
   --palette-ai-intro-50: #fffdf0;     /* page about AI Mode */
   --palette-ai-intro-accent: #ff4d00;
   --palette-home-promo-900: #4b1d1f;
+  /* Search results (alibaba.com look, owner's decision): product cards, white with a warm fade at the bottom */
+  --surface-result-card:
+    linear-gradient(var(--palette-neutral-0) 91.76%, rgb(255 255 255 / 0.5) 100%),
+    linear-gradient(73deg, #ffd8d8 0%, #fff2eb 57.36%, #fffce5 100%);
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -124,7 +128,7 @@
   --palette-radius-xl: 0.5rem;    /* 8px maximum */
   --palette-radius-full: 9999px;  /* avatars, status dots, and the header and search buttons */
   --palette-radius-search: 1.25rem; /* 20px, the search boxes of the header only */
-  --palette-radius-popup: 0.75rem;  /* 12px, header popups and menu panel cards only */
+  --palette-radius-popup: 0.75rem;  /* 12px, header popups, menu panel cards and search result cards only */
   --palette-radius-menu-media: 1rem; /* 16px, the large picture of a menu panel */
   --palette-radius-prompt: 1.5rem;   /* 24px, the prompt box of AI Mode */
 
@@ -292,6 +296,7 @@
   );
 
   --surface-landing: var(--surface-hero);
+  --surface-result-card: linear-gradient(var(--palette-neutral-900), var(--palette-neutral-900));
 
   --background: var(--palette-neutral-950);
   --foreground: var(--palette-neutral-50);

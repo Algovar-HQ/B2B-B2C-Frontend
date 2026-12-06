@@ -9,13 +9,14 @@ import HeaderSearch from "./HeaderSearch";
 import HeaderShell from "./HeaderShell";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
+import ResultTabs from "./ResultTabs";
 import SearchBar from "./SearchBar";
 import SearchHero from "./SearchHero";
 import SearchTabs from "./SearchTabs";
 
 /**
  * Marketplace header:
- * promo strip, a sticky bar with icons and link rows, and on landing pages the large search.
+ * promo strip, a sticky bar with icons and link rows (the result tabs on `/search`), and on landing pages the large search.
  * Below `lg` the links move into `MobileMenu`.
  */
 export default function SiteHeader() {
@@ -51,9 +52,13 @@ export default function SiteHeader() {
           <HeaderActions />
         </div>
 
-        <div className="mx-auto hidden h-9 max-w-page items-center px-10 text-sm leading-4.5 text-foreground lg:flex">
+        {/* The result tabs of `/search` take the place of the links. */}
+        <div className="mx-auto hidden h-9 max-w-page items-center px-10 text-sm leading-4.5 text-foreground lg:flex [:root:has(#result-tabs)_&]:hidden">
           <HeaderNav />
         </div>
+        <Suspense>
+          <ResultTabs />
+        </Suspense>
       </HeaderShell>
 
       <Suspense>

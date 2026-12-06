@@ -22,7 +22,7 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
           )}
         >
           <SearchInput compact={compact} />
-          <div className={cn("flex items-center", compact ? "gap-2" : "mt-1 min-h-14 flex-wrap justify-between gap-3")}>
+          <div className={cn("flex items-center", compact ? "gap-2" : "mt-4 min-h-11 flex-wrap justify-between gap-3")}>
             <SearchTools compact={compact} />
             <Button
               type="submit"

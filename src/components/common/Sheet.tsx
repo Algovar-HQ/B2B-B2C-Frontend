@@ -6,21 +6,27 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
 
 type SheetProps = {
-  triggerLabel: string;
+  triggerLabel?: string;
   triggerIcon?: ReactNode;
+  /** Own `Button` that opens it, instead of `triggerLabel`. */
+  trigger?: ReactNode;
   title: string;
   children: ReactNode;
 };
 
 /** Side panel from the left. Submitting a form or following a link inside closes it. */
-export default function Sheet({ triggerLabel, triggerIcon, title, children }: SheetProps) {
+export default function Sheet({
+  triggerLabel,
+  triggerIcon,
+  trigger = <OverlayTrigger icon={triggerIcon}>{triggerLabel}</OverlayTrigger>,
+  title,
+  children,
+}: SheetProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <OverlayTrigger icon={triggerIcon}>{triggerLabel}</OverlayTrigger>
-      </DialogTrigger>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
         onSubmit={() => setOpen(false)}

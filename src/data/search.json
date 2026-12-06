@@ -1,0 +1,80 @@
+{
+  "title": "Search results",
+  "titleFor": "for",
+  "details": {
+    "label": "Details",
+    "query": { "title": "Understanding your search", "text": "You are looking for", "empty": "You are looking at all products." },
+    "steps": [
+      {
+        "title": "How we searched",
+        "text": "We looked for every word of your search in product names, categories and brands, then kept the products that pass the filters you chose."
+      },
+      {
+        "title": "How the results are ordered",
+        "text": "Products come in the order chosen with Sort by. Supplier figures on the cards are sample data until suppliers join."
+      }
+    ]
+  },
+  "filters": {
+    "attributes": "Attributes:",
+    "selectBy": "Select by:",
+    "more": "More filters",
+    "showMore": "Show more filters",
+    "clearAll": "Clear all",
+    "remove": "Remove",
+    "inStock": "In stock",
+    "lowOrder": "MOQ ≤ 5",
+    "manufacturer": "Manufacturer",
+    "years": "5+ years supplier exp.",
+    "rating": "4.5+ supplier rating",
+    "countrySupplier": "supplier"
+  },
+  "drawer": {
+    "title": "Filters",
+    "supplier": "Supplier features",
+    "categories": "Categories",
+    "reviews": "Store reviews",
+    "reviewsNote": "Based on a 5-star rating system",
+    "ratings": [
+      { "value": 4, "label": "4.0 & up" },
+      { "value": 4.5, "label": "4.5 & up" },
+      { "value": 5, "label": "5.0" }
+    ],
+    "minOrder": "Min. order",
+    "minOrderPlaceholder": "Up to",
+    "price": "Price",
+    "countries": "Supplier country/region",
+    "brands": "Brand",
+    "certificates": "Product certifications",
+    "apply": "Apply"
+  },
+  "card": {
+    "select": "Select",
+    "minOrder": "Min. order:",
+    "similar": "Find similar to",
+    "previous": "Previous picture",
+    "next": "Next picture"
+  },
+  "compare": {
+    "selected": "selected",
+    "clearAll": "Clear all",
+    "hint": "Select at least two products to compare",
+    "note": "Compare them in depth or get help talking to the suppliers in AI Mode",
+    "compare": "AI Compare",
+    "negotiate": "AI negotiate",
+    "comparePrompt": "Compare these products for me: ",
+    "negotiatePrompt": "Help me negotiate prices and terms with the suppliers of: ",
+    "close": "Close",
+    "remove": "Remove"
+  },
+  "suppliers": {
+    "title": "Recommended suppliers for you",
+    "more": "View more",
+    "question": "How are the supplier recommendations?",
+    "helpful": "Helpful",
+    "notHelpful": "Not helpful",
+    "matches": "matching products"
+  },
+  "pages": { "label": "Result pages", "previous": "Previous page", "next": "Next page" },
+  "messages": { "label": "Messages", "href": "/account/messages" }
+}

@@ -19,3 +19,6 @@ export function searchHref(search: Partial<ProductSearch>) {
   }
   return params.size ? `/search?${params}` : "/search";
 }
+
+/** A product attribute as the `spec` param writes it: "Material: Cotton". */
+export const specParam = ({ name, value }: { name: string; value: string }) => `${name}: ${value}`;

@@ -76,7 +76,10 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   they are not available: they need a backend service.
 - AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
   tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
-  as on the reference site for visitors; no AI service is connected.
+  as on the reference site for visitors; no AI service is connected. `/ai-mode?q=` fills the ask.
+- Search results `/search`, built after alibaba.com: the result tabs take the place of the header links, then chips of the
+  attributes and of supplier filters, More filters in a side panel, cards with a compare box (the compare bar opens AI Mode with
+  the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
 - The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
@@ -328,12 +331,13 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Product tile | `ProductCard` (`<ProductCard product>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`) | `@/components/product` |
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
-| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
+| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only) | `@/components/common` |
 | Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
+| Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
@@ -348,7 +352,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
 | Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
-| Site search box: rolling example searches, recent and popular searches, suggestions, image and file upload panels | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Site search box: rolling example searches, recent and popular searches, suggestions, image and file upload panels; the large one is a text area of up to five lines | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
@@ -382,7 +387,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill?>`), `ChatForm` in a page | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
@@ -392,7 +397,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
-| `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
+| `/search` URL from filters; an attribute as its `spec` param | `searchHref(...)`, `specParam({ name, value })` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |
 | Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |

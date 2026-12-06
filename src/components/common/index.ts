@@ -22,6 +22,7 @@ export { default as NotFoundMessage } from "./NotFoundMessage";
 export { default as Panel } from "./Panel";
 export { default as Popover } from "./Popover";
 export { default as Rating } from "./Rating";
+export { default as ScrollRow } from "./ScrollRow";
 export { default as Toaster } from "./Toaster";
 export { default as Sheet } from "./Sheet";
 export { default as Tooltip } from "./Tooltip";

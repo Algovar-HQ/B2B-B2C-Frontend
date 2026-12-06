@@ -27,6 +27,22 @@ export type CatalogProduct = Product & {
   inStock: boolean;
 };
 
+/** Product of the search results: its pictures and attributes, and what the card shows of the supplier. */
+export type ResultProduct = CatalogProduct &
+  Pick<ProductDetail, "images" | "unit" | "specifications" | "certificates"> & {
+    supplier?: {
+      slug: string;
+      name: string;
+      type: string;
+      years: string;
+      /** Average of the reviews of all its products. */
+      rating?: number;
+      reviewCount: number;
+      /** Figures that take turns at the bottom of the card. */
+      facts: string[];
+    };
+  };
+
 /** Everything the product page shows. Prices are already resolved for the viewer. */
 export type ProductDetail = CatalogProduct & {
   currency: string;

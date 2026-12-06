@@ -2,8 +2,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
-import { Input, Label } from "@/components/ui";
+import { Suspense, useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent } from "react";
+import { Input, Label, Textarea } from "@/components/ui";
 import { useSearchSuggestions } from "@/hooks/use-search-suggestions";
 import { clearRecentSearches, readRecentSearches, saveRecentSearch } from "@/lib/recentSearches";
 import { siteData } from "@/lib/site";
@@ -34,10 +34,13 @@ function Highlighted({ label, query }: { label: string; query: string }) {
 }
 
 const HINT_SECONDS = 3;
+/** Longest request the large field takes. */
+const MAX_LENGTH = 1000;
 
 /**
  * Search field with rolling example searches, recent and popular searches on focus, and suggestions while typing.
  * Its panels are placed below the nearest `relative` parent. An empty search looks for the example shown.
+ * The large one is a text area that grows to five lines for a long request; Enter still searches.
  */
 export default function SearchInput({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
@@ -89,10 +92,16 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
     close();
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Enter") {
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       const active = expanded ? suggestions[activeIndex] : undefined;
-      if (!active) return close();
+      if (!active) {
+        close();
+        // A text area adds a line on Enter instead of sending its form.
+        if (compact) return;
+        event.preventDefault();
+        return event.currentTarget.form?.requestSubmit();
+      }
       event.preventDefault();
       choose(active.href, active.label);
     } else if (event.key === "Escape" && open) {
@@ -108,6 +117,29 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   }
 
   const panelClassName = "absolute inset-x-0 top-full z-dropdown mt-1 rounded-search bg-surface shadow-search-panel";
+  const field = {
+    id,
+    role: "combobox",
+    autoComplete: "off",
+    // While the arrows move through the suggestions, the field shows the highlighted one.
+    value: expanded && activeIndex >= 0 ? (suggestions[activeIndex]?.label ?? text) : text,
+    "aria-expanded": expanded,
+    "aria-controls": listId,
+    "aria-autocomplete": "list",
+    "aria-activedescendant": expanded && activeIndex >= 0 ? `${id}-${activeIndex}` : undefined,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setText(event.target.value);
+      setActiveIndex(-1);
+      setOpen(true);
+    },
+    onFocus: () => {
+      setFocused(true);
+      setRecent(readRecentSearches());
+      setOpen(true);
+    },
+    onKeyDown: handleKeyDown,
+  } as const;
+  const fieldClassName = "min-w-0 border-0 bg-transparent text-base leading-5.5 focus-visible:outline-none";
 
   return (
     // `contents` keeps the field a direct child of the search box layout.
@@ -124,33 +156,16 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
       <Label htmlFor={id} className="sr-only">
         Search products
       </Label>
-      <Input
-        id={id}
-        type="search"
-        role="combobox"
-        autoComplete="off"
-        // While the arrows move through the suggestions, the field shows the highlighted one.
-        value={expanded && activeIndex >= 0 ? (suggestions[activeIndex]?.label ?? text) : text}
-        aria-expanded={expanded}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={expanded && activeIndex >= 0 ? `${id}-${activeIndex}` : undefined}
-        onChange={(event) => {
-          setText(event.target.value);
-          setActiveIndex(-1);
-          setOpen(true);
-        }}
-        onFocus={() => {
-          setFocused(true);
-          setRecent(readRecentSearches());
-          setOpen(true);
-        }}
-        onKeyDown={handleKeyDown}
-        className={cn(
-          "min-w-0 border-0 bg-transparent text-base leading-5.5 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none",
-          compact ? "h-8 flex-1 pr-4 pl-5" : "block h-5.5 px-0",
-        )}
-      />
+      {compact ? (
+        <Input {...field} type="search" className={cn(fieldClassName, "h-8 flex-1 pr-4 pl-5 [&::-webkit-search-cancel-button]:appearance-none")} />
+      ) : (
+        <Textarea
+          {...field}
+          rows={1}
+          maxLength={MAX_LENGTH}
+          className={cn(fieldClassName, "block max-h-27.5 min-h-5.5 resize-none rounded-none p-0 field-sizing-content")}
+        />
+      )}
       <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || hints[hintIndex]} />
       {!text && <SearchHints hints={hints} index={hintIndex} compact={compact} />}
       {expanded && (

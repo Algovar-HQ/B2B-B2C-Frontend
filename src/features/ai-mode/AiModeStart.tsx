@@ -3,13 +3,23 @@
 
 import { ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Paragraph, Title } from "@/components/ui";
 import type { AiModeData, AiModePrompt } from "@/types/aiMode";
 import AiModeExamples from "./AiModeExamples";
 import PromptBox from "./PromptBox";
 
 type AiModeStartProps = { data: AiModeData; onAction: () => void };
+
+/** Puts `?q=` in the ask, such as a search or products brought from the search results. */
+function PromptFromUrl({ onPrompt }: { onPrompt: (prompt: AiModePrompt) => void }) {
+  const query = useSearchParams().get("q");
+  useEffect(() => {
+    if (query) onPrompt({ text: query });
+  }, [query, onPrompt]);
+  return null;
+}
 
 /** Start screen: the heading and the ask stay at the top while the example tasks scroll below them. */
 export default function AiModeStart({ data, onAction }: AiModeStartProps) {
@@ -23,6 +33,10 @@ export default function AiModeStart({ data, onAction }: AiModeStartProps) {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
+      {/* The URL is unknown while the page is prerendered. */}
+      <Suspense>
+        <PromptFromUrl onPrompt={setPrompt} />
+      </Suspense>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 scrollbar-none">
         <div className="sticky top-0 z-10 -mx-6 bg-background px-6 pt-10 text-center sm:pt-30">
           <div className="mx-auto max-w-200">
