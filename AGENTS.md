@@ -87,6 +87,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
   missing data. The product rules below still apply: no copied Alibaba name, logo, text or images, and no invented prices,
   certificates or other claims a buyer could rely on.
+- **Owner's decision (6 December 2026):** no visible difference from the alibaba.com home page is kept. The offer strip of the
+  home page therefore shows a sample free-shipping offer from `src/data/homepage.json`; replace it with the real promotion from the
+  API before launch.
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
@@ -322,7 +325,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`; `wide`: 1190 × 620 px, title for screen readers only) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only) | `@/components/common` |
 | Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
@@ -342,9 +345,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
-| Shortcuts on the right edge of the window (messages, image search, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
-| All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? className?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
-| Panel with an arrow below a header icon, opens on hover | `HoverPanel` (`<HoverPanel label trigger wide?>`) | `@/components/common` |
+| Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
+| All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
+| Gray list of category groups with chevrons (home page and its dialog) | `CategoryList` (`<CategoryList groups onSelect selected? className?>`) | `@/components/layout/menus/CategoryList` |
+| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side?>`) | `@/components/common` |
 | Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |

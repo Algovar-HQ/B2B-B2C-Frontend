@@ -8,50 +8,55 @@ import { useState } from "react";
 import { Button, Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import type { CategoryGroup } from "@/types/homepage";
+import CategoryList from "./CategoryList";
 
 type CategoryBrowserProps = {
   groups: CategoryGroup[];
   browseLabel: string;
   /** Group picked when it opens. */
   defaultSelected?: number;
-  /** Height other than the header panel's, such as `h-full` in a dialog. */
-  className?: string;
+  /** In the home page dialog: as tall as the dialog, with the gray list of the home page on the left. */
+  dialog?: boolean;
 };
 
 /** Height of the panel: the window below the header, as on the reference site. */
 const heightClassName = "h-[calc(100dvh-19.5rem)] min-h-60";
 
 /** All categories: pick a group on the left, its round tiles show on the right. */
-export default function CategoryBrowser({ groups, browseLabel, defaultSelected = 0, className }: CategoryBrowserProps) {
+export default function CategoryBrowser({ groups, browseLabel, defaultSelected = 0, dialog }: CategoryBrowserProps) {
   const [selected, setSelected] = useState(defaultSelected);
   const group = groups[selected];
 
   return (
-    <div className={cn("flex", heightClassName, className)}>
-      <ul className="h-full w-90 shrink-0 overflow-y-auto border-r border-border pr-4">
-        {groups.map(({ label, image }, index) => (
-          <li key={label}>
-            <Button
-              variant="ghost"
-              aria-pressed={index === selected}
-              onClick={() => setSelected(index)}
-              className={cn(
-                "h-12.5 w-full justify-start rounded-none border-0 border-l-4 border-transparent pl-3 text-base font-normal hover:bg-muted hover:font-semibold",
-                index === selected && "border-foreground bg-muted font-semibold",
-              )}
-            >
-              {image ? (
-                <Image src={image} alt="" width={28} height={28} className="size-7" />
-              ) : (
-                <Star aria-hidden="true" className="size-7 stroke-[1.25]" />
-              )}
-              {label}
-            </Button>
-          </li>
-        ))}
-      </ul>
+    <div className={cn("flex", dialog ? "h-full" : heightClassName)}>
+      {dialog ? (
+        <CategoryList groups={groups} selected={selected} onSelect={setSelected} className="h-full w-77.5 shrink-0 py-6" />
+      ) : (
+        <ul className="h-full w-90 shrink-0 overflow-y-auto border-r border-border pr-4">
+          {groups.map(({ label, image }, index) => (
+            <li key={label}>
+              <Button
+                variant="ghost"
+                aria-pressed={index === selected}
+                onClick={() => setSelected(index)}
+                className={cn(
+                  "h-12.5 w-full justify-start rounded-none border-0 border-l-4 border-transparent pl-3 text-base font-normal hover:bg-muted hover:font-semibold",
+                  index === selected && "border-foreground bg-muted font-semibold",
+                )}
+              >
+                {image ? (
+                  <Image src={image} alt="" width={28} height={28} className="size-7" />
+                ) : (
+                  <Star aria-hidden="true" className="size-7 stroke-[1.25]" />
+                )}
+                {label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
       {group && (
-        <div className="h-full min-w-0 flex-1 overflow-y-auto pl-6">
+        <div className={cn("h-full min-w-0 flex-1 overflow-y-auto pl-6", dialog && "pt-14 pr-6 pb-6")}>
           <div className="flex items-center justify-between gap-4">
             <Title level={2} as="p" className="font-medium">{group.label}</Title>
             {group.href && (

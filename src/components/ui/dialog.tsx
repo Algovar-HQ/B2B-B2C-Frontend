@@ -1,3 +1,4 @@
+// coding-standard: maintained
 "use client";
 
 import { X } from "lucide-react";
@@ -30,9 +31,10 @@ export function DialogOverlay({
 
 export function DialogContent({
   className,
+  closeClassName,
   children,
   ...props
-}: ComponentProps<typeof RadixDialog.Content>) {
+}: ComponentProps<typeof RadixDialog.Content> & { closeClassName?: string }) {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -50,7 +52,7 @@ export function DialogContent({
             variant="ghost"
             size="icon-sm"
             aria-label="Close dialog"
-            className="absolute right-3 top-3"
+            className={cn("absolute right-3 top-3", closeClassName)}
           >
             <X className="size-4" aria-hidden="true" />
           </Button>

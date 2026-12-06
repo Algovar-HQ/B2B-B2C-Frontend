@@ -12,14 +12,16 @@ type HoverPanelProps = {
   label: string;
   /** Width of the panel: 360px, or 380px for `wide`. */
   wide?: boolean;
+  /** Opens left of the trigger with the bottoms lined up, instead of below it. */
+  side?: "left";
   children: ReactNode;
 };
 
 /**
- * Panel below a header icon, with an arrow. It opens on mouse hover, and on click or Enter for touch and keyboard.
+ * Panel below a header icon (or left of a side toolbar item), with an arrow. It opens on mouse hover, and on click or Enter for touch and keyboard.
  * It stays open while a field inside it has the focus, so a native select can open.
  */
-export default function HoverPanel({ trigger, label, wide = false, children }: HoverPanelProps) {
+export default function HoverPanel({ trigger, label, wide = false, side, children }: HoverPanelProps) {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<number>(undefined);
   const openedByHover = useRef(false);
@@ -67,7 +69,9 @@ export default function HoverPanel({ trigger, label, wide = false, children }: H
       <Popover.Portal>
         <Popover.Content
           ref={content}
-          sideOffset={12}
+          side={side}
+          align={side ? "end" : "center"}
+          sideOffset={side ? 36 : 12}
           collisionPadding={16}
           onPointerEnter={show}
           onPointerLeave={hide}

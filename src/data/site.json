@@ -43,11 +43,16 @@
   "toolbar": {
     "label": "Shortcuts",
     "messages": { "label": "Messages", "href": "/account/messages" },
-    "imageSearch": { "label": "Image search", "href": "/image-search" },
+    "imageSearch": {
+      "label": "Image search",
+      "href": "/image-search",
+      "text": "Upload or paste a photo and find similar products from our suppliers.",
+      "cta": "Search by image"
+    },
     "top": "Back to top"
   },
   "menus": {
-    "categories": { "title": "Popular categories", "browse": "Browse all" },
+    "categories": { "title": "Categories for you", "browse": "Browse all" },
     "manufacturers": {
       "title": "Find factories faster",
       "stats": { "manufacturers": "Manufacturers", "categories": "Product categories", "countries": "Delivery countries" },

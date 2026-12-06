@@ -25,14 +25,17 @@ export default async function Home() {
   return (
     <>
       <Title level={1} className="sr-only">{env.NEXT_PUBLIC_APP_NAME}</Title>
-      <WelcomeBar welcome={home.welcome} />
-      <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:gap-0">
-        <CategorySidebar groups={groups} text={home.categoryList} browseLabel={siteData.menus.categories.browse} />
-        <DiscoverySection discovery={home.discovery} trending={home.trending} />
-        <HomeBanner slides={home.banner} />
+      {/* Never narrower than 1200px from `lg`: a smaller window scrolls sideways, as on the reference site. */}
+      <div className="lg:min-w-300">
+        <WelcomeBar welcome={home.welcome} />
+        <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:gap-0">
+          <CategorySidebar groups={groups} text={home.categoryList} browseLabel={siteData.menus.categories.browse} />
+          <DiscoverySection discovery={home.discovery} trending={home.trending} />
+          <HomeBanner slides={home.banner} />
+        </div>
+        <PromoStrip promotion={home.promotion} />
+        <RecommendedFeed firstPage={firstPage} text={home.feed} />
       </div>
-      <PromoStrip promotion={home.promotion} />
-      <RecommendedFeed firstPage={firstPage} text={home.feed} />
       <SideToolbar />
     </>
   );

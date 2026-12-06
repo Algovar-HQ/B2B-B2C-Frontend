@@ -165,10 +165,10 @@
     }
   ],
   "promotion": {
-    "eyebrow": "Custom orders",
-    "title": "Need a larger quantity? Get quotes from suppliers",
-    "ctaLabel": "Request a quote",
-    "href": "/rfq"
+    "eyebrow": "Free shipping",
+    "title": "up to $20 on orders over $200",
+    "ctaLabel": "Shop now",
+    "href": "/search"
   },
   "feed": {
     "title": "Recommended for you",

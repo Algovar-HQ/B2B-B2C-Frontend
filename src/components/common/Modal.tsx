@@ -47,7 +47,8 @@ export default function Modal({
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent
         {...(!description && { "aria-describedby": undefined })}
-        className={cn(wide && "h-155 max-w-297.5 pr-14 pl-0 sm:pr-14 sm:pl-0")}
+        className={cn(wide && "h-155 max-w-297.5 overflow-hidden p-0 sm:p-0")}
+        closeClassName={cn(wide && "top-4 right-4 size-7 min-h-0 [&_svg]:size-7")}
       >
         <DialogHeader className={cn(wide && "sr-only")}>
           <DialogTitle>{title}</DialogTitle>

@@ -1,11 +1,11 @@
 // coding-standard: maintained
 "use client";
 
-import { ChevronRight, Star } from "lucide-react";
-import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Modal } from "@/components/common";
 import CategoryBrowser from "@/components/layout/menus/CategoryBrowser";
+import CategoryList from "@/components/layout/menus/CategoryList";
 import { Button } from "@/components/ui";
 import type { CategoryGroup, HomepageData } from "@/types/homepage";
 
@@ -27,25 +27,7 @@ export default function CategorySidebar({ groups, text, browseLabel }: CategoryS
 
   return (
     <nav aria-label={text.title} className="group relative hidden h-76 w-75 shrink-0 lg:mr-3 lg:block">
-      <ul className="h-full overflow-y-auto rounded-xl bg-muted pb-10">
-        {groups.map(({ label, image }, index) => (
-          <li key={label}>
-            <Button
-              variant="ghost"
-              onClick={() => openAt(index)}
-              className="h-12.5 w-full justify-start gap-2 rounded-none border-0 bg-surface-muted pr-5 pl-4 text-left text-base leading-5.5 font-medium whitespace-normal hover:bg-surface"
-            >
-              {image ? (
-                <Image src={image} alt="" width={28} height={28} className="size-7" />
-              ) : (
-                <Star aria-hidden="true" className="size-7 stroke-[1.25]" />
-              )}
-              <span className="line-clamp-2 flex-1">{label}</span>
-              <ChevronRight aria-hidden="true" className="size-6 stroke-[1.25]" />
-            </Button>
-          </li>
-        ))}
-      </ul>
+      <CategoryList groups={groups} onSelect={openAt} className="h-full rounded-xl pb-10" />
       <Modal
         wide
         open={open}
@@ -62,7 +44,7 @@ export default function CategorySidebar({ groups, text, browseLabel }: CategoryS
           </Button>
         }
       >
-        <CategoryBrowser groups={groups} browseLabel={browseLabel} defaultSelected={selected} className="h-full" />
+        <CategoryBrowser dialog groups={groups} browseLabel={browseLabel} defaultSelected={selected} />
       </Modal>
     </nav>
   );
