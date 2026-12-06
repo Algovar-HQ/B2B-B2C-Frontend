@@ -1,6 +1,5 @@
 // coding-standard: maintained
 export type SearchSuggestion = {
-  label: string;
-  kind: "Category" | "Product";
+  label: string;
   href: string;
 };

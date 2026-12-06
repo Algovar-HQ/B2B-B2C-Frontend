@@ -326,7 +326,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
-| Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Site search box: rolling example searches, recent and popular searches, suggestions, image and file upload panels | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
+| Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
 | Panel with an arrow below a header icon, opens on hover | `HoverPanel` (`<HoverPanel label trigger wide?>`) | `@/components/common` |

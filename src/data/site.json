@@ -23,8 +23,22 @@
     { "label": "Worldwide", "href": "/worldwide" }
   ],
   "search": {
-    "placeholder": "What are you looking for?",
-    "buttonLabel": "Search"
+    "buttonLabel": "Search",
+    "hints": ["smart watches", "5G smartphone", "tote bags", "work jackets", "desk lamps", "cotton t-shirts"],
+    "recentTitle": "Recent searches",
+    "popularTitle": "Popular searches",
+    "popular": ["Smart watches", "5G smartphone", "Tote bags"],
+    "image": {
+      "title": "Find products with a photo",
+      "paste": "Paste an image you copied with",
+      "drop": "Drag and drop an image here or upload a file"
+    },
+    "document": {
+      "title": "Search with a file",
+      "drop": "Drag and drop a file here, click Upload, or paste with",
+      "formats": "PDF, CSV, XLS and XLSX supported, up to 5 MB"
+    },
+    "upload": "Upload"
   },
   "menus": {
     "categories": { "title": "Popular categories" },

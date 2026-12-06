@@ -10,7 +10,7 @@ import type { CatalogProduct, Product, ProductDetail } from "@/types/product";
 import type { SearchSuggestion } from "@/types/searchSuggestion";
 
 const PAGE_SIZE = 10;
-const MAX_SUGGESTIONS = 8;
+const MAX_SUGGESTIONS = 10;
 const MAX_RELATED = 8;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
@@ -80,15 +80,13 @@ export async function getSearchSuggestions(query: string): Promise<SearchSuggest
   );
   return [
     ...categories.map((category) => ({
-      label: category,
-      kind: "Category" as const,
+      label: category,
       href: searchHref({ category }),
     })),
     ...products
       .filter((product) => matchesQuery(product, query))
       .map((product) => ({
-        label: product.title,
-        kind: "Product" as const,
+        label: product.title,
         href: `/products/${product.slug}`,
       })),
   ].slice(0, MAX_SUGGESTIONS);

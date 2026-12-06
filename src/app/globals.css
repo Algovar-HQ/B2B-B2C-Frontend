@@ -94,6 +94,8 @@
   --text-display: var(--text-display);
   --text-tab: var(--text-tab);
   --text-tab--line-height: var(--text-tab-leading);
+  --text-suggest: var(--text-suggest);
+  --text-suggest--line-height: var(--text-suggest-leading);
 
   /* Radii — directly mapped to tokens.css (8px max) */
   --radius-none: var(--palette-radius-none);
@@ -120,6 +122,8 @@
   --shadow-surface: var(--shadow-surface);
   --shadow-overlay: var(--shadow-overlay);
   --shadow-popup: var(--shadow-popup);
+  --shadow-search: var(--shadow-search);
+  --shadow-search-panel: var(--shadow-search-panel);
 
   /* Containers & spacing */
   --container-page: var(--layout-page-max);
