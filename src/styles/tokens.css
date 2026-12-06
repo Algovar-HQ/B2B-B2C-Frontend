@@ -102,6 +102,14 @@
   --surface-result-card:
     linear-gradient(var(--palette-neutral-0) 91.76%, rgb(255 255 255 / 0.5) 100%),
     linear-gradient(73deg, #ffd8d8 0%, #fff2eb 57.36%, #fffce5 100%);
+  /* Worldwide page (alibaba.com look, owner's decision): industry hub cards in turn, and the blue notes of the picks */
+  --palette-hub-1: #568061;
+  --palette-hub-2: #967000;
+  --palette-hub-3: #268475;
+  --palette-hub-4: #c45516;
+  --palette-hub-5: #378276;
+  --palette-pick-info: #0066cc;
+  --palette-pick-deal: #de0505;
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -128,8 +136,8 @@
   --palette-radius-xl: 0.5rem;    /* 8px maximum */
   --palette-radius-full: 9999px;  /* avatars, status dots, and the header and search buttons */
   --palette-radius-search: 1.25rem; /* 20px, the search boxes of the header only */
-  --palette-radius-popup: 0.75rem;  /* 12px, header popups, menu panel cards and search result cards only */
-  --palette-radius-menu-media: 1rem; /* 16px, the large picture of a menu panel */
+  --palette-radius-popup: 0.75rem;  /* 12px, header popups, menu panel cards, search result cards and the worldwide guide only */
+  --palette-radius-menu-media: 1rem; /* 16px, the large picture of a menu panel and the verified supplier cards of the worldwide page */
   --palette-radius-prompt: 1.5rem;   /* 24px, the prompt box of AI Mode */
 
   /* Shadows — neutral ink tint (#111111), flat commerce separation */
@@ -203,6 +211,13 @@
   --menu-deal-accent: var(--palette-menu-deal-700);
   --menu-deal-highlight: var(--palette-menu-deal-800);
   --home-promo-foreground: var(--palette-home-promo-900);
+  --hub-1: var(--palette-hub-1);
+  --hub-2: var(--palette-hub-2);
+  --hub-3: var(--palette-hub-3);
+  --hub-4: var(--palette-hub-4);
+  --hub-5: var(--palette-hub-5);
+  --pick-info: var(--palette-pick-info);
+  --pick-deal: var(--palette-pick-deal);
 
   --secondary: var(--palette-neutral-100);
   --secondary-hover: var(--palette-neutral-200);

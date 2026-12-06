@@ -82,6 +82,10 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   category tabs with View more, customization chips and the country above supplier cards that load while scrolling. Logos,
   regions, Verified, staff, area, live sessions and factory pictures of suppliers are sample data (`suppliers.json`, `public/logos`,
   `public/factory`). Text in `src/data/manufacturers.json`.
+- Worldwide `/worldwide`, built after alibaba.com: its search looks in the Worldwide tab with Image Search only; a gray strip that
+  opens a guide dialog, round country tabs (`?country=`), colored industry hub cards (a category from one country), picks of
+  each category (all countries) or verified suppliers (one country), then products that load while scrolling. Built from the
+  sample catalog and suppliers; text in `src/data/worldwide.json`.
 - Search results `/search`, built after alibaba.com: the result tabs take the place of the header links, then chips of the
   attributes and of supplier filters, More filters in a side panel, cards with a compare box (the compare bar opens AI Mode with
   the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
@@ -333,15 +337,16 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`) | `@/components/product` |
-| Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
 | Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
+| Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
+| Flag of a country code | `CountryFlag` (`<CountryFlag code className? preserveAspectRatio?>`; server only, not in the barrel: it holds every flag) | `@/components/common/CountryFlag` |
 | Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
@@ -386,6 +391,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
 | Line with points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
+| Results tab a landing page searches, and its first rolling example | `siteData.search.pages` by path (`tab`, `lead?`; read by `SearchInput`) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
@@ -397,6 +403,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
 | Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
+| Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
@@ -489,22 +496,25 @@ component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts �
 - Failed reads show no notification. The component that needs the data shows its own error state.
 - With the second query key, put all keys in `src/lib/queryKeys.ts`.
 
-### API data: always `sanitize` + optional chaining (mandatory, unasked)
+### API and placeholder data: always `sanitize` + optional chaining (mandatory, unasked)
 
-Apply this to every change that reads API data. The user should never have to ask for it.
+Apply this to every change that reads API data, and to the placeholder JSON in `src/data/` that stands in for it until the
+API exists (owner's decision, 6 December 2026). The user should never have to ask for it.
 
 - `sanitize(value, "array" | "object")` the top level before using it: `sanitize(response?.data, "array")`.
   The default is `"object"`. It returns `[]` / `{}` when the value is missing or the wrong type.
 - It guards only the top level. Use `?.` on **every** nested hop after it, also on the last property before
   a method call: `order?.company?.name?.toLowerCase()`. Sanitize a nested array again before `.map`:
   `sanitize(order?.items, "array").map((item) => item?.id)`.
+- Components do the same with the data their props carry: `sanitize(hubs, "array").map((hub) => hub?.country)`,
+  `text?.guide?.title`. Such props are optional (`hubs?: IndustryHub[]`), so a missing value renders nothing instead of failing.
 
 | Use it | Do not use it |
 |---|---|
-| In `src/services/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `src/data/` |
-| On TanStack Query data in a Client Component | Form input, cookies, URL params: validate with Zod |
-| On a nested array or object of an API response | To hide a failed request: let it throw, `error.tsx` shows it |
-| | Against XSS: it does not clean HTML |
+| In `src/services/<domain>.ts`, on what `lib/api` returned and on the placeholder JSON from `src/data/` | Form input, cookies, URL params: validate with Zod |
+| On TanStack Query data in a Client Component | To hide a failed request: let it throw, `error.tsx` shows it |
+| On a nested array or object of an API response or of `src/data/` | Against XSS: it does not clean HTML |
+| In components, on the service data their props carry | Constants written in the code itself |
 
 A missing price, tax or stock value stays missing: never add `?? 0`, say in the UI that it is not available.
 

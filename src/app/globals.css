@@ -38,6 +38,13 @@
   --color-menu-deal-accent: var(--menu-deal-accent);
   --color-menu-deal-highlight: var(--menu-deal-highlight);
   --color-home-promo-foreground: var(--home-promo-foreground);
+  --color-hub-1: var(--hub-1);
+  --color-hub-2: var(--hub-2);
+  --color-hub-3: var(--hub-3);
+  --color-hub-4: var(--hub-4);
+  --color-hub-5: var(--hub-5);
+  --color-pick-info: var(--pick-info);
+  --color-pick-deal: var(--pick-deal);
 
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
@@ -245,6 +252,19 @@ body {
 /* Scrolls without a visible bar, such as a row of chips with its own arrow. */
 @utility scrollbar-none {
   scrollbar-width: none;
+}
+
+/* Sideways row with a thin dark bar below it, as the card rows of the worldwide page. */
+@utility scrollbar-line {
+  &::-webkit-scrollbar {
+    height: 2px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--foreground);
+  }
 }
 
 /* Paints the muted surface out to the window edges while the content keeps the page width. */

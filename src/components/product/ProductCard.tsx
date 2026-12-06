@@ -2,12 +2,19 @@
 import { ScanSearch } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Paragraph, Text, Title } from "@/components/ui";
 import { searchHref } from "@/lib/searchHref";
 import type { Product } from "@/types/product";
 
+type ProductCardProps = {
+  product: Product & { category?: string };
+  /** Replaces the line with the supplier's years and country, such as one with its flag. */
+  supplier?: ReactNode;
+};
+
 /** Product tile: the whole card opens the product, the round button on the picture finds similar ones. */
-export default function ProductCard({ product }: { product: Product & { category?: string } }) {
+export default function ProductCard({ product, supplier }: ProductCardProps) {
   const supplierFacts = [product.supplierYears, product.country].filter(Boolean).join(" · ");
 
   return (
@@ -59,7 +66,9 @@ export default function ProductCard({ product }: { product: Product & { category
         </Paragraph>
       )}
 
-      {supplierFacts && <Paragraph size="xs" tone="subtle" className="mt-0.5 leading-4">{supplierFacts}</Paragraph>}
+      {(supplier || supplierFacts) && (
+        <Paragraph size="xs" tone="subtle" className="mt-0.5 leading-4">{supplier ?? supplierFacts}</Paragraph>
+      )}
     </article>
   );
 }

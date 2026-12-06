@@ -18,9 +18,12 @@ function QuerySync({ onChange }: { onChange: (query: string) => void }) {
   return null;
 }
 
-/** On the manufacturers page the search looks for suppliers, as its tab of the results. */
-function SupplierTab() {
-  return usePathname() === "/manufacturers" && <Input type="hidden" name="tab" value="suppliers" />;
+/** A landing page searches its own tab of the results, and can start the rolling examples with its own line. */
+function PageSearch({ onLead }: { onLead: (lead?: string) => void }) {
+  const page: { tab: string; lead?: string } | undefined =
+    sanitize(siteData?.search?.pages)[usePathname() as keyof typeof siteData.search.pages];
+  useEffect(() => onLead(page?.lead), [page?.lead, onLead]);
+  return page?.tab && <Input type="hidden" name="tab" value={page?.tab} />;
 }
 
 /** The typed words in grey, the rest of the suggestion in bold. */
@@ -51,7 +54,9 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   const router = useRouter();
   const id = useId();
   const listId = `${id}-list`;
-  const { hints } = siteData.search;
+  const [lead, setLead] = useState<string>();
+  const examples = sanitize(siteData?.search?.hints, "array");
+  const hints = lead ? [lead, ...examples] : examples;
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -63,6 +68,9 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   const typing = text.trim().length >= 2;
   const suggestions = typing ? sanitize(data, "array") : [];
   const expanded = open && suggestions.length > 0;
+  // The page's own line is no search: an empty search then looks for the next example.
+  const hint = hints[hintIndex % hints.length];
+  const example = hint === lead ? hints[1] : hint;
 
   useEffect(() => {
     if (focused || text) return;
@@ -157,7 +165,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
       {/* The URL is unknown while the page is prerendered. */}
       <Suspense>
         <QuerySync onChange={setText} />
-        <SupplierTab />
+        <PageSearch onLead={setLead} />
       </Suspense>
       <Label htmlFor={id} className="sr-only">
         Search products
@@ -172,8 +180,8 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
           className={cn(fieldClassName, "block max-h-27.5 min-h-5.5 resize-none rounded-none p-0 field-sizing-content")}
         />
       )}
-      <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || hints[hintIndex]} />
-      {!text && <SearchHints hints={hints} index={hintIndex} compact={compact} />}
+      <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || example} />
+      {!text && <SearchHints hints={hints} index={hintIndex % hints.length} compact={compact} />}
       {expanded && (
         <ul id={listId} role="listbox" aria-label="Search suggestions" className={cn(panelClassName, "py-2.5")}>
           {suggestions.map((suggestion, index) => (

@@ -28,6 +28,9 @@ type ModalProps = {
   footer?: ReactNode;
   /** Large dialog whose content has its own headings: the title is then for screen readers only. */
   wide?: boolean;
+  /** Size of the dialog and place of its close button, when they differ from both looks above. */
+  className?: string;
+  closeClassName?: string;
 };
 
 /** Centered dialog. */
@@ -41,14 +44,16 @@ export default function Modal({
   children,
   footer,
   wide,
+  className,
+  closeClassName,
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent
         {...(!description && { "aria-describedby": undefined })}
-        className={cn(wide && "h-155 max-w-297.5 overflow-hidden p-0 sm:p-0")}
-        closeClassName={cn(wide && "top-4 right-4 size-7 min-h-0 [&_svg]:size-7")}
+        className={cn(wide && "h-155 max-w-297.5 overflow-hidden p-0 sm:p-0", className)}
+        closeClassName={cn(wide && "top-4 right-4 size-7 min-h-0 [&_svg]:size-7", closeClassName)}
       >
         <DialogHeader className={cn(wide && "sr-only")}>
           <DialogTitle>{title}</DialogTitle>

@@ -1,10 +1,10 @@
 // coding-standard: maintained
-import * as flags from "country-flag-icons/react/3x2";
-import { BadgeCheck, ScanSearch } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HoverGallery } from "@/components/common";
+import CountryFlag from "@/components/common/CountryFlag";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
@@ -12,6 +12,7 @@ import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
 import type { Supplier } from "@/types/supplier";
 import ChatButton from "./ChatButton";
+import VerifiedMark from "./VerifiedMark";
 
 const PRODUCTS_SHOWN = 3;
 const roundButtonClassName = "h-10 font-bold";
@@ -21,8 +22,6 @@ const roundButtonClassName = "h-10 font-bold";
  * save, Chat now and Contact us at the top right.
  */
 export default function SupplierCard({ supplier }: { supplier: Supplier }) {
-  // Rendered on the server, so the browser never loads the other flags.
-  const Flag = flags[supplier.country as keyof typeof flags];
   const certificates = [
     ...new Set(supplier.products.flatMap((product) => product.certificates.map(({ name }) => name))),
   ];
@@ -52,18 +51,13 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
             </Title>
             <Text size="xs" className="flex items-center gap-1">
               {supplier.region},
-              {Flag && <Flag aria-hidden="true" className="h-3 w-4.5" />}
+              <CountryFlag code={supplier?.country} className="h-3 w-4.5" />
               {supplier.country}
             </Text>
             <Badge variant="outline">Sample data</Badge>
           </div>
           <Paragraph className="mt-2 flex flex-wrap items-center gap-x-1.5 leading-4.5">
-            {supplier.verified && (
-              <Text strong className="inline-flex items-center gap-0.5 italic">
-                <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
-                Verified
-              </Text>
-            )}
+            {supplier?.verified && <VerifiedMark />}
             {supplier.type} · {facts}
           </Paragraph>
         </div>

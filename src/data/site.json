@@ -35,6 +35,10 @@
     "recentTitle": "Recent searches",
     "popularTitle": "Popular searches",
     "popular": ["Smart watches", "5G smartphone", "Tote bags"],
+    "pages": {
+      "/manufacturers": { "tab": "suppliers" },
+      "/worldwide": { "tab": "worldwide", "lead": "Search by supplier region" }
+    },
     "image": {
       "title": "Find products with a photo",
       "paste": "Paste an image you copied with",

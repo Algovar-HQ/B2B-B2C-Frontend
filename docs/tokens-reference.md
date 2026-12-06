@@ -44,6 +44,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
 | `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
+| `--hub-1` … `--hub-5` / `--pick-info` / `--pick-deal` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` / `#de0505` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info`, `text-pick-deal` | Industry hub cards and the notes of the picks, worldwide page only |
 
 ### Neutral Action (`secondary`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -89,8 +90,8 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--palette-radius-md` / `--radius-control` | `4px` (`0.25rem`) | `rounded-md` / `rounded-control` | `Button`, `Input`, `Select`, `Textarea`, `Alert` |
 | `--palette-radius-lg` / `--radius-surface` | `6px` (`0.375rem`) | `rounded-lg` / `rounded-surface` | `Card`, `Dialog`, `Sheet`, product cards |
 | `--palette-radius-search` / `--radius-search` | `20px` (`1.25rem`) | `rounded-search` | The header search boxes only (owner exception) |
-| `--palette-radius-popup` / `--radius-popup` | `12px` (`0.75rem`) | `rounded-popup` | Header popups, menu panel cards and the cards of the search results only; the popups take `shadow-popup` |
-| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel |
+| `--palette-radius-popup` / `--radius-popup` | `12px` (`0.75rem`) | `rounded-popup` | Header popups, menu panel cards, the cards of the search results and the worldwide guide only; the popups take `shadow-popup` |
+| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel; verified supplier cards of the worldwide page |
 | `--palette-radius-xl` | `8px` (`0.5rem`) | `rounded-xl` (and `rounded-2xl` cap) | Search bar frame, major containers (**max allowed**) |
 | `--palette-radius-full` | `9999px` | `rounded-full` | **Avatars and tiny status dots only** |
 
