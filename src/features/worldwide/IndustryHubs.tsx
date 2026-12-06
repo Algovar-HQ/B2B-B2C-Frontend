@@ -31,7 +31,7 @@ export default function IndustryHubs({ hubs, text }: { hubs?: IndustryHub[]; tex
           return (
             <li
               key={`${hub?.country}-${hub?.category}`}
-              className={`w-118 shrink-0 overflow-hidden rounded-xl bg-(--hub) text-primary-foreground ${colors[index % colors.length]}`}
+              className={`w-[min(29.5rem,85vw)] shrink-0 overflow-hidden rounded-xl bg-(--hub) text-primary-foreground ${colors[index % colors.length]}`}
             >
               <Link
                 href={searchHref({ tab: "worldwide", country: [hub?.country], category: hub?.category })}
@@ -58,7 +58,7 @@ export default function IndustryHubs({ hubs, text }: { hubs?: IndustryHub[]; tex
               </Link>
               <ul className="flex gap-2 px-4 pb-4">
                 {products.slice(0, PRODUCTS_SHOWN).map((product) => (
-                  <li key={product?.slug} className="w-35.25 overflow-hidden rounded-xl bg-surface text-foreground">
+                  <li key={product?.slug} className="max-w-35.25 min-w-0 flex-1 overflow-hidden rounded-xl bg-surface text-foreground">
                     <Link
                       href={`/products/${product?.slug}`}
                       className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"

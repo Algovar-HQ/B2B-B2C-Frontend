@@ -11,7 +11,7 @@ import SectionTitle from "./SectionTitle";
 /** Gray cards of one product a category: deals show their price on the picture, best sellers a flame. */
 export default function WorldwidePicks({ picks, text }: { picks?: WorldwidePick[]; text?: WorldwideData["picks"] }) {
   return (
-    <section aria-labelledby="picks-title" className="mt-14 lg:pl-10">
+    <section aria-labelledby="picks-title" className="mt-10 lg:mt-14 lg:pl-10">
       <SectionTitle id="picks-title">{text?.title}</SectionTitle>
       <ul className="mt-8 flex gap-3 overflow-x-auto pb-8 scrollbar-line lg:ml-10">
         {sanitize(picks, "array").map((pick) => (

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { ScrollRow } from "@/components/common";
 import { Button } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { cn, sanitize } from "@/lib/utils";
 
 type CategoryTabsProps = {
   label: string;
@@ -24,7 +24,7 @@ export default function CategoryTabs({ label, moreLabel, viewMoreLabel, items }:
     <div className="border-b border-border">
       <div className="flex items-center gap-3 px-5">
         <ScrollRow label={label} moreLabel={moreLabel}>
-          {items.map(({ label: itemLabel, href, active }) => (
+          {sanitize(items, "array").map(({ label: itemLabel, href, active }) => (
             <Link
               key={href}
               href={href}
@@ -43,14 +43,15 @@ export default function CategoryTabs({ label, moreLabel, viewMoreLabel, items }:
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((current) => !current)}
-          className="h-9.5 min-h-0 shrink-0 gap-1 rounded-full px-4 text-base font-normal"
+          className="h-9.5 min-h-0 shrink-0 gap-1 rounded-full px-4 text-base font-normal max-sm:px-2.5"
         >
-          {viewMoreLabel}
+          {/* Only the arrow on a phone, so the tabs keep the room. */}
+          <span className="max-sm:sr-only">{viewMoreLabel}</span>
           <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-fast", open && "rotate-180")} />
         </Button>
       </div>
       <ul id={panelId} hidden={!open} className="grid grid-cols-2 gap-x-6 border-t border-border px-5 py-4 sm:grid-cols-4">
-        {items.map(({ label: itemLabel, href, active }) => (
+        {sanitize(items, "array").map(({ label: itemLabel, href, active }) => (
           <li key={href}>
             <Link
               href={href}

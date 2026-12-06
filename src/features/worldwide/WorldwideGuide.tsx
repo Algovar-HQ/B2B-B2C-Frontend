@@ -67,12 +67,13 @@ export default function WorldwideGuide({ guide }: { guide?: WorldwideData["guide
           </div>
         </Modal>
       </Title>
-      <ul className="flex flex-wrap items-center">
+      {/* One point a line on a phone, side by side from `sm`, with the lines between them from `lg`. */}
+      <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 lg:flex-nowrap lg:items-center lg:gap-0">
         {points.map((point, index) => {
           const Icon = icons[point?.icon as keyof typeof icons];
           return (
             <Fragment key={point?.label}>
-              {index > 0 && <li aria-hidden="true" className="mx-5 h-4 w-px bg-foreground/50" />}
+              {index > 0 && <li aria-hidden="true" className="mx-5 hidden h-4 w-px bg-foreground/50 lg:block" />}
               <li className="flex items-center gap-2">
                 {Icon && <Icon aria-hidden="true" className="size-7 stroke-[1.5]" />}
                 <Text className="text-base leading-5.5 font-semibold">{point?.label}</Text>

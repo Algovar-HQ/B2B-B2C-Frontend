@@ -42,13 +42,15 @@ function Highlighted({ label, query }: { label: string; query: string }) {
 }
 
 const HINT_SECONDS = 3;
+
+const leaveField = () => (document.activeElement as HTMLElement | null)?.blur();
 /** Longest request the large field takes. */
 const MAX_LENGTH = 1000;
 
 /**
  * Search field with rolling example searches, recent and popular searches on focus, and suggestions while typing.
  * Its panels are placed below the nearest `relative` parent. An empty search looks for the example shown.
- * The large one is a text area that grows to five lines for a long request; Enter still searches.
+ * Both are text areas that grow to five lines for a long request, the header one while its box is open; Enter still searches.
  */
 export default function SearchInput({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
@@ -65,7 +67,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   const [recent, setRecent] = useState<string[]>([]);
   const submitted = useRef<HTMLInputElement>(null);
   const { data } = useSearchSuggestions(text);
-  const typing = text.trim().length >= 2;
+  const typing = text.trim().length > 0;
   const suggestions = typing ? sanitize(data, "array") : [];
   const expanded = open && suggestions.length > 0;
   // The page's own line is no search: an empty search then looks for the next example.
@@ -78,16 +80,23 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
     return () => window.clearInterval(timer);
   }, [focused, text, hints.length]);
 
-  // Every search from this form, by button or by Enter, is remembered.
+  // Every search from this form, by button or by Enter, is remembered, and the field lets go of the focus: the next page
+  // shows the header box closed, as the reference site does after its page load.
   useEffect(() => {
     const form = submitted.current?.form;
     if (!form) return;
-    const remember = () => saveRecentSearch(submitted.current?.value ?? "");
-    form.addEventListener("submit", remember);
-    return () => form.removeEventListener("submit", remember);
+    const finish = () => {
+      saveRecentSearch(submitted.current?.value ?? "");
+      leaveField();
+    };
+    form.addEventListener("submit", finish);
+    return () => form.removeEventListener("submit", finish);
   }, []);
 
   function close() {
+    // A suggestion picked with the arrows stays in the field, as on the reference site.
+    const active = expanded ? suggestions[activeIndex] : undefined;
+    if (active) setText(active?.label);
     setOpen(false);
     setActiveIndex(-1);
   }
@@ -96,6 +105,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
     saveRecentSearch(label);
     close();
     setText("");
+    leaveField();
     router.push(href);
   }
 
@@ -105,18 +115,17 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
     close();
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       const active = expanded ? suggestions[activeIndex] : undefined;
       if (!active) {
         close();
         // A text area adds a line on Enter instead of sending its form.
-        if (compact) return;
         event.preventDefault();
         return event.currentTarget.form?.requestSubmit();
       }
       event.preventDefault();
-      choose(active.href, active.label);
+      choose(active?.href, active?.label);
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
       close();
@@ -134,13 +143,14 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
     id,
     role: "combobox",
     autoComplete: "off",
+    enterKeyHint: "search",
     // While the arrows move through the suggestions, the field shows the highlighted one.
     value: expanded && activeIndex >= 0 ? (suggestions[activeIndex]?.label ?? text) : text,
     "aria-expanded": expanded,
     "aria-controls": listId,
     "aria-autocomplete": "list",
     "aria-activedescendant": expanded && activeIndex >= 0 ? `${id}-${activeIndex}` : undefined,
-    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    onChange: (event: ChangeEvent<HTMLTextAreaElement>) => {
       setText(event.target.value);
       setActiveIndex(-1);
       setOpen(true);
@@ -170,35 +180,38 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
       <Label htmlFor={id} className="sr-only">
         Search products
       </Label>
-      {compact ? (
-        <Input {...field} type="search" className={cn(fieldClassName, "h-8 flex-1 pr-4 pl-5 [&::-webkit-search-cancel-button]:appearance-none")} />
-      ) : (
-        <Textarea
-          {...field}
-          rows={1}
-          maxLength={MAX_LENGTH}
-          className={cn(fieldClassName, "block max-h-27.5 min-h-5.5 resize-none rounded-none p-0 field-sizing-content")}
-        />
-      )}
+      <Textarea
+        {...field}
+        rows={1}
+        maxLength={MAX_LENGTH}
+        className={cn(
+          fieldClassName,
+          "block resize-none rounded-none field-sizing-content",
+          compact
+            ? // One line in the header bar; its open box shows up to five lines, as the large search.
+              "h-8 min-h-0 flex-1 overflow-hidden py-1.25 pr-4 pl-5 group-focus-within/search:h-auto group-focus-within/search:max-h-27.5 group-focus-within/search:min-h-5.5 group-focus-within/search:overflow-auto group-focus-within/search:p-0"
+            : "max-h-27.5 min-h-5.5 p-0",
+        )}
+      />
       <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || example} />
       {!text && <SearchHints hints={hints} index={hintIndex % hints.length} compact={compact} />}
       {expanded && (
         <ul id={listId} role="listbox" aria-label="Search suggestions" className={cn(panelClassName, "py-2.5")}>
           {suggestions.map((suggestion, index) => (
             <li
-              key={suggestion.href}
+              key={suggestion?.href}
               id={`${id}-${index}`}
               role="option"
               aria-selected={index === activeIndex}
               // Keeps the focus in the field, so the list is still open when the click arrives.
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => choose(suggestion.href, suggestion.label)}
+              onClick={() => choose(suggestion?.href, suggestion?.label)}
               className={cn(
-                "cursor-pointer truncate px-7 py-1 text-suggest hover:bg-muted",
+                "mb-1 cursor-pointer truncate px-7 py-1 text-suggest last:mb-0 hover:bg-muted",
                 index === activeIndex && "bg-muted",
               )}
             >
-              <Highlighted label={suggestion.label} query={text} />
+              <Highlighted label={suggestion?.label} query={text} />
             </li>
           ))}
         </ul>

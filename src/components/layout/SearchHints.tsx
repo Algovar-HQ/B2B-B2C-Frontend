@@ -12,7 +12,8 @@ export default function SearchHints({ hints, index, compact }: SearchHintsProps)
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute overflow-hidden text-base text-subtle",
-        compact ? "top-1 left-5" : "top-4 left-4",
+        // The header box opens to the layout of the large one while it has the focus.
+        compact ? "top-1 left-5 group-focus-within/search:top-2.75 group-focus-within/search:left-4" : "top-4 left-4",
         lineClassName,
       )}
     >

@@ -362,7 +362,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
 | Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
-| Site search box: rolling example searches, recent and popular searches, suggestions, image and file upload panels; the large one is a text area of up to five lines | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, suggestions from the first letter, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |

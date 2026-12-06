@@ -34,6 +34,7 @@
     "hints": ["smart watches", "5G smartphone", "tote bags", "work jackets", "desk lamps", "cotton t-shirts"],
     "recentTitle": "Recent searches",
     "popularTitle": "Popular searches",
+    "showMore": "Show more",
     "popular": ["Smart watches", "5G smartphone", "Tote bags"],
     "pages": {
       "/manufacturers": { "tab": "suppliers" },

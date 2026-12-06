@@ -12,7 +12,7 @@ const PRODUCTS_SHOWN = 2;
 /** Checked suppliers of the chosen country with two of their products; each card opens the supplier in a new tab. */
 export default function VerifiedSuppliers({ suppliers, title }: { suppliers?: Supplier[]; title?: string }) {
   return (
-    <section aria-labelledby="verified-title" className="mt-22 pb-1">
+    <section aria-labelledby="verified-title" className="mt-10 pb-1 lg:mt-22">
       <SectionTitle id="verified-title">{title}</SectionTitle>
       <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {sanitize(suppliers, "array").map((supplier) => (
