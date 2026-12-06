@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import { Slot } from "radix-ui";
@@ -21,10 +22,17 @@ export const buttonVariants = cva(
           "bg-destructive text-destructive-foreground hover:bg-accent-hover",
         link:
           "h-auto min-h-0 px-0 font-medium text-primary-text underline-offset-4 hover:underline",
+        /** Create account in the header bar. */
+        cta:
+          "rounded-full bg-cta text-primary-foreground hover:bg-primary-hover",
+        /** Submit of the header search, the only gradient button. */
+        search:
+          "rounded-full bg-(image:--surface-search-button) font-medium text-primary-foreground hover:opacity-90",
       },
       size: {
         default: "min-h-11 px-5 py-2",
         sm: "min-h-9 px-3.5 py-1.5 text-xs",
+        md: "min-h-9 px-6 py-1.5",
         lg: "min-h-12 px-6 py-2.5 text-base",
         icon: "size-11 p-0",
         "icon-sm": "size-9 p-0",

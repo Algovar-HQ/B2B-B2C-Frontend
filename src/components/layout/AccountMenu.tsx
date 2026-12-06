@@ -10,9 +10,9 @@ import { siteData } from "@/lib/site";
 export default function AccountMenu() {
   return (
     <NavMenu
-      end
+      iconOnly
       label={siteData.signIn.label}
-      icon={<User aria-hidden="true" className="size-4" />}
+      icon={<User aria-hidden="true" className="size-6" />}
       items={accountMenu}
     >
       <div className="mb-2 flex flex-col gap-3 border-b border-border p-2 pb-4">

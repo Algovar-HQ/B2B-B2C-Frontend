@@ -69,12 +69,24 @@
     var(--palette-accent-600) 55%,
     var(--palette-primary-600) 100%
   );
+  /* Header and large search of the landing pages (the owner asked for the alibaba.com look) */
+  --palette-search-stops: #ff2d0d 2.73%, #ff5e1a 26.36%, #ff6400 50%, #ff7e0d 73.64%, #ffab1a 97.27%;
+  --surface-search: linear-gradient(83deg, var(--palette-search-stops));
+  --surface-search-button: linear-gradient(263deg, var(--palette-search-stops));
+  --surface-landing:
+    radial-gradient(50rem 30rem at 45% 0%, #fff3ea 0%, transparent 70%),
+    radial-gradient(30rem 25rem at 85% 5%, #ffebe8 0%, transparent 70%),
+    radial-gradient(35rem 25rem at 100% 0%, #f0fcff 0%, transparent 70%),
+    linear-gradient(#fffaf5, #fffaf5);
+  --palette-primary-cta: #ff6600; /* Create account in the header */
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-heading: var(--font-sans);
   --text-display: clamp(2.25rem, 4vw, 3.25rem);
+  --text-tab: 1.75rem;          /* 28px tabs above the large search */
+  --text-tab-leading: 2.125rem; /* 34px */
 
   /* Radius — tight ecommerce geometry (8px max on surfaces) */
   --palette-radius-none: 0;
@@ -83,7 +95,8 @@
   --palette-radius-md: 0.25rem;   /* 4px */
   --palette-radius-lg: 0.375rem;  /* 6px */
   --palette-radius-xl: 0.5rem;    /* 8px maximum */
-  --palette-radius-full: 9999px;  /* avatars and status dots only */
+  --palette-radius-full: 9999px;  /* avatars, status dots, and the header and search buttons */
+  --palette-radius-search: 1.25rem; /* 20px, the search boxes of the header only */
 
   /* Shadows — neutral ink tint (#111111), flat commerce separation */
   --palette-shadow-none: none;
@@ -144,6 +157,7 @@
   --primary-foreground: var(--palette-neutral-0);
   --primary-subtle: var(--palette-primary-50);
   --primary-text: var(--palette-primary-700);
+  --cta: var(--palette-primary-cta);
 
   --secondary: var(--palette-neutral-100);
   --secondary-hover: var(--palette-neutral-200);
@@ -173,6 +187,7 @@
 
   --promo-foreground: var(--palette-neutral-0);
   --backdrop: rgb(17 17 17 / 0.5);
+  --backdrop-menu: rgb(0 0 0 / 0.6); /* below the open category panel */
 
   /* shadcn / component surface compatibility */
   --card: var(--surface);
@@ -197,6 +212,7 @@
 
   --radius-control: var(--palette-radius-md);
   --radius-surface: var(--palette-radius-lg);
+  --radius-search: var(--palette-radius-search);
   --radius: var(--radius-control);
 
   --shadow-surface: var(--palette-shadow-xs);
@@ -222,6 +238,8 @@
     var(--palette-accent-700) 55%,
     var(--palette-primary-700) 100%
   );
+
+  --surface-landing: var(--surface-hero);
 
   --background: var(--palette-neutral-950);
   --foreground: var(--palette-neutral-50);

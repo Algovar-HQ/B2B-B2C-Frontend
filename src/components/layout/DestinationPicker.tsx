@@ -1,17 +1,21 @@
 // coding-standard: maintained
 "use client";
 
-import { MapPin } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Form, Popover } from "@/components/common";
 import { useSaveDestination } from "@/hooks/use-destination";
 import { marketOptions } from "@/lib/marketOptions";
 import { createDestinationSchema } from "@/schemas/destination.schema";
 import type { Market } from "@/types/market";
 
-type DestinationPickerProps = { markets: Market[]; country?: string };
+type DestinationPickerProps = {
+  markets: Market[];
+  country?: string;
+  /** Flag of the chosen country, drawn on the server. */
+  flag?: ReactNode;
+};
 
-export default function DestinationPicker({ markets, country }: DestinationPickerProps) {
+export default function DestinationPicker({ markets, country, flag }: DestinationPickerProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,12 +23,15 @@ export default function DestinationPicker({ markets, country }: DestinationPicke
       open={open}
       onOpenChange={setOpen}
       title="Where should we deliver?"
-      triggerClassName="font-normal text-foreground lg:text-xs"
+      triggerClassName="font-normal text-foreground"
       triggerLabel={
-        <>
-          <MapPin aria-hidden="true" className="size-4" />
-          {country ? `Deliver to: ${country}` : "Choose delivery country"}
-        </>
+        <span className="flex flex-col items-start">
+          <span className="text-xs">Deliver to:</span>
+          <span className="flex items-center gap-1 font-semibold leading-4.5">
+            {flag}
+            {country ?? "Choose country"}
+          </span>
+        </span>
       }
     >
       {/* The mobile menu closes when a form inside it is submitted. This one must stay open for errors. */}

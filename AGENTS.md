@@ -324,11 +324,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site name link | `Logo` | `@/components/layout` |
 | Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
-| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
+| Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
-| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items end?>`) | `@/components/common` |
+| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items iconOnly? wide?>`; `wide` is the full-width category panel) | `@/components/common` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |

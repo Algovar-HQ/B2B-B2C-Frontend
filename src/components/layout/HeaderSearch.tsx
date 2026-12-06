@@ -26,7 +26,7 @@ export default function HeaderSearch({ children }: { children: ReactNode }) {
   return (
     <div
       className={cn(
-        "order-last w-full lg:order-none lg:w-auto lg:max-w-2xl lg:flex-1",
+        "order-last w-full lg:order-none lg:w-132 lg:min-w-0 lg:flex-initial",
         isLanding && "hidden",
         isLanding && !heroVisible && "lg:block",
       )}

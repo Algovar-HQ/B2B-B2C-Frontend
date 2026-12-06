@@ -13,8 +13,8 @@ export default function SearchHero({ children }: { children: ReactNode }) {
   if (!landingPaths.includes(usePathname())) return null;
 
   return (
-    <div id={SEARCH_HERO_ID} className="hero-gradient border-b border-border">
-      <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-4 sm:gap-6 sm:pb-8 sm:pt-6">{children}</div>
+    <div id={SEARCH_HERO_ID} className="bg-(image:--surface-landing) bg-fixed">
+      <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-4 sm:gap-5 sm:pt-3 sm:pb-15 lg:px-10">{children}</div>
     </div>
   );
 }

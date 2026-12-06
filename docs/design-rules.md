@@ -57,10 +57,15 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 | `ghost` | Transparent, hover `bg-muted` | Modal close `X`, header utility buttons, table icon actions |
 | `destructive` | Solid `bg-destructive text-destructive-foreground` (`#E62500`, `4.54:1`) | Irreversible actions (*Remove item, Delete address, Cancel order*) |
 | `link` | `text-primary-text hover:underline` | Inline action styled like a link |
+| `cta` | Solid `bg-cta` (`#FF6600`), fully rounded | *Create account* in the header only |
+| `search` | Gradient `--surface-search-button`, fully rounded | Submit of the header search only |
+
+**Header exception (owner's decision, 6 December 2026):** the header and the large search copy the alibaba.com look exactly: the `cta` and `search` buttons above, the `--surface-search` gradient border with `rounded-search` (20px), the `--surface-landing` background and the `backdrop-menu` below the category panel. Nowhere else.
 
 ### Sizes & Link Composition
 - **`default` (`min-h-11`, 44px)**: Standard accessible touch target across desktop & mobile.
 - **`sm` (`min-h-9`, 36px)**: Compact actions inside dense tables or product cards.
+- **`md` (`min-h-9`, 36px, `14px` text)**: Account action in the header bar (*Create account*).
 - **`lg` (`min-h-12`, 48px)**: High-emphasis checkout/hero CTAs.
 - **`icon` (`size-11`, 44px)** / **`icon-sm` (`size-9`, 36px)**: Square icon-only buttons (must include `aria-label`).
 - **`asChild`**: Use `<Button asChild><Link href="...">...</Link></Button>` instead of exporting raw class strings.

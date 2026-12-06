@@ -15,7 +15,7 @@ export default function HeaderLinks({ label, items, vertical = false }: HeaderLi
   const itemClassName = cn(vertical && "flex min-h-11 items-center text-sm");
 
   return (
-    <nav aria-label={label} className={cn("flex", vertical ? "flex-col" : "flex-wrap gap-5")}>
+    <nav aria-label={label} className={cn("flex", vertical ? "flex-col" : "flex-wrap gap-7")}>
       {items.map((item) =>
         item.href ? (
           <Link
@@ -29,7 +29,7 @@ export default function HeaderLinks({ label, items, vertical = false }: HeaderLi
             {item.label}
           </Link>
         ) : (
-          <Text key={item.label} tone="muted" className={itemClassName}>
+          <Text key={item.label} className={itemClassName}>
             {item.label}
           </Text>
         ),

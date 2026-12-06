@@ -26,6 +26,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--input` | `#d1d5db` | `#3a3a3a` | `border-input` | Form control borders |
 | `--ring` | `#ff7a1a` | `#ff8a3d` | `outline-ring ring-ring` | Keyboard focus ring |
 | `--backdrop` | `rgb(17 17 17 / 0.5)` | `rgb(0 0 0 / 0.72)` | `bg-backdrop` | Modal/drawer overlay scrim |
+| `--backdrop-menu` | `rgb(0 0 0 / 0.6)` | `rgb(0 0 0 / 0.6)` | `bg-backdrop-menu` | Below the open category panel of the header |
 
 ### Brand (`primary` — Orange `#FA6400`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -35,6 +36,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--primary-foreground` | `#ffffff` | `#ffffff` | `text-primary-foreground` | Text inside solid primary buttons |
 | `--primary-subtle` | `#fff5ed` | `20% primary-500` | `bg-primary-subtle` | Soft orange highlights / active backgrounds |
 | `--primary-text` | `#cc4900` | `#ffa76b` | `text-primary-text` | Small inline links & labels (`>= 4.5:1` contrast) |
+| `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
 
 ### Neutral Action (`secondary`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -64,6 +66,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | --- | --- | --- |
 | `.promo-gradient` + `text-promo-foreground` | `--surface-promo`, `--promo-foreground` | Top announcement strip |
 | `.hero-gradient` | `--surface-hero` | Home storefront search hero section |
+| `bg-(image:--surface-landing)` | `--surface-landing` | Header and large search of landing pages; dark theme uses `--surface-hero` |
+| `bg-(image:--surface-search)` | `--surface-search` | Gradient border of the header search boxes |
+| `Button variant="search"` | `--surface-search-button` | Submit of the header search |
 
 ---
 
@@ -76,6 +81,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--palette-radius-sm` | `3px` (`0.1875rem`) | `rounded-sm` | Tight tags |
 | `--palette-radius-md` / `--radius-control` | `4px` (`0.25rem`) | `rounded-md` / `rounded-control` | `Button`, `Input`, `Select`, `Textarea`, `Alert` |
 | `--palette-radius-lg` / `--radius-surface` | `6px` (`0.375rem`) | `rounded-lg` / `rounded-surface` | `Card`, `Dialog`, `Sheet`, product cards |
+| `--palette-radius-search` / `--radius-search` | `20px` (`1.25rem`) | `rounded-search` | The header search boxes only (owner exception) |
 | `--palette-radius-xl` | `8px` (`0.5rem`) | `rounded-xl` (and `rounded-2xl` cap) | Search bar frame, major containers (**max allowed**) |
 | `--palette-radius-full` | `9999px` | `rounded-full` | **Avatars and tiny status dots only** |
 
@@ -100,6 +106,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
+| Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
 | Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
