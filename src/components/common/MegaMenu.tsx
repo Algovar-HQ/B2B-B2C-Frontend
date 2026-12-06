@@ -37,7 +37,8 @@ function Entry({ item }: { item: MegaMenuItem }) {
           {item.label}
         </NavigationMenu.Trigger>
         <NavigationMenu.Content className="absolute inset-x-0 top-full z-dropdown">
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-dvh bg-backdrop-menu" />
+          {/* The page shows through the dim layer: pointing at it closes the panel. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-dvh bg-backdrop-menu" />
           <div className="relative border-t border-border bg-surface">
             <div className={cn("mx-auto max-w-page px-10", item.compact ? "py-5" : "py-10")}>{item.panel}</div>
           </div>

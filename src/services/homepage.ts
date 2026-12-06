@@ -13,10 +13,15 @@ export async function getHomepage(): Promise<HomepageData> {
 export async function getCategoryLinks() {
   const { categories } = await getHomepage();
   return [
-    ...categories.map(({ name, image }) => ({
+    ...categories.map(({ name, image, subcategories }) => ({
       label: name,
       href: searchHref({ category: name }),
       image,
+      subcategories: subcategories.map((subcategory) => ({
+        label: subcategory.name,
+        href: searchHref({ category: name, q: subcategory.name }),
+        image: subcategory.image,
+      })),
     })),
     { label: "View all products", href: "/search" },
   ];

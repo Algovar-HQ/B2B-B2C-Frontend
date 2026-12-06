@@ -96,6 +96,7 @@
   --text-tab--line-height: var(--text-tab-leading);
   --text-suggest: var(--text-suggest);
   --text-suggest--line-height: var(--text-suggest-leading);
+  --text-badge: var(--text-badge);
 
   /* Radii — directly mapped to tokens.css (8px max) */
   --radius-none: var(--palette-radius-none);

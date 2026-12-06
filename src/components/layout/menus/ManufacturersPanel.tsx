@@ -6,12 +6,14 @@ import { Text, Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { getCategoryLinks } from "@/services/homepage";
 import { getMarkets } from "@/services/markets";
+import { getSuppliers } from "@/services/suppliers";
 
-/** Manufacturers: figures from our own data, three pictures that lead to sourcing pages, more links on the right. */
+/** Manufacturers: figures counted from the (sample) data, three pictures that lead to sourcing pages, more links on the right. */
 export default async function ManufacturersPanel() {
-  const { title, stats, cards, moreTitle, more } = siteData.menus.manufacturers;
-  const [categories, markets] = await Promise.all([getCategoryLinks(), getMarkets()]);
+  const { title, stats, explore, cards, moreTitle, more } = siteData.menus.manufacturers;
+  const [suppliers, categories, markets] = await Promise.all([getSuppliers(), getCategoryLinks(), getMarkets()]);
   const figures = [
+    { value: suppliers.length, label: stats.manufacturers },
     { value: categories.filter((category) => category.image).length, label: stats.categories },
     { value: markets.length, label: stats.countries },
   ];
@@ -25,10 +27,16 @@ export default async function ManufacturersPanel() {
             {figures.map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse gap-0.5">
                 <Text as="dt" size="xs">{label}</Text>
-                <Text as="dd" size="xl" strong className="font-bold">{value}</Text>
+                <Text as="dd" size="xl" strong className="leading-6.5 font-bold">{value}</Text>
               </div>
             ))}
           </dl>
+          <Link
+            href={explore.href}
+            className="mt-auto inline-flex min-h-10 items-center self-start rounded-full bg-menu-info-foreground px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            {explore.label}
+          </Link>
         </div>
         {cards.map(({ label, href, image }) => (
           <Link

@@ -83,6 +83,12 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
   settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
+- **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
+  feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
+  missing data. The product rules below still apply: no copied Alibaba name, logo, text or images, and no invented prices,
+  certificates or other claims a buyer could rely on.
+- Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
+  linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -378,6 +384,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
 | Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
 | Viewed products | `getHistory()` | `@/services/history` |
+| Help topics | `getHelpTopic(slug)`, `getHelpSlugs()` | `@/services/help` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<h1>`-`<h6>` or `<p>` outside

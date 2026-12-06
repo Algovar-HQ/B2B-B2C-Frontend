@@ -9,6 +9,8 @@ export type Benefit = {
 export type Category = {
   name: string;
   image: string;
+  /** Sample data until the category API exists. */
+  subcategories: { name: string; image: string }[];
 };
 
 export type TrendingItem = {

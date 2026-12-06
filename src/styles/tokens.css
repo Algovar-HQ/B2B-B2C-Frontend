@@ -100,6 +100,7 @@
   --text-tab-leading: 2.125rem; /* 34px */
   --text-suggest: 0.9375rem;         /* 15px suggestions of the header search */
   --text-suggest-leading: 1.3125rem; /* 21px */
+  --text-badge: 0.5rem;              /* 8px small print of the app store badges */
 
   /* Radius — tight ecommerce geometry (8px max on surfaces) */
   --palette-radius-none: 0;

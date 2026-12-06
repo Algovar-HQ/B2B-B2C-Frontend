@@ -14,14 +14,116 @@
     }
   ],
   "categories": [
-    { "name": "Apparel", "image": "/products/shirt.svg" },
-    { "name": "Jackets", "image": "/products/jacket.svg" },
-    { "name": "Electronics", "image": "/products/phone.svg" },
-    { "name": "Watches", "image": "/products/watch.svg" },
-    { "name": "Bags", "image": "/products/bag.svg" },
-    { "name": "Home", "image": "/products/chair.svg" },
-    { "name": "Lighting", "image": "/products/lamp.svg" },
-    { "name": "Toys", "image": "/products/toy.svg" }
+    {
+      "name": "Apparel",
+      "image": "/products/shirt.svg",
+      "subcategories": [
+        { "name": "T-shirts", "image": "/products/shirt.svg" },
+        { "name": "Polo shirts", "image": "/products/shirt-white.svg" },
+        { "name": "Work shirts", "image": "/products/shirt-black.svg" },
+        { "name": "Oversized tees", "image": "/products/shirt-close.svg" },
+        { "name": "Shirt multipacks", "image": "/products/shirt-set.svg" },
+        { "name": "Printed tees", "image": "/products/shirt.svg" },
+        { "name": "Sports shirts", "image": "/products/shirt-white.svg" },
+        { "name": "Uniform shirts", "image": "/products/shirt-black.svg" }
+      ]
+    },
+    {
+      "name": "Jackets",
+      "image": "/products/jacket.svg",
+      "subcategories": [
+        { "name": "Soft shell jackets", "image": "/products/jacket.svg" },
+        { "name": "Rain jackets", "image": "/products/jacket-black.svg" },
+        { "name": "Fleece jackets", "image": "/products/jacket-white.svg" },
+        { "name": "Work jackets", "image": "/products/jacket-close.svg" },
+        { "name": "Jacket sets", "image": "/products/jacket-set.svg" },
+        { "name": "Windbreakers", "image": "/products/jacket.svg" },
+        { "name": "Winter jackets", "image": "/products/jacket-black.svg" },
+        { "name": "Safety jackets", "image": "/products/jacket-white.svg" }
+      ]
+    },
+    {
+      "name": "Electronics",
+      "image": "/products/phone.svg",
+      "subcategories": [
+        { "name": "Smartphones", "image": "/products/phone.svg" },
+        { "name": "Rugged phones", "image": "/products/phone-black.svg" },
+        { "name": "Phone screens", "image": "/products/phone-close.svg" },
+        { "name": "Phone bundles", "image": "/products/phone-set.svg" },
+        { "name": "Budget phones", "image": "/products/phone-white.svg" },
+        { "name": "5G phones", "image": "/products/phone.svg" },
+        { "name": "Refurbished phones", "image": "/products/phone-black.svg" },
+        { "name": "Phone parts", "image": "/products/phone-close.svg" }
+      ]
+    },
+    {
+      "name": "Watches",
+      "image": "/products/watch.svg",
+      "subcategories": [
+        { "name": "Smart watches", "image": "/products/watch.svg" },
+        { "name": "Fitness trackers", "image": "/products/watch-black.svg" },
+        { "name": "Kids watches", "image": "/products/watch-white.svg" },
+        { "name": "Watch straps", "image": "/products/watch-close.svg" },
+        { "name": "Watch gift sets", "image": "/products/watch-set.svg" },
+        { "name": "Sports watches", "image": "/products/watch.svg" },
+        { "name": "Digital watches", "image": "/products/watch-black.svg" },
+        { "name": "Smart rings", "image": "/products/watch-close.svg" }
+      ]
+    },
+    {
+      "name": "Bags",
+      "image": "/products/bag.svg",
+      "subcategories": [
+        { "name": "Tote bags", "image": "/products/bag.svg" },
+        { "name": "Leather bags", "image": "/products/bag-brown.svg" },
+        { "name": "Canvas bags", "image": "/products/bag-natural.svg" },
+        { "name": "Shopping bags", "image": "/products/bag-black.svg" },
+        { "name": "Bag sets", "image": "/products/bag-set.svg" },
+        { "name": "Gift bags", "image": "/products/bag-close.svg" },
+        { "name": "Laptop bags", "image": "/products/bag-black.svg" },
+        { "name": "Travel bags", "image": "/products/bag-brown.svg" }
+      ]
+    },
+    {
+      "name": "Home",
+      "image": "/products/chair.svg",
+      "subcategories": [
+        { "name": "Dining chairs", "image": "/products/chair.svg" },
+        { "name": "Office chairs", "image": "/products/chair-black.svg" },
+        { "name": "Lounge chairs", "image": "/products/chair-beige.svg" },
+        { "name": "Chair parts", "image": "/products/chair-close.svg" },
+        { "name": "Chair sets", "image": "/products/chair-set.svg" },
+        { "name": "Bar stools", "image": "/products/chair.svg" },
+        { "name": "Outdoor chairs", "image": "/products/chair-black.svg" },
+        { "name": "Kids chairs", "image": "/products/chair-beige.svg" }
+      ]
+    },
+    {
+      "name": "Lighting",
+      "image": "/products/lamp.svg",
+      "subcategories": [
+        { "name": "Desk lamps", "image": "/products/lamp.svg" },
+        { "name": "Floor lamps", "image": "/products/lamp-black.svg" },
+        { "name": "Reading lamps", "image": "/products/lamp-white.svg" },
+        { "name": "Lamp shades", "image": "/products/lamp-close.svg" },
+        { "name": "Lamp sets", "image": "/products/lamp-set.svg" },
+        { "name": "LED lamps", "image": "/products/lamp.svg" },
+        { "name": "Clip lamps", "image": "/products/lamp-black.svg" },
+        { "name": "Night lights", "image": "/products/lamp-white.svg" }
+      ]
+    },
+    {
+      "name": "Toys",
+      "image": "/products/toy.svg",
+      "subcategories": [
+        { "name": "Plush toys", "image": "/products/toy.svg" },
+        { "name": "Toy sets", "image": "/products/toy-set.svg" },
+        { "name": "Baby toys", "image": "/products/toy-close.svg" },
+        { "name": "Gift toys", "image": "/products/toy.svg" },
+        { "name": "Educational toys", "image": "/products/toy-set.svg" },
+        { "name": "Party toys", "image": "/products/toy-close.svg" }
+      ]
+    }
   ],
   "trending": [
     { "label": "Frequently searched", "title": "Smart watches", "image": "/products/watch.svg" },

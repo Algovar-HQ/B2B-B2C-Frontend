@@ -1,12 +1,25 @@
 // coding-standard: maintained
-import Image from "next/image";
 import Link from "next/link";
 import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
+import { productSearchSchema } from "@/schemas/productSearch.schema";
+import { getMarkets } from "@/services/markets";
+import { searchProducts } from "@/services/products";
+import PromoCarousel from "./PromoCarousel";
 
-/** Dropshipping: what the marketplace offers today, without figures, and pictures on the right. */
-export default function DropshippingPanel() {
-  const { title, highlight, subtitle, cards, primary, secondary, note, images } = siteData.menus.dropshipping;
+/** Dropshipping: figures counted from the (sample) catalog, the actions, and a banner of slides on the right. */
+export default async function DropshippingPanel() {
+  const { title, highlight, subtitle, stats, primary, secondary, note, slides } = siteData.menus.dropshipping;
+  const [all, inStock, markets] = await Promise.all([
+    searchProducts(productSearchSchema.parse({})),
+    searchProducts(productSearchSchema.parse({ inStock: "on" })),
+    getMarkets(),
+  ]);
+  const figures = [
+    { value: all.total, label: stats.products },
+    { value: inStock.total, label: stats.inStock },
+    { value: markets.length, label: stats.countries },
+  ];
 
   return (
     <div className="flex h-75 gap-8">
@@ -21,19 +34,19 @@ export default function DropshippingPanel() {
             </Title>
             <Paragraph tone="muted" strong>{subtitle}</Paragraph>
           </div>
-          <ul className="grid grid-cols-3 gap-3">
-            {cards.map(({ value, label }) => (
-              <li
-                key={value}
-                className="flex h-25 flex-col justify-center gap-1 rounded-popup border border-menu-deal-border bg-menu-deal px-5"
+          <dl className="grid grid-cols-3 gap-3">
+            {figures.map(({ value, label }) => (
+              <div
+                key={label}
+                className="flex h-25 flex-col-reverse justify-center gap-1 rounded-popup border border-menu-deal-border bg-menu-deal px-5"
               >
-                <Text className="text-tab leading-9.5 font-bold">
+                <Text as="dt" size="sm" strong>{label}</Text>
+                <Text as="dd" className="text-tab leading-9.5 font-bold">
                   <span className="text-menu-deal-accent">{value}</span>
                 </Text>
-                <Text size="sm" strong>{label}</Text>
-              </li>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
         <div className="flex items-center gap-2.5">
           <Button asChild variant="cta" size="md" className="min-h-10 bg-menu-deal-accent px-4 hover:bg-menu-deal-highlight">
@@ -45,13 +58,7 @@ export default function DropshippingPanel() {
           <Paragraph size="xs" className="ml-2">{note}</Paragraph>
         </div>
       </div>
-      <div className="grid min-w-0 flex-1 grid-cols-2 gap-3 rounded-menu-media bg-(image:--surface-landing) p-5">
-        {images.map((image) => (
-          <div key={image} className="relative">
-            <Image src={image} alt="" fill sizes="240px" className="object-contain" />
-          </div>
-        ))}
-      </div>
+      <PromoCarousel slides={slides} />
     </div>
   );
 }

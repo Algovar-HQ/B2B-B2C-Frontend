@@ -113,6 +113,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
 | Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
 | Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
+| App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
 | Header search shadows | `shadow-search`, `shadow-search-panel` | `--shadow-search`, `--shadow-search-panel` | Box with the focus; panel below it |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
