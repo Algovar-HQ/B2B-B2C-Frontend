@@ -1,11 +1,12 @@
 // coding-standard: maintained
+import Image from "next/image";
 import Link from "next/link";
+import { Carousel } from "@/components/common";
 import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { productSearchSchema } from "@/schemas/productSearch.schema";
 import { getMarkets } from "@/services/markets";
 import { searchProducts } from "@/services/products";
-import PromoCarousel from "./PromoCarousel";
 
 /** Dropshipping: figures counted from the (sample) catalog, the actions, and a banner of slides on the right. */
 export default async function DropshippingPanel() {
@@ -58,7 +59,23 @@ export default async function DropshippingPanel() {
           <Paragraph size="xs" className="ml-2">{note}</Paragraph>
         </div>
       </div>
-      <PromoCarousel slides={slides} />
+      <Carousel className="min-w-0 flex-1 rounded-menu-media bg-(image:--surface-landing)">
+        {slides.map((slide) => (
+          <div key={slide.title} className="relative flex h-full flex-col justify-center gap-3 p-5">
+            <Image src={slide.image} alt="" fill sizes="480px" className="object-contain object-right p-6 pl-48" />
+            <Title level={1} as="p" className="relative max-w-56 leading-8.5 font-bold">
+              <span className="text-tab">{slide.title}</span>
+            </Title>
+            <Paragraph className="relative max-w-56 text-base leading-5.5">{slide.text}</Paragraph>
+            <Link
+              href={slide.cta.href}
+              className="relative inline-flex min-h-9 items-center self-start rounded-full bg-menu-sell-action px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {slide.cta.label}
+            </Link>
+          </div>
+        ))}
+      </Carousel>
     </div>
   );
 }

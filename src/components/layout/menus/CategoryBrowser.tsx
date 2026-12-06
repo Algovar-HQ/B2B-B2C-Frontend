@@ -7,31 +7,28 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button, Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import type { CategoryGroup } from "@/types/homepage";
 
-type Tile = { label: string; href: string; image: string };
-
-export type CategoryGroup = {
-  label: string;
-  /** Icon of the entry on the left; the first group, without one, gets a star. */
-  image?: string;
-  /** Page with everything in the group, linked next to its title. */
-  href?: string;
-  tiles: Tile[];
+type CategoryBrowserProps = {
+  groups: CategoryGroup[];
+  browseLabel: string;
+  /** Group picked when it opens. */
+  defaultSelected?: number;
+  /** Height other than the header panel's, such as `h-full` in a dialog. */
+  className?: string;
 };
-
-type CategoryBrowserProps = { groups: CategoryGroup[]; browseLabel: string };
 
 /** Height of the panel: the window below the header, as on the reference site. */
 const heightClassName = "h-[calc(100dvh-19.5rem)] min-h-60";
 
 /** All categories: pick a group on the left, its round tiles show on the right. */
-export default function CategoryBrowser({ groups, browseLabel }: CategoryBrowserProps) {
-  const [selected, setSelected] = useState(0);
+export default function CategoryBrowser({ groups, browseLabel, defaultSelected = 0, className }: CategoryBrowserProps) {
+  const [selected, setSelected] = useState(defaultSelected);
   const group = groups[selected];
 
   return (
-    <div className="flex">
-      <ul className={cn("w-90 shrink-0 overflow-y-auto border-r border-border pr-4", heightClassName)}>
+    <div className={cn("flex", heightClassName, className)}>
+      <ul className="h-full w-90 shrink-0 overflow-y-auto border-r border-border pr-4">
         {groups.map(({ label, image }, index) => (
           <li key={label}>
             <Button
@@ -54,7 +51,7 @@ export default function CategoryBrowser({ groups, browseLabel }: CategoryBrowser
         ))}
       </ul>
       {group && (
-        <div className={cn("min-w-0 flex-1 overflow-y-auto pl-6", heightClassName)}>
+        <div className="h-full min-w-0 flex-1 overflow-y-auto pl-6">
           <div className="flex items-center justify-between gap-4">
             <Title level={2} as="p" className="font-medium">{group.label}</Title>
             {group.href && (

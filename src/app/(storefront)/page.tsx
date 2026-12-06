@@ -1,28 +1,39 @@
 // coding-standard: maintained
-import {
-  BenefitsStrip,
-  CategoryStrip,
-  FrequentlySearched,
-  PromoBanner,
-} from "@/features/home";
-import { ProductGrid } from "@/components/product";
+import { SideToolbar } from "@/components/layout";
 import { Title } from "@/components/ui";
+import {
+  CategorySidebar,
+  DiscoverySection,
+  HomeBanner,
+  PromoStrip,
+  RecommendedFeed,
+  WelcomeBar,
+} from "@/features/home";
 import { env } from "@/lib/env";
-import { getHomepage } from "@/services/homepage";
+import { siteData } from "@/lib/site";
+import { productSearchSchema } from "@/schemas/productSearch.schema";
+import { getCategoryGroups, getHomepage } from "@/services/homepage";
+import { searchProducts } from "@/services/products";
 
 export default async function Home() {
-  const { benefits, categories, trending, promotion, featured } = await getHomepage();
+  const [home, groups, firstPage] = await Promise.all([
+    getHomepage(),
+    getCategoryGroups(),
+    searchProducts(productSearchSchema.parse({})),
+  ]);
 
   return (
-    <div className="space-y-8">
+    <>
       <Title level={1} className="sr-only">{env.NEXT_PUBLIC_APP_NAME}</Title>
-      <BenefitsStrip items={benefits} />
-      <div className="grid gap-3 lg:grid-cols-[var(--layout-sidebar-width)_2fr_1fr]">
-        <CategoryStrip items={categories} />
-        <FrequentlySearched items={trending} />
-        <PromoBanner promotion={promotion} />
+      <WelcomeBar welcome={home.welcome} />
+      <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:gap-0">
+        <CategorySidebar groups={groups} text={home.categoryList} browseLabel={siteData.menus.categories.browse} />
+        <DiscoverySection discovery={home.discovery} trending={home.trending} />
+        <HomeBanner slides={home.banner} />
       </div>
-      <ProductGrid {...featured} />
-    </div>
+      <PromoStrip promotion={home.promotion} />
+      <RecommendedFeed firstPage={firstPage} text={home.feed} />
+      <SideToolbar />
+    </>
   );
 }

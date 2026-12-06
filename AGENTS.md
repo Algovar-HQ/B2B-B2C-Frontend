@@ -318,11 +318,13 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`) | `@/components/product` |
 | Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`; `trigger` for an own `Button`) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`; `wide`: 1190 × 620 px, title for screen readers only) | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
@@ -332,11 +334,16 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
+| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
+| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
+| Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Site search box: rolling example searches, recent and popular searches, suggestions, image and file upload panels | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
+| Shortcuts on the right edge of the window (messages, image search, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
+| All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? className?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
 | Panel with an arrow below a header icon, opens on hover | `HoverPanel` (`<HoverPanel label trigger wide?>`) | `@/components/common` |
 | Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |

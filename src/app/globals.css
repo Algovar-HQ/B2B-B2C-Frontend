@@ -37,6 +37,7 @@
   --color-menu-deal-border: var(--menu-deal-border);
   --color-menu-deal-accent: var(--menu-deal-accent);
   --color-menu-deal-highlight: var(--menu-deal-highlight);
+  --color-home-promo-foreground: var(--home-promo-foreground);
 
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
@@ -125,6 +126,7 @@
   --shadow-popup: var(--shadow-popup);
   --shadow-search: var(--shadow-search);
   --shadow-search-panel: var(--shadow-search-panel);
+  --shadow-float: var(--shadow-float);
 
   /* Containers & spacing */
   --container-page: var(--layout-page-max);
@@ -156,6 +158,10 @@
 
 @utility duration-slow {
   transition-duration: var(--motion-slow);
+}
+
+@utility duration-slide {
+  transition-duration: var(--motion-slide);
 }
 
 @utility z-base {
@@ -220,4 +226,9 @@ body {
 
 .promo-gradient {
   background-image: var(--surface-promo);
+}
+
+/* Paints the muted surface out to the window edges while the content keeps the page width. */
+@utility bleed-muted {
+  border-image: linear-gradient(var(--surface-muted) 0 0) fill 0 / / 0 100vmax;
 }

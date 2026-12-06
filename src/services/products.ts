@@ -20,7 +20,7 @@ const products: CatalogProduct[] = homepage.featured.products.map(
   (product) => ({
     ...product,
     ...facts[product.id],
-    supplier: suppliers.find(({ productSlugs }) => productSlugs.includes(product.slug))?.name,
+    supplierYears: suppliers.find(({ productSlugs }) => productSlugs.includes(product.slug))?.years,
   }),
 );
 

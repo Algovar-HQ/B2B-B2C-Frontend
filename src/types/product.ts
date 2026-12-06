@@ -9,11 +9,12 @@ export type Product = {
   originalPrice?: string;
   discountLabel?: string;
   moq: string;
-  /** Sample figure, shown on the product page only. */
+  /** Sample figure. */
   sold?: string;
   country: string;
   inStock?: boolean;
-  supplier?: string;
+  /** How long the supplier has sold here, such as "3 yrs". */
+  supplierYears?: string;
 };
 
 /** Product plus the plain values that search filters and sorts on. */

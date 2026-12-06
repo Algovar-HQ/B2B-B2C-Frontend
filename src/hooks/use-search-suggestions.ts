@@ -3,6 +3,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useDebounce } from "@/hooks/use-debounce";
+import { queryKeys } from "@/lib/queryKeys";
 import type { SearchSuggestion } from "@/types/searchSuggestion";
 
 async function fetchSuggestions(query: string, signal: AbortSignal): Promise<SearchSuggestion[]> {
@@ -18,7 +19,7 @@ export function useSearchSuggestions(text: string) {
   const query = useDebounce(text.trim());
 
   return useQuery({
-    queryKey: ["search-suggestions", query],
+    queryKey: queryKeys.searchSuggestions(query),
     queryFn: ({ signal }) => fetchSuggestions(query, signal),
     enabled: query.length >= 2,
     retry: false,

@@ -39,6 +39,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
 | `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
 | `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
+| `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
 
 ### Neutral Action (`secondary`)
@@ -115,7 +116,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
 | App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
 | Header search shadows | `shadow-search`, `shadow-search-panel` | `--shadow-search`, `--shadow-search-panel` | Box with the focus; panel below it |
+| Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows and the side toolbar |
+| Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
-| Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
+| Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`), `duration-slide` (`500ms`, carousel slides only) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
 | Easing | `ease-standard`, `ease-out`, `ease-in-out` | `--ease-*` | Controlled cubic-bezier curves |

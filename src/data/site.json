@@ -40,6 +40,12 @@
     },
     "upload": "Upload"
   },
+  "toolbar": {
+    "label": "Shortcuts",
+    "messages": { "label": "Messages", "href": "/account/messages" },
+    "imageSearch": { "label": "Image search", "href": "/image-search" },
+    "top": "Back to top"
+  },
   "menus": {
     "categories": { "title": "Popular categories", "browse": "Browse all" },
     "manufacturers": {

@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
+import { cn } from "@/lib/utils";
 
 type ModalProps = {
   /** Text that opens the modal. */
@@ -25,6 +26,8 @@ type ModalProps = {
   children?: ReactNode;
   /** Actions, right-aligned below the content. Leave out when a `Form` inside has its own button. */
   footer?: ReactNode;
+  /** Large dialog whose content has its own headings: the title is then for screen readers only. */
+  wide?: boolean;
 };
 
 /** Centered dialog. */
@@ -37,16 +40,20 @@ export default function Modal({
   description,
   children,
   footer,
+  wide,
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent {...(!description && { "aria-describedby": undefined })}>
-        <DialogHeader>
+      <DialogContent
+        {...(!description && { "aria-describedby": undefined })}
+        className={cn(wide && "h-155 max-w-297.5 pr-14 pl-0 sm:pr-14 sm:pl-0")}
+      >
+        <DialogHeader className={cn(wide && "sr-only")}>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        {children && <div className="mt-4">{children}</div>}
+        {children && <div className={wide ? "h-full" : "mt-4"}>{children}</div>}
         {footer && <DialogFooter>{footer}</DialogFooter>}
       </DialogContent>
     </Dialog>

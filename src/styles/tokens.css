@@ -90,6 +90,9 @@
   --palette-menu-deal-700: #d64000;
   --palette-menu-deal-800: #cc3d00;
   --surface-menu-sell: linear-gradient(100deg, #e6f0ff 0%, #f3f8ff 100%);
+  /* Home page (alibaba.com look, owner's decision): nowhere else */
+  --surface-home-promo: linear-gradient(90deg, #ffe4ca 0%, #ffd3d4 100%);
+  --palette-home-promo-900: #4b1d1f;
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -137,6 +140,7 @@
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
+  --motion-slide: 500ms; /* slides of the carousels (alibaba.com look) */
   --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
@@ -183,6 +187,7 @@
   --menu-deal-border: var(--palette-menu-deal-100);
   --menu-deal-accent: var(--palette-menu-deal-700);
   --menu-deal-highlight: var(--palette-menu-deal-800);
+  --home-promo-foreground: var(--palette-home-promo-900);
 
   --secondary: var(--palette-neutral-100);
   --secondary-hover: var(--palette-neutral-200);
@@ -247,6 +252,7 @@
   --shadow-popup: 0 6px 12px 4px rgb(0 0 0 / 0.08);
   --shadow-search: 0 4px 20px rgb(0 0 0 / 0.05);       /* header search box with the focus */
   --shadow-search-panel: 0 4px 20px rgb(0 0 0 / 0.25); /* panel below the header search */
+  --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.12);     /* home page: pills, carousel arrows, side toolbar */
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
 
@@ -327,6 +333,7 @@
   --shadow-overlay: 0 14px 32px rgb(0 0 0 / 0.55);
   --shadow-popup: 0 6px 12px 4px rgb(0 0 0 / 0.4);
   --shadow-search-panel: 0 4px 20px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.5);
 }
 }
 

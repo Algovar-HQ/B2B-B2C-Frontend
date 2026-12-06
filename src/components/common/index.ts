@@ -4,6 +4,7 @@ export { default as AddressText } from "./AddressText";
 export { default as AmountRow } from "./AmountRow";
 export { default as AttributeTable } from "./AttributeTable";
 export { default as Breadcrumb } from "./Breadcrumb";
+export { default as Carousel } from "./Carousel";
 export { default as ConfirmDialog } from "./ConfirmDialog";
 export { default as DropdownMenu } from "./DropdownMenu";
 export { default as EmptyState } from "./EmptyState";

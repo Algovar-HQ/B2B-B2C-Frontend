@@ -1,40 +1,53 @@
 // coding-standard: maintained
 import type { Product } from "@/types/product";
 
-export type Benefit = {
-  title: string;
-  description: string;
-};
+type HomeLink = { label: string; href: string };
 
-export type Category = {
+type Category = {
   name: string;
   image: string;
   /** Sample data until the category API exists. */
   subcategories: { name: string; image: string }[];
 };
 
-export type TrendingItem = {
+/** A group of the category browser: its entry on the left and its round tiles. */
+export type CategoryGroup = {
   label: string;
+  /** Icon of the entry; the first group, without one, gets a star. */
+  image?: string;
+  /** Page with everything in the group, linked next to its title. */
+  href?: string;
+  tiles: (HomeLink & { image: string })[];
+};
+
+type TrendingItem = {
   title: string;
   image: string;
+};
+
+export type BannerSlide = {
+  title: string;
+  text: string;
+  cta: HomeLink;
+  image: string;
+  tone: "deal" | "info" | "sell";
 };
 
 export type Promotion = {
   eyebrow: string;
   title: string;
-  description: string;
   ctaLabel: string;
   href: string;
 };
 
 export type HomepageData = {
-  benefits: Benefit[];
+  welcome: { title: string; quote: HomeLink; customize: HomeLink };
   categories: Category[];
+  categoryList: { title: string; viewAll: string };
+  discovery: { trending: string; history: string; keepLooking: string; previous: string; next: string };
   trending: TrendingItem[];
+  banner: BannerSlide[];
   promotion: Promotion;
-  featured: {
-    title: string;
-    description: string;
-    products: Product[];
-  };
+  feed: { title: string; loading: string; error: string; retry: string; end: string };
+  featured: { products: Product[] };
 };
