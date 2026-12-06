@@ -58,7 +58,7 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 | `destructive` | Solid `bg-destructive text-destructive-foreground` (`#E62500`, `4.54:1`) | Irreversible actions (*Remove item, Delete address, Cancel order*) |
 | `link` | `text-primary-text hover:underline` | Inline action styled like a link |
 | `cta` | Solid `bg-cta` (`#FF6600`), fully rounded | *Create account* in the header only |
-| `search` | Gradient `--surface-search-button`, fully rounded | Submit of the header search; on the page about AI Mode, *Get started* and *Send* |
+| `search` | Gradient `--surface-search-button` with `shadow-search-button` inside, no border, fully rounded | Submit of the header search; on the page about AI Mode, *Get started* and *Send* |
 
 **Header exception (owner's decision, 6 December 2026):** the header and the large search copy the alibaba.com look exactly: the `cta` and `search` buttons above, the `--surface-search` gradient border with `rounded-search` (20px), the `--surface-landing` background, and the hover panels of the header (`MegaMenu`, `HoverPanel`, `src/components/layout/menus/`) with their `menu-*` colors, `rounded-popup`, `shadow-popup` and the `backdrop-menu` below them. Nowhere else, except the home page (see **Home** in §9).
 

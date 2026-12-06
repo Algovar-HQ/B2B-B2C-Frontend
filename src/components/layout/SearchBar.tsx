@@ -1,9 +1,9 @@
 // coding-standard: maintained
-import { Search } from "lucide-react";
 import Form from "next/form";
 import { Button } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { SearchSparkIcon } from "./searchIcons";
 import SearchInput from "./SearchInput";
 import SearchTools from "./SearchTools";
 
@@ -29,7 +29,7 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
               variant="search"
               className={cn("py-0", compact ? "min-h-8 px-4" : "min-h-11 px-6 text-base")}
             >
-              <Search aria-hidden="true" className={compact ? "size-4" : "size-5"} />
+              <SearchSparkIcon aria-hidden="true" className={compact ? "size-4" : "size-5"} />
               {siteData.search.buttonLabel}
             </Button>
           </div>

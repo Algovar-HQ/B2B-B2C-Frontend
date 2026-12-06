@@ -27,7 +27,7 @@ export const buttonVariants = cva(
           "rounded-full bg-cta text-primary-foreground hover:bg-primary-hover",
         /** Submit of the header search, the only gradient button. */
         search:
-          "rounded-full bg-(image:--surface-search-button) font-medium text-primary-foreground hover:opacity-90",
+          "rounded-full border-0 bg-(image:--surface-search-button) font-medium text-primary-foreground shadow-search-button hover:opacity-90",
       },
       size: {
         default: "min-h-11 px-5 py-2",

@@ -1,16 +1,16 @@
 // coding-standard: maintained
 "use client";
 
-import { Camera, FileText } from "lucide-react";
 import { Fragment, useState } from "react";
 import { Tooltip } from "@/components/common";
 import { OverlayTrigger } from "@/components/ui/overlay-trigger";
 import { cn } from "@/lib/utils";
+import { FileSearchIcon, ImageSearchIcon } from "./searchIcons";
 import SearchUploadPanel from "./SearchUploadPanel";
 
 const tools = [
-  { kind: "image", label: "Image Search", Icon: Camera },
-  { kind: "document", label: "Search with File", Icon: FileText },
+  { kind: "image", label: "Image Search", Icon: ImageSearchIcon },
+  { kind: "document", label: "Search with File", Icon: FileSearchIcon },
 ] as const;
 
 type Kind = (typeof tools)[number]["kind"];

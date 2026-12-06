@@ -138,6 +138,7 @@
   --shadow-popup: var(--shadow-popup);
   --shadow-search: var(--shadow-search);
   --shadow-search-panel: var(--shadow-search-panel);
+  --shadow-search-button: var(--shadow-search-button);
   --shadow-float: var(--shadow-float);
   --shadow-prompt: var(--shadow-prompt);
 

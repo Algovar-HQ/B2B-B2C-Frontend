@@ -271,6 +271,7 @@
   --shadow-popup: 0 6px 12px 4px rgb(0 0 0 / 0.08);
   --shadow-search: 0 4px 20px rgb(0 0 0 / 0.05);       /* header search box with the focus */
   --shadow-search-panel: 0 4px 20px rgb(0 0 0 / 0.25); /* panel below the header search */
+  --shadow-search-button: inset 0 0 8px rgb(255 255 255 / 0.4); /* soft light inside the search button */
   --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.12);     /* home page: pills, carousel arrows, side toolbar */
   --shadow-prompt: 0 0 8px rgb(250 100 0 / 0.12);      /* prompt box of AI Mode */
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
