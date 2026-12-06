@@ -343,7 +343,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
-| Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`) | `@/components/layout/FooterLink` |
+| Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
+| Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |

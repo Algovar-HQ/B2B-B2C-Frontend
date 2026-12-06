@@ -16,6 +16,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--surface-muted` | `#f7f7f7` | `#222222` | `bg-surface-muted` | Subtle section backgrounds, image wells |
 | `--surface-inverse` | `#1a1a1a` | `#f7f7f7` | `bg-surface-inverse` | High-contrast chips / tooltips |
 | `--media` | `#f7f7f7` | `#f5f5f5` | `bg-media` | Behind product images, light in both themes |
+| `--media-foreground` | `#222222` | `#222222` | `text-media-foreground` | Text on `bg-media`, such as a payment method without a logo |
 | `--card` / `--card-foreground` | `--surface` / `--foreground` | `--surface` / `--foreground` | `bg-card text-card-foreground` | Card containers (shadcn compat) |
 | `--popover` / `--popover-foreground` | `--surface` / `--foreground` | `--surface` / `--foreground` | `bg-popover text-popover-foreground` | Dropdowns, popovers, dialogs |
 | `--muted` / `--muted-foreground` | `#f5f5f5` / `#666666` | `#222222` / `#a3a3a3` | `bg-muted text-muted-foreground` | Secondary text, subtle badges, hover fills |
