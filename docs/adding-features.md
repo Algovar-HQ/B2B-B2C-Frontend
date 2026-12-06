@@ -40,6 +40,7 @@ Create only the files the feature needs. `rfq` has no type, service or store of 
 - **Styling**: Use token utilities (`bg-surface`, `text-foreground`, `text-muted-foreground`, `text-primary-text`, `border-border`, `rounded-control`, `rounded-surface`, `shadow-surface`). Use `cn()` from `@/lib/utils` for conditional or merged `className` props.
 - **Icons**: Import from `lucide-react`. Pair icons with text or provide `aria-label` for icon-only buttons.
 - **Forms**: Use the shared `Form` from `@/components/common` with a Zod schema, a list of fields and a mutation hook. Read the skill `form` first.
+- **Data**: API and `src/data/` values go through `sanitize` at the top level (`sanitize(value, "array")` before `.map`) and `?.` on every nested hop, in the service and again in the component that reads them; their props are optional. See `AGENTS.md`, "API and placeholder data".
 - **States**: Every feature section must handle `loading`, `empty` (with call-to-action), `error` (clear recovery message), and `success`.
 
 ---

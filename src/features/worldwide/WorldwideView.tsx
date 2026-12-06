@@ -1,47 +1,30 @@
 // coding-standard: maintained
-import { LinkTabs } from "@/components/common";
-import { ProductGrid } from "@/components/product";
-import { countryName } from "@/lib/countryName";
-import { getSearchFacets, searchProducts } from "@/services/products";
+import { sanitize } from "@/lib/utils";
 import { productSearchSchema } from "@/schemas/productSearch.schema";
-import { searchHref } from "@/lib/searchHref";
+import { getWorldwide } from "@/services/worldwide";
+import type { WorldwideData } from "@/types/worldwide";
+import CountryTabs from "./CountryTabs";
+import IndustryHubs from "./IndustryHubs";
+import VerifiedSuppliers from "./VerifiedSuppliers";
+import WorldwideFeed from "./WorldwideFeed";
+import WorldwidePicks from "./WorldwidePicks";
 
-type WorldwideViewProps = Pick<PageProps<"/worldwide">, "searchParams">;
+type WorldwideViewProps = Pick<PageProps<"/worldwide">, "searchParams"> & { text?: Partial<WorldwideData> };
 
-/** One section per supplier country. `?country=` shows a single one. */
-export default async function WorldwideView({ searchParams }: WorldwideViewProps) {
-  const { country: selected } = productSearchSchema.parse(await searchParams);
-  const { countries } = await getSearchFacets();
-  const shown = countries.includes(selected) ? [selected] : countries;
-  const sections = await Promise.all(
-    shown.map(async (country) => ({
-      country,
-      ...(await searchProducts(productSearchSchema.parse({ country }))),
-    })),
-  );
+/** Country tabs, then the hubs, the picks (all countries) or the verified suppliers (one), and the products. `?country=` picks one. */
+export default async function WorldwideView({ searchParams, text }: WorldwideViewProps) {
+  const { country } = productSearchSchema.parse(await searchParams);
+  const worldwide = sanitize(await getWorldwide(country[0]));
+  const picks = sanitize(worldwide.picks, "array");
+  const suppliers = sanitize(worldwide.suppliers, "array");
 
   return (
-    <div className="space-y-8">
-      <LinkTabs
-        label="Supplier countries"
-        items={[
-          { label: "All", href: "/worldwide", active: shown.length === countries.length },
-          ...countries.map((country) => ({
-            label: countryName(country),
-            href: `/worldwide?country=${country}`,
-            active: country === selected,
-          })),
-        ]}
-      />
-      {sections.map(({ country, products, total }) => (
-        <ProductGrid
-          key={country}
-          title={countryName(country)}
-          description={`${total} ${total === 1 ? "product" : "products"}`}
-          products={products}
-          href={searchHref({ tab: "worldwide", country })}
-        />
-      ))}
-    </div>
+    <>
+      <CountryTabs countries={worldwide.countries} selected={worldwide.selected} text={text?.countries} />
+      <IndustryHubs hubs={worldwide.hubs} text={text?.hubs} />
+      {picks.length > 0 && <WorldwidePicks picks={picks} text={text?.picks} />}
+      {suppliers.length > 0 && <VerifiedSuppliers suppliers={suppliers} title={text?.verified?.title} />}
+      <WorldwideFeed products={worldwide.products} title={text?.feed?.title} />
+    </>
   );
 }

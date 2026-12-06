@@ -9,11 +9,12 @@ export type Product = {
   originalPrice?: string;
   discountLabel?: string;
   moq: string;
-  /** Sample figure, shown on the product page only. */
+  /** Sample figure. */
   sold?: string;
   country: string;
   inStock?: boolean;
-  supplier?: string;
+  /** How long the supplier has sold here, such as "3 yrs". */
+  supplierYears?: string;
 };
 
 /** Product plus the plain values that search filters and sorts on. */
@@ -24,7 +25,25 @@ export type CatalogProduct = Product & {
   maxPrice: number;
   minOrder: number;
   inStock: boolean;
+  /** ISO date the product went on sale here. */
+  listedOn: string;
 };
+
+/** Product of the search results: its pictures and attributes, and what the card shows of the supplier. */
+export type ResultProduct = CatalogProduct &
+  Pick<ProductDetail, "images" | "unit" | "specifications" | "certificates"> & {
+    supplier?: {
+      slug: string;
+      name: string;
+      type: string;
+      years: string;
+      /** Average of the reviews of all its products. */
+      rating?: number;
+      reviewCount: number;
+      /** Figures that take turns at the bottom of the card. */
+      facts: string[];
+    };
+  };
 
 /** Everything the product page shows. Prices are already resolved for the viewer. */
 export type ProductDetail = CatalogProduct & {

@@ -72,8 +72,23 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
-  `/ai-mode`, `/image-search`, `/file-search`. The last three are not in the PRD, only check the input and say
+  `/image-search`, `/file-search`. The last two are not in the PRD, only check the input and say
   they are not available: they need a backend service.
+- AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
+  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
+  as on the reference site for visitors; no AI service is connected. `/ai-mode?q=` fills the ask.
+- Manufacturers `/manufacturers`, built after alibaba.com: a line below the large search (its search looks in the Suppliers tab), the
+  greeting, a row of cards (categories, samples, live Q&A, best rated manufacturers, the visitor and a quote request), then
+  category tabs with View more, customization chips and the country above supplier cards that load while scrolling. Logos,
+  regions, Verified, staff, area, live sessions and factory pictures of suppliers are sample data (`suppliers.json`, `public/logos`,
+  `public/factory`). Text in `src/data/manufacturers.json`.
+- Worldwide `/worldwide`, built after alibaba.com: its search looks in the Worldwide tab with Image Search only; a gray strip that
+  opens a guide dialog, round country tabs (`?country=`), colored industry hub cards (a category from one country), picks of
+  each category (all countries) or verified suppliers (one country), then products that load while scrolling. Built from the
+  sample catalog and suppliers; text in `src/data/worldwide.json`.
+- Search results `/search`, built after alibaba.com: the result tabs take the place of the header links, then chips of the
+  attributes and of supplier filters, More filters in a side panel, cards with a compare box (the compare bar opens AI Mode with
+  the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
 - The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
 - The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
@@ -83,6 +98,15 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
   settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
+- **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
+  feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
+  missing data. The product rules below still apply: no copied Alibaba name, logo, text or images, and no invented prices,
+  certificates or other claims a buyer could rely on.
+- **Owner's decision (6 December 2026):** no visible difference from the alibaba.com home page is kept. The offer strip of the
+  home page therefore shows a sample free-shipping offer from `src/data/homepage.json`; replace it with the real promotion from the
+  API before launch.
+- Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
+  linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
@@ -153,6 +177,7 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Code | Location |
 | --- | --- |
 | Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
+| AI Mode, full screen with its own chrome | `src/app/ai-mode/` (`(workspace)/` and `intro/`, each with its layout) |
 | Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
 | Customer area route | `src/app/(storefront)/account/…` |
@@ -312,23 +337,45 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product>`) | `@/components/product` |
-| Titled product grid | `ProductGrid` (`<ProductGrid title description products href?>`) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
-| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`; closes on form submit or link) | `@/components/common` |
-| Dialog | `Modal` (`<Modal triggerLabel title description? footer?>`; `trigger` for an own `Button`) | `@/components/common` |
+| Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
+| Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
+| Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
+| Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
+| Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
+| Flag of a country code | `CountryFlag` (`<CountryFlag code className? preserveAspectRatio?>`; server only, not in the barrel: it holds every flag) | `@/components/common/CountryFlag` |
+| Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
 | Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
-| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items>`; items: `label`, `href`, `selected`) | `@/components/common` |
+| Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
-| Light / dark switch | `ThemeToggle` (already in the header and the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
+| One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
+| Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
+| Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
-| Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
-| List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
-| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items end?>`) | `@/components/common` |
+| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
+| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
+| Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
+| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, suggestions from the first letter, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
+| Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
+| Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
+| List of suppliers with their figures, products and pictures (save, Chat now, Contact us) | `SupplierList` (`<SupplierList suppliers batch?>`; `batch`: more appear while scrolling; not in the barrel: its cards read the wishlist on the server) | `@/components/supplier/SupplierList` |
+| List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
+| Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
+| Gray greeting strip below the large search with quick links | `WelcomeBar` (`<WelcomeBar welcome className?>`; links: `label`, `href`, `icon`) | `@/features/home` (pages compose it) |
+| Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
+| Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
+| All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
+| Gray list of category groups with chevrons (home page and its dialog) | `CategoryList` (`<CategoryList groups onSelect selected? className?>`) | `@/components/layout/menus/CategoryList` |
+| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side?>`) | `@/components/common` |
+| Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
@@ -343,6 +390,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
+| Line with points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
+| Results tab a landing page searches, and its first rolling example | `siteData.search.pages` by path (`tab`, `lead?`; read by `SearchInput`) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
@@ -350,20 +399,21 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
-| Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
-| Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
+| Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
+| Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime?>`), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
+| Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
-| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
+| Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug className?>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
 | Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
 | Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
-| `/search` URL from filters | `searchHref(...)` | `@/lib/searchHref` |
+| `/search` URL from filters; an attribute as its `spec` param | `searchHref(...)`, `specParam({ name, value })` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |
 | Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
@@ -374,6 +424,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
 | Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
 | Viewed products | `getHistory()` | `@/services/history` |
+| Help topics | `getHelpTopic(slug)`, `getHelpSlugs()` | `@/services/help` |
 | Product type | `Product` | `@/types/product` |
 
 **Never** write a raw `<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<h1>`-`<h6>` or `<p>` outside
@@ -445,22 +496,25 @@ component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts �
 - Failed reads show no notification. The component that needs the data shows its own error state.
 - With the second query key, put all keys in `src/lib/queryKeys.ts`.
 
-### API data: always `sanitize` + optional chaining (mandatory, unasked)
+### API and placeholder data: always `sanitize` + optional chaining (mandatory, unasked)
 
-Apply this to every change that reads API data. The user should never have to ask for it.
+Apply this to every change that reads API data, and to the placeholder JSON in `src/data/` that stands in for it until the
+API exists (owner's decision, 6 December 2026). The user should never have to ask for it.
 
 - `sanitize(value, "array" | "object")` the top level before using it: `sanitize(response?.data, "array")`.
   The default is `"object"`. It returns `[]` / `{}` when the value is missing or the wrong type.
 - It guards only the top level. Use `?.` on **every** nested hop after it, also on the last property before
   a method call: `order?.company?.name?.toLowerCase()`. Sanitize a nested array again before `.map`:
   `sanitize(order?.items, "array").map((item) => item?.id)`.
+- Components do the same with the data their props carry: `sanitize(hubs, "array").map((hub) => hub?.country)`,
+  `text?.guide?.title`. Such props are optional (`hubs?: IndustryHub[]`), so a missing value renders nothing instead of failing.
 
 | Use it | Do not use it |
 |---|---|
-| In `src/services/<domain>.ts`, on what `lib/api` returned | Placeholder JSON from `src/data/` |
-| On TanStack Query data in a Client Component | Form input, cookies, URL params: validate with Zod |
-| On a nested array or object of an API response | To hide a failed request: let it throw, `error.tsx` shows it |
-| | Against XSS: it does not clean HTML |
+| In `src/services/<domain>.ts`, on what `lib/api` returned and on the placeholder JSON from `src/data/` | Form input, cookies, URL params: validate with Zod |
+| On TanStack Query data in a Client Component | To hide a failed request: let it throw, `error.tsx` shows it |
+| On a nested array or object of an API response or of `src/data/` | Against XSS: it does not clean HTML |
+| In components, on the service data their props carry | Constants written in the code itself |
 
 A missing price, tax or stock value stays missing: never add `?? 0`, say in the UI that it is not available.
 

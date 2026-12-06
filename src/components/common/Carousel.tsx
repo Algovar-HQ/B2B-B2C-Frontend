@@ -1,0 +1,89 @@
+// coding-standard: maintained
+"use client";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Children, useEffect, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui";
+import { useLoop } from "@/hooks/use-loop";
+import { cn } from "@/lib/utils";
+
+type CarouselProps = {
+  /** One slide per child; each fills the carousel. */
+  children: ReactNode;
+  /** Size, corners and background. */
+  className?: string;
+  /** The slides stay light in the dark theme too: dark dots, closer to the edge. */
+  lightSlides?: boolean;
+};
+
+const SLIDE_SECONDS = 5;
+
+/** Round arrow buttons, shown on hover; the caller sets the size and the side. */
+export const carouselArrowClassName =
+  "absolute top-1/2 -translate-y-1/2 rounded-full bg-surface opacity-0 shadow-float group-hover:opacity-100 focus-visible:opacity-100";
+
+/** Banner whose slides move on by themselves without an end, with arrows on hover and dots below. */
+export default function Carousel({ children, className, lightSlides }: CarouselProps) {
+  const slides = Children.toArray(children);
+  const { slots, index, current, moving, move, show, settle } = useLoop(slides.length, 1);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => move(1), SLIDE_SECONDS * 1000);
+    return () => window.clearTimeout(timer);
+  }, [paused, slides.length, move]);
+
+  return (
+    <div
+      aria-roledescription="carousel"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={cn("group relative overflow-hidden", className)}
+    >
+      <ul
+        onTransitionEnd={settle}
+        className={cn("flex h-full", moving && "transition-transform duration-slide ease-standard")}
+        style={{ transform: `translateX(-${index * 100}%)` }}
+      >
+        {slots.map((item, slot) => (
+          <li
+            key={slot}
+            aria-roledescription="slide"
+            aria-label={`${item + 1} of ${slides.length}`}
+            inert={slot !== index}
+            className="h-full w-full shrink-0"
+          >
+            {slides[item]}
+          </li>
+        ))}
+      </ul>
+      <Button variant="ghost" size="icon" aria-label="Previous slide" onClick={() => move(-1)} className={cn(carouselArrowClassName, "left-3.5 size-12")}>
+        <ChevronLeft aria-hidden="true" className="size-6" />
+      </Button>
+      <Button variant="ghost" size="icon" aria-label="Next slide" onClick={() => move(1)} className={cn(carouselArrowClassName, "right-3.5 size-12")}>
+        <ChevronRight aria-hidden="true" className="size-6" />
+      </Button>
+      <div className={cn("absolute inset-x-0 flex justify-center", lightSlides ? "bottom-2.5 gap-1" : "bottom-4 gap-1.5")}>
+        {slides.map((_, slideIndex) => (
+          <Button
+            key={slideIndex}
+            variant="ghost"
+            aria-label={`Show slide ${slideIndex + 1}`}
+            aria-current={slideIndex === current}
+            onClick={() => show(slideIndex)}
+            className={cn(
+              "h-2 min-h-0 w-2 rounded-full p-0",
+              lightSlides
+                ? "bg-media-foreground/25 hover:bg-media-foreground/50"
+                : "bg-foreground/25 hover:bg-foreground/50",
+              slideIndex === current && (lightSlides ? "w-4 bg-media-foreground" : "w-4 bg-foreground"),
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

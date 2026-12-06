@@ -27,6 +27,28 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-subtle: var(--primary-subtle);
   --color-primary-text: var(--primary-text);
+  --color-cta: var(--cta);
+  --color-menu-info: var(--menu-info);
+  --color-menu-info-foreground: var(--menu-info-foreground);
+  --color-menu-sell-accent: var(--menu-sell-accent);
+  --color-menu-sell-action: var(--menu-sell-action);
+  --color-menu-sell-foreground: var(--menu-sell-foreground);
+  --color-menu-deal: var(--menu-deal);
+  --color-menu-deal-border: var(--menu-deal-border);
+  --color-menu-deal-accent: var(--menu-deal-accent);
+  --color-menu-deal-highlight: var(--menu-deal-highlight);
+  --color-home-promo-foreground: var(--home-promo-foreground);
+  --color-hub-1: var(--hub-1);
+  --color-hub-2: var(--hub-2);
+  --color-hub-3: var(--hub-3);
+  --color-hub-4: var(--hub-4);
+  --color-hub-5: var(--hub-5);
+  --color-pick-info: var(--pick-info);
+  --color-sale: var(--sale);
+  --color-offer: var(--offer);
+  --color-offer-foreground: var(--offer-foreground);
+  --color-good: var(--good);
+  --color-action-deep: var(--action-deep);
 
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
@@ -55,6 +77,7 @@
 
   --color-promo-foreground: var(--promo-foreground);
   --color-backdrop: var(--backdrop);
+  --color-backdrop-menu: var(--backdrop-menu);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -74,6 +97,9 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --color-ai-prompt-border: var(--ai-prompt-border);
+  --color-ai-intro: var(--ai-intro);
+  --color-ai-intro-accent: var(--ai-intro-accent);
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Typography */
@@ -81,6 +107,21 @@
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
   --text-display: var(--text-display);
+  --text-tab: var(--text-tab);
+  --text-tab--line-height: var(--text-tab-leading);
+  --text-suggest: var(--text-suggest);
+  --text-suggest--line-height: var(--text-suggest-leading);
+  --text-badge: var(--text-badge);
+  --text-price: var(--text-price);
+  --text-price--line-height: var(--text-price-leading);
+  --text-fine: var(--text-fine);
+  --text-fine--line-height: var(--text-fine-leading);
+  --text-intro-lead: var(--text-intro-lead);
+  --text-intro-lead--line-height: 1.5;
+  --text-intro-strong: var(--text-intro-strong);
+  --text-intro-strong--line-height: 1.15;
+  --text-intro-section: var(--text-intro-section);
+  --text-intro-section--line-height: 1.4;
 
   /* Radii — directly mapped to tokens.css (8px max) */
   --radius-none: var(--palette-radius-none);
@@ -92,6 +133,10 @@
   --radius-2xl: var(--palette-radius-xl);
   --radius-control: var(--radius-control);
   --radius-surface: var(--radius-surface);
+  --radius-search: var(--radius-search);
+  --radius-popup: var(--radius-popup);
+  --radius-menu-media: var(--radius-menu-media);
+  --radius-prompt: var(--radius-prompt);
 
   /* Elevation */
   --shadow-none: var(--palette-shadow-none);
@@ -103,6 +148,13 @@
   --shadow-inner: var(--palette-shadow-inner);
   --shadow-surface: var(--shadow-surface);
   --shadow-overlay: var(--shadow-overlay);
+  --shadow-popup: var(--shadow-popup);
+  --shadow-search: var(--shadow-search);
+  --shadow-search-panel: var(--shadow-search-panel);
+  --shadow-search-button: var(--shadow-search-button);
+  --shadow-float: var(--shadow-float);
+  --shadow-card: var(--shadow-card);
+  --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */
   --container-page: var(--layout-page-max);
@@ -134,6 +186,10 @@
 
 @utility duration-slow {
   transition-duration: var(--motion-slow);
+}
+
+@utility duration-slide {
+  transition-duration: var(--motion-slide);
 }
 
 @utility z-base {
@@ -198,4 +254,27 @@ body {
 
 .promo-gradient {
   background-image: var(--surface-promo);
+}
+
+/* Scrolls without a visible bar, such as a row of chips with its own arrow. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* Sideways row with a thin dark bar below it, as the card rows of the worldwide page. */
+@utility scrollbar-line {
+  &::-webkit-scrollbar {
+    height: 2px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--foreground);
+  }
+}
+
+/* Paints the muted surface out to the window edges while the content keeps the page width. */
+@utility bleed-muted {
+  border-image: linear-gradient(var(--surface-muted) 0 0) fill 0 / / 0 100vmax;
 }

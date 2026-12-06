@@ -3,6 +3,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useDebounce } from "@/hooks/use-debounce";
+import { queryKeys } from "@/lib/queryKeys";
 import type { SearchSuggestion } from "@/types/searchSuggestion";
 
 async function fetchSuggestions(query: string, signal: AbortSignal): Promise<SearchSuggestion[]> {
@@ -13,14 +14,14 @@ async function fetchSuggestions(query: string, signal: AbortSignal): Promise<Sea
   return response.json();
 }
 
-/** Asks for suggestions once the user pauses typing, from two characters. */
+/** Asks for suggestions once the user pauses typing, from the first character, as the reference site does. */
 export function useSearchSuggestions(text: string) {
   const query = useDebounce(text.trim());
 
   return useQuery({
-    queryKey: ["search-suggestions", query],
+    queryKey: queryKeys.searchSuggestions(query),
     queryFn: ({ signal }) => fetchSuggestions(query, signal),
-    enabled: query.length >= 2,
+    enabled: query.length > 0,
     retry: false,
   });
 }

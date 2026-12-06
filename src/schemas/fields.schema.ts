@@ -13,6 +13,12 @@ export const uploadedFile = (mimeTypes: string[], typeMessage: string) =>
 /** A text value in the URL. Missing or invalid becomes "", which means no limit. */
 export const urlText = z.string().trim().catch("");
 
+/** A URL param that can repeat: one value arrives as a string. Empty values are left out. */
+export const urlList = z.preprocess(
+  (value) => (typeof value === "string" ? [value] : value),
+  z.array(z.string()).catch([]).transform((values) => values.filter(Boolean)),
+);
+
 /** Text rules shared by the form schemas. */
 export const optionalText = z.string().trim().max(500, "Use 500 characters or fewer.");
 

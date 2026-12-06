@@ -26,7 +26,7 @@ export default async function MobileMenu() {
         {groups.map(({ title, items }) => (
           <div key={title}>
             <Paragraph size="xs" tone="muted" strong>{title}</Paragraph>
-            <HeaderLinks vertical label={title} items={items} />
+            <HeaderLinks label={title} items={items} />
           </div>
         ))}
         <div className="text-sm">

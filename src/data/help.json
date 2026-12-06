@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "buyer-help-center",
+    "title": "Buyer help center",
+    "intro": "Answers to the questions buyers ask most, from the first search to the delivered order.",
+    "sections": [
+      {
+        "title": "Finding products",
+        "text": "Search by name, browse the categories, or upload a photo or a product list. Filters narrow the results by price, minimum order and supplier country."
+      },
+      {
+        "title": "Prices by quantity",
+        "text": "Many products have lower unit prices for larger orders. The product page shows every quantity tier, and the cart uses the tier of your quantity."
+      },
+      {
+        "title": "Orders and delivery",
+        "text": "Follow each order under My orders. Delivery dates are estimates until the supplier ships."
+      }
+    ]
+  },
+  {
+    "slug": "open-a-dispute",
+    "title": "Open a dispute",
+    "intro": "When an order does not arrive or is not as described, start with a return or refund request.",
+    "sections": [
+      {
+        "title": "Before you open a dispute",
+        "text": "Message the supplier first: many problems are solved there. Keep photos of the goods and the packaging."
+      },
+      {
+        "title": "Request a return or refund",
+        "text": "Open the order under My orders and choose Request a return. Describe the problem and add your photos."
+      },
+      {
+        "title": "What happens next",
+        "text": "The supplier answers the request. You follow its status under Refunds and after-sales."
+      }
+    ]
+  },
+  {
+    "slug": "report-ip-infringement",
+    "title": "Report IP infringement",
+    "intro": "Tell us about a listing that uses your trademark, copyright or design without permission.",
+    "sections": [
+      {
+        "title": "What to include",
+        "text": "The link to the listing, proof that you own the right, and which part of the listing infringes it."
+      },
+      {
+        "title": "How to send it",
+        "text": "Send the report through Messages to the marketplace team. Reports are not accepted yet: this page is a sample until the service exists."
+      }
+    ]
+  },
+  {
+    "slug": "report-a-violation",
+    "title": "Report a violation",
+    "intro": "Tell us about a listing, supplier or message that breaks the marketplace rules.",
+    "sections": [
+      {
+        "title": "What to report",
+        "text": "Prohibited products, misleading listings, requests to pay outside the marketplace, and abusive messages."
+      },
+      {
+        "title": "How to send it",
+        "text": "Send the report through Messages to the marketplace team. Reports are not accepted yet: this page is a sample until the service exists."
+      }
+    ]
+  }
+]

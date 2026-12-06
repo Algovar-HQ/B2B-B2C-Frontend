@@ -12,7 +12,10 @@ type QuantityStepperProps = Omit<ComponentProps<"input">, "value" | "onChange"> 
   orderIncrement: number;
 };
 
-/** Quantity with buttons that follow the order rules. Any number can still be typed. */
+const roundClassName =
+  "size-8 min-h-0 rounded-full border-border-strong p-0 hover:border-cta hover:bg-cta hover:text-primary-foreground disabled:border-border disabled:bg-border disabled:text-subtle disabled:opacity-100";
+
+/** Quantity between two round buttons, as on the reference site, that follow the order rules. Any number can still be typed. */
 export default function QuantityStepper({
   value,
   onChange,
@@ -27,14 +30,13 @@ export default function QuantityStepper({
     onChange(String(minOrder + Math.max(0, nextSteps) * orderIncrement));
 
   return (
-    <div className="flex">
+    <div className="flex items-center">
       <Button
         variant="outline"
-        size="icon"
         aria-label="Decrease quantity"
         disabled={quantity <= minOrder}
         onClick={() => change(Math.ceil(steps) - 1)}
-        className="rounded-r-none"
+        className={roundClassName}
       >
         <Minus aria-hidden="true" className="size-4" />
       </Button>
@@ -44,15 +46,13 @@ export default function QuantityStepper({
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        // `relative` keeps the focus outline above the buttons.
-        className="relative w-20 rounded-none border-x-0 border-border-strong text-center"
+        className="h-8 min-h-0 w-14 border-0 bg-transparent px-1 text-center text-base"
       />
       <Button
         variant="outline"
-        size="icon"
         aria-label="Increase quantity"
         onClick={() => change(Math.floor(steps) + 1)}
-        className="rounded-l-none"
+        className={roundClassName}
       >
         <Plus aria-hidden="true" className="size-4" />
       </Button>

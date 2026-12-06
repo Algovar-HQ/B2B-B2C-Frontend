@@ -1,48 +1,32 @@
 // coding-standard: maintained
-import { LinkTabs } from "@/components/common";
-import { SupplierList } from "@/components/supplier";
+import SupplierList from "@/components/supplier/SupplierList";
 import { Title } from "@/components/ui";
+import { getSearchText } from "@/services/products";
 import { getSuppliers } from "@/services/suppliers";
-import { productSearchSchema, type ProductSearch } from "@/schemas/productSearch.schema";
-import { searchHref } from "@/lib/searchHref";
+import { productSearchSchema } from "@/schemas/productSearch.schema";
+import MessagesDock from "./MessagesDock";
 import ProductResults from "./ProductResults";
 
 type SearchResultsProps = Pick<PageProps<"/search">, "searchParams">;
 
-const tabs: { value: ProductSearch["tab"]; label: string }[] = [
-  { value: "products", label: "Products" },
-  { value: "suppliers", label: "Suppliers" },
-  { value: "worldwide", label: "Worldwide" },
-];
-
+/** The tab chosen in the header row: suppliers, or products (from all or from one country). */
 export default async function SearchResults({ searchParams }: SearchResultsProps) {
   const search = productSearchSchema.parse(await searchParams);
+  const { messages } = await getSearchText();
 
   return (
     <>
-      <LinkTabs
-        label="Search in"
-        items={[
-          { label: "AI Mode", href: "/ai-mode", active: false },
-          ...tabs.map(({ value, label }) => ({
-            label,
-            href: searchHref({ q: search.q, tab: value }),
-            active: value === search.tab,
-          })),
-        ]}
-      />
-      <Title level={1} className="my-2 wrap-break-word">
-        {search.q
-          ? `Results for "${search.q}"`
-          : search.tab === "suppliers"
-            ? "All suppliers"
-            : "All products"}
-      </Title>
       {search.tab === "suppliers" ? (
-        <SupplierList suppliers={await getSuppliers({ q: search.q })} />
+        <>
+          <Title level={1} className="my-2 wrap-break-word">
+            {search.q ? `Results for "${search.q}"` : "All suppliers"}
+          </Title>
+          <SupplierList suppliers={await getSuppliers({ q: search.q })} />
+        </>
       ) : (
         <ProductResults search={search} />
       )}
+      <MessagesDock text={messages} />
     </>
   );
 }

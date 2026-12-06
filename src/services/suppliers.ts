@@ -10,7 +10,8 @@ import type { Supplier } from "@/types/supplier";
 export async function getSuppliers({
   q = "",
   category,
-  capability,
+  capability = [],
+  country = [],
 }: Partial<SupplierSearch> = {}): Promise<Supplier[]> {
   const all = await Promise.all(
     suppliers.map(async ({ productSlugs, ...supplier }) => {
@@ -32,7 +33,8 @@ export async function getSuppliers({
   );
   return all.filter(
     (supplier) =>
-      (!capability || supplier.capabilities.includes(capability)) &&
+      capability.every((chosen) => supplier.capabilities.includes(chosen)) &&
+      (!country.length || country.includes(supplier.country)) &&
       supplier.products.some(
         (product) =>
           matchesQuery(product, q) && (!category || product.category === category),

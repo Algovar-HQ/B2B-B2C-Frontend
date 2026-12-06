@@ -2,17 +2,38 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductCard } from "@/components/product";
 import { Button, Title } from "@/components/ui";
+import { cn, sanitize } from "@/lib/utils";
 import type { Product } from "@/types/product";
+import { roundButtonClassName } from "./roundButton";
 
-type ProductCarouselProps = { title: string; products: Product[] };
+type ProductCarouselProps = { title: string; products?: Product[] };
 
-/** Titled row of product cards that scrolls sideways. */
+/** Titled row of product cards without frames that scrolls sideways, with round arrows over the pictures, as on the reference site. */
 export default function ProductCarousel({ title, products }: ProductCarouselProps) {
   const listRef = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState<"start" | "end" | undefined>("start");
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  // Halfway down the 154px pictures.
+  const arrowClassName = cn(roundButtonClassName, "absolute top-19.25 z-10 -translate-y-1/2");
+
+  const update = useCallback(() => {
+    const list = listRef.current;
+    if (!list) return;
+    setAtStart(list.scrollLeft <= 0);
+    setAtEnd(list.scrollLeft + list.clientWidth >= list.scrollWidth - 1);
+  }, []);
+
+  // Also when the row is first measured: a row that fits shows no arrows.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [update]);
 
   function move(direction: 1 | -1) {
     const list = listRef.current;
@@ -21,44 +42,30 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
 
   return (
     <section>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <Title level={2}>{title}</Title>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Previous products"
-            disabled={edge === "start"}
-            onClick={() => move(-1)}
-          >
-            <ChevronLeft aria-hidden="true" className="size-5" />
+      <Title level={2} className="text-xl leading-6.5 font-bold">{title}</Title>
+      <div className="relative mt-5">
+        <ul
+          ref={listRef}
+          onScroll={update}
+          className="flex snap-x gap-5 overflow-x-auto scroll-smooth scrollbar-none"
+        >
+          {sanitize(products, "array").map((product) => (
+            <li key={product?.id} className="grid w-38.5 shrink-0 snap-start *:border-0 *:bg-transparent *:p-0">
+              <ProductCard product={product} />
+            </li>
+          ))}
+        </ul>
+        {!atStart && (
+          <Button variant="outline" aria-label="Previous products" onClick={() => move(-1)} className={cn(arrowClassName, "left-3")}>
+            <ChevronLeft aria-hidden="true" className="size-4" />
           </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Next products"
-            disabled={edge === "end"}
-            onClick={() => move(1)}
-          >
-            <ChevronRight aria-hidden="true" className="size-5" />
+        )}
+        {!atEnd && (
+          <Button variant="outline" aria-label="Next products" onClick={() => move(1)} className={cn(arrowClassName, "right-3")}>
+            <ChevronRight aria-hidden="true" className="size-4" />
           </Button>
-        </div>
+        )}
       </div>
-      <ul
-        ref={listRef}
-        onScroll={({ currentTarget: { scrollLeft, clientWidth, scrollWidth } }) => {
-          setEdge(
-            scrollLeft <= 0 ? "start" : scrollLeft + clientWidth >= scrollWidth - 1 ? "end" : undefined,
-          );
-        }}
-        className="flex snap-x gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none]"
-      >
-        {products.map((product) => (
-          <li key={product.id} className="grid w-48 shrink-0 snap-start">
-            <ProductCard product={product} />
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

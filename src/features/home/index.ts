@@ -1,5 +1,7 @@
 // coding-standard: maintained
-export { default as BenefitsStrip } from "./BenefitsStrip";
-export { default as CategoryStrip } from "./CategoryStrip";
-export { default as FrequentlySearched } from "./FrequentlySearched";
-export { default as PromoBanner } from "./PromoBanner";
+export { default as CategorySidebar } from "./CategorySidebar";
+export { default as DiscoverySection } from "./DiscoverySection";
+export { default as HomeBanner } from "./HomeBanner";
+export { default as PromoStrip } from "./PromoStrip";
+export { default as RecommendedFeed } from "./RecommendedFeed";
+export { default as WelcomeBar } from "./WelcomeBar";

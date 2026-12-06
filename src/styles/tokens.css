@@ -69,12 +69,71 @@
     var(--palette-accent-600) 55%,
     var(--palette-primary-600) 100%
   );
+  /* Header and large search of the landing pages (the owner asked for the alibaba.com look) */
+  --palette-search-stops: #ff2d0d 2.73%, #ff5e1a 26.36%, #ff6400 50%, #ff7e0d 73.64%, #ffab1a 97.27%;
+  --surface-search: linear-gradient(83deg, var(--palette-search-stops));
+  --surface-search-button: linear-gradient(263deg, var(--palette-search-stops));
+  --surface-landing:
+    radial-gradient(50rem 30rem at 45% 0%, #fff3ea 0%, transparent 70%),
+    radial-gradient(30rem 25rem at 85% 5%, #ffebe8 0%, transparent 70%),
+    radial-gradient(35rem 25rem at 100% 0%, #f0fcff 0%, transparent 70%),
+    linear-gradient(#fffaf5, #fffaf5);
+  --palette-primary-cta: #ff6600; /* Create account in the header */
+  /* Header menu panels (alibaba.com look, owner's decision): their own colors, nowhere else */
+  --palette-menu-info-50: #cbeaff;  /* manufacturers card */
+  --palette-menu-info-900: #00346d;
+  --palette-menu-sell-500: #2b73ff;
+  --palette-menu-sell-700: #0047d1;
+  --palette-menu-sell-900: #082258;
+  --palette-menu-deal-50: #fff8f6;  /* dropshipping cards */
+  --palette-menu-deal-100: #ffe2da;
+  --palette-menu-deal-700: #d64000;
+  --palette-menu-deal-800: #cc3d00;
+  --surface-menu-sell: linear-gradient(100deg, #e6f0ff 0%, #f3f8ff 100%);
+  /* Home page (alibaba.com look, owner's decision): nowhere else */
+  --surface-home-promo: linear-gradient(90deg, #ffe4ca 0%, #ffd3d4 100%);
+  /* AI Mode workspace (alibaba.com look, owner's decision): nowhere else */
+  --palette-ai-sidebar: #f2f4f6;
+  --palette-ai-prompt-border: #ff9359;
+  --palette-ai-intro-50: #fffdf0;     /* page about AI Mode */
+  --palette-ai-intro-accent: #ff4d00;
+  --palette-home-promo-900: #4b1d1f;
+  /* Search results (alibaba.com look, owner's decision): product cards, white with a warm fade at the bottom */
+  --surface-result-card:
+    linear-gradient(var(--palette-neutral-0) 91.76%, rgb(255 255 255 / 0.5) 100%),
+    linear-gradient(73deg, #ffd8d8 0%, #fff2eb 57.36%, #fffce5 100%);
+  /* Worldwide page (alibaba.com look, owner's decision): industry hub cards in turn, and the blue notes of the picks */
+  --palette-hub-1: #568061;
+  --palette-hub-2: #967000;
+  --palette-hub-3: #268475;
+  --palette-hub-4: #c45516;
+  --palette-hub-5: #378276;
+  --palette-pick-info: #0066cc;
+  /* Sale red of discounts (alibaba.com look, owner's decision): worldwide picks and the product page */
+  --palette-sale: #de0505;
+  /* Product page (alibaba.com look, owner's decision): coupon and offer text, protection icons, the sale strip */
+  --palette-offer-50: #ffedea;
+  --palette-offer-800: #b83b00;
+  --palette-good: #0d8046;
+  --surface-sale-banner: linear-gradient(90deg, #ffd6dd 0%, #ffe9ec 55%, #fff4f5 100%);
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-heading: var(--font-sans);
   --text-display: clamp(2.25rem, 4vw, 3.25rem);
+  --text-tab: 1.75rem;          /* 28px tabs above the large search */
+  --text-tab-leading: 2.125rem; /* 34px */
+  --text-suggest: 0.9375rem;         /* 15px suggestions of the header search */
+  --text-suggest-leading: 1.3125rem; /* 21px */
+  --text-badge: 0.5rem;              /* 8px small print of the app store badges */
+  --text-price: 1.625rem;           /* 26px prices of the product page */
+  --text-price-leading: 2.4375rem;  /* 39px */
+  --text-fine: 0.6875rem;            /* 11px note below the AI Mode workspace */
+  --text-fine-leading: 1rem;
+  --text-intro-lead: clamp(2rem, 5vw, 3.75rem);     /* 60px first line on the page about AI Mode */
+  --text-intro-strong: clamp(2.75rem, 7vw, 5.5rem); /* 88px its large line */
+  --text-intro-section: clamp(2.25rem, 5vw, 4rem);  /* 64px its section titles */
 
   /* Radius — tight ecommerce geometry (8px max on surfaces) */
   --palette-radius-none: 0;
@@ -83,7 +142,11 @@
   --palette-radius-md: 0.25rem;   /* 4px */
   --palette-radius-lg: 0.375rem;  /* 6px */
   --palette-radius-xl: 0.5rem;    /* 8px maximum */
-  --palette-radius-full: 9999px;  /* avatars and status dots only */
+  --palette-radius-full: 9999px;  /* avatars, status dots, and the header and search buttons */
+  --palette-radius-search: 1.25rem; /* 20px, the search boxes of the header only */
+  --palette-radius-popup: 0.75rem;  /* 12px, header popups, menu panel cards, search result cards and the worldwide guide only */
+  --palette-radius-menu-media: 1rem; /* 16px, the large picture of a menu panel and the verified supplier cards of the worldwide page */
+  --palette-radius-prompt: 1.5rem;   /* 24px, the prompt box of AI Mode */
 
   /* Shadows — neutral ink tint (#111111), flat commerce separation */
   --palette-shadow-none: none;
@@ -108,6 +171,7 @@
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 320ms;
+  --motion-slide: 500ms; /* slides of the carousels (alibaba.com look) */
   --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
@@ -144,6 +208,28 @@
   --primary-foreground: var(--palette-neutral-0);
   --primary-subtle: var(--palette-primary-50);
   --primary-text: var(--palette-primary-700);
+  --cta: var(--palette-primary-cta);
+  --menu-info: var(--palette-menu-info-50);
+  --menu-info-foreground: var(--palette-menu-info-900);
+  --menu-sell-accent: var(--palette-menu-sell-500);
+  --menu-sell-action: var(--palette-menu-sell-700);
+  --menu-sell-foreground: var(--palette-menu-sell-900);
+  --menu-deal: var(--palette-menu-deal-50);
+  --menu-deal-border: var(--palette-menu-deal-100);
+  --menu-deal-accent: var(--palette-menu-deal-700);
+  --menu-deal-highlight: var(--palette-menu-deal-800);
+  --home-promo-foreground: var(--palette-home-promo-900);
+  --hub-1: var(--palette-hub-1);
+  --hub-2: var(--palette-hub-2);
+  --hub-3: var(--palette-hub-3);
+  --hub-4: var(--palette-hub-4);
+  --hub-5: var(--palette-hub-5);
+  --pick-info: var(--palette-pick-info);
+  --sale: var(--palette-sale);
+  --offer: var(--palette-offer-50);
+  --offer-foreground: var(--palette-offer-800);
+  --good: var(--palette-good);
+  --action-deep: var(--palette-menu-deal-700); /* Company profile button and review avatars of the product page */
 
   --secondary: var(--palette-neutral-100);
   --secondary-hover: var(--palette-neutral-200);
@@ -173,6 +259,7 @@
 
   --promo-foreground: var(--palette-neutral-0);
   --backdrop: rgb(17 17 17 / 0.5);
+  --backdrop-menu: rgb(0 0 0 / 0.6); /* below the open category panel */
 
   /* shadcn / component surface compatibility */
   --card: var(--surface);
@@ -186,7 +273,10 @@
   --chart-4: var(--palette-accent-600);
   --chart-5: var(--palette-neutral-300);
 
-  --sidebar: var(--surface-muted);
+  --sidebar: var(--palette-ai-sidebar);
+  --ai-prompt-border: var(--palette-ai-prompt-border);
+  --ai-intro: var(--palette-ai-intro-50);
+  --ai-intro-accent: var(--palette-ai-intro-accent);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -197,10 +287,21 @@
 
   --radius-control: var(--palette-radius-md);
   --radius-surface: var(--palette-radius-lg);
+  --radius-search: var(--palette-radius-search);
+  --radius-popup: var(--palette-radius-popup);
+  --radius-menu-media: var(--palette-radius-menu-media);
+  --radius-prompt: var(--palette-radius-prompt);
   --radius: var(--radius-control);
 
   --shadow-surface: var(--palette-shadow-xs);
   --shadow-overlay: var(--palette-shadow-lg);
+  --shadow-popup: 0 6px 12px 4px rgb(0 0 0 / 0.08);
+  --shadow-search: 0 4px 20px rgb(0 0 0 / 0.05);       /* header search box with the focus */
+  --shadow-search-panel: 0 4px 20px rgb(0 0 0 / 0.25); /* panel below the header search */
+  --shadow-search-button: inset 0 0 8px rgb(255 255 255 / 0.4); /* soft light inside the search button */
+  --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.12);     /* home page: pills, carousel arrows, side toolbar */
+  --shadow-card: 0 0 8px rgb(0 0 0 / 0.06);           /* cards of the product page */
+  --shadow-prompt: 0 0 8px rgb(250 100 0 / 0.12);      /* prompt box of AI Mode */
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
 
@@ -222,6 +323,13 @@
     var(--palette-accent-700) 55%,
     var(--palette-primary-700) 100%
   );
+
+  --surface-landing: var(--surface-hero);
+  --surface-result-card: linear-gradient(var(--palette-neutral-900), var(--palette-neutral-900));
+  --surface-sale-banner: linear-gradient(90deg, var(--palette-accent-900) 0%, var(--palette-neutral-900) 100%);
+  --offer: var(--palette-accent-900);
+  --offer-foreground: var(--palette-primary-300);
+  --shadow-card: 0 0 8px rgb(0 0 0 / 0.5);
 
   --background: var(--palette-neutral-950);
   --foreground: var(--palette-neutral-50);
@@ -272,11 +380,15 @@
   --backdrop: rgb(0 0 0 / 0.72);
 
   --sidebar: var(--palette-neutral-900);
+  --ai-intro: var(--palette-neutral-950);
   --sidebar-accent: var(--palette-neutral-800);
   --sidebar-accent-foreground: var(--palette-neutral-50);
 
   --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.35);
   --shadow-overlay: 0 14px 32px rgb(0 0 0 / 0.55);
+  --shadow-popup: 0 6px 12px 4px rgb(0 0 0 / 0.4);
+  --shadow-search-panel: 0 4px 20px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.5);
 }
 }
 

@@ -1,6 +1,7 @@
 // coding-standard: maintained
-import { RotateCcw, ShieldCheck } from "lucide-react";
-import { Paragraph, Title } from "@/components/ui";
+import { ChevronRight, RotateCcw, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { Paragraph } from "@/components/ui";
 
 const points = [
   {
@@ -15,19 +16,25 @@ const points = [
   },
 ];
 
-/** What the marketplace plans to offer for every order. */
+/** What the marketplace plans to offer for every order; the title leads to the help center. */
 export default function OrderProtection() {
   return (
     <>
-      <Title level={4} as="h2">Order protection</Title>
-      <ul className="mt-2 flex flex-col gap-3">
+      <Link
+        href="/help/buyer-help-center"
+        className="flex items-center justify-between gap-2 text-base leading-6 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        Order protection
+        <ChevronRight aria-hidden="true" className="size-5" />
+      </Link>
+      <ul className="mt-3 flex flex-col gap-3">
         {points.map(({ Icon, title, text }) => (
-          <li key={title} className="flex gap-2">
-            <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <div>
-              <Paragraph strong>{title}</Paragraph>
-              <Paragraph size="xs" tone="muted">{text}</Paragraph>
-            </div>
+          <li key={title}>
+            <Paragraph strong className="flex items-center gap-2 leading-5">
+              <Icon aria-hidden="true" className="size-4 shrink-0 text-good" />
+              {title}
+            </Paragraph>
+            <Paragraph size="xs" tone="subtle" className="mt-1 line-clamp-2 pl-6 leading-4">{text}</Paragraph>
           </li>
         ))}
       </ul>

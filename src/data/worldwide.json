@@ -1,0 +1,46 @@
+{
+  "guide": {
+    "title": "Your guide to suppliers in every region",
+    "open": "How sourcing worldwide works",
+    "points": [
+      {
+        "icon": "reach",
+        "label": "More regions to buy from",
+        "text": [
+          "Compare suppliers from different countries in one place and filter them by country.",
+          "Buying from more than one region spreads your risk and brings products you may not find elsewhere."
+        ]
+      },
+      {
+        "icon": "duties",
+        "label": "Compare import duties",
+        "text": [
+          "Import duties depend on where the goods are made.",
+          "Check the rate your country charges for each origin before you order, and pick the one that costs you less."
+        ]
+      },
+      {
+        "icon": "delivery",
+        "label": "Closer to your customers",
+        "text": [
+          "A supplier near you or your customers can mean lower freight and shorter transit.",
+          "Filter by supplier country to find the origins closest to where your goods need to be."
+        ]
+      }
+    ],
+    "links": [
+      { "label": "Buyer help center", "href": "/help/buyer-help-center" },
+      { "label": "If an order goes wrong", "href": "/help/open-a-dispute" }
+    ]
+  },
+  "countries": { "label": "Supplier countries", "all": "All", "more": "More countries" },
+  "hubs": { "title": "Industry hubs worldwide", "from": "from", "explore": "Explore now" },
+  "picks": {
+    "title": "Picks from around the world",
+    "deal": { "title": "Top deals in", "note": "Lower price" },
+    "trending": { "title": "Best sellers in" },
+    "fast": { "title": "Fast dispatch for", "note": "Ships in" }
+  },
+  "verified": { "title": "Verified suppliers" },
+  "feed": { "title": "More from these suppliers" }
+}

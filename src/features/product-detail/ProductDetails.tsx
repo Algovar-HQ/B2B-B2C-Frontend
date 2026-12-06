@@ -1,37 +1,45 @@
 // coding-standard: maintained
+import { ChevronRight, Flag, Palette } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumb } from "@/components/common";
-import { ProductList, ReviewList } from "@/components/product";
+import { ProductCard, ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
-import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
-import { averageRating } from "@/lib/averageRating";
+import { Paragraph, Title } from "@/components/ui";
 import { countryName } from "@/lib/countryName";
 import { searchHref } from "@/lib/searchHref";
+import { sanitize } from "@/lib/utils";
 import { getProduct, getRelatedProducts } from "@/services/products";
 import { getReviews } from "@/services/reviews";
 import { getSupplierOf } from "@/services/suppliers";
-import BuyBox from "./BuyBox";
-import CouponStrip from "./CouponStrip";
 import HistoryRecorder from "./HistoryRecorder";
-import OptionFields from "./OptionFields";
-import OrderProtection from "./OrderProtection";
-import PriceTiers from "./PriceTiers";
+import KnowSupplier from "./KnowSupplier";
+import OrderPanel from "./OrderPanel";
 import ProductAttributes from "./ProductAttributes";
 import ProductCarousel from "./ProductCarousel";
 import ProductGallery from "./ProductGallery";
 import ProductJsonLd from "./ProductJsonLd";
+import ProductOverview from "./ProductOverview";
 import ProductSections from "./ProductSections";
+import ProductSidePanel from "./ProductSidePanel";
 import PurchaseForm from "./PurchaseForm";
-import SeeReviews from "./SeeReviews";
+import SaleBanner from "./SaleBanner";
+import { roundButtonClassName } from "./roundButton";
 
 type ProductDetailsProps = Pick<PageProps<"/products/[slug]">, "params">;
 
+const MORE_FROM_SUPPLIER_ID = "more-from-supplier";
+
+/**
+ * Product page in the layout of the reference site: pictures and supplier, the product, and the order panel in three
+ * columns; then recommendations and the sections beside a panel that stays in view; then more products and searches.
+ */
 export default async function ProductDetails({ params }: ProductDetailsProps) {
   const { slug } = await params;
-  const [product, supplier, related, reviews] = await Promise.all([
+  const [product, supplier, relatedList, reviewList] = await Promise.all([
     getProduct(slug),
     getSupplierOf(slug),
     getRelatedProducts(slug),
@@ -39,159 +47,169 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
   ]);
   if (!product) notFound();
 
+  const related = sanitize(relatedList, "array");
+  const reviews = sanitize(reviewList, "array");
+  const specifications = sanitize(product?.specifications, "array");
   const attributes = [
-    { name: "Brand", value: product.brand },
-    { name: "Category", value: product.category },
-    { name: "Supplier country", value: countryName(product.country) },
-    ...product.specifications,
+    { name: "Brand", value: product?.brand },
+    { name: "Category", value: product?.category },
+    { name: "Supplier country", value: countryName(product?.country) },
+    ...specifications,
   ];
-  const moreFromSupplier = supplier?.products.filter((item) => item.slug !== slug) ?? [];
+  const customization = specifications
+    .filter((specification) => specification?.name === "Customization")
+    .flatMap((specification) => specification?.value?.split(", "));
+  const moreFromSupplier = sanitize(supplier?.products, "array").filter((item) => item?.slug !== slug);
+  const contact = supplier && { name: supplier?.name, responseTime: supplier?.responseTime };
+  const relatedSearches = [...new Set([product?.category, product?.brand, ...specifications.map((specification) => specification?.value)])];
 
   return (
-    <article>
+    // The breadcrumb sits right below the header, as on the reference site.
+    <article className="lg:-mt-6">
       <ProductJsonLd product={product} />
       <HistoryRecorder slug={slug} />
       <Breadcrumb
         items={[
           { label: "All products", href: "/search" },
-          { label: product.category, href: searchHref({ category: product.category }) },
+          { label: product?.category, href: searchHref({ category: product?.category }) },
         ]}
       />
 
       <PurchaseForm product={product}>
-        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-6">
-          <div className="flex min-w-0 flex-col gap-10">
-            <div className="grid items-start gap-6 md:grid-cols-2">
-              {/* On small screens the supplier comes last, on larger ones it sits below the images. */}
-              <div className="contents md:flex md:min-w-0 md:flex-col md:gap-4 lg:sticky lg:top-(--layout-header-height)">
-                <ProductGallery images={product.images}>
-                  <Suspense>
-                    <WishlistToggle kind="product" slug={slug} />
-                  </Suspense>
-                </ProductGallery>
-                {supplier && (
-                  <div className="order-last md:order-none">
-                    <SupplierBox supplier={supplier} />
-                  </div>
-                )}
-              </div>
+        <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)_minmax(0,283fr)]">
+          <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-(--layout-header-height)">
+            <ProductGallery images={product?.images}>
+              <Suspense>
+                <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
+              </Suspense>
+            </ProductGallery>
+            {supplier && <SupplierBox supplier={supplier} />}
+          </div>
+          <ProductOverview product={product} reviews={reviews} attributes={attributes} customization={customization} />
+          <OrderPanel product={product} supplier={contact} />
+        </div>
 
-              <div className="min-w-0 divide-y divide-border rounded-surface border border-border bg-surface px-4 shadow-surface">
-                <div className="py-4">
-                  <Title level={2} as="h1">{product.title}</Title>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
-                    {reviews.length > 0 && (
-                      <SeeReviews average={averageRating(reviews)} count={reviews.length} />
-                    )}
-                    {product.sold && <span>{product.sold}</span>}
-                    {product.certificates.map(({ name }) => (
-                      <Badge key={name}>{name}</Badge>
-                    ))}
-                    <Badge variant="outline">Sample data</Badge>
-                  </div>
-                </div>
-                <div className="py-4">
-                  {product.discountLabel && (
-                    <Paragraph className="mb-3 flex items-center gap-2">
-                      <Badge variant="accent">{product.discountLabel}</Badge>
-                      <Text tone="subtle" className="line-through">{product.originalPrice}</Text>
-                    </Paragraph>
-                  )}
-                  <PriceTiers product={product} />
-                  <div className="mt-4">
-                    <CouponStrip coupon={product.coupon} currency={product.currency} />
-                  </div>
-                </div>
-                <div className="py-4">
-                  <OptionFields product={product} />
-                </div>
-                <div className="py-4">
-                  <Title level={4} as="h2">Key attributes</Title>
-                  <dl className="mt-3 grid grid-cols-2 gap-4 rounded-surface bg-surface-muted p-4 text-sm xl:grid-cols-3">
-                    {attributes.slice(0, 6).map(({ name, value }) => (
-                      <div key={name} className="min-w-0">
-                        <Text as="dt" tone="muted">{name}</Text>
-                        <Text as="dd" strong>{value}</Text>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-            </div>
-
-            <ProductCarousel title="Other products for you" products={related} />
-
+        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,850fr)_minmax(0,334fr)] lg:items-start">
+          <div className="flex min-w-0 flex-col gap-8">
+            <ProductCarousel title="More products for your business" products={related} />
             <ProductSections
               sections={[
+                ...(customization.length > 0
+                  ? [
+                      {
+                        label: "Service",
+                        title: "Service",
+                        content: (
+                          <ul className="flex flex-col gap-6">
+                            {customization.map((option) => (
+                              <li key={option}>
+                                <Link
+                                  href={`/rfq?product=${slug}`}
+                                  className="inline-flex items-center gap-1 text-base hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                                >
+                                  <Palette aria-hidden="true" className="size-5 text-primary" />
+                                  {option} on request
+                                  <ChevronRight aria-hidden="true" className="size-4" />
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ),
+                      },
+                    ]
+                  : []),
                 {
                   label: "Attributes",
-                  title: "Attributes",
-                  content: <ProductAttributes product={product} attributes={attributes} />,
+                  title: "Key attributes",
+                  content: (
+                    <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
+                  ),
                 },
                 {
                   label: "Reviews",
                   title: "Ratings and reviews",
-                  content: (
-                    <ReviewList productReviews={reviews} storeReviews={supplier?.reviews ?? []} />
-                  ),
+                  content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
                 },
                 ...(supplier
                   ? [
                       {
                         label: "Supplier",
                         title: "About the supplier",
-                        content: (
-                          <>
-                            <SupplierBox detailed supplier={supplier} />
-                            <Button asChild variant="secondary" className="mt-4">
-                              <Link href={`/suppliers/${supplier.slug}`}>Company profile</Link>
-                            </Button>
-                          </>
-                        ),
+                        content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
                       },
                     ]
                   : []),
                 {
                   label: "Description",
-                  title: "Product description",
+                  title: "Product description from the supplier",
+                  action: (
+                    <Link
+                      href="/help/report-a-violation"
+                      className="flex shrink-0 items-center gap-2 text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      <Flag aria-hidden="true" className="size-5" />
+                      Report this product
+                    </Link>
+                  ),
                   content: (
-                    <Paragraph className="max-w-prose">{product.description}</Paragraph>
+                    <>
+                      <Paragraph className="max-w-prose text-base">{product?.description}</Paragraph>
+                      <ul className="mt-6 flex max-w-200 flex-col gap-4">
+                        {sanitize(product?.images, "array").map((image) => (
+                          <li key={image?.src}>
+                            <Image src={image?.src} alt={image?.alt} width={800} height={800} className="w-full bg-media" />
+                          </li>
+                        ))}
+                      </ul>
+                    </>
                   ),
                 },
               ]}
             />
           </div>
-
-          <aside
-            aria-label="Order"
-            className="contents lg:block lg:rounded-surface lg:border lg:border-border lg:bg-surface lg:p-4 lg:shadow-surface"
-          >
-            <div className="text-sm lg:mb-4">
-              <Title level={4} as="h2">Shipping</Title>
-              <Paragraph tone="muted" className="mt-2">
-                Shipping fee, tax and delivery date are not available yet. Request a quote to ask the
-                supplier.
-              </Paragraph>
-              <div className="mt-4 border-t border-border pt-4">
-                <OrderProtection />
-              </div>
-            </div>
-            <BuyBox
+          <div className="hidden lg:block lg:sticky lg:top-(--layout-header-height)">
+            <ProductSidePanel
               product={product}
-              supplier={supplier && { name: supplier.name, responseTime: supplier.responseTime }}
+              supplier={contact}
+              banner={product?.discountLabel && <SaleBanner discountLabel={product?.discountLabel} />}
             />
-          </aside>
+          </div>
         </div>
       </PurchaseForm>
 
-      {supplier && moreFromSupplier.length > 0 && (
-        <section className="mt-10">
-          <Title level={2} className="mb-4">
-            More from {supplier.name}
-          </Title>
-          <ProductList products={moreFromSupplier} />
+      <div className="mt-10 flex flex-col gap-10">
+        <ProductCarousel
+          title="You may also need"
+          products={related.filter((item) => item?.category !== product?.category)}
+        />
+        {moreFromSupplier.length > 0 && (
+          <section id={MORE_FROM_SUPPLIER_ID} className="scroll-mt-(--layout-header-height)">
+            <Title level={2} className="text-xl leading-6.5 font-bold">More products from this supplier</Title>
+            <ul className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
+              {moreFromSupplier.map((item) => (
+                <li key={item?.slug} className="grid *:border-0 *:bg-transparent *:p-0">
+                  <ProductCard product={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section>
+          <Title level={2} className="text-xl leading-7 font-bold">Related searches</Title>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {relatedSearches.map((term) => (
+              <li key={term}>
+                <Link
+                  href={searchHref({ q: term })}
+                  className="flex h-9 items-center rounded-full bg-muted px-4 text-sm hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {term}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-      )}
+      </div>
     </article>
   );
 }

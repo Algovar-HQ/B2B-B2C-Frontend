@@ -1,0 +1,123 @@
+{
+  "promo": "See how AI Mode makes sourcing easier",
+  "title": "Every sourcing task in one ask",
+  "placeholder": "What can AI Mode do for your business?",
+  "disclaimer": "Answers come from AI. Check important details before you rely on them.",
+  "sidebar": {
+    "title": "AI Mode",
+    "newChat": "New chat",
+    "history": "History",
+    "settings": "Settings",
+    "close": "Close sidebar",
+    "open": "Open sidebar"
+  },
+  "box": {
+    "attach": "Add files",
+    "mode": "Auto",
+    "modeLabel": "Answer mode",
+    "send": "Send",
+    "removeImage": "Remove image"
+  },
+  "examples": { "label": "Example tasks", "more": "More tasks" },
+  "categories": [
+    {
+      "label": "Featured",
+      "prompts": [
+        {
+          "text": "Change the round neck of this t-shirt to a polo collar with a thin contrast trim. Keep the fabric, color and fit the same.",
+          "image": "/products/shirt.svg"
+        },
+        { "text": "Find the three fastest-growing home and kitchen categories this year and suggest products to source for each." },
+        { "text": "Find manufacturers of [product], compare the top three on price, MOQ and lead time, and write a short report." },
+        { "text": "I want to buy [product link] at around [X] USD per unit. Draft an inquiry to the supplier and help me agree on price and terms." },
+        { "text": "I sell coffee online in Germany and need paper cups in three sizes. Find suppliers with an MOQ under 500 and quick delivery to Europe." }
+      ]
+    },
+    {
+      "label": "Design",
+      "icon": "design",
+      "cards": [
+        {
+          "title": "Product restyling",
+          "image": "/products/shirt-set.svg",
+          "prompt": "Restyle this shirt in three new colors for a summer collection. Keep the cut and the logo position."
+        },
+        {
+          "title": "Marketing posters",
+          "image": "/products/watch-set.svg",
+          "prompt": "Make a sale poster from this product picture with a bright background and \"Up to 30% off\" as the headline."
+        },
+        {
+          "title": "Brand logo design",
+          "image": "/products/bag.svg",
+          "prompt": "Design three simple logo ideas for a bag brand called [name] that fit on a printed label."
+        },
+        {
+          "title": "Tech pack creation",
+          "image": "/products/jacket-set.svg",
+          "prompt": "Write a tech pack for this jacket with sizes, materials, colors and stitching details a factory can follow."
+        },
+        {
+          "title": "Social media visuals",
+          "image": "/products/lamp-set.svg",
+          "prompt": "Create a square social media picture of this lamp in a cozy living room at night."
+        },
+        {
+          "title": "Colorway generation",
+          "image": "/products/phone-set.svg",
+          "prompt": "Show this product in five colorways that suit a young, outdoor audience."
+        }
+      ]
+    },
+    {
+      "label": "Trend discovery",
+      "icon": "trends",
+      "prompts": [
+        { "text": "Which smart home products are selling best this season, and what price range do buyers expect?" },
+        { "text": "Show me rising product ideas for owners of older dogs." },
+        { "text": "Compare demand for reusable water bottles in the US and the UK." },
+        { "text": "Which colors and materials are popular for tote bags this year?" }
+      ]
+    },
+    {
+      "label": "Supplier vetting",
+      "icon": "vetting",
+      "prompts": [
+        { "text": "Check the business background of [supplier] and tell me if it can make 5,000 units a month." },
+        { "text": "Compare the certificates and years in business of these three suppliers: [names]." },
+        { "text": "Is [supplier] a manufacturer or a trading company? Explain how you can tell." },
+        { "text": "Summarize what buyers say about the delivery times of [supplier]." }
+      ]
+    },
+    {
+      "label": "AI negotiation",
+      "icon": "negotiation",
+      "prompts": [
+        { "text": "Ask [supplier] for a better unit price on 2,000 pieces and a shorter lead time." },
+        { "text": "Send the same inquiry about [product] to five suppliers and collect their quotes." },
+        { "text": "Draft a polite message that asks for free samples before a bulk order." },
+        { "text": "Help me agree on payment terms of 30% before production and 70% after delivery." }
+      ]
+    },
+    {
+      "label": "Sourcing and comparison",
+      "icon": "sourcing",
+      "prompts": [
+        { "text": "Find 10 suppliers of steel water bottles with logo printing and compare price, MOQ and rating." },
+        { "text": "Find the same or similar products as this picture and compare their prices and MOQs.", "image": "/products/watch.svg" },
+        { "text": "I need 1,000 cotton t-shirts under 3 USD each. Which suppliers fit best?" },
+        { "text": "Compare LED desk lamps from different suppliers by unit price at 500 pieces." }
+      ]
+    },
+    {
+      "label": "Logistics service",
+      "icon": "logistics",
+      "prompts": [
+        { "text": "How long does sea freight take from China to Rotterdam for one pallet?" },
+        { "text": "Compare air and sea shipping for 200 kg of clothing to Canada." },
+        { "text": "Which documents do I need to import electronics into Australia?" },
+        { "text": "Find a freight forwarder that delivers door to door in Dubai." }
+      ]
+    }
+  ]
+}

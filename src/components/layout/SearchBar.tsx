@@ -1,62 +1,58 @@
 // coding-standard: maintained
-import { Camera, FileText } from "lucide-react";
 import Form from "next/form";
-import Link from "next/link";
-import { Tooltip } from "@/components/common";
 import { Button } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { SearchSparkIcon } from "./searchIcons";
 import SearchInput from "./SearchInput";
+import SearchTools from "./SearchTools";
 
-const tools = [
-  { label: "Image Search", href: "/image-search", Icon: Camera },
-  { label: "Search with File", href: "/file-search", Icon: FileText },
-];
-
-/** `compact` is the one-line version in the header bar, with the tools as icons. */
+/**
+ * `compact` is the one-line version in the header bar, with the tools as icons. While it has the focus its box opens over
+ * the page in the layout of the large one (`group/search`), as on the reference site.
+ */
 export default function SearchBar({ compact = false }: { compact?: boolean }) {
-  const { placeholder, buttonLabel } = siteData.search;
-
   return (
-    <Form action="/search" role="search" className={cn("w-full", !compact && "mx-auto max-w-3xl")}>
+    <Form action="/search" role="search" className={cn("w-full", compact ? "group/search relative h-10.5" : "mx-auto max-w-240")}>
+      {/* The gradient shows as the border around the white box. */}
       <div
         className={cn(
-          "relative rounded-xl border-2 border-primary bg-surface",
-          compact ? "flex items-center gap-1 p-0.5" : "p-3",
+          "rounded-search bg-(image:--surface-search)",
+          compact ? "absolute inset-x-0 top-0 z-dropdown p-px focus-within:p-0.5" : "p-0.5",
         )}
       >
-        <SearchInput placeholder={placeholder} className={cn(compact && "px-3 text-sm")} />
         <div
           className={cn(
-            "flex items-center",
-            compact ? "gap-1" : "mt-2 flex-wrap justify-between gap-3",
+            "relative bg-surface focus-within:shadow-search",
+            compact
+              ? "flex items-center gap-2 rounded-[calc(var(--radius-search)-1px)] py-1 pr-1 focus-within:block focus-within:rounded-[calc(var(--radius-search)-2px)] focus-within:p-4"
+              : "rounded-[calc(var(--radius-search)-2px)] p-4",
           )}
         >
-          <div className={cn("flex text-xs text-foreground", !compact && "flex-wrap gap-x-4")}>
-            {tools.map(({ label, href, Icon }) => {
-              const link = (
-                <Link
-                  key={href}
-                  href={href}
-                  className={cn(
-                    "inline-flex items-center gap-1 hover:underline focus-visible:outline-2 focus-visible:outline-ring",
-                    compact ? "hidden size-10 justify-center sm:inline-flex lg:hidden xl:inline-flex" : "min-h-11",
-                  )}
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                  <span className={cn(compact && "sr-only")}>{label}</span>
-                </Link>
-              );
-              return compact ? (
-                <Tooltip key={href} content={label}>
-                  {link}
-                </Tooltip>
-              ) : (
-                link
-              );
-            })}
+          <SearchInput compact={compact} />
+          <div
+            className={cn(
+              "flex items-center",
+              compact
+                ? "gap-2 group-focus-within/search:mt-2.5 group-focus-within/search:min-h-11 group-focus-within/search:flex-wrap group-focus-within/search:justify-between group-focus-within/search:gap-3"
+                : "mt-4 min-h-11 flex-wrap justify-between gap-3",
+            )}
+          >
+            <SearchTools compact={compact} />
+            <Button
+              type="submit"
+              variant="search"
+              className={cn(
+                "py-0",
+                compact
+                  ? "min-h-8 px-4 group-focus-within/search:min-h-11 group-focus-within/search:px-6 group-focus-within/search:text-base"
+                  : "min-h-11 px-6 text-base",
+              )}
+            >
+              <SearchSparkIcon aria-hidden="true" className={compact ? "size-4 group-focus-within/search:size-5" : "size-5"} />
+              {siteData.search.buttonLabel}
+            </Button>
           </div>
-          <Button type="submit">{buttonLabel}</Button>
         </div>
       </div>
     </Form>

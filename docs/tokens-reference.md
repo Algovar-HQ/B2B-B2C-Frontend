@@ -26,6 +26,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--input` | `#d1d5db` | `#3a3a3a` | `border-input` | Form control borders |
 | `--ring` | `#ff7a1a` | `#ff8a3d` | `outline-ring ring-ring` | Keyboard focus ring |
 | `--backdrop` | `rgb(17 17 17 / 0.5)` | `rgb(0 0 0 / 0.72)` | `bg-backdrop` | Modal/drawer overlay scrim |
+| `--backdrop-menu` | `rgb(0 0 0 / 0.6)` | `rgb(0 0 0 / 0.6)` | `bg-backdrop-menu` | Below the open category panel of the header |
 
 ### Brand (`primary` — Orange `#FA6400`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -35,6 +36,19 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--primary-foreground` | `#ffffff` | `#ffffff` | `text-primary-foreground` | Text inside solid primary buttons |
 | `--primary-subtle` | `#fff5ed` | `20% primary-500` | `bg-primary-subtle` | Soft orange highlights / active backgrounds |
 | `--primary-text` | `#cc4900` | `#ffa76b` | `text-primary-text` | Small inline links & labels (`>= 4.5:1` contrast) |
+| `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
+| `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
+| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
+| `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
+| `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace only |
+| `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
+| `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
+| `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
+| `--hub-1` … `--hub-5` / `--pick-info` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info` | Industry hub cards and the blue notes of the picks, worldwide page only |
+| `--sale` | `#de0505` | same | `bg-sale`, `text-sale` | Discount badges and amounts: worldwide picks and the product page |
+| `--offer` / `--offer-foreground` | `#ffedea` / `#b83b00` | `accent-900` / `primary-300` | `bg-offer`, `text-offer-foreground` | Coupon line, customization and AI links of the product page only |
+| `--good` / `--action-deep` | `#0d8046` / `#d64000` | same | `text-good`, `bg-action-deep` | Product page only: order protection and certificate icons, the Company profile button and review avatars |
+| `--surface-sale-banner` | `#ffd6dd` to `#fff4f5` | `accent-900` to `neutral-900` | `bg-(image:--surface-sale-banner)` | Sale strip of the product page only |
 
 ### Neutral Action (`secondary`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -64,6 +78,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | --- | --- | --- |
 | `.promo-gradient` + `text-promo-foreground` | `--surface-promo`, `--promo-foreground` | Top announcement strip |
 | `.hero-gradient` | `--surface-hero` | Home storefront search hero section |
+| `bg-(image:--surface-landing)` | `--surface-landing` | Header and large search of landing pages; dark theme uses `--surface-hero` |
+| `bg-(image:--surface-search)` | `--surface-search` | Gradient border of the header search boxes |
+| `Button variant="search"` | `--surface-search-button` | Submit of the header search |
 
 ---
 
@@ -76,6 +93,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--palette-radius-sm` | `3px` (`0.1875rem`) | `rounded-sm` | Tight tags |
 | `--palette-radius-md` / `--radius-control` | `4px` (`0.25rem`) | `rounded-md` / `rounded-control` | `Button`, `Input`, `Select`, `Textarea`, `Alert` |
 | `--palette-radius-lg` / `--radius-surface` | `6px` (`0.375rem`) | `rounded-lg` / `rounded-surface` | `Card`, `Dialog`, `Sheet`, product cards |
+| `--palette-radius-search` / `--radius-search` | `20px` (`1.25rem`) | `rounded-search` | The header search boxes only (owner exception) |
+| `--palette-radius-popup` / `--radius-popup` | `12px` (`0.75rem`) | `rounded-popup` | Header popups, menu panel cards, the cards of the search results and the worldwide guide only; the popups take `shadow-popup` |
+| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel; verified supplier cards of the worldwide page |
 | `--palette-radius-xl` | `8px` (`0.5rem`) | `rounded-xl` (and `rounded-2xl` cap) | Search bar frame, major containers (**max allowed**) |
 | `--palette-radius-full` | `9999px` | `rounded-full` | **Avatars and tiny status dots only** |
 
@@ -100,7 +120,19 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
+| Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
+| Product page price | `text-price` | `--text-price`, `--text-price-leading` | `1.625rem` (`26px`), line height `2.4375rem` (`39px`); prices of the product page only |
+| Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
+| App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
+| Fine print | `text-fine` | `--text-fine` | `0.6875rem` (`11px`), line height `1rem`; note below the AI Mode workspace |
+| Titles of the page about AI Mode | `text-intro-lead`, `text-intro-strong`, `text-intro-section` | `--text-intro-*` | Up to `60px`, `88px` and `64px`, smaller on narrow screens |
+| AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
+| Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
+| Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
+| Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
+| Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
+| Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
-| Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
+| Motion speed | `duration-fast` (`120ms`), `duration-base` (`200ms`), `duration-slow` (`320ms`), `duration-slide` (`500ms`, carousel slides only) | `--motion-*` | Collapses to `0ms` under `prefers-reduced-motion` |
 | Easing | `ease-standard`, `ease-out`, `ease-in-out` | `--ease-*` | Controlled cubic-bezier curves |
