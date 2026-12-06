@@ -44,7 +44,11 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
 | `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
-| `--hub-1` … `--hub-5` / `--pick-info` / `--pick-deal` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` / `#de0505` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info`, `text-pick-deal` | Industry hub cards and the notes of the picks, worldwide page only |
+| `--hub-1` … `--hub-5` / `--pick-info` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info` | Industry hub cards and the blue notes of the picks, worldwide page only |
+| `--sale` | `#de0505` | same | `bg-sale`, `text-sale` | Discount badges and amounts: worldwide picks and the product page |
+| `--offer` / `--offer-foreground` | `#ffedea` / `#b83b00` | `accent-900` / `primary-300` | `bg-offer`, `text-offer-foreground` | Coupon line, customization and AI links of the product page only |
+| `--good` / `--action-deep` | `#0d8046` / `#d64000` | same | `text-good`, `bg-action-deep` | Product page only: order protection and certificate icons, the Company profile button and review avatars |
+| `--surface-sale-banner` | `#ffd6dd` to `#fff4f5` | `accent-900` to `neutral-900` | `bg-(image:--surface-sale-banner)` | Sale strip of the product page only |
 
 ### Neutral Action (`secondary`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -117,6 +121,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
 | Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
+| Product page price | `text-price` | `--text-price`, `--text-price-leading` | `1.625rem` (`26px`), line height `2.4375rem` (`39px`); prices of the product page only |
 | Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
 | App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
 | Fine print | `text-fine` | `--text-fine` | `0.6875rem` (`11px`), line height `1rem`; note below the AI Mode workspace |
@@ -124,7 +129,8 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
 | Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
 | Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
-| Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows and the side toolbar |
+| Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
+| Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
 | Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |

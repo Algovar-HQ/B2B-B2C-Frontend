@@ -1,47 +1,29 @@
 // coding-standard: maintained
-"use client";
-
-import { useWatch } from "react-hook-form";
-import { Paragraph, Text } from "@/components/ui";
+import { Text } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import { formatQuantity } from "@/lib/formatQuantity";
-import { resolvePrice } from "@/lib/resolvePrice";
-import type { AddToCartDetails } from "@/schemas/cart.schema";
+import { sanitize } from "@/lib/utils";
 import type { ProductDetail } from "@/types/product";
+import DiscountLine from "./DiscountLine";
 
-/** Unit price for each quantity range, side by side. The range of the chosen quantity stands out. */
+/** The red discount badge with the old price, then the unit price of each quantity range side by side. */
 export default function PriceTiers({ product }: { product: ProductDetail }) {
-  const { tiers, currency, unit } = product;
-  const quantity = useWatch<AddToCartDetails, "quantity">({ name: "quantity" });
-  const { minQuantity: activeMinimum } = resolvePrice(tiers, Number(quantity));
+  const tiers = sanitize(product?.tiers, "array");
 
   return (
     <section aria-label="Prices by quantity">
-      <Paragraph size="xs" tone="muted">
-        Price per {unit} in {currency}
-      </Paragraph>
-      <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
+      <DiscountLine product={product} />
+      <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
         {tiers.map((tier, index) => {
           const next = tiers[index + 1];
-          // Below the minimum order no range applies.
-          const active = tier.minQuantity === activeMinimum && Number(quantity) >= activeMinimum;
           return (
-            <div key={tier.minQuantity} className="flex flex-col-reverse justify-end">
-              <Text as="dt" size="xs" tone="muted">
+            <div key={tier?.minQuantity} className="flex flex-col-reverse justify-end">
+              <Text as="dt" tone="subtle" className="text-sm leading-5">
                 {next
-                  ? `${tier.minQuantity} - ${formatQuantity(next.minQuantity - 1, unit)}`
-                  : `${tier.minQuantity} or more ${unit}s`}
-                {active && <Text tone="primary" strong className="block">Your quantity</Text>}
+                  ? `${tier?.minQuantity}-${formatQuantity(next?.minQuantity - 1, product?.unit)}`
+                  : `≥${formatQuantity(tier?.minQuantity, product?.unit)}`}
               </Text>
-              <Text
-                as="dd"
-                size="xl"
-                tone={active ? "primary" : undefined}
-                strong
-                className="font-mono"
-              >
-                {formatMoney(tier.unitPrice, currency)}
-              </Text>
+              <Text as="dd" className="text-price font-bold">{formatMoney(tier?.unitPrice, product?.currency)}</Text>
             </div>
           );
         })}

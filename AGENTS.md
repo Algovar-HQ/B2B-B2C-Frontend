@@ -399,8 +399,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
-| Table of names and values | `AttributeTable` (`<AttributeTable title items titleTag?>`) | `@/components/common` |
-| Stars of a rating | `Rating` (`<Rating value>`) | `@/components/common` |
+| Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
+| Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
 | Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
 | Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |

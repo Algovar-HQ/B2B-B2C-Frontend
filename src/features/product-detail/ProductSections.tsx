@@ -5,9 +5,12 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-type ProductSectionsProps = { sections: { label: string; title: string; content: ReactNode }[] };
+type ProductSectionsProps = {
+  /** `action` sits at the right of the title, such as a report link. */
+  sections: { label: string; title: string; action?: ReactNode; content: ReactNode }[];
+};
 
-/** Links to the sections below them, then the sections. */
+/** Links to the sections below them, as the tabs of the reference site (the current one bold with a dark line), then the sections. */
 export default function ProductSections({ sections }: ProductSectionsProps) {
   // Not the label: Next.js keeps the previous product hidden in the DOM, so ids could repeat.
   const id = useId();
@@ -32,7 +35,7 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
     <div ref={container}>
       <nav
         aria-label="Product information"
-        className="flex gap-6 overflow-x-auto border-b border-border text-base"
+        className="flex gap-8 overflow-x-auto border-b border-border text-base scrollbar-none"
       >
         {sections.map(({ label }, index) => (
           <a
@@ -41,22 +44,25 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
             aria-current={index === activeIndex ? "location" : undefined}
             onClick={() => setActiveIndex(index)}
             className={cn(
-              "inline-flex min-h-12 items-center border-b-2 border-transparent text-foreground hover:text-primary-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-              index === activeIndex && "border-primary font-semibold",
+              "inline-flex h-17 shrink-0 items-center border-b-4 border-transparent text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+              index === activeIndex && "border-foreground font-bold",
             )}
           >
             {label}
           </a>
         ))}
       </nav>
-      {sections.map(({ title, content }, index) => (
+      {sections.map(({ title, action, content }, index) => (
         <section
           key={title}
           id={`${id}-${index}`}
           data-section={sections[index].label}
           className="border-b border-border py-8 last:border-b-0"
         >
-          <Title level={2} className="mb-4">{title}</Title>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <Title level={2} className="leading-7 font-bold">{title}</Title>
+            {action}
+          </div>
           {content}
         </section>
       ))}

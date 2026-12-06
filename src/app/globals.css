@@ -44,7 +44,11 @@
   --color-hub-4: var(--hub-4);
   --color-hub-5: var(--hub-5);
   --color-pick-info: var(--pick-info);
-  --color-pick-deal: var(--pick-deal);
+  --color-sale: var(--sale);
+  --color-offer: var(--offer);
+  --color-offer-foreground: var(--offer-foreground);
+  --color-good: var(--good);
+  --color-action-deep: var(--action-deep);
 
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
@@ -108,6 +112,8 @@
   --text-suggest: var(--text-suggest);
   --text-suggest--line-height: var(--text-suggest-leading);
   --text-badge: var(--text-badge);
+  --text-price: var(--text-price);
+  --text-price--line-height: var(--text-price-leading);
   --text-fine: var(--text-fine);
   --text-fine--line-height: var(--text-fine-leading);
   --text-intro-lead: var(--text-intro-lead);
@@ -147,6 +153,7 @@
   --shadow-search-panel: var(--shadow-search-panel);
   --shadow-search-button: var(--shadow-search-button);
   --shadow-float: var(--shadow-float);
+  --shadow-card: var(--shadow-card);
   --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */

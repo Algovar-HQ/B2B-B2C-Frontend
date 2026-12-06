@@ -26,7 +26,7 @@ export default function WorldwidePicks({ picks, text }: { picks?: WorldwidePick[
               <Text
                 className={cn(
                   "mt-3 flex items-center gap-1 text-base leading-5.25 font-semibold",
-                  pick?.kind === "deal" ? "text-pick-deal" : "text-pick-info",
+                  pick?.kind === "deal" ? "text-sale" : "text-pick-info",
                 )}
               >
                 {pick?.kind === "trending" && <Flame aria-hidden="true" className="size-4 fill-primary text-primary" />}

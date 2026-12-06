@@ -9,7 +9,7 @@ import suppliers from "@/data/suppliers.json";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
 import { averageRating } from "@/lib/averageRating";
 import { searchHref, specParam } from "@/lib/searchHref";
-import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/types/product";
+import type { CatalogProduct, ProductDetail, ResultProduct } from "@/types/product";
 import type { Review } from "@/types/review";
 import type { SearchSuggestion } from "@/types/searchSuggestion";
 
@@ -161,7 +161,7 @@ export async function getProduct(slug: string): Promise<ProductDetail | undefine
 }
 
 /** Other products, those of the same category first. */
-export async function getRelatedProducts(slug: string): Promise<Product[]> {
+export async function getRelatedProducts(slug: string): Promise<CatalogProduct[]> {
   const category = products.find((product) => product.slug === slug)?.category;
   const others = products.filter((product) => product.slug !== slug);
   return [
