@@ -25,5 +25,97 @@
   "search": {
     "placeholder": "What are you looking for?",
     "buttonLabel": "Search"
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "About us",
+        "links": [
+          { "label": "Why buy with us" },
+          { "label": "Our story" },
+          { "label": "Corporate responsibility" },
+          { "label": "Careers" }
+        ]
+      },
+      {
+        "title": "Buyer protection",
+        "links": [
+          { "label": "Secure payments" },
+          { "label": "Refunds and returns", "href": "/account/returns" },
+          { "label": "Delivery and shipping" },
+          { "label": "After-sales support" },
+          { "label": "Inspection services" },
+          { "label": "Policies and rules" }
+        ]
+      },
+      {
+        "title": "Source with us",
+        "links": [
+          { "label": "Manufacturers", "href": "/manufacturers" },
+          { "label": "Request a quote", "href": "/rfq" },
+          { "label": "Worldwide", "href": "/worldwide" }
+        ]
+      },
+      {
+        "title": "Help center",
+        "links": [
+          { "label": "Buyer help center" },
+          { "label": "Messages", "href": "/account/messages" },
+          { "label": "Open a dispute" },
+          { "label": "Refunds", "href": "/account/returns" },
+          { "label": "Report IP infringement" },
+          { "label": "Report a violation" }
+        ]
+      },
+      {
+        "title": "Sell with us",
+        "links": [
+          { "label": "Business account", "href": "/business-account" },
+          { "label": "Start selling" },
+          { "label": "Check order status", "href": "/account/orders" },
+          { "label": "Become a verified supplier" },
+          { "label": "Partnerships" }
+        ]
+      }
+    ],
+    "social": {
+      "title": "Stay connected",
+      "links": [
+        { "label": "Facebook" },
+        { "label": "X" },
+        { "label": "Instagram" },
+        { "label": "YouTube" },
+        { "label": "TikTok" }
+      ]
+    },
+    "paymentMethods": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Apple Pay",
+      "PayPal",
+      "Google Pay",
+      "Discover",
+      "Diners Club",
+      "JCB",
+      "UnionPay",
+      "Bank transfer"
+    ],
+    "areas": [
+      { "label": "Products", "href": "/search" },
+      { "label": "Manufacturers", "href": "/manufacturers" },
+      { "label": "Worldwide", "href": "/worldwide" },
+      { "label": "Request a quote", "href": "/rfq" },
+      { "label": "AI mode", "href": "/ai-mode" }
+    ],
+    "legal": [
+      { "label": "Legal notice" },
+      { "label": "Listing policy" },
+      { "label": "Intellectual property" },
+      { "label": "Privacy policy" },
+      { "label": "Your privacy choices" },
+      { "label": "Terms of use" },
+      { "label": "Integrity and compliance" }
+    ]
   }
 }

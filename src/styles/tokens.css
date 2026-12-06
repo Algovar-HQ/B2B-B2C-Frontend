@@ -130,6 +130,7 @@
   --surface-muted: var(--palette-neutral-50);
   --surface-inverse: var(--palette-neutral-900);
   --media: var(--palette-neutral-50); /* behind product images, light in both themes */
+  --media-foreground: var(--palette-neutral-800); /* text on media, dark in both themes */
   --muted: var(--palette-neutral-100);
   --muted-foreground: var(--palette-neutral-600);
   --subtle: var(--palette-neutral-500);

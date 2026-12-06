@@ -93,8 +93,8 @@ All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, 
 | 1 | `24px` | Page title |
 | 2 | `20px` | Section of a page, product name on its page |
 | 3 | `18px` | Card, dialog, form section |
-| 4 | `16px` | Panel inside a section |
-| 5 | `14px` | Footer column, small list, product card |
+| 4 | `16px` | Panel inside a section, footer column |
+| 5 | `14px` | Small list, product card |
 
 - **Level is the look, `as` is the tag.** One `h1` per page and no skipped heading tags: `<Title level={4} as="h2">`. `as="p"` when it is not a heading of the page, as in an `Alert`.
 - **`Paragraph`** is `14px`, or `12px` with `size="xs"`. **`Text`** and **`TextLink`** take the size of their parent unless `size` is set. `size="xl"` is for large prices only. `<Text as="dt">` and `<Text as="dd">` in a list of names and values.

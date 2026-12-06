@@ -39,25 +39,3 @@ export const accountNavigation = [
 
 /** Pages that open with the large search area. All others have the search in the header bar. */
 export const landingPaths = ["/", "/manufacturers", "/worldwide"];
-
-/** Only pages that exist. Add Help, About and policy pages when they are built. */
-export const footerNavigation = [
-  {
-    title: "Buy",
-    links: [
-      { label: "All products", href: "/search" },
-      { label: "Request a quote", href: "/rfq" },
-      { label: "Cart", href: "/cart" },
-    ],
-  },
-  {
-    title: "Account",
-    links: [
-      { label: "Sign in", href: "/sign-in" },
-      { label: "Create account", href: "/register" },
-      { label: "Business account", href: "/business-account" },
-      { label: "My orders", href: "/account/orders" },
-      { label: "Wishlist", href: "/account/wishlist" },
-    ],
-  },
-] as const;
