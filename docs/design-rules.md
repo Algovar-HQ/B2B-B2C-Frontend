@@ -60,7 +60,7 @@ Import `Button` from `@/components/ui/button` (or `@/components/ui`). Never buil
 | `cta` | Solid `bg-cta` (`#FF6600`), fully rounded | *Create account* in the header only |
 | `search` | Gradient `--surface-search-button`, fully rounded | Submit of the header search only |
 
-**Header exception (owner's decision, 6 December 2026):** the header and the large search copy the alibaba.com look exactly: the `cta` and `search` buttons above, the `--surface-search` gradient border with `rounded-search` (20px), the `--surface-landing` background and the `backdrop-menu` below the category panel. Nowhere else.
+**Header exception (owner's decision, 6 December 2026):** the header and the large search copy the alibaba.com look exactly: the `cta` and `search` buttons above, the `--surface-search` gradient border with `rounded-search` (20px), the `--surface-landing` background, and the hover panels of the header (`MegaMenu`, `HoverPanel`, `src/components/layout/menus/`) with their `menu-*` colors, `rounded-popup`, `shadow-popup` and the `backdrop-menu` below them. Nowhere else.
 
 ### Sizes & Link Composition
 - **`default` (`min-h-11`, 44px)**: Standard accessible touch target across desktop & mobile.

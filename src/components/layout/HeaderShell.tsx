@@ -20,7 +20,7 @@ export default function HeaderShell({ children }: { children: ReactNode }) {
   return (
     <header
       data-scrolled={scrolled}
-      className="z-sticky border-b border-border bg-surface transition-colors duration-fast lg:sticky lg:top-0 print:hidden [:root:has(#search-hero)_&[data-scrolled=false]]:border-transparent [:root:has(#search-hero)_&[data-scrolled=false]]:bg-(image:--surface-landing) [:root:has(#search-hero)_&[data-scrolled=false]]:bg-fixed"
+      className="z-sticky border-b border-border bg-surface transition-colors duration-fast lg:sticky lg:top-0 print:hidden [:root:has(#search-hero)_&[data-scrolled=false]:not(:has(nav_[data-state=open]))]:border-transparent [:root:has(#search-hero)_&[data-scrolled=false]:not(:has(nav_[data-state=open]))]:bg-(image:--surface-landing) [:root:has(#search-hero)_&[data-scrolled=false]:not(:has(nav_[data-state=open]))]:bg-fixed"
     >
       {children}
     </header>

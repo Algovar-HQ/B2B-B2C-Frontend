@@ -8,13 +8,13 @@
   "signIn": { "label": "Sign in", "href": "/sign-in" },
   "accountLinks": [{ "label": "Create account", "href": "/register" }],
   "primaryLinks": [
-    { "label": "Manufacturers", "href": "/manufacturers" },
-    { "label": "Dropshipping" }
+    { "label": "Manufacturers", "href": "/manufacturers", "menu": "manufacturers" },
+    { "label": "Dropshipping", "menu": "dropshipping" }
   ],
   "secondaryLinks": [
-    { "label": "About the marketplace" },
-    { "label": "Help Center" },
-    { "label": "Sell with us", "href": "/business-account" }
+    { "label": "About the marketplace", "menu": "about" },
+    { "label": "Help Center", "menu": "help" },
+    { "label": "Sell with us", "href": "/business-account", "menu": "sell" }
   ],
   "tabs": [
     { "label": "AI Mode", "href": "/ai-mode" },
@@ -25,6 +25,106 @@
   "search": {
     "placeholder": "What are you looking for?",
     "buttonLabel": "Search"
+  },
+  "menus": {
+    "categories": { "title": "Popular categories" },
+    "manufacturers": {
+      "title": "Find the right manufacturer faster",
+      "stats": { "categories": "Product categories", "countries": "Delivery countries" },
+      "cards": [
+        { "label": "Browse manufacturers", "href": "/manufacturers", "image": "/products/jacket-set.svg" },
+        { "label": "Request a quote", "href": "/rfq", "image": "/products/bag-set.svg" },
+        { "label": "Source worldwide", "href": "/worldwide", "image": "/products/watch-set.svg" }
+      ],
+      "moreTitle": "More ways to source",
+      "more": [
+        { "label": "Image search", "href": "/image-search" },
+        { "label": "Search with a file", "href": "/file-search" },
+        { "label": "AI mode", "href": "/ai-mode" }
+      ]
+    },
+    "dropshipping": {
+      "title": "Start selling with",
+      "highlight": "ready-to-sell products",
+      "subtitle": "Single items · Prices by quantity · Delivery country of your choice",
+      "cards": [
+        { "value": "Retail", "label": "Buy single items" },
+        { "value": "Wholesale", "label": "Prices by quantity" },
+        { "value": "Global", "label": "Choose the delivery country" }
+      ],
+      "primary": { "label": "Browse products", "href": "/search" },
+      "secondary": { "label": "Request a quote", "href": "/rfq" },
+      "note": "Dropshipping tools are not available yet.",
+      "images": ["/products/shirt-set.svg", "/products/phone-set.svg", "/products/lamp-set.svg", "/products/chair-set.svg"]
+    },
+    "about": {
+      "cards": [
+        {
+          "icon": "compare",
+          "title": "Why buy with us",
+          "text": "Compare suppliers, prices by quantity and minimum orders in one place."
+        },
+        {
+          "icon": "protection",
+          "title": "Secure payments",
+          "text": "Payments run through the payment provider. Card details never reach our servers."
+        },
+        {
+          "icon": "business",
+          "title": "Business accounts",
+          "text": "Apply with your company details to buy at wholesale prices.",
+          "href": "/business-account"
+        }
+      ],
+      "aside": {
+        "title": "Need something made for you?",
+        "text": "Describe the product and the quantity, and suppliers send you a quote.",
+        "link": { "label": "Request a quote", "href": "/rfq" }
+      }
+    },
+    "help": [
+      { "label": "Buyer help center" },
+      { "label": "Messages", "href": "/account/messages" },
+      { "label": "Open a dispute" },
+      { "label": "Refunds and after-sales", "href": "/account/returns" },
+      { "label": "Report IP infringement" },
+      { "label": "Report a violation" }
+    ],
+    "sell": {
+      "title": "Sell with us",
+      "lead": "Reach",
+      "highlight": "buyers and businesses",
+      "rest": "with one account",
+      "cta": { "label": "Start selling", "href": "/business-account" },
+      "features": [
+        {
+          "title": "Retail and wholesale",
+          "text": "Sell single items and quantity tiers from one catalog.",
+          "image": "/products/bag-close.svg"
+        },
+        {
+          "title": "Quotes from businesses",
+          "text": "Answer quote requests from approved business buyers.",
+          "image": "/products/jacket-close.svg"
+        },
+        {
+          "title": "Buyers in every market",
+          "text": "Sell to every country the marketplace delivers to.",
+          "image": "/products/watch-close.svg"
+        }
+      ]
+    },
+    "account": { "welcome": "Welcome to the marketplace!" },
+    "cart": { "title": "Shopping cart", "empty": "Your cart is empty", "link": "Go to cart" },
+    "destination": {
+      "title": "Choose your delivery location",
+      "text": "Delivery options and costs depend on the country.",
+      "signIn": "Sign in to add an address"
+    },
+    "language": {
+      "title": "Language and currency",
+      "text": "Only English and US dollars are available for now."
+    }
   },
   "footer": {
     "columns": [

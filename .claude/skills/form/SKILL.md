@@ -104,6 +104,7 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
 | `wideSubmit?` | Submit button as wide as the form, for a narrow column |
+| `submitVariant?` | `"cta"`: the rounded 36px button of the header panels |
 | `children` | Own layout instead of `sections` and `submitLabel`, see below |
 
 ## Own layout

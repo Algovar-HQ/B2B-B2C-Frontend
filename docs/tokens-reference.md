@@ -37,6 +37,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--primary-subtle` | `#fff5ed` | `20% primary-500` | `bg-primary-subtle` | Soft orange highlights / active backgrounds |
 | `--primary-text` | `#cc4900` | `#ffa76b` | `text-primary-text` | Small inline links & labels (`>= 4.5:1` contrast) |
 | `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
+| `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
+| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
+| `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
 
 ### Neutral Action (`secondary`)
 | Semantic Token | Light Value | Dark Value (`.dark`) | Tailwind Utilities | Usage |
@@ -82,6 +85,8 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--palette-radius-md` / `--radius-control` | `4px` (`0.25rem`) | `rounded-md` / `rounded-control` | `Button`, `Input`, `Select`, `Textarea`, `Alert` |
 | `--palette-radius-lg` / `--radius-surface` | `6px` (`0.375rem`) | `rounded-lg` / `rounded-surface` | `Card`, `Dialog`, `Sheet`, product cards |
 | `--palette-radius-search` / `--radius-search` | `20px` (`1.25rem`) | `rounded-search` | The header search boxes only (owner exception) |
+| `--palette-radius-popup` / `--radius-popup` | `12px` (`0.75rem`) | `rounded-popup` | Header popups and menu panel cards only; their shadow is `shadow-popup` |
+| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel |
 | `--palette-radius-xl` | `8px` (`0.5rem`) | `rounded-xl` (and `rounded-2xl` cap) | Search bar frame, major containers (**max allowed**) |
 | `--palette-radius-full` | `9999px` | `rounded-full` | **Avatars and tiny status dots only** |
 

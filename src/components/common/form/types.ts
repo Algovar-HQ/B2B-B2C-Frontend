@@ -83,8 +83,16 @@ export type FormProps<Values extends FieldValues> = {
       submitLabel: string;
       /** Submit button as wide as the form, for a narrow column. */
       wideSubmit?: boolean;
+      /** `cta`: the rounded 36px button of the header panels. */
+      submitVariant?: "cta";
       children?: undefined;
     }
   /** Own layout, for fields and a submit button in different places. Render `FormFields` and the button in it. */
-  | { children: ReactNode; sections?: undefined; submitLabel?: undefined; wideSubmit?: undefined }
+  | {
+      children: ReactNode;
+      sections?: undefined;
+      submitLabel?: undefined;
+      wideSubmit?: undefined;
+      submitVariant?: undefined;
+    }
 );

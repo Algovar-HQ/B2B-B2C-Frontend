@@ -328,7 +328,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
 | Site search box with suggestions | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | List of suppliers with their products | `SupplierList` (`<SupplierList suppliers>`) | `@/components/supplier` |
-| Menu panel of links (hover, click, keyboard) | `NavMenu` (`<NavMenu label icon items iconOnly? wide?>`; `wide` is the full-width category panel) | `@/components/common` |
+| Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
+| Panel with an arrow below a header icon, opens on hover | `HoverPanel` (`<HoverPanel label trigger wide?>`) | `@/components/common` |
+| Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |

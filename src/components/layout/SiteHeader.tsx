@@ -1,17 +1,10 @@
 // coding-standard: maintained
-import { ArrowRight, Globe, User } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Popover } from "@/components/common";
-import { Button, Paragraph, Text } from "@/components/ui";
 import { siteData } from "@/lib/site";
-import { navigation } from "@/lib/navigation";
-import { cn } from "@/lib/utils";
-import AccountMenu from "./AccountMenu";
-import CartLink, { iconLinkClassName } from "./CartLink";
-import CategoryMenu from "./CategoryMenu";
-import Destination from "./Destination";
-import HeaderLinks from "./HeaderLinks";
+import HeaderActions from "./HeaderActions";
+import HeaderNav from "./HeaderNav";
 import HeaderSearch from "./HeaderSearch";
 import HeaderShell from "./HeaderShell";
 import Logo from "./Logo";
@@ -19,7 +12,6 @@ import MobileMenu from "./MobileMenu";
 import SearchBar from "./SearchBar";
 import SearchHero from "./SearchHero";
 import SearchTabs from "./SearchTabs";
-import ThemeToggle from "./ThemeToggle";
 
 /**
  * Marketplace header:
@@ -56,50 +48,11 @@ export default function SiteHeader() {
               <SearchBar compact />
             </HeaderSearch>
           </Suspense>
-          <div className="ml-auto flex items-center text-sm text-foreground lg:gap-7">
-            <div className="hidden lg:block">
-              <Destination />
-            </div>
-            <div className="hidden lg:block">
-              <Popover
-                title="Language and currency"
-                triggerClassName="min-h-0 text-foreground"
-                triggerLabel={
-                  <>
-                    <Globe aria-hidden="true" className="size-6" />
-                    <span className="sr-only">Language and currency: {siteData.language}</span>
-                  </>
-                }
-              >
-                <Paragraph className="mb-4">{siteData.language}</Paragraph>
-                <div className="flex items-center justify-between gap-4">
-                  <Text size="sm">Theme</Text>
-                  <ThemeToggle />
-                </div>
-              </Popover>
-            </div>
-            <CartLink />
-            <Link href="/account" className={cn(iconLinkClassName, "lg:hidden")}>
-              <User aria-hidden="true" className="size-6" />
-              <span className="sr-only">My account</span>
-            </Link>
-            <div className="hidden lg:block">
-              <AccountMenu />
-            </div>
-            {siteData.accountLinks.map(({ label, href }) => (
-              <Button key={label} asChild variant="cta" size="md" className="hidden lg:inline-flex">
-                <Link href={href}>{label}</Link>
-              </Button>
-            ))}
-          </div>
+          <HeaderActions />
         </div>
 
-        <div className="mx-auto hidden h-9 max-w-page items-center justify-between gap-x-7 px-10 text-sm leading-4.5 text-foreground lg:flex">
-          <div className="flex items-center gap-x-7">
-            <CategoryMenu />
-            <HeaderLinks label="Discovery" items={siteData.primaryLinks} />
-          </div>
-          <HeaderLinks label="Company" items={[...navigation, ...siteData.secondaryLinks]} />
+        <div className="mx-auto hidden h-9 max-w-page items-center px-10 text-sm leading-4.5 text-foreground lg:flex">
+          <HeaderNav />
         </div>
       </HeaderShell>
 

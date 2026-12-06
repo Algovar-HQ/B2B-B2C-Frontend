@@ -17,6 +17,7 @@ export default function Form<Values extends FieldValues>({
   sections,
   submitLabel,
   wideSubmit,
+  submitVariant,
   children,
 }: FormProps<Values>) {
   const form = useForm<Values>({
@@ -54,6 +55,8 @@ export default function Form<Values extends FieldValues>({
               <Button
                 type="submit"
                 disabled={form.formState.isSubmitting}
+                variant={submitVariant}
+                size={submitVariant && "md"}
                 className={wideSubmit ? "w-full" : undefined}
               >
                 {submitLabel}
