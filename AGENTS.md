@@ -341,8 +341,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Content of an `error.tsx` | `ErrorMessage` (`<ErrorMessage retry>`) | `@/components/common` |
 | Content of a `not-found.tsx` | `NotFoundMessage` (`<NotFoundMessage title text href linkLabel>`) | `@/components/common` |
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
-| Header and footer links, pages with the large search | `navigation` / `footerNavigation` (only pages that exist) / `landingPaths` | `@/lib/navigation` |
-| Header and search content | `siteData` | `@/lib/site` |
+| Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
+| Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
+| Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`) | `@/components/layout/FooterLink` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
