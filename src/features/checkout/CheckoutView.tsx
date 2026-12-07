@@ -21,7 +21,7 @@ export default async function CheckoutView() {
         <Alert title="Orders cannot be placed yet">
           You can fill in and check your details. Nothing is saved.
         </Alert>
-        <CheckoutForm markets={markets} country={destination?.country} />
+        <CheckoutForm markets={markets} country={destination?.market?.country} />
       </div>
       <OrderSummary items={items} currency={currency} subtotal={subtotal} />
     </div>

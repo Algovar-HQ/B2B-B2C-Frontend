@@ -44,6 +44,7 @@
   --color-hub-4: var(--hub-4);
   --color-hub-5: var(--hub-5);
   --color-pick-info: var(--pick-info);
+  --color-delivery-select: var(--delivery-select);
   --color-sale: var(--sale);
   --color-offer: var(--offer);
   --color-offer-foreground: var(--offer-foreground);
@@ -154,6 +155,7 @@
   --shadow-search-button: var(--shadow-search-button);
   --shadow-float: var(--shadow-float);
   --shadow-card: var(--shadow-card);
+  --shadow-select-menu: var(--shadow-select-menu);
   --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */

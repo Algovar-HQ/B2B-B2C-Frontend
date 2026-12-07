@@ -35,8 +35,15 @@ export function checkAddress(markets: Market[]) {
     if (!postalCode) return;
     if (!details.postalCode) {
       if (postalCode.required) report("postalCode", `Enter the ${postalCode.label}.`);
-    } else if (!new RegExp(`^(?:${postalCode.pattern})$`, "i").test(details.postalCode)) {
-      report("postalCode", `Enter a valid ${postalCode.label}, for example ${postalCode.example}.`);
+    } else {
+      const message = postalCodeError(postalCode, details.postalCode);
+      if (message) report("postalCode", message);
     }
   };
+}
+
+/** The message for a postal code that does not fit the rule of its country, if it does not. */
+export function postalCodeError(rule: Market["postalCode"], postalCode: string) {
+  if (!rule || !postalCode || new RegExp(`^(?:${rule.pattern})$`, "i").test(postalCode)) return undefined;
+  return `Enter a valid ${rule.label}, for example ${rule.example}.`;
 }

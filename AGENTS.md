@@ -91,7 +91,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
 - The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
   server; replace both with the API when it exists.
-- The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
+- The delivery country is a cookie too, set in the header with an optional postal code (its own cookie, shown again in the
+  header panel). The panel lists every country of alibaba.com (`src/data/countries.json`, flags in `public/flags`);
+  checkout and RFQ start with it only when it is one of our markets. It changes no price.
+- **Owner's decision (7 December 2026):** the delivery panel of the header matches alibaba.com exactly, its text included
+  (title, description, button and list labels). This is the only place where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,

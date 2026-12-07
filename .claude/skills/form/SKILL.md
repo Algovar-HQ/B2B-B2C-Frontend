@@ -104,7 +104,7 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
 | `wideSubmit?` | Submit button as wide as the form, for a narrow column |
-| `submitVariant?` | `"cta"`: the rounded 36px button of the header panels |
+| `submitVariant?` | `"cta"`: the rounded 36px button and the tight spacing (fields 10px apart) of the header panels |
 | `children` | Own layout instead of `sections` and `submitLabel`, see below |
 
 ## Own layout
@@ -118,7 +118,7 @@ instead of `sections` and `submitLabel`, and render these inside:
 
 ## Field config
 
-Every field has `name`, `type`, `label`, and can have `description`, `required`, `fullWidth`, `showWhen`
+Every field has `name`, `type`, `label`, and can have `hideLabel`, `description`, `required`, `fullWidth`, `showWhen`
 and `onChange`.
 
 | `type` | Extra |
@@ -138,6 +138,8 @@ and `onChange`.
 - **`inputProps`:** always set `autoComplete` for personal details and passwords.
 - **`description`** is the hint below the control. The error replaces it.
 - **`fullWidth`** takes the whole row in a two-column section.
+- **`hideLabel`** keeps the label for screen readers only, where a placeholder or the panel title says what to enter
+  (the delivery panel of the header).
 
 ## Dependent fields
 

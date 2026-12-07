@@ -166,9 +166,14 @@
     "account": { "welcome": "Welcome to the marketplace!" },
     "cart": { "title": "Shopping cart", "empty": "Your cart is empty", "link": "Go to cart" },
     "destination": {
-      "title": "Choose your delivery location",
-      "text": "Delivery options and costs depend on the country.",
-      "signIn": "Sign in to add an address"
+      "title": "Specify your location",
+      "text": "Shipping options and fees vary based on your location",
+      "signIn": "Add address",
+      "placeholder": "Select...",
+      "suggestedLabel": "Suggested",
+      "allLabel": "All countries/regions",
+      "noMatch": "No options",
+      "postalCode": "ZIP or postal code"
     },
     "language": {
       "title": "Language and currency",

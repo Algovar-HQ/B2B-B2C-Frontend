@@ -45,6 +45,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
 | `--hub-1` … `--hub-5` / `--pick-info` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info` | Industry hub cards and the blue notes of the picks, worldwide page only |
+| `--delivery-select` | `#2684ff` | same | `border-delivery-select`, `ring-delivery-select` | Border of the country box in the delivery panel of the header only |
 | `--sale` | `#de0505` | same | `bg-sale`, `text-sale` | Discount badges and amounts: worldwide picks and the product page |
 | `--offer` / `--offer-foreground` | `#ffedea` / `#b83b00` | `accent-900` / `primary-300` | `bg-offer`, `text-offer-foreground` | Coupon line, customization and AI links of the product page only |
 | `--good` / `--action-deep` | `#0d8046` / `#d64000` | same | `text-good`, `bg-action-deep` | Product page only: order protection and certificate icons, the Company profile button and review avatars |
@@ -131,6 +132,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
 | Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
 | Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
+| Country list shadow | `shadow-select-menu` | `--shadow-select-menu` | `0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1)`; country list of the delivery panel only |
 | Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |
 | Fonts | `font-sans`, `font-mono`, `font-heading` | `--font-sans`, `--font-mono` | `Inter`, `Geist_Mono` |
