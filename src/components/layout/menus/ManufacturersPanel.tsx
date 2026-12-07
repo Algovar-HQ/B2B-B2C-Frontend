@@ -25,7 +25,7 @@ export default async function ManufacturersPanel() {
           <Title level={1} as="p" className="leading-8 font-bold text-menu-info-foreground">{title}</Title>
           <dl className="flex gap-2">
             {figures.map(({ value, label }) => (
-              <div key={label} className="flex flex-col-reverse gap-0.5">
+              <div key={label} className="flex flex-col-reverse justify-end gap-0.5">
                 <Text as="dt" size="xs">{label}</Text>
                 <Text as="dd" size="xl" strong className="leading-6.5 font-bold">{value}</Text>
               </div>
@@ -42,10 +42,9 @@ export default async function ManufacturersPanel() {
           <Link
             key={href}
             href={href}
-            className="group relative flex min-w-0 flex-1 items-end bg-muted p-3 focus-visible:outline-2 focus-visible:outline-ring"
+            className="group relative flex min-w-0 flex-1 items-end bg-linear-to-b from-menu-info to-menu-info-foreground p-3 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Image src={image} alt="" fill sizes="250px" className="object-contain p-8" />
-            <span className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-backdrop-menu to-transparent" />
             <span className="relative flex w-full items-center justify-between gap-3 text-base leading-5.5 font-bold text-primary-foreground">
               {label}
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-foreground group-hover:bg-muted">
@@ -56,9 +55,9 @@ export default async function ManufacturersPanel() {
         ))}
       </div>
       <div className="flex w-50 shrink-0 flex-col gap-4 rounded-popup bg-muted p-5">
-        <Title level={2} as="p" className="font-bold">{moreTitle}</Title>
+        <Title level={2} as="p" className="leading-6.5 font-bold">{moreTitle}</Title>
         {more.map(({ label, href }) => (
-          <Link key={href} href={href} className="text-sm hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+          <Link key={href} href={href} className="text-sm leading-4.5 hover:underline focus-visible:outline-2 focus-visible:outline-ring">
             {label}
           </Link>
         ))}
