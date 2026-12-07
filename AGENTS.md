@@ -350,7 +350,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
-| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
