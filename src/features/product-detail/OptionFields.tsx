@@ -3,14 +3,13 @@
 
 import Image from "next/image";
 import { useWatch } from "react-hook-form";
-import { FormFields, type FieldConfig } from "@/components/common";
+import { FormFields, QuantityStepper, type FieldConfig } from "@/components/common";
 import { Label, Radio, Text } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import { resolvePrice } from "@/lib/resolvePrice";
 import { cn, sanitize } from "@/lib/utils";
 import { addToCartSchema, type AddToCartDetails } from "@/schemas/cart.schema";
 import type { ProductDetail } from "@/types/product";
-import QuantityStepper from "./QuantityStepper";
 
 /**
  * Options and quantity inside `PurchaseForm`, as the reference site shows them: a picture for each value that has one,

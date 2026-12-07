@@ -1,0 +1,40 @@
+{
+  "title": "Shopping cart",
+  "selectAll": "Select all variations",
+  "estimatedDispatch": "Estimated dispatch by",
+  "minOrder": "Min. order:",
+  "outOfStock": "Out of stock",
+  "priceByQuantity": "Price by quantity",
+  "changeOptions": "Change options",
+  "moveToWishlist": "Move to wishlist",
+  "removeProduct": {
+    "tooltip": "Remove this product",
+    "title": "Remove product",
+    "description": "This product will be removed from your cart. This action cannot be undone.",
+    "confirm": "Remove product"
+  },
+  "removeVariation": {
+    "tooltip": "Remove this variation",
+    "title": "Remove variation",
+    "description": "This variation will be removed from your cart. This action cannot be undone.",
+    "confirm": "Remove variation"
+  },
+  "keep": "Keep it",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "summary": {
+    "title": "Order summary",
+    "items": "items",
+    "itemSubtotal": "Item subtotal",
+    "itemDiscount": "Item discount",
+    "shipping": "Shipping fee",
+    "shippingMissing": "Not available yet",
+    "subtotal": "Subtotal excl. tax",
+    "saved": "saved",
+    "checkout": "Check out",
+    "noneSelected": "Select the items to order.",
+    "outOfStock": "Untick or remove the out-of-stock items to continue.",
+    "protectionNote": "Only orders placed and paid on this marketplace are protected."
+  },
+  "empty": { "text": "Your cart is empty.", "link": "Browse products" }
+}

@@ -14,6 +14,8 @@ type HoverPanelProps = {
   wide?: boolean;
   /** Opens left of the trigger with the bottoms lined up, instead of below it. */
   side?: "left";
+  /** No padding, for content with its own areas, such as the cart with its fixed footer. */
+  flush?: boolean;
   children: ReactNode;
 };
 
@@ -21,7 +23,7 @@ type HoverPanelProps = {
  * Panel below a header icon (or left of a side toolbar item), with an arrow. It opens on mouse hover, and on click or Enter for touch and keyboard.
  * It stays open while a field inside it has the focus, so a native select can open.
  */
-export default function HoverPanel({ trigger, label, wide = false, side, children }: HoverPanelProps) {
+export default function HoverPanel({ trigger, label, wide = false, side, flush = false, children }: HoverPanelProps) {
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<number>(undefined);
   const openedByHover = useRef(false);
@@ -83,8 +85,9 @@ export default function HoverPanel({ trigger, label, wide = false, side, childre
             closedByHover.current = false;
           }}
           className={cn(
-            "z-modal rounded-popup border border-border-strong bg-surface p-5 text-sm leading-4.5 text-foreground shadow-popup",
+            "z-modal rounded-popup border border-border-strong bg-surface text-sm leading-4.5 text-foreground shadow-popup",
             wide ? "w-95" : "w-90",
+            !flush && "p-5",
           )}
         >
           {children}
@@ -94,3 +97,6 @@ export default function HoverPanel({ trigger, label, wide = false, side, childre
     </Popover.Root>
   );
 }
+
+/** Closes the panel it sits in, such as a Save button: wrap the button with `asChild`. */
+export const HoverPanelClose = Popover.Close;

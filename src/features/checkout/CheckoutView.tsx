@@ -8,12 +8,12 @@ import CheckoutForm from "./CheckoutForm";
 import OrderSummary from "./OrderSummary";
 
 export default async function CheckoutView() {
-  const [{ items, currency, subtotal }, markets, destination] = await Promise.all([
+  const [{ selectedItems, currency, subtotal }, markets, destination] = await Promise.all([
     getCart(),
     getMarkets(),
     getDestination(),
   ]);
-  if (!currency) redirect("/cart");
+  if (!currency || selectedItems.length === 0) redirect("/cart");
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-3">
@@ -21,9 +21,9 @@ export default async function CheckoutView() {
         <Alert title="Orders cannot be placed yet">
           You can fill in and check your details. Nothing is saved.
         </Alert>
-        <CheckoutForm markets={markets} country={destination?.country} />
+        <CheckoutForm markets={markets} country={destination?.market?.country} />
       </div>
-      <OrderSummary items={items} currency={currency} subtotal={subtotal} />
+      <OrderSummary items={selectedItems} currency={currency} subtotal={subtotal} />
     </div>
   );
 }

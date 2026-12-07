@@ -28,7 +28,7 @@ export default async function RfqView({ searchParams }: RfqViewProps) {
       markets={markets}
       units={units}
       currency={product?.currency ?? currency}
-      country={destination?.country}
+      country={destination?.market?.country}
       initial={
         product && {
           product: product.title,

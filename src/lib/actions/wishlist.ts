@@ -5,12 +5,9 @@ import { cookies } from "next/headers";
 import { cookieOptions } from "@/lib/cookieOptions";
 import { getProduct } from "@/services/products";
 import { getSupplier } from "@/services/suppliers";
-import { getWishlist, WISHLIST_COOKIES } from "@/services/wishlist";
+import { getWishlist, MAX_SAVED, WISHLIST_COOKIES } from "@/services/wishlist";
 import { wishlistItemSchema, type WishlistItem } from "@/schemas/wishlist.schema";
 import type { FormResult } from "@/types/form";
-
-/** Keeps the cookie below the browser's 4 KB limit. */
-const MAX_SAVED = 40;
 
 /** Saves the product or supplier, or removes it when it is already saved. */
 export async function toggleWishlist(input: WishlistItem): Promise<FormResult> {

@@ -12,7 +12,7 @@ type FieldOption = {
   image?: string;
 };
 
-type CustomFieldProps = {
+export type CustomFieldProps = {
   /** Puts the focus on the field when it is invalid. */
   ref: RefCallback<HTMLElement>;
   id: string;
@@ -28,6 +28,8 @@ type BaseField<Values extends FieldValues> = {
   /** A key of the Zod schema. */
   name: Path<Values>;
   label: string;
+  /** Label for screen readers only, where the placeholder or the panel title says what to enter. */
+  hideLabel?: boolean;
   /** Hint below the control. The error replaces it. */
   description?: string;
   /** Overrides the `*` mark, which normally comes from the schema. */
@@ -83,7 +85,7 @@ export type FormProps<Values extends FieldValues> = {
       submitLabel: string;
       /** Submit button as wide as the form, for a narrow column. */
       wideSubmit?: boolean;
-      /** `cta`: the rounded 36px button of the header panels. */
+      /** `cta`: the rounded 36px button and the tight spacing of the header panels. */
       submitVariant?: "cta";
       children?: undefined;
     }

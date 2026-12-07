@@ -89,9 +89,17 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Search results `/search`, built after alibaba.com: the result tabs take the place of the header links, then chips of the
   attributes and of supplier filters, More filters in a side panel, cards with a compare box (the compare bar opens AI Mode with
   the request), recommended suppliers and numbered pages. Supplier figures on the cards are sample data; text in `src/data/search.json`.
-- The cart is a cookie with product, options and quantity only. `src/services/cart.ts` resolves prices on the
-  server; replace both with the API when it exists.
-- The delivery country is a cookie too, set in the header. Checkout and RFQ start with it. It changes no price.
+- The cart is a cookie with product, options, quantity and whether the line is ticked. `src/services/cart.ts` resolves prices on the
+  server; replace both with the API when it exists. Only ticked lines count in the totals and go to checkout.
+- Cart `/cart` and its header panel, built after alibaba.com: lines by supplier and product, tick boxes, options picker, quantity,
+  move to wishlist, remove with a question, and the order summary. The original price before a sale is read from the product's
+  shown original price; the shipping fee says it is not available yet. Text in `src/data/cart.json` and `siteData.menus.cart`.
+- The delivery country is a cookie too, set in the header with an optional postal code (its own cookie, shown again in the
+  header panel). The panel lists every country of alibaba.com (`src/data/countries.json`, flags in `public/flags`);
+  checkout and RFQ start with it only when it is one of our markets. It changes no price.
+- **Owner's decision (7 December 2026):** the delivery panel of the header matches alibaba.com exactly, its text included
+  (title, description, button and list labels). The same goes for the cart panel and the cart page (labels such as "Select all
+  variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
@@ -176,7 +184,8 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 
 | Code | Location |
 | --- | --- |
-| Public storefront route (home, search, product, cart) | `src/app/(storefront)/<route>/page.tsx` |
+| Public storefront route (home, search, product) | `src/app/(storefront)/<route>/page.tsx` |
+| Cart, with its own header bar and footer bar | `src/app/(cart)/cart/page.tsx` |
 | AI Mode, full screen with its own chrome | `src/app/ai-mode/` (`(workspace)/` and `intro/`, each with its layout) |
 | Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
@@ -341,20 +350,25 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
-| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides?>` with one child per slide); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
 | Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
 | Flag of a country code | `CountryFlag` (`<CountryFlag code className? preserveAspectRatio?>`; server only, not in the barrel: it holds every flag) | `@/components/common/CountryFlag` |
 | Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
-| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`) | `@/components/common` |
+| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`; `trigger` for an own element, `cancelLabel`, `pill`: two round buttons as in the cart) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
-| Small panel next to its trigger | `Popover` (`<Popover triggerLabel title>`) | `@/components/common` |
-| Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`); never the `title` attribute | `@/components/common` |
+| Small panel next to its trigger | `Popover` (`<Popover triggerLabel title hideTitle? className?>`) | `@/components/common` |
+| Red SALE tag before a discounted product title | `SaleTag` (`<SaleTag className>`; `className` sizes it) | `@/components/common` |
+| Quantity between minus and plus that follows the order rules | `QuantityStepper` (`<QuantityStepper value onChange minOrder orderIncrement pill?>`) | `@/components/common` |
+| What the marketplace offers for every order | `OrderProtection` (`<OrderProtection large? paymentLogos?>`) | `@/components/product` |
+| Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`; other props reach the trigger, so it can sit inside a dialog trigger); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
 | Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
+| Header bar and footer bar of the cart page | `CartHeader` / `FooterBar` (rendered by the `(cart)` layout; `SiteFooter` ends with `FooterBar` too) | `@/components/layout` |
+| Logos of payment methods and social networks by name | `brandIcons` | `@/components/layout/brandIcons` |
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
 | Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
@@ -362,6 +376,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
 | Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
+| Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
 | Site search box: rolling example searches, recent searches (three until Show more) and popular searches, suggestions from the first letter, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
@@ -374,7 +389,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
 | Gray list of category groups with chevrons (home page and its dialog) | `CategoryList` (`<CategoryList groups onSelect selected? className?>`) | `@/components/layout/menus/CategoryList` |
-| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side?>`) | `@/components/common` |
+| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side? flush?>`; `flush`: no padding, as the cart panel); `HoverPanelClose asChild` around a button inside closes it | `@/components/common` |
 | Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |

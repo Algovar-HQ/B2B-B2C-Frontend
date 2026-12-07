@@ -3,7 +3,7 @@ import { Paragraph, Title } from "@/components/ui";
 import type { ProductDetail } from "@/types/product";
 import type { Supplier } from "@/types/supplier";
 import BuyButtons from "./BuyButtons";
-import OrderProtection from "./OrderProtection";
+import { OrderProtection } from "@/components/product";
 import OrderSubtotal from "./OrderSubtotal";
 
 type OrderPanelProps = {

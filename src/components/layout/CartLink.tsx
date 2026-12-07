@@ -13,7 +13,7 @@ async function CartCount() {
   if (items.length === 0) return null;
 
   return (
-    <span className="absolute -top-1 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-control bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground">
+    <span className="absolute -top-2 left-3 flex h-4 min-w-4 items-center justify-center rounded-full bg-sale px-1.5 text-xs leading-4 text-primary-foreground">
       {items.length}
       <span className="sr-only"> items</span>
     </span>

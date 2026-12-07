@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm, type FieldValues, type Path } from "react-hook-form";
 import { Button } from "@/components/ui";
 import { ActionError } from "@/lib/callAction";
+import { cn } from "@/lib/utils";
 import FormFields from "./FormFields";
 import type { FormProps } from "./types";
 
@@ -46,11 +47,11 @@ export default function Form<Values extends FieldValues>({
         method="post"
         noValidate
         onSubmit={submit}
-        className={sections && "flex flex-col gap-8"}
+        className={sections && cn("flex flex-col", submitVariant ? "gap-4" : "gap-8")}
       >
         {sections ? (
           <>
-            <FormFields schema={schema} sections={sections} />
+            <FormFields schema={schema} sections={sections} compact={Boolean(submitVariant)} />
             <div>
               <Button
                 type="submit"

@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import {
   Tooltip as TooltipRoot,
   TooltipContent,
@@ -9,17 +9,18 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-type TooltipProps = {
+type TooltipProps = Omit<ComponentProps<typeof TooltipTrigger>, "content"> & {
   content: string;
   /** One focusable element. It needs its own accessible name: touch users never see the tooltip. */
   children: ReactNode;
 };
 
-export default function Tooltip({ content, children }: TooltipProps) {
+/** Props other than these reach the trigger, so a dialog or popover trigger can wrap it. */
+export default function Tooltip({ content, children, ...triggerProps }: TooltipProps) {
   return (
     <TooltipProvider delayDuration={200}>
       <TooltipRoot>
-        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipTrigger asChild {...triggerProps}>{children}</TooltipTrigger>
         <TooltipContent>{content}</TooltipContent>
       </TooltipRoot>
     </TooltipProvider>

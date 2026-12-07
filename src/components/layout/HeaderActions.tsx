@@ -12,8 +12,11 @@ import AccountPanel from "./menus/AccountPanel";
 import CartPanel from "./menus/CartPanel";
 import LanguagePanel from "./menus/LanguagePanel";
 
-/** Right side of the header bar. From `lg` every icon opens its panel on hover; below, they are links. */
-export default function HeaderActions() {
+/**
+ * Right side of the header bar. From `lg` every icon opens its panel on hover; below, they are links.
+ * `cart={false}` leaves out the cart icon, on the cart page itself.
+ */
+export default function HeaderActions({ cart = true }: { cart?: boolean }) {
   return (
     <div className="ml-auto flex items-center text-sm text-foreground lg:gap-7">
       <div className="hidden lg:block">
@@ -24,16 +27,20 @@ export default function HeaderActions() {
           <LanguagePanel />
         </HoverPanel>
       </div>
-      <div className="hidden lg:block">
-        <HoverPanel label="Cart" trigger={<CartIcon />}>
-          <Suspense fallback={<LoadingText />}>
-            <CartPanel />
-          </Suspense>
-        </HoverPanel>
-      </div>
-      <div className="lg:hidden">
-        <CartLink />
-      </div>
+      {cart && (
+        <>
+          <div className="hidden lg:block">
+            <HoverPanel label="Cart" flush trigger={<CartIcon />}>
+              <Suspense fallback={<LoadingText />}>
+                <CartPanel />
+              </Suspense>
+            </HoverPanel>
+          </div>
+          <div className="lg:hidden">
+            <CartLink />
+          </div>
+        </>
+      )}
       <Link href="/account" className={cn(iconLinkClassName, "lg:hidden")}>
         <User aria-hidden="true" className="size-6" />
         <span className="sr-only">My account</span>
