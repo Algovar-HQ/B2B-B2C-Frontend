@@ -6,6 +6,9 @@ import { z } from "zod";
 /** Cookie names. Cookies until accounts exist. */
 export const WISHLIST_COOKIES = { product: "wishlist", supplier: "savedSuppliers" };
 
+/** Keeps a cookie below the browser's 4 KB limit. */
+export const MAX_SAVED = 40;
+
 type WishlistKind = keyof typeof WISHLIST_COOKIES;
 
 /** Slugs of the saved products or suppliers, newest first. */

@@ -45,6 +45,9 @@
   --color-hub-5: var(--hub-5);
   --color-pick-info: var(--pick-info);
   --color-delivery-select: var(--delivery-select);
+  --color-saving: var(--saving);
+  --color-certificate-tag: var(--certificate-tag);
+  --color-certificate-tag-foreground: var(--certificate-tag-foreground);
   --color-sale: var(--sale);
   --color-offer: var(--offer);
   --color-offer-foreground: var(--offer-foreground);
@@ -156,6 +159,8 @@
   --shadow-float: var(--shadow-float);
   --shadow-card: var(--shadow-card);
   --shadow-select-menu: var(--shadow-select-menu);
+  --shadow-panel-footer: var(--shadow-panel-footer);
+  --shadow-cart-summary: var(--shadow-cart-summary);
   --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */

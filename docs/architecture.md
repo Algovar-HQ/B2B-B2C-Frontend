@@ -13,7 +13,8 @@ public/                           # Static assets (/products/*.svg)
 src/
   app/
     (storefront)/                 # Public storefront shell (SiteHeader + SiteFooter): home, search, products,
-                                  # cart, checkout, rfq, manufacturers, worldwide, sourcing tools, account
+                                  # checkout, rfq, manufacturers, worldwide, sourcing tools, account
+    (cart)/                       # Cart, with one header bar (no cart icon) and the gray footer bar
     (auth)/                       # Sign in, register, password reset, business application, with a plain header
     api/                          # Route Handlers for reads in the browser
     (dev)/                        # Internal design-system & architecture reference pages

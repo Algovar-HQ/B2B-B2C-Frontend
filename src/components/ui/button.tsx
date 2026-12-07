@@ -25,6 +25,9 @@ export const buttonVariants = cva(
         /** Create account in the header bar. */
         cta:
           "rounded-full bg-cta text-primary-foreground hover:bg-primary-hover",
+        /** Main action of the cart and its dialogs (Go to cart, Check out, Confirm). */
+        deep:
+          "rounded-full bg-action-deep text-primary-foreground hover:bg-primary-hover",
         /** Submit of the header search, the only gradient button. */
         search:
           "rounded-full border-0 bg-(image:--surface-search-button) font-medium text-primary-foreground shadow-search-button hover:opacity-90",

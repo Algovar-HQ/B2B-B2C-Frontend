@@ -2,11 +2,14 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { z } from "zod";
 import { cookieOptions } from "@/lib/cookieOptions";
 import { CART_COOKIE, cartLineKey, readCartLines } from "@/services/cart";
 import { getProduct } from "@/services/products";
+import { getWishlist, MAX_SAVED, WISHLIST_COOKIES } from "@/services/wishlist";
 import {
   addToCartSchema,
+  cartKeysSchema,
   cartLineSchema,
   type AddToCartDetails,
   type CartLine,
@@ -32,6 +35,14 @@ function quantityProblem(product: ProductDetail, quantity: number) {
   }
 }
 
+/** Whether `options` holds one listed value of every option of the product, in its order. */
+function validOptions(product: ProductDetail, options: string[]) {
+  return (
+    options.length === product.options.length &&
+    product.options.every((option, index) => option.values.includes(options[index]))
+  );
+}
+
 export async function addToCart(
   input: AddToCartDetails,
 ): Promise<FormResult<AddToCartDetails>> {
@@ -41,10 +52,7 @@ export async function addToCart(
   const added = cartLineSchema.parse(input);
   const product = await getProduct(added.slug);
   if (!product?.inStock) return { error: "This product is not available." };
-  if (
-    added.options.length !== product.options.length ||
-    !product.options.every((option, index) => option.values.includes(added.options[index]))
-  ) {
+  if (!validOptions(product, added.options)) {
     return { error: "Choose one of the listed options." };
   }
 
@@ -90,8 +98,62 @@ export async function updateCartQuantity({
   return {};
 }
 
-export async function removeFromCart(key: string): Promise<FormResult> {
+export async function removeFromCart(keys: string[]): Promise<FormResult> {
+  const removed = cartKeysSchema.safeParse(keys).data;
+  if (!removed) return { error: "Choose what to remove." };
   const lines = await readCartLines();
-  await saveCartLines(lines.filter((line) => cartLineKey(line) !== key));
-  return { message: "Item removed from cart" };
+  await saveCartLines(lines.filter((line) => !removed.includes(cartLineKey(line))));
+  return { message: removed.length === 1 ? "Item removed from cart" : "Items removed from cart" };
+}
+
+/** Ticks or unticks lines: only the ticked ones count in the totals and go to checkout. */
+export async function setCartSelection(input: { keys: string[]; selected: boolean }): Promise<FormResult> {
+  const parsed = z.object({ keys: cartKeysSchema, selected: z.boolean() }).safeParse(input).data;
+  if (!parsed) return { error: "Choose the items." };
+  const lines = await readCartLines();
+  await saveCartLines(
+    lines.map((line) =>
+      parsed.keys.includes(cartLineKey(line)) ? { ...line, selected: parsed.selected } : line,
+    ),
+  );
+  return {};
+}
+
+/** Changes the options of a line. A line with the same options takes its quantity. */
+export async function changeCartOptions(input: { key: string; options: string[] }): Promise<FormResult> {
+  const parsed = z.object({ key: z.string(), options: z.array(z.string()) }).safeParse(input).data;
+  const lines = await readCartLines();
+  const current = parsed && lines.find((line) => cartLineKey(line) === parsed.key);
+  const product = current && (await getProduct(current.slug));
+  if (!parsed || !current || !product) return { error: "This item is no longer in the cart." };
+  if (!validOptions(product, parsed.options)) return { error: "Choose one of the listed options." };
+
+  const changed = { ...current, options: parsed.options };
+  const same = lines.find((line) => line !== current && cartLineKey(line) === cartLineKey(changed));
+  if (!same) {
+    await saveCartLines(lines.map((line) => (line === current ? changed : line)));
+    return {};
+  }
+  const quantity = same.quantity + current.quantity;
+  const problem = quantityProblem(product, quantity);
+  if (problem) return { error: problem };
+  await saveCartLines(
+    lines.filter((line) => line !== current).map((line) => (line === same ? { ...line, quantity } : line)),
+  );
+  return {};
+}
+
+/** Saves the products of the lines to the wishlist and takes the lines out of the cart. */
+export async function moveToWishlist(keys: string[]): Promise<FormResult> {
+  const moved = cartKeysSchema.safeParse(keys).data;
+  const lines = await readCartLines();
+  const movedLines = lines.filter((line) => moved?.includes(cartLineKey(line)));
+  if (movedLines.length === 0) return { error: "This item is no longer in the cart." };
+
+  const saved = await getWishlist("product");
+  const slugs = [...new Set(movedLines.map((line) => line.slug))].filter((slug) => !saved.includes(slug));
+  const cookieStore = await cookies();
+  cookieStore.set(WISHLIST_COOKIES.product, JSON.stringify([...slugs, ...saved].slice(0, MAX_SAVED)), cookieOptions(365));
+  await saveCartLines(lines.filter((line) => !movedLines.includes(line)));
+  return { message: "Moved to wishlist", link: { href: "/account/wishlist", label: "View wishlist" } };
 }

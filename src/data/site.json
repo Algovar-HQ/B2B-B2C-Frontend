@@ -164,7 +164,13 @@
       ]
     },
     "account": { "welcome": "Welcome to the marketplace!" },
-    "cart": { "title": "Shopping cart", "empty": "Your cart is empty", "link": "Go to cart" },
+    "cart": {
+      "title": "Shopping cart",
+      "empty": "Your cart is empty",
+      "link": "Go to cart",
+      "subtotal": "Subtotal excl. tax",
+      "savings": "Savings:"
+    },
     "destination": {
       "title": "Specify your location",
       "text": "Shipping options and fees vary based on your location",

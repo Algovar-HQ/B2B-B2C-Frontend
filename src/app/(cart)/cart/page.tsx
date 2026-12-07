@@ -6,17 +6,17 @@ import { LoadingText } from "@/components/common";
 import { Title } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Cart",
+  title: "Shopping cart",
   robots: { index: false },
 };
 
 export default function CartPage() {
   return (
-    <div data-cart>
-      <Title level={1} tabIndex={-1} className="mb-4">Cart</Title>
+    <>
+      <Title level={1} className="mb-8 text-tab font-bold">Shopping cart</Title>
       <Suspense fallback={<LoadingText>Loading your cart</LoadingText>}>
         <CartView />
       </Suspense>
-    </div>
+    </>
   );
 }
