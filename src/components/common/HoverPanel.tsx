@@ -97,3 +97,6 @@ export default function HoverPanel({ trigger, label, wide = false, side, flush =
     </Popover.Root>
   );
 }
+
+/** Closes the panel it sits in, such as a Save button: wrap the button with `asChild`. */
+export const HoverPanelClose = Popover.Close;

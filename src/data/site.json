@@ -184,7 +184,8 @@
     },
     "language": {
       "title": "Language and currency",
-      "text": "Only English and US dollars are available for now."
+      "text": "Only English and US dollars are available for now.",
+      "save": "Save"
     }
   },
   "footer": {

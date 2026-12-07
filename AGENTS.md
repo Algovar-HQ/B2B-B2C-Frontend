@@ -389,7 +389,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
 | Gray list of category groups with chevrons (home page and its dialog) | `CategoryList` (`<CategoryList groups onSelect selected? className?>`) | `@/components/layout/menus/CategoryList` |
-| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side? flush?>`; `flush`: no padding, as the cart panel) | `@/components/common` |
+| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side? flush?>`; `flush`: no padding, as the cart panel); `HoverPanelClose asChild` around a button inside closes it | `@/components/common` |
 | Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |

@@ -12,7 +12,7 @@ export { default as ErrorMessage } from "./ErrorMessage";
 export { default as Form } from "./form/Form";
 export { default as FormFields } from "./form/FormFields";
 export { default as HoverGallery } from "./HoverGallery";
-export { default as HoverPanel } from "./HoverPanel";
+export { default as HoverPanel, HoverPanelClose } from "./HoverPanel";
 export type { FieldConfig } from "./form/types";
 export { default as LinkTabs } from "./LinkTabs";
 export { default as LoadingText } from "./LoadingText";
