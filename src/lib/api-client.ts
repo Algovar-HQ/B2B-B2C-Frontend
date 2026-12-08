@@ -45,10 +45,12 @@ export class ApiClientError extends Error {
     details.forEach(({ field, message }) => {
       if (field && message) fieldErrors[field] = [...(fieldErrors[field] ?? []), message];
     });
+    // A 503 names the backend service that is down, such as the email codes; other 5xx text is internal.
+    const internal = status >= 500 && status !== 503;
     const message =
       status === 429
         ? messages.tooMany
-        : status >= 500
+        : internal
           ? messages.server
           : (details[0]?.message ?? body?.error?.message ?? messages.unknown);
     return new ApiClientError(message, status, body?.error?.code ?? "UNKNOWN_ERROR", fieldErrors);
