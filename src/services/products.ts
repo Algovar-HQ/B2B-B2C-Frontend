@@ -9,7 +9,7 @@ import suppliers from "@/data/suppliers.json";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
 import { averageRating } from "@/lib/averageRating";
 import { searchHref, specParam } from "@/lib/searchHref";
-import type { CatalogProduct, ProductDetail, ResultProduct } from "@/types/product";
+import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/types/product";
 import type { Review } from "@/types/review";
 import type { SearchSuggestion } from "@/types/searchSuggestion";
 

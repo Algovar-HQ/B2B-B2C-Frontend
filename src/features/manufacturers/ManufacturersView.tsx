@@ -71,7 +71,7 @@ export default async function ManufacturersView({ searchParams, text }: Manufact
             })}
           </ScrollRow>
           <DropdownMenu
-            triggerLabel={search.country.length ? search.country.map(countryName).join(", ") : text?.country}
+            triggerLabel={search.country.length ? search.country.map(countryName).join(", ") : (text?.country ?? "")}
             triggerClassName={cn(
               chipClassName,
               "min-h-0 gap-1 self-start hover:no-underline sm:self-auto",

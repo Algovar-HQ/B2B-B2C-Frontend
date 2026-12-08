@@ -8,13 +8,11 @@ type AccountHeadingProps = {
   children?: ReactNode;
 };
 
-/** Title row of a page in the customer area: 28px extra bold, as on the reference site. */
+/** Title row of a page in the customer area. */
 export default function AccountHeading({ title, children }: AccountHeadingProps) {
   return (
-    <div className="mb-6 flex flex-wrap items-center gap-3">
-      <Title level={1} className="leading-8 font-extrabold sm:leading-9">
-        <span className="text-2xl sm:text-tab">{title}</span>
-      </Title>
+    <div className="mb-4 flex flex-wrap items-center gap-3">
+      <Title level={1}>{title}</Title>
       {children && <div className="ml-auto flex flex-wrap gap-3 print:hidden">{children}</div>}
     </div>
   );

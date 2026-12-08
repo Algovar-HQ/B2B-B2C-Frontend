@@ -6,14 +6,14 @@ import { AccountHeading } from "@/components/layout";
 import { CouponsView } from "@/features/account";
 
 export const metadata: Metadata = {
-  title: "Coupons & credit",
+  title: "Coupons",
   robots: { index: false },
 };
 
 export default function CouponsPage({ searchParams }: PageProps<"/account/coupons">) {
   return (
     <>
-      <AccountHeading title="Coupons & credit" />
+      <AccountHeading title="Coupons" />
       <Suspense fallback={<LoadingText>Loading your coupons</LoadingText>}>
         <CouponsView searchParams={searchParams} />
       </Suspense>

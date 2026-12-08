@@ -26,7 +26,7 @@ export default async function WishlistView({ searchParams }: WishlistViewProps) 
   return (
     <>
       <LinkTabs
-        label="Favorites"
+        label="Wishlist"
         items={[
           {
             label: `Products (${products.length})`,
@@ -43,7 +43,7 @@ export default async function WishlistView({ searchParams }: WishlistViewProps) 
       <Title level={2} className="sr-only">
         {showSuppliers ? "Saved suppliers" : "Saved products"}
       </Title>
-      <div className="mt-6">
+      <div className="mt-4">
         {showSuppliers ? (
           suppliers.length > 0 ? (
             <SupplierList suppliers={suppliers} />

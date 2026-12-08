@@ -33,7 +33,6 @@ export default async function CouponsView({ searchParams }: CouponsViewProps) {
   return (
     <>
       <LinkTabs
-        chips
         label="Coupon status"
         items={groups.map(({ value, label }) => ({
           label: `${label} (${coupons.filter((coupon) => coupon.status === value).length})`,
@@ -42,11 +41,11 @@ export default async function CouponsView({ searchParams }: CouponsViewProps) {
         }))}
       />
       {shown.length > 0 ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {shown.map(({ code, amount, minimumOrder, validUntil, supplierName }) => (
             <li
               key={code}
-              className="rounded-popup border border-border bg-surface p-4"
+              className="rounded-surface border border-border bg-surface p-4 shadow-surface"
             >
               <div className="flex items-center justify-between gap-3">
                 <Text size="xl" strong className="font-mono">{formatMoney(amount, currency)}</Text>

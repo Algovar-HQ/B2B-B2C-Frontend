@@ -6,14 +6,14 @@ import { AccountHeading } from "@/components/layout";
 import { WishlistView } from "@/features/wishlist";
 
 export const metadata: Metadata = {
-  title: "Favorites",
+  title: "Wishlist",
   robots: { index: false },
 };
 
 export default function WishlistPage({ searchParams }: PageProps<"/account/wishlist">) {
   return (
     <>
-      <AccountHeading title="Favorites" />
+      <AccountHeading title="Wishlist" />
       <Suspense fallback={<LoadingText>Loading your wishlist</LoadingText>}>
         <WishlistView searchParams={searchParams} />
       </Suspense>

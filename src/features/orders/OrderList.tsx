@@ -14,7 +14,7 @@ export default function OrderList({ orders }: { orders: Order[] }) {
       {orders.map((order) => (
         <li
           key={order.id}
-          className="rounded-popup border border-border bg-surface px-4"
+          className="rounded-surface border border-border bg-surface px-4 shadow-surface"
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border py-3 text-xs text-muted-foreground">
             <Text strong>{order.id}</Text>

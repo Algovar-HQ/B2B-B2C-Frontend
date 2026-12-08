@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
+import { AccountHeading } from "@/components/layout";
 import { SettingsView } from "@/features/account";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<LoadingText>Loading your settings</LoadingText>}>
-      <SettingsView />
-    </Suspense>
+    <>
+      <AccountHeading title="Account settings" />
+      <Suspense fallback={<LoadingText>Loading your settings</LoadingText>}>
+        <SettingsView />
+      </Suspense>
+    </>
   );
 }

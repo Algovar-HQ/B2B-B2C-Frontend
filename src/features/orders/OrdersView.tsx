@@ -24,16 +24,17 @@ export default async function OrdersView({ searchParams }: OrdersViewProps) {
 
   return (
     <>
-      <LinkTabs
-        chips
-        label="Order status"
-        items={orderGroups.map(({ value, label, matches }) => ({
-          label: `${label} (${orders.filter(matches).length})`,
-          href: `/account/orders?${new URLSearchParams({ status: value, ...(q && { q }) })}`,
-          active: value === status,
-        }))}
-      />
-      <Form key={q} action="/account/orders" role="search" className="my-6 flex max-w-xl gap-2">
+      <div className="mb-4 rounded-surface border border-border bg-surface px-3 py-1">
+        <LinkTabs
+          label="Order status"
+          items={orderGroups.map(({ value, label, matches }) => ({
+            label: `${label} (${orders.filter(matches).length})`,
+            href: `/account/orders?${new URLSearchParams({ status: value, ...(q && { q }) })}`,
+            active: value === status,
+          }))}
+        />
+      </div>
+      <Form key={q} action="/account/orders" role="search" className="mb-4 flex max-w-xl gap-2">
         <Input type="hidden" name="status" value={status} />
         <Input
           type="search"

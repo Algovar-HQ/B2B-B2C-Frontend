@@ -102,9 +102,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
-- Customer area (`/account`), built on the owner's request after alibaba.com's My Alibaba with sample data: its own gray
-  header bar, a side rail by section (`accountSections`), the dashboard, orders with details, invoice and return request,
-  refunds, messages, quote requests, coupons, addresses, payments, tax information, and settings with a page per setting. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+- Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
+  invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
+  settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
@@ -190,7 +190,7 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | AI Mode, full screen with its own chrome | `src/app/ai-mode/` (`(workspace)/` and `intro/`, each with its layout) |
 | Sign in / register / business application route | `src/app/(auth)/<route>/page.tsx` |
 | Reference page for developers | `src/app/(dev)/<route>/page.tsx` |
-| Customer area route, with its own header bar and side menu | `src/app/(account)/account/` (the dashboard `page.tsx`; every other page in `(panel)/`, on the white panel) |
+| Customer area route | `src/app/(storefront)/account/…` |
 | Business (seller) area route | `src/app/business/…` * |
 | Generic primitive, no business meaning | `src/components/ui/` |
 | Composite built from `ui`, reused across features | `src/components/common/` |
@@ -365,10 +365,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Quantity between minus and plus that follows the order rules | `QuantityStepper` (`<QuantityStepper value onChange minOrder orderIncrement pill?>`) | `@/components/common` |
 | What the marketplace offers for every order | `OrderProtection` (`<OrderProtection large? paymentLogos?>`) | `@/components/product` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`; other props reach the trigger, so it can sit inside a dialog trigger); never the `title` attribute | `@/components/common` |
-| Site name link | `Logo` (`compact`: 40px tall at every width) | `@/components/layout` |
-| Header bar and side menu of the customer area | `AccountHeader` / `AccountNav` (rendered by the account layout; `HeaderActions account`, `Destination inline`) with `accountSections` and `accountSectionOf(path)` from `@/lib/navigation` | `@/components/layout` |
+| Site name link | `Logo` | `@/components/layout` |
 | Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title />`) | `@/components/layout` |
-| White card of the account dashboard with a bold title and View all | `AccountCard` (`<AccountCard title href? className?>`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
 | Header bar and footer bar of the cart page | `CartHeader` / `FooterBar` (rendered by the `(cart)` layout; `SiteFooter` ends with `FooterBar` too) | `@/components/layout` |
 | Logos of payment methods and social networks by name | `brandIcons` | `@/components/layout/brandIcons` |
@@ -398,8 +396,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
 | Merge class names | `cn(...)` | `@/lib/utils` |
 | API value that must be an array / object | `sanitize(value, "array" \| "object")` | `@/lib/utils` |
-| Row of links with an active state: tabs with a dark line, or gray pills (`chips`) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
-| Titled light gray card of a customer area page | `Panel` (`<Panel title icon?>`) | `@/components/common` |
+| Row of links with an active state (tabs, category, filter chips) | `LinkTabs` (`<LinkTabs label items chips?>`) | `@/components/common` |
+| Titled block of a page | `Panel` (`<Panel title>`) | `@/components/common` |
 | Postal address as text / as form fields | `AddressText` / `addressFields(markets)` with `addressShape` from `@/schemas/address.schema` | `@/components/common` |
 | Path to the page | `Breadcrumb` (`<Breadcrumb items>`) | `@/components/common` |
 | Empty list with a next step | `EmptyState` (`<EmptyState text href linkLabel>`) | `@/components/common` |

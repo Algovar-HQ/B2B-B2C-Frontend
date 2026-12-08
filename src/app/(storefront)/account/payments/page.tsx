@@ -3,19 +3,19 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
 import { AccountHeading } from "@/components/layout";
-import { ReturnsView } from "@/features/orders";
+import { PaymentsView } from "@/features/account";
 
 export const metadata: Metadata = {
-  title: "Refunds and after-sales",
+  title: "Payments and invoices",
   robots: { index: false },
 };
 
-export default function ReturnsPage() {
+export default function PaymentsPage() {
   return (
     <>
-      <AccountHeading title="Refunds & after-sales" />
-      <Suspense fallback={<LoadingText>Loading your requests</LoadingText>}>
-        <ReturnsView />
+      <AccountHeading title="Payments and invoices" />
+      <Suspense fallback={<LoadingText>Loading your payments</LoadingText>}>
+        <PaymentsView />
       </Suspense>
     </>
   );

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: HelpPageProps): Promise<Metad
 
 export default function HelpPage({ params }: HelpPageProps) {
   return (
-    <Suspense fallback={<LoadingText />}>
+    <Suspense fallback={<LoadingText>Loading the topic</LoadingText>}>
       <HelpTopic params={params} />
     </Suspense>
   );

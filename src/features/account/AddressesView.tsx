@@ -16,7 +16,7 @@ export default async function AddressesView() {
         {addresses.map(({ id, ...address }) => (
           <li
             key={id}
-            className="flex flex-col gap-3 rounded-popup border border-border bg-surface p-4"
+            className="flex flex-col gap-3 rounded-surface border border-border bg-surface p-4 shadow-surface"
           >
             <div className="flex flex-wrap gap-2">
               {address.defaultShipping && <Badge variant="primary">Delivery</Badge>}

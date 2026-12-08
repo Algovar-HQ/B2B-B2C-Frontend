@@ -1,6 +1,4 @@
 // coding-standard: maintained
-export { default as AccountCard } from "./AccountCard";
-export { default as AccountHeader } from "./AccountHeader";
 export { default as AccountHeading } from "./AccountHeading";
 export { default as CartHeader } from "./CartHeader";
 export { default as CompactHeader } from "./CompactHeader";

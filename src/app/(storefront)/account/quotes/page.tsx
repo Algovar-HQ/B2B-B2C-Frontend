@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingText } from "@/components/common";
+import { AccountHeading } from "@/components/layout";
 import { QuotesView } from "@/features/quotes";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function QuotesPage() {
   return (
-    <Suspense fallback={<LoadingText>Loading your requests</LoadingText>}>
-      <QuotesView />
-    </Suspense>
+    <>
+      <AccountHeading title="Quote requests" />
+      <Suspense fallback={<LoadingText>Loading your requests</LoadingText>}>
+        <QuotesView />
+      </Suspense>
+    </>
   );
 }

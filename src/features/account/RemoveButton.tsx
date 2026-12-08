@@ -7,9 +7,7 @@ import { useRemoveFromAccount } from "@/hooks/use-account";
 import type { Removal } from "@/schemas/account.schema";
 
 type RemoveButtonProps = Removal & {
-  triggerLabel?: ReactNode;
-  /** Own element that opens the question, such as a row of the settings, instead of `triggerLabel`. */
-  trigger?: ReactNode;
+  triggerLabel: ReactNode;
   title: string;
   description: string;
   confirmLabel: string;

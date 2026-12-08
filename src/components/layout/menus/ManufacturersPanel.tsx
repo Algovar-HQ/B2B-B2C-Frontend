@@ -14,7 +14,7 @@ export default async function ManufacturersPanel() {
   const [suppliers, categories, markets] = await Promise.all([getSuppliers(), getCategoryLinks(), getMarkets()]);
   const figures = [
     { value: suppliers.length, label: stats.manufacturers },
-    { value: categories.filter((category) => category.image).length, label: stats.categories },
+    { value: categories.filter((category) => "image" in category).length, label: stats.categories },
     { value: markets.length, label: stats.countries },
   ];
 

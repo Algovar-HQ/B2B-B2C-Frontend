@@ -47,7 +47,7 @@ export default async function QuoteDetails({ params }: QuoteDetailsProps) {
           {quotes.map((quote) => (
             <li
               key={quote.id}
-              className="flex flex-col gap-3 rounded-popup border border-border bg-surface p-4"
+              className="flex flex-col gap-3 rounded-surface border border-border bg-surface p-4 shadow-surface"
             >
               <TextLink href={`/suppliers/${quote.supplier.slug}`} size="sm">
                 {quote.supplier.name}
