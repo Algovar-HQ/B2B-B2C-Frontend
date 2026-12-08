@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
 import { Checkbox, Input, Label, Radio, Select, Textarea } from "@/components/ui";
+import CodeInput from "./CodeInput";
 import type { FieldConfig } from "./types";
 
 type FormControlProps<Values extends FieldValues> = {
@@ -111,6 +112,8 @@ export default function FormControl<Values extends FieldValues>({
       );
     case "checkbox":
       return <Checkbox className="shrink-0" {...control} />;
+    case "code":
+      return <CodeInput send={field.send} sendTo={field.sendTo} sent={field.sent} {...control} />;
     default:
       return <Input {...field.inputProps} type={field.type} {...control} />;
   }

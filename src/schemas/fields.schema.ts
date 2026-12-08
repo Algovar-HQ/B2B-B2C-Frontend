@@ -55,3 +55,9 @@ export const emailText = z
   .string()
   .trim()
   .pipe(z.email("Enter an email address, for example name@example.com."));
+
+/** The code we send by email or text message. */
+export const verificationCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, "Enter the 6-digit code.");

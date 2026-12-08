@@ -67,8 +67,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 ### Current state
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
-  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
-  no accounts yet), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/sign-in/code`, `/register` then
+  `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; no accounts yet, plan in
+  `docs/auth-api-plan.md`), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
@@ -104,7 +105,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
-  settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
@@ -414,6 +415,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
+| 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
+| Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
 | Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
@@ -425,6 +428,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug className?>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
 | Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
+| "Chrome on Windows" from a user agent | `deviceName(userAgent)` | `@/lib/deviceName` |
 | Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |

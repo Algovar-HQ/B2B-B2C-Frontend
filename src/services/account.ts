@@ -9,7 +9,9 @@ import type {
   Profile,
   QuoteRequest,
   SavedAddress,
+  Session,
 } from "@/types/account";
+import { sanitize } from "@/lib/utils";
 
 // Sample account until the API exists. Nobody is signed in.
 
@@ -20,6 +22,11 @@ async function supplierSummary(slug: string) {
 
 export async function getProfile(): Promise<Profile> {
   return account.profile;
+}
+
+/** Devices where the account is signed in, this one first. */
+export async function getSessions(): Promise<Session[]> {
+  return sanitize(account?.sessions, "array");
 }
 
 export async function getAddresses(): Promise<SavedAddress[]> {

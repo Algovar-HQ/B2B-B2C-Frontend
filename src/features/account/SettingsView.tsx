@@ -4,28 +4,52 @@ import { Panel } from "@/components/common";
 import { Button, Paragraph, Text } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { getProfile } from "@/services/account";
+import ContactPanel from "./ContactPanel";
 import EmailForm from "./EmailForm";
 import NotificationsForm from "./NotificationsForm";
 import PasswordForm from "./PasswordForm";
 import ProfileForm from "./ProfileForm";
 import RemoveButton from "./RemoveButton";
+import SessionList from "./SessionList";
 
 export default async function SettingsView() {
-  const { fullName, phone, email } = await getProfile();
+  const { fullName, phone, email, emailVerified, phoneVerified } = await getProfile();
 
   return (
     <div className="flex flex-col gap-6">
       <Panel title="Profile">
         <ProfileForm fullName={fullName} phone={phone} />
       </Panel>
-      <Panel title="Email">
-        <Paragraph className="mb-4">
-          You sign in with <Text strong>{email}</Text>.
-        </Paragraph>
+      <ContactPanel
+        title="Email"
+        contact="email"
+        verified={emailVerified}
+        summary={
+          <>
+            You sign in with <Text strong>{email}</Text>.
+          </>
+        }
+      >
         <EmailForm />
-      </Panel>
+      </ContactPanel>
+      <ContactPanel
+        title="Phone number"
+        contact="phone"
+        verified={phoneVerified}
+        summary={
+          <>
+            Sign-in codes by text message go to <Text strong>{phone}</Text>.
+          </>
+        }
+      />
       <Panel title="Password">
+        <Paragraph tone="muted" className="mb-4">
+          Your other devices are signed out after the change.
+        </Paragraph>
         <PasswordForm />
+      </Panel>
+      <Panel title="Signed-in devices">
+        <SessionList />
       </Panel>
       <Panel title="Email notifications">
         <Paragraph tone="muted" className="mb-4">

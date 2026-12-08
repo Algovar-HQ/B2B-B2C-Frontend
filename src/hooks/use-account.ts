@@ -7,10 +7,12 @@ import {
   changePassword,
   clearHistory,
   removeFromAccount,
+  requestContactCode,
   saveAddress,
   saveNotifications,
   saveProfile,
   saveTaxDetails,
+  verifyContact,
 } from "@/lib/actions/account";
 import { callAction } from "@/lib/callAction";
 import type { TaxFormDetails } from "@/schemas/account.schema";
@@ -21,6 +23,11 @@ export const useSaveProfile = () => useMutation({ mutationFn: callAction(savePro
 export const useChangeEmail = () => useMutation({ mutationFn: callAction(changeEmail) });
 
 export const useChangePassword = () => useMutation({ mutationFn: callAction(changePassword) });
+
+export const useRequestContactCode = () =>
+  useMutation({ mutationFn: callAction(requestContactCode) });
+
+export const useVerifyContact = () => useMutation({ mutationFn: callAction(verifyContact) });
 
 export const useSaveNotifications = () =>
   useMutation({ mutationFn: callAction(saveNotifications) });

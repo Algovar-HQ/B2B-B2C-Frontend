@@ -27,7 +27,7 @@ export default function PasswordForm() {
               name: "password",
               type: "password",
               label: "New password",
-              description: "At least 8 characters",
+              description: "At least 8 characters, with a letter and a number",
               inputProps: { autoComplete: "new-password" },
             },
             {

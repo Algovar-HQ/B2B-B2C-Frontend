@@ -128,6 +128,7 @@ and `onChange`.
 | `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
 | `radio` | `options`, shown side by side as boxes; `image` in an option replaces its text |
 | `checkbox` | none, the value is a boolean |
+| `code` | `send(values)` (the `mutateAsync` of the hook that sends the code), `sendTo?` (fields checked before sending), `sent?` (the code went out before the form opened). A 6-digit code beside Send code, which waits 60 seconds before it sends again. Schema: `verificationCode` from `src/schemas/fields.schema.ts` |
 | `file` | `accept`. Schema: `uploadedFile(mimeTypes, message)` from `src/schemas/fields.schema.ts`. Leave the field out of `defaultValues`. A Server Action takes 1 MB in total: do not send files through it |
 | `custom` | `render(props)`, see below |
 

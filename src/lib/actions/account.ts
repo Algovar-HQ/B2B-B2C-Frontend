@@ -7,6 +7,8 @@ import { getMarkets } from "@/services/markets";
 import {
   changeEmailSchema,
   changePasswordSchema,
+  contactCodeSchema,
+  contactKindSchema,
   createAddressSchema,
   createTaxSchema,
   notificationsSchema,
@@ -14,6 +16,8 @@ import {
   removalSchema,
   type ChangeEmailDetails,
   type ChangePasswordDetails,
+  type ContactCodeDetails,
+  type ContactKind,
   type NotificationsDetails,
   type ProfileDetails,
   type Removal,
@@ -42,6 +46,19 @@ export async function changePassword(
   input: ChangePasswordDetails,
 ): Promise<FormResult<ChangePasswordDetails>> {
   const { fieldErrors } = validateForm(changePasswordSchema, input);
+  return fieldErrors ? { fieldErrors } : notSaved;
+}
+
+export async function requestContactCode(input: ContactKind): Promise<FormResult> {
+  return contactKindSchema.safeParse(input).success
+    ? { error: "No code was sent. Accounts are not available yet." }
+    : { error: "This contact is not available." };
+}
+
+export async function verifyContact(
+  input: ContactCodeDetails,
+): Promise<FormResult<ContactCodeDetails>> {
+  const { fieldErrors } = validateForm(contactCodeSchema, input);
   return fieldErrors ? { fieldErrors } : notSaved;
 }
 

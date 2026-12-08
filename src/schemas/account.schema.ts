@@ -1,13 +1,14 @@
 // coding-standard: maintained
 import { z } from "zod";
 import { addressShape, checkAddress } from "@/schemas/address.schema";
-import { newPassword } from "@/schemas/auth.schema";
+import { checkPasswordsMatch, confirmPassword, newPassword } from "@/schemas/auth.schema";
 import {
   destinationCountry,
   emailText,
   phoneText,
   requiredText,
   uploadedFile,
+  verificationCode,
 } from "@/schemas/fields.schema";
 import type { Market } from "@/types/market";
 
@@ -21,15 +22,13 @@ const currentPassword = z.string().min(1, "Enter your current password.");
 export const changeEmailSchema = z.object({ email: emailText, currentPassword });
 
 export const changePasswordSchema = z
-  .object({
-    currentPassword,
-    password: newPassword,
-    confirmPassword: z.string().min(1, "Enter the password again."),
-  })
-  .refine(({ password, confirmPassword }) => password === confirmPassword, {
-    path: ["confirmPassword"],
-    message: "The passwords do not match.",
-  });
+  .object({ currentPassword, password: newPassword, confirmPassword })
+  .superRefine(checkPasswordsMatch);
+
+/** The email address or the phone number of the account, which a code proves. */
+export const contactKindSchema = z.object({ contact: z.enum(["email", "phone"]) });
+
+export const contactCodeSchema = contactKindSchema.extend({ code: verificationCode });
 
 /** Emails about orders always come: they are part of the order. */
 export const notificationsSchema = z.object({
@@ -66,13 +65,15 @@ export const createTaxFormSchema = (markets: Market[]) =>
 
 /** What can be removed from the account. */
 export const removalSchema = z.object({
-  kind: z.enum(["address", "paymentMethod", "account"]),
+  kind: z.enum(["address", "paymentMethod", "account", "session", "allSessions"]),
   id: z.string(),
 });
 
 export type ProfileDetails = z.infer<typeof profileSchema>;
 export type ChangeEmailDetails = z.infer<typeof changeEmailSchema>;
 export type ChangePasswordDetails = z.infer<typeof changePasswordSchema>;
+export type ContactKind = z.infer<typeof contactKindSchema>;
+export type ContactCodeDetails = z.infer<typeof contactCodeSchema>;
 export type NotificationsDetails = z.infer<typeof notificationsSchema>;
 export type SavedAddressDetails = z.infer<ReturnType<typeof createAddressSchema>>;
 export type TaxDetails = z.infer<ReturnType<typeof createTaxSchema>>;

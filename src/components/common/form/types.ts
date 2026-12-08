@@ -61,6 +61,16 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
     | { type: "checkbox" }
     /** The value is a `File`, or undefined: leave it out of `defaultValues`. */
     | { type: "file"; accept: string }
+    /** A 6-digit code beside a button that sends it, then waits a minute before it sends again. */
+    | {
+        type: "code";
+        /** Sends the code, such as the `mutateAsync` of a hook. */
+        send: (values: Values) => Promise<unknown>;
+        /** Fields the code goes to. They are checked before sending. */
+        sendTo?: Path<Values>[];
+        /** The code went out before the form opened, as after registering. */
+        sent?: boolean;
+      }
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );
 

@@ -1,7 +1,23 @@
 // coding-standard: maintained
 import type { OrderAddress } from "@/types/order";
 
-export type Profile = { fullName: string; email: string; phone: string; country: string };
+export type Profile = {
+  fullName: string;
+  email: string;
+  phone: string;
+  country: string;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+};
+
+/** A device where the account is signed in. */
+export type Session = {
+  id: string;
+  userAgent: string;
+  ipAddress: string;
+  lastUsedAt: string;
+  current: boolean;
+};
 
 export type SavedAddress = OrderAddress & {
   id: string;
