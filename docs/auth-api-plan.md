@@ -71,21 +71,37 @@ Each step is one change that works on its own. Check it in the browser before th
 8. **Settings writes:** `saveProfile` → `PATCH /users/me`, `changePassword`, `verifyContact`, `requestContactCode`,
    `removeFromAccount` for `session` / `allSessions`, each followed by `updateTag` of the account data. After logout,
    logout-all, password change or reset, delete our cookies.
-9. **Verify** with `npm run verify` (ask first) and walk every flow against the live API: register → code → signed in,
-   wrong code, resend after 60 s, forgot → reset → sign in, code sign-in by email, sessions list and sign out.
+9. **Business application:** as in decision 1 below.
+10. **Verify** with `npm run verify` (ask first) and walk every flow against the live API: register → code → signed in,
+    wrong code, resend after 60 s, forgot → reset → sign in, code sign-in by email, sessions list and sign out, business
+    application → code → company pending review.
 
-## 3. Open questions for the owner
+## 3. Decisions (8 December 2026, owner: "do what you recommend")
 
-1. **Business account.** The backend makes a company in two steps: register with `account_type: "b2b_buyer"` (or
-   `"seller"`), verify the code, then `POST /companies` (or `POST /sellers`) **signed in**, with documents as
-   multipart. Our `/business-account` form is for a visitor without an account and asks buy / sell / both. Should it
-   first create the account (step 1 = register + code), or require sign-in?
-2. **Two-factor (MFA).** It is P1 in the PRD, so no UI. A user with MFA on gets `mfa_required` at login and cannot sign in
-   until `/sign-in/verify` exists. Build it now?
-3. **Seller staff invitations** (`/sellers/invitations/preview` and `/onboard`, also for platform staff): selling is
-   "ask first" and staff tools are not part of this repo. Build the invitation page for seller staff?
-4. **Missing in the backend:** change email (`EmailForm`), delete account (`RemoveButton kind="account"`), and
-   notification settings other than `marketing_opt_in`. Remove these forms or ask the backend team for endpoints?
-5. **Locale:** the backend takes only `en` and `bn`. The market is global; the frontend sends `en` until told otherwise.
-6. **Backend note:** `extractRequestClientContext` trusts `x-forwarded-for` from any caller, so a client can fake the IP that
-   sessions and rate limits use. Fine behind Render's proxy only if Express `trust proxy` is set; worth a backend check.
+1. **Business account creates its own account.** The backend cannot turn a `customer` into a `b2b_buyer`
+   (`POST /companies` needs that role), so `/business-account` registers the applicant. UI built:
+   - Step 1: company, email, country, phone **and password**. Sends nothing.
+   - Step 2: role, numbers, contact person, documents **and terms** → `registerBusinessAccount` →
+     `POST /auth/register` with `full_name` = contact person, `terms_accepted`, `marketing_opt_in` = news and
+     `account_type`: buy or both → `b2b_buyer`, sell → `seller`.
+   - Step 3: code from the email (Send again → `/auth/register/resend`) → `/auth/register/verify`, store the session
+     cookies, then create the company with its documents in **one multipart request**: `POST /companies` (buy, both) or
+     `POST /sellers` (sell, `store_name` = company too). A Server Action takes only 1 MB, so this part goes from the
+     browser to a Route Handler (`src/app/api/business-application/route.ts`) that checks the session and the fields
+     with the same schemas and forwards the multipart with the access token. Fields: `legal_name` = company,
+     `trade_license_number` = registration number, `tax_id`, `email`, `phone` with the dial code, `country_code`,
+     `default_currency_code` from the market (never the BD / BDT defaults of the backend). Proof of registration →
+     `trade_license`. Proof of address has no slot in the backend: ask the backend team. Then go to `/account`.
+   - A signed-in applicant skips the password and the code (integration step: pass `signedIn` to the view).
+   - Backend tasks: "both" needs a user with both roles (company and seller store); the registered address has no
+     field in `POST /companies`.
+2. **Two-factor: not built** (P1 in the PRD, and nobody can turn it on from this site). At integration, when login answers
+   `mfa_required`, `signIn` returns `{ error: "This account uses two-step sign-in, which this site does not offer yet." }`.
+3. **Invitations: not built.** Seller staff invitations come with the seller area (`/business`), which is not built;
+   platform staff invitations belong to the admin panel, never here.
+4. **Missing endpoints: keep the UI, ask the backend.** Change email, delete account and notification settings other than
+   offers keep answering "not available yet" until the backend adds them. Offers by email = `marketing_opt_in` in
+   `PATCH /users/me`.
+5. **Locale:** always send `locale: "en"` until the site has other languages.
+6. **Backend task:** `extractRequestClientContext` trusts `x-forwarded-for` from any caller, so a caller can fake the IP
+   that sessions and rate limits use. Set Express `trust proxy` for Render and read `req.ip` instead.

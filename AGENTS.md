@@ -69,7 +69,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/sign-in/code`, `/register` then
   `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; no accounts yet, plan in
-  `docs/auth-api-plan.md`), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  `docs/auth-api-plan.md`), business application (`/business-account`; it creates the account, then the code from
+  the email sends it; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and

@@ -2,13 +2,22 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useApplyForBusinessAccount } from "@/hooks/use-business-account";
-import { verificationSchema, type ContactDetails } from "@/schemas/businessAccount.schema";
+import { useRegisterBusinessAccount } from "@/hooks/use-business-account";
+import {
+  verificationSchema,
+  type ContactDetails,
+  type VerificationDetails,
+} from "@/schemas/businessAccount.schema";
 import type { Market } from "@/types/market";
 
-type VerificationFormProps = { contact: ContactDetails; market?: Market };
+type VerificationFormProps = {
+  contact: ContactDetails;
+  market?: Market;
+  /** The account exists and the code went to its email. */
+  onRegistered: (details: VerificationDetails) => void;
+};
 
-export default function VerificationForm({ contact, market }: VerificationFormProps) {
+export default function VerificationForm({ contact, market, onRegistered }: VerificationFormProps) {
   return (
     <Form
       schema={verificationSchema}
@@ -20,9 +29,11 @@ export default function VerificationForm({ contact, market }: VerificationFormPr
         fullName: "",
         jobTitle: "",
         authorized: false,
+        terms: false,
       }}
-      mutation={useApplyForBusinessAccount(contact)}
-      submitLabel="Send application"
+      mutation={useRegisterBusinessAccount(contact)}
+      onSuccess={(answer, details) => onRegistered(details)}
+      submitLabel="Create account"
       wideSubmit
       sections={[
         {
@@ -94,6 +105,11 @@ export default function VerificationForm({ contact, market }: VerificationFormPr
               description:
                 "Utility bill of the last 3 months, phone bill, bank statement, lease or tax registration. PDF, JPG or PNG, up to 5 MB",
             },
+          ],
+        },
+        {
+          fields: [
+            { name: "terms", type: "checkbox", label: "I accept the terms of use and the privacy policy" },
           ],
         },
       ]}

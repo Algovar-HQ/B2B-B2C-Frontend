@@ -3,22 +3,28 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Button, Paragraph, Title } from "@/components/ui";
-import type { ContactDetails } from "@/schemas/businessAccount.schema";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
+import type { ContactDetails, VerificationDetails } from "@/schemas/businessAccount.schema";
 import type { Market } from "@/types/market";
+import ApplicationCodeForm from "./ApplicationCodeForm";
 import ContactForm from "./ContactForm";
 import VerificationForm from "./VerificationForm";
 
-/** Two steps. The hidden one stays mounted, so going back loses nothing. */
+/**
+ * Three steps. The hidden ones stay mounted, so going back loses nothing. The second one creates the account,
+ * so the third, the code from the email, has no way back.
+ */
 export default function BusinessApplication({ markets }: { markets: Market[] }) {
   const [contact, setContact] = useState<ContactDetails>();
-  const [step, setStep] = useState<1 | 2>(1);
+  const [details, setDetails] = useState<VerificationDetails>();
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const firstStep = useRef<HTMLElement>(null);
   const secondStep = useRef<HTMLElement>(null);
+  const thirdStep = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Not on the first visit, when nothing has been entered yet.
-    if (contact) (step === 1 ? firstStep : secondStep).current?.focus();
+    if (contact) [firstStep, secondStep, thirdStep][step - 1].current?.focus();
   }, [step, contact]);
 
   return (
@@ -31,7 +37,7 @@ export default function BusinessApplication({ markets }: { markets: Market[] }) 
         className="flex flex-col gap-6 outline-none"
       >
         <div>
-          <Paragraph size="xs" tone="muted">Step 1 of 2</Paragraph>
+          <Paragraph size="xs" tone="muted">Step 1 of 3</Paragraph>
           <Title level={1}>Open a business account</Title>
           <Paragraph tone="muted" className="mt-1">
             Tell us how to reach your company. We review every application.
@@ -59,7 +65,7 @@ export default function BusinessApplication({ markets }: { markets: Market[] }) 
               <ArrowLeft aria-hidden="true" className="size-4" />
               Back
             </Button>
-            <Paragraph size="xs" tone="muted">Step 2 of 2</Paragraph>
+            <Paragraph size="xs" tone="muted">Step 2 of 3</Paragraph>
             <Title level={1}>Verify your business</Title>
             <Paragraph tone="muted" className="mt-1">
               We check that your company is registered and that you may act for it.
@@ -70,7 +76,31 @@ export default function BusinessApplication({ markets }: { markets: Market[] }) 
             key={contact.country}
             contact={contact}
             market={markets.find(({ country }) => country === contact.country)}
+            onRegistered={(company) => {
+              setDetails(company);
+              setStep(3);
+            }}
           />
+        </section>
+      )}
+
+      {contact && details && (
+        <section
+          ref={thirdStep}
+          tabIndex={-1}
+          aria-label="Verify your email"
+          hidden={step !== 3}
+          className="flex flex-col gap-6 outline-none"
+        >
+          <div>
+            <Paragraph size="xs" tone="muted">Step 3 of 3</Paragraph>
+            <Title level={1}>Verify your email</Title>
+            <Paragraph tone="muted" className="mt-1">
+              We sent a 6-digit code to <Text strong>{contact.email}</Text>. The application goes
+              to our team after it.
+            </Paragraph>
+          </div>
+          <ApplicationCodeForm contact={contact} details={details} />
         </section>
       )}
     </>
