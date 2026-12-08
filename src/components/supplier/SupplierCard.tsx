@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { HoverGallery } from "@/components/common";
 import CountryFlag from "@/components/common/CountryFlag";
 import WishlistToggle from "@/components/product/WishlistToggle";
-import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
@@ -58,7 +58,6 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               <CountryFlag code={supplier?.country} className="h-3 w-4.5" />
               {supplier?.country}
             </Text>
-            <Badge variant="outline">Sample data</Badge>
           </div>
           <Paragraph className="mt-2 flex flex-wrap items-center gap-x-1.5 leading-4.5">
             {supplier?.verified && <VerifiedMark />}

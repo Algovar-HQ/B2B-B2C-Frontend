@@ -40,11 +40,11 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
 | `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
 | `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
-| `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace only |
+| `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace; `bg-sidebar` also the header bar and page of the customer area |
 | `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
 | `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
 | `--menu-sell-accent` / `--menu-sell-action` / `--menu-sell-foreground` | `#2b73ff` / `#0047d1` / `#082258` | same | `text-menu-sell-accent` and so on; background `--surface-menu-sell` | Sell panel of the header only |
-| `--hub-1` … `--hub-5` / `--pick-info` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info` | Industry hub cards and the blue notes of the picks, worldwide page only |
+| `--hub-1` … `--hub-5` / `--pick-info` | `#568061`, `#967000`, `#268475`, `#c45516`, `#378276` / `#0066cc` | same | `--color-hub-*` as the card color `--hub`, `text-pick-info` | Industry hub cards and the blue notes of the picks, worldwide page; the name on the account dashboard |
 | `--delivery-select` | `#2684ff` | same | `border-delivery-select`, `ring-delivery-select` | Border of the country box in the delivery panel of the header only |
 | `--surface-sale-tag` | `#ff1a4b` to `#ff4d6d` | same | `bg-(image:--surface-sale-tag)` | SALE tag of the cart panel and the cart page only (`SaleTag`) |
 | `--saving` | `#f7421e` | same | `text-saving` | Discount and savings in the order summary of the cart page only |
@@ -99,7 +99,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--palette-radius-lg` / `--radius-surface` | `6px` (`0.375rem`) | `rounded-lg` / `rounded-surface` | `Card`, `Dialog`, `Sheet`, product cards |
 | `--palette-radius-search` / `--radius-search` | `20px` (`1.25rem`) | `rounded-search` | The header search boxes only (owner exception) |
 | `--palette-radius-popup` / `--radius-popup` | `12px` (`0.75rem`) | `rounded-popup` | Header popups, menu panel cards, the cards of the search results and the worldwide guide only; the popups take `shadow-popup` |
-| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel; verified supplier cards of the worldwide page |
+| `--palette-radius-menu-media` / `--radius-menu-media` | `16px` (`1rem`) | `rounded-menu-media` | Large picture of a header menu panel; verified supplier cards of the worldwide page; panel, dashboard cards and settings cards of the customer area |
 | `--palette-radius-xl` | `8px` (`0.5rem`) | `rounded-xl` (and `rounded-2xl` cap) | Search bar frame, major containers (**max allowed**) |
 | `--palette-radius-full` | `9999px` | `rounded-full` | **Avatars and tiny status dots only** |
 

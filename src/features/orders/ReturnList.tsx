@@ -14,7 +14,7 @@ export default function ReturnList({ orders }: { orders: Order[] }) {
         order.returns.map((request) => {
           const line = order.lines.find(({ slug }) => slug === request.slug);
           return (
-            <li key={request.number} className="rounded-surface border border-border bg-surface p-4">
+            <li key={request.number} className="rounded-popup border border-border bg-surface p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Paragraph strong>{request.number}</Paragraph>
                 <Badge variant="primary">{returnStatusLabels[request.status]}</Badge>

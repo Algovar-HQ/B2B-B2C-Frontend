@@ -4,7 +4,6 @@
 import { useState } from "react";
 import { Rating } from "@/components/common";
 import {
-  Badge,
   Button,
   Paragraph,
   Select,
@@ -30,7 +29,7 @@ function verdict(average: number) {
   return "Mixed";
 }
 
-/** "Buyer 1" becomes "B***1": the reference site shows buyers this way. */
+/** "Lukas Becker" becomes "L***r": the reference site shows buyers this way. */
 const masked = (name: string) => (name.length > 2 ? `${name[0]}***${name[name.length - 1]}` : name);
 
 const pillClassName = "h-8 min-h-0 rounded-full border-0 bg-muted px-4 py-0 text-sm";
@@ -161,12 +160,11 @@ const tabClassName =
 
 /**
  * Reviews as on the reference site: product and store tabs with a dark line, the average with a word, All and rating
- * filters as pills, sorting, three reviews before Show all. Marked as sample data until the API exists.
+ * filters as pills, sorting, three reviews before Show all.
  */
 export default function ReviewList({ productReviews, storeReviews }: ReviewListProps) {
   return (
     <>
-      <Badge variant="outline" className="mb-4">Sample data</Badge>
       {productReviews ? (
         <Tabs defaultValue="product" className="gap-0">
           <TabsList aria-label="Reviews" className="flex w-full gap-8 rounded-none border-0 border-b border-border bg-transparent p-0">

@@ -1,18 +1,18 @@
 {
   "currency": "USD",
-  "coupon": { "code": "SAMPLE10", "amount": 10, "minimumOrder": 200 },
+  "coupon": { "code": "WELCOME10", "amount": 10, "minimumOrder": 200 },
   "products": {
-    "p1": { "category": "Apparel", "brand": "Brand A", "minPrice": 4.2, "maxPrice": 5.6, "minOrder": 10, "inStock": true, "listedOn": "2026-09-14" },
-    "p2": { "category": "Jackets", "brand": "Brand B", "minPrice": 12.8, "maxPrice": 18.4, "minOrder": 20, "inStock": true, "listedOn": "2026-10-02" },
-    "p3": { "category": "Electronics", "brand": "Brand C", "minPrice": 128, "maxPrice": 146, "minOrder": 1, "inStock": true, "listedOn": "2026-11-28" },
-    "p4": { "category": "Watches", "brand": "Brand C", "minPrice": 9.5, "maxPrice": 13.2, "minOrder": 5, "inStock": true, "listedOn": "2026-08-19" },
-    "p5": { "category": "Bags", "brand": "Brand A", "minPrice": 1.85, "maxPrice": 2.9, "minOrder": 100, "inStock": true, "listedOn": "2026-07-30" },
-    "p6": { "category": "Home", "brand": "Brand D", "minPrice": 42, "maxPrice": 58, "minOrder": 10, "inStock": false, "listedOn": "2026-11-05" },
-    "p7": { "category": "Lighting", "brand": "Brand D", "minPrice": 6.4, "maxPrice": 9.1, "minOrder": 50, "inStock": true, "listedOn": "2026-10-21" },
-    "p8": { "category": "Toys", "brand": "Brand B", "minPrice": 2.1, "maxPrice": 3.75, "minOrder": 200, "inStock": true, "listedOn": "2026-06-11" },
-    "p9": { "category": "Apparel", "brand": "Brand A", "minPrice": 8.9, "maxPrice": 12.4, "minOrder": 5, "inStock": true, "listedOn": "2026-11-17" },
-    "p10": { "category": "Electronics", "brand": "Brand C", "minPrice": 14, "maxPrice": 19.5, "minOrder": 10, "inStock": true, "listedOn": "2026-09-29" },
-    "p11": { "category": "Bags", "brand": "Brand B", "minPrice": 16.2, "maxPrice": 24, "minOrder": 2, "inStock": false, "listedOn": "2026-08-03" },
-    "p12": { "category": "Toys", "brand": "Brand D", "minPrice": 3.6, "maxPrice": 5.2, "minOrder": 50, "inStock": true, "listedOn": "2026-10-12" }
+    "p1": { "category": "Apparel", "brand": "Loomwell", "minPrice": 4.2, "maxPrice": 5.6, "minOrder": 10, "inStock": true, "listedOn": "2026-09-14" },
+    "p2": { "category": "Jackets", "brand": "Trailmark", "minPrice": 12.8, "maxPrice": 18.4, "minOrder": 20, "inStock": true, "listedOn": "2026-10-02" },
+    "p3": { "category": "Electronics", "brand": "Voltaro", "minPrice": 128, "maxPrice": 146, "minOrder": 1, "inStock": true, "listedOn": "2026-11-28" },
+    "p4": { "category": "Watches", "brand": "Voltaro", "minPrice": 9.5, "maxPrice": 13.2, "minOrder": 5, "inStock": true, "listedOn": "2026-08-19" },
+    "p5": { "category": "Bags", "brand": "Loomwell", "minPrice": 1.85, "maxPrice": 2.9, "minOrder": 100, "inStock": true, "listedOn": "2026-07-30" },
+    "p6": { "category": "Home", "brand": "Homecrest", "minPrice": 42, "maxPrice": 58, "minOrder": 10, "inStock": false, "listedOn": "2026-11-05" },
+    "p7": { "category": "Lighting", "brand": "Homecrest", "minPrice": 6.4, "maxPrice": 9.1, "minOrder": 50, "inStock": true, "listedOn": "2026-10-21" },
+    "p8": { "category": "Toys", "brand": "Trailmark", "minPrice": 2.1, "maxPrice": 3.75, "minOrder": 200, "inStock": true, "listedOn": "2026-06-11" },
+    "p9": { "category": "Apparel", "brand": "Loomwell", "minPrice": 8.9, "maxPrice": 12.4, "minOrder": 5, "inStock": true, "listedOn": "2026-11-17" },
+    "p10": { "category": "Electronics", "brand": "Voltaro", "minPrice": 14, "maxPrice": 19.5, "minOrder": 10, "inStock": true, "listedOn": "2026-09-29" },
+    "p11": { "category": "Bags", "brand": "Trailmark", "minPrice": 16.2, "maxPrice": 24, "minOrder": 2, "inStock": false, "listedOn": "2026-08-03" },
+    "p12": { "category": "Toys", "brand": "Homecrest", "minPrice": 3.6, "maxPrice": 5.2, "minOrder": 50, "inStock": true, "listedOn": "2026-10-12" }
   }
 }

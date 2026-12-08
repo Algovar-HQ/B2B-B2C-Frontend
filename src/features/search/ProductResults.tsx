@@ -1,5 +1,5 @@
 // coding-standard: maintained
-import { Alert, Badge, Paragraph, Title } from "@/components/ui";
+import { Alert, Paragraph, Title } from "@/components/ui";
 import { getSearchFacets, getSearchText, searchProducts } from "@/services/products";
 import { getSuppliers } from "@/services/suppliers";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
@@ -23,7 +23,6 @@ export default async function ProductResults({ search }: { search: ProductSearch
   return (
     <>
       <ResultsHeading text={text} query={search.q}>
-        <Badge variant="outline">Sample data</Badge>
         <SortMenu search={search} />
       </ResultsHeading>
       <FilterBar search={search} facets={facets} text={text} />

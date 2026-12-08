@@ -16,26 +16,70 @@ export const accountMenu = [
   { label: "Orders", href: "/account/orders" },
   { label: "Messages", href: "/account/messages" },
   { label: "Quote requests", href: "/account/quotes" },
-  { label: "Wishlist", href: "/account/wishlist" },
+  { label: "Favorites", href: "/account/wishlist" },
   { label: "Account settings", href: "/account/settings" },
 ];
 
-/** Every page of the customer area, for its side menu. */
-export const accountNavigation = [
-  { title: "Buying", items: accountMenu.slice(0, 5) },
+export type AccountSection = {
+  label: string;
+  /** First page of the section. */
+  href: string;
+  /** Pages in the column next to the side rail; a `group` title goes above its first page. */
+  pages?: { label: string; href: string; group?: string }[];
+  /** Other pages that belong to the section without a column of their own. */
+  paths?: string[];
+};
+
+/**
+ * Sections of the customer area, as the reference site groups them: icons in a narrow rail, the pages of the open
+ * section in a column next to it, and every section with its name on the dashboard.
+ */
+export const accountSections: { title?: string; sections: AccountSection[] }[] = [
+  { sections: [{ label: "Dashboard", href: "/account" }] },
   {
-    title: "Features",
-    items: [
-      { label: "Refunds and after-sales", href: "/account/returns" },
-      { label: "Payments and invoices", href: "/account/payments" },
-      { label: "Addresses", href: "/account/addresses" },
-      { label: "Coupons", href: "/account/coupons" },
-      { label: "Browsing history", href: "/account/history" },
-      { label: "Tax information", href: "/account/tax" },
+    title: "Online trading",
+    sections: [
+      { label: "Messages", href: "/account/messages", paths: ["/account/quotes"] },
+      {
+        label: "Orders",
+        href: "/account/orders",
+        pages: [
+          { label: "All orders", href: "/account/orders" },
+          { label: "Refunds & after-sales", href: "/account/returns" },
+          { label: "Coupons & credit", href: "/account/coupons" },
+          { label: "Tax information", href: "/account/tax" },
+        ],
+      },
+      {
+        label: "Payment",
+        href: "/account/payments",
+        pages: [{ label: "Payment management", href: "/account/payments", group: "Overview" }],
+      },
+      {
+        label: "Saved & history",
+        href: "/account/wishlist",
+        pages: [
+          { label: "Favorites", href: "/account/wishlist" },
+          { label: "Browsing history", href: "/account/history" },
+        ],
+      },
     ],
   },
-  { title: "Settings", items: accountMenu.slice(5) },
+  {
+    title: "Settings",
+    sections: [{ label: "Account settings", href: "/account/settings", paths: ["/account/addresses"] }],
+  },
 ];
+
+/** The section a path of the customer area belongs to. */
+export function accountSectionOf(pathname: string) {
+  const inside = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  return accountSections
+    .flatMap(({ sections }) => sections)
+    .find(({ href, pages = [], paths = [] }) =>
+      href === "/account" ? pathname === href : [href, ...pages.map((page) => page.href), ...paths].some(inside),
+    );
+}
 
 /** Pages that open with the large search area. All others have the search in the header bar. */
 export const landingPaths = ["/", "/manufacturers", "/worldwide"];

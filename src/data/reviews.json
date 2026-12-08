@@ -1,7 +1,7 @@
 {
   "custom-cotton-oversized-t-shirt": [
     {
-      "buyer": "Buyer 1",
+      "buyer": "Lukas Becker",
       "country": "DE",
       "rating": 5,
       "date": "2026-11-12",
@@ -9,7 +9,7 @@
       "text": "Thick cotton and clean seams. The logo print matched our file."
     },
     {
-      "buyer": "Buyer 2",
+      "buyer": "Emily Carter",
       "country": "US",
       "rating": 4,
       "date": "2026-10-03",
@@ -17,7 +17,7 @@
       "text": "Good fit. Two shirts had loose threads."
     },
     {
-      "buyer": "Buyer 3",
+      "buyer": "Oliver Hughes",
       "country": "GB",
       "rating": 3,
       "date": "2026-08-21",
@@ -27,7 +27,7 @@
   ],
   "windproof-soft-shell-jacket": [
     {
-      "buyer": "Buyer 4",
+      "buyer": "Charlotte Evans",
       "country": "GB",
       "rating": 5,
       "date": "2026-11-02",
@@ -35,7 +35,7 @@
       "text": "Our field team wears these every day. Warm and windproof."
     },
     {
-      "buyer": "Buyer 5",
+      "buyer": "Anna Schmidt",
       "country": "DE",
       "rating": 4,
       "date": "2026-09-14",
@@ -45,7 +45,7 @@
   ],
   "5g-smartphone-amoled": [
     {
-      "buyer": "Buyer 6",
+      "buyer": "Omar Haddad",
       "country": "AE",
       "rating": 4,
       "date": "2026-11-20",
@@ -53,7 +53,7 @@
       "text": "Bright screen and fast enough for daily work."
     },
     {
-      "buyer": "Buyer 7",
+      "buyer": "Michael Brooks",
       "country": "US",
       "rating": 2,
       "date": "2026-10-11",
@@ -63,7 +63,7 @@
   ],
   "fitness-smart-watch": [
     {
-      "buyer": "Buyer 8",
+      "buyer": "Sarah Mitchell",
       "country": "US",
       "rating": 5,
       "date": "2026-11-08",
@@ -71,7 +71,7 @@
       "text": "Easy to set up, and the custom strap looks great."
     },
     {
-      "buyer": "Buyer 9",
+      "buyer": "Rahim Uddin",
       "country": "BD",
       "rating": 4,
       "date": "2026-09-30",
@@ -79,7 +79,7 @@
       "text": "Good value. The step count is close to my phone."
     },
     {
-      "buyer": "Buyer 10",
+      "buyer": "Felix Wagner",
       "country": "DE",
       "rating": 4,
       "date": "2026-07-18",
@@ -89,7 +89,7 @@
   ],
   "custom-logo-canvas-tote-bag": [
     {
-      "buyer": "Buyer 11",
+      "buyer": "Amelia Clarke",
       "country": "GB",
       "rating": 5,
       "date": "2026-11-15",
@@ -97,7 +97,7 @@
       "text": "Strong handles and a sharp print. We reordered."
     },
     {
-      "buyer": "Buyer 12",
+      "buyer": "Daniel Foster",
       "country": "US",
       "rating": 4,
       "date": "2026-08-09",
@@ -107,7 +107,7 @@
   ],
   "modern-lounge-chair": [
     {
-      "buyer": "Buyer 13",
+      "buyer": "Layla Mansour",
       "country": "AE",
       "rating": 4,
       "date": "2026-10-22",
@@ -115,7 +115,7 @@
       "text": "Comfortable and easy to assemble in our cafe."
     },
     {
-      "buyer": "Buyer 14",
+      "buyer": "Jonas Fischer",
       "country": "DE",
       "rating": 5,
       "date": "2026-06-27",
@@ -125,7 +125,7 @@
   ],
   "adjustable-led-desk-lamp": [
     {
-      "buyer": "Buyer 15",
+      "buyer": "Jessica Reed",
       "country": "US",
       "rating": 5,
       "date": "2026-11-05",
@@ -133,7 +133,7 @@
       "text": "The arm stays where you put it. Good light for reading."
     },
     {
-      "buyer": "Buyer 16",
+      "buyer": "Harry Wilson",
       "country": "GB",
       "rating": 3,
       "date": "2026-09-01",
@@ -143,7 +143,7 @@
   ],
   "custom-plush-toy": [
     {
-      "buyer": "Buyer 17",
+      "buyer": "Ryan Cooper",
       "country": "US",
       "rating": 5,
       "date": "2026-11-18",
@@ -151,7 +151,7 @@
       "text": "Soft, and the mascot looks just like our drawing."
     },
     {
-      "buyer": "Buyer 18",
+      "buyer": "Nusrat Jahan",
       "country": "BD",
       "rating": 4,
       "date": "2026-10-06",
@@ -161,7 +161,7 @@
   ],
   "embroidered-kurta-set": [
     {
-      "buyer": "Buyer 19",
+      "buyer": "Tanvir Ahmed",
       "country": "BD",
       "rating": 5,
       "date": "2026-10-29",
@@ -169,7 +169,7 @@
       "text": "Detailed embroidery and comfortable fabric."
     },
     {
-      "buyer": "Buyer 20",
+      "buyer": "Grace Thompson",
       "country": "GB",
       "rating": 4,
       "date": "2026-08-15",
@@ -179,7 +179,7 @@
   ],
   "portable-bluetooth-speaker": [
     {
-      "buyer": "Buyer 21",
+      "buyer": "Lena Hoffmann",
       "country": "DE",
       "rating": 4,
       "date": "2026-11-10",
@@ -187,7 +187,7 @@
       "text": "Clear sound for its size."
     },
     {
-      "buyer": "Buyer 22",
+      "buyer": "Kevin Turner",
       "country": "US",
       "rating": 4,
       "date": "2026-09-23",
@@ -197,7 +197,7 @@
   ],
   "leather-crossbody-bag": [
     {
-      "buyer": "Buyer 23",
+      "buyer": "Yousef Khalil",
       "country": "AE",
       "rating": 5,
       "date": "2026-10-17",
@@ -205,7 +205,7 @@
       "text": "Neat stitching and a good strap length."
     },
     {
-      "buyer": "Buyer 24",
+      "buyer": "Megan Hayes",
       "country": "US",
       "rating": 3,
       "date": "2026-07-30",
@@ -215,7 +215,7 @@
   ],
   "wooden-building-block-set": [
     {
-      "buyer": "Buyer 25",
+      "buyer": "Thomas Wright",
       "country": "GB",
       "rating": 5,
       "date": "2026-11-21",
@@ -223,7 +223,7 @@
       "text": "Smooth edges and bright colors."
     },
     {
-      "buyer": "Buyer 26",
+      "buyer": "Mia Schneider",
       "country": "DE",
       "rating": 4,
       "date": "2026-09-09",

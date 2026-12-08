@@ -1,6 +1,6 @@
 [
   {
-    "id": "SAMPLE-1008",
+    "id": "ORD-2026-1008",
     "status": "pending",
     "paymentStatus": "unpaid",
     "lines": [
@@ -17,21 +17,25 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "1 Sample Street",
-      "city": "Sample City",
+      "fullName": "Alex Morgan",
+      "line1": "1840 Sunset Boulevard",
+      "city": "Los Angeles",
       "region": "California",
       "postalCode": "90001",
       "country": "US",
-      "phone": "+1 555 010 0000"
+      "phone": "+1 555 010 2846"
     },
     "dates": {
       "placed": "2026-12-01"
     },
+    "invoice": {
+      "number": "INV-2026-01008",
+      "due": "2026-12-08"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1007",
+    "id": "ORD-2026-1007",
     "status": "processing",
     "paymentStatus": "paid",
     "poNumber": "PO-0007",
@@ -57,13 +61,13 @@
     "tax": 0,
     "discount": 10,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "1 Sample Street",
-      "city": "Sample City",
+      "fullName": "Alex Morgan",
+      "line1": "1840 Sunset Boulevard",
+      "city": "Los Angeles",
       "region": "California",
       "postalCode": "90001",
       "country": "US",
-      "phone": "+1 555 010 0000"
+      "phone": "+1 555 010 2846"
     },
     "dates": {
       "placed": "2026-11-27",
@@ -73,15 +77,19 @@
     "payments": [
       {
         "date": "2026-11-27",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": 594,
-        "reference": "SAMPLE-PAY-07"
+        "reference": "PAY-2026-0007"
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01007",
+      "due": "2026-11-27"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1006",
+    "id": "ORD-2026-1006",
     "status": "partially_shipped",
     "paymentStatus": "partially_paid",
     "poNumber": "PO-0006",
@@ -108,13 +116,13 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "Musterweg 1",
-      "city": "Musterstadt",
+      "fullName": "Alex Morgan",
+      "line1": "Friedrichstraße 120",
+      "city": "Berlin",
       "region": "",
       "postalCode": "10115",
       "country": "DE",
-      "phone": "+49 30 0000000"
+      "phone": "+49 30 55501234"
     },
     "dates": {
       "placed": "2026-11-18",
@@ -127,13 +135,13 @@
         "date": "2026-11-19",
         "method": "Bank transfer",
         "amount": 200,
-        "reference": "SAMPLE-PAY-06"
+        "reference": "PAY-2026-0006"
       }
     ],
     "shipments": [
       {
-        "carrier": "Carrier A",
-        "trackingNumber": "SAMPLE-TRACK-06",
+        "carrier": "SwiftLine Express",
+        "trackingNumber": "784512396",
         "trackingUrl": "https://example.com/",
         "shipped": "2026-11-25",
         "lines": [
@@ -144,10 +152,14 @@
         ]
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01006",
+      "due": "2026-11-19"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1005",
+    "id": "ORD-2026-1005",
     "status": "shipped",
     "paymentStatus": "paid",
     "lines": [
@@ -165,13 +177,13 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "1 Sample Street",
-      "city": "Sample City",
+      "fullName": "Alex Morgan",
+      "line1": "1840 Sunset Boulevard",
+      "city": "Los Angeles",
       "region": "California",
       "postalCode": "90001",
       "country": "US",
-      "phone": "+1 555 010 0000"
+      "phone": "+1 555 010 2846"
     },
     "dates": {
       "placed": "2026-11-12",
@@ -182,15 +194,15 @@
     "payments": [
       {
         "date": "2026-11-12",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": 324,
-        "reference": "SAMPLE-PAY-05"
+        "reference": "PAY-2026-0005"
       }
     ],
     "shipments": [
       {
-        "carrier": "Carrier B",
-        "trackingNumber": "SAMPLE-TRACK-05",
+        "carrier": "BlueWing Air Cargo",
+        "trackingNumber": "784512395",
         "trackingUrl": "https://example.com/",
         "shipped": "2026-11-17",
         "lines": [
@@ -201,10 +213,14 @@
         ]
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01005",
+      "due": "2026-11-12"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1004",
+    "id": "ORD-2026-1004",
     "status": "delivered",
     "paymentStatus": "paid",
     "returnable": true,
@@ -223,13 +239,13 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "1 Sample Street",
-      "city": "Sample City",
+      "fullName": "Alex Morgan",
+      "line1": "1840 Sunset Boulevard",
+      "city": "Los Angeles",
       "region": "California",
       "postalCode": "90001",
       "country": "US",
-      "phone": "+1 555 010 0000"
+      "phone": "+1 555 010 2846"
     },
     "dates": {
       "placed": "2026-11-03",
@@ -241,15 +257,15 @@
     "payments": [
       {
         "date": "2026-11-03",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": 409,
-        "reference": "SAMPLE-PAY-04"
+        "reference": "PAY-2026-0004"
       }
     ],
     "shipments": [
       {
-        "carrier": "Carrier A",
-        "trackingNumber": "SAMPLE-TRACK-04",
+        "carrier": "SwiftLine Express",
+        "trackingNumber": "784512394",
         "trackingUrl": "https://example.com/",
         "shipped": "2026-11-09",
         "delivered": "2026-11-28",
@@ -261,10 +277,14 @@
         ]
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01004",
+      "due": "2026-11-03"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1003",
+    "id": "ORD-2026-1003",
     "status": "delivered",
     "paymentStatus": "paid",
     "lines": [
@@ -281,13 +301,13 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "Musterweg 1",
-      "city": "Musterstadt",
+      "fullName": "Alex Morgan",
+      "line1": "Friedrichstraße 120",
+      "city": "Berlin",
       "region": "",
       "postalCode": "10115",
       "country": "DE",
-      "phone": "+49 30 0000000"
+      "phone": "+49 30 55501234"
     },
     "dates": {
       "placed": "2026-10-06",
@@ -299,15 +319,15 @@
     "payments": [
       {
         "date": "2026-10-06",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": 316,
-        "reference": "SAMPLE-PAY-03"
+        "reference": "PAY-2026-0003"
       }
     ],
     "shipments": [
       {
-        "carrier": "Carrier B",
-        "trackingNumber": "SAMPLE-TRACK-03",
+        "carrier": "BlueWing Air Cargo",
+        "trackingNumber": "784512393",
         "trackingUrl": "https://example.com/",
         "shipped": "2026-10-09",
         "delivered": "2026-10-20",
@@ -321,7 +341,7 @@
     ],
     "returns": [
       {
-        "number": "SAMPLE-RMA-01",
+        "number": "RMA-2026-0001",
         "slug": "5g-smartphone-amoled",
         "quantity": 1,
         "reason": "Damaged",
@@ -331,10 +351,14 @@
         "amount": 146
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01003",
+      "due": "2026-10-06"
+    },
     "currency": "USD"
   },
   {
-    "id": "SAMPLE-1002",
+    "id": "ORD-2026-1002",
     "status": "cancelled",
     "paymentStatus": "refunded",
     "lines": [
@@ -349,13 +373,13 @@
     "tax": 0,
     "discount": 0,
     "address": {
-      "fullName": "Buyer 1",
-      "line1": "1 Sample Street",
-      "city": "Sample City",
+      "fullName": "Alex Morgan",
+      "line1": "1840 Sunset Boulevard",
+      "city": "Los Angeles",
       "region": "California",
       "postalCode": "90001",
       "country": "US",
-      "phone": "+1 555 010 0000"
+      "phone": "+1 555 010 2846"
     },
     "dates": {
       "placed": "2026-09-22",
@@ -364,17 +388,21 @@
     "payments": [
       {
         "date": "2026-09-22",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": 810,
-        "reference": "SAMPLE-PAY-02"
+        "reference": "PAY-2026-0002"
       },
       {
         "date": "2026-09-25",
-        "method": "Card ending in 0000",
+        "method": "Visa ending in 4242",
         "amount": -810,
-        "reference": "SAMPLE-REFUND-02"
+        "reference": "RFD-2026-0002"
       }
     ],
+    "invoice": {
+      "number": "INV-2026-01002",
+      "due": "2026-09-22"
+    },
     "currency": "USD"
   }
 ]

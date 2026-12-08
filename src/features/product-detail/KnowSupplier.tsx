@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Rating } from "@/components/common";
-import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { countryName } from "@/lib/countryName";
 import { sanitize } from "@/lib/utils";
@@ -19,7 +19,7 @@ const pillClassName = "h-9 min-h-0 flex-1 rounded-full text-sm font-medium";
 
 /**
  * The supplier on a gray card as the reference site shows it below a product: logo, name, type, years and rating, then
- * a white company overview with six figures, then Company profile and More products. Sample figures until the API exists.
+ * a white company overview with six figures, then Company profile and More products.
  */
 export default function KnowSupplier({ supplier, moreHref }: KnowSupplierProps) {
   const reviews = sanitize(supplier?.reviews, "array");
@@ -48,7 +48,6 @@ export default function KnowSupplier({ supplier, moreHref }: KnowSupplierProps) 
             <Link href={`/suppliers/${supplier?.slug}`} className="underline focus-visible:outline-2 focus-visible:outline-ring">
               {supplier?.name}
             </Link>
-            <Badge variant="outline">Sample data</Badge>
           </Paragraph>
           <Paragraph size="xs" className="mt-1 flex flex-wrap items-center gap-1 leading-4">
             <Text className="font-bold">

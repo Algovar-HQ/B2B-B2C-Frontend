@@ -3,7 +3,7 @@ import { Check, ChevronRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChatButton } from "@/components/supplier";
-import { Badge, Paragraph, Text, TextLink, Title } from "@/components/ui";
+import { Paragraph, Text, TextLink, Title } from "@/components/ui";
 import { countryName } from "@/lib/countryName";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
@@ -36,7 +36,6 @@ export default function RecommendedSuppliers({ suppliers, query, text, minOrderL
           {text.more}
           <ChevronRight aria-hidden="true" className="size-4" />
         </TextLink>
-        <Badge variant="outline">Sample data</Badge>
         <div className="ml-auto">
           <SupplierFeedback text={text} />
         </div>

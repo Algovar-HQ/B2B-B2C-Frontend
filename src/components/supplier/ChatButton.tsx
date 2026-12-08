@@ -33,7 +33,7 @@ export default function ChatButton({ name, responseTime, pill = false, className
           </Button>
         }
         title={`Chat with ${name}`}
-        description={`${responseTime ? `Usually answers within ${responseTime}. ` : ""}Messages cannot be sent yet.`}
+        description={responseTime ? `Usually answers within ${responseTime}.` : undefined}
       >
         <ChatForm />
       </Modal>
