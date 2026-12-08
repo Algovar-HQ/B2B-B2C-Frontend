@@ -1,12 +1,13 @@
 // coding-standard: maintained
 import Image from "next/image";
+import { Suspense } from "react";
+import { LoadingText } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Title } from "@/components/ui";
-import { getMarkets } from "@/services/markets";
-import BusinessApplication from "./BusinessApplication";
+import ApplicationStart from "./ApplicationStart";
 
 /** Picture on the left from `lg`, the application on the right. */
-export default async function BusinessAccountView() {
+export default function BusinessAccountView() {
   return (
     <div className="grid flex-1 lg:grid-cols-[2fr_3fr]">
       <aside aria-label="About business accounts" className="hidden lg:block">
@@ -30,7 +31,9 @@ export default async function BusinessAccountView() {
       </aside>
 
       <div className="mx-auto flex w-full max-w-lg flex-col gap-6 px-6 py-8 lg:py-12">
-        <BusinessApplication markets={await getMarkets()} />
+        <Suspense fallback={<LoadingText>Loading the form</LoadingText>}>
+          <ApplicationStart />
+        </Suspense>
         <div className="flex flex-col items-start gap-4 border-t border-border pt-6">
           <Title level={3} as="h2">Questions? Talk to us.</Title>
           <ChatButton name="our team" />

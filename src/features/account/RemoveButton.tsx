@@ -3,7 +3,7 @@
 
 import type { ReactNode } from "react";
 import { ConfirmDialog } from "@/components/common";
-import { useRemoveFromAccount } from "@/hooks/use-account";
+import { useRemoveFromAccount } from "@/hooks/queries/use-account";
 import type { Removal } from "@/schemas/account.schema";
 
 type RemoveButtonProps = Removal & {

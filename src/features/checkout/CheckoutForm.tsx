@@ -2,7 +2,7 @@
 "use client";
 
 import { addressFields, Form } from "@/components/common";
-import { useCheckCheckoutDetails } from "@/hooks/use-checkout";
+import { useCheckCheckoutDetails } from "@/hooks/queries/use-checkout";
 import { createCheckoutSchema, type CheckoutDetails } from "@/schemas/checkout.schema";
 import type { Market } from "@/types/market";
 

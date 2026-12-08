@@ -2,7 +2,8 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useRequestSignInCode, useSignInWithCode } from "@/hooks/use-auth";
+import { useRequestSignInCode, useSignInWithCode } from "@/hooks/queries/use-auth";
+import { useAfterSignIn } from "@/hooks/use-after-sign-in";
 import { codeSignInSchema } from "@/schemas/auth.schema";
 
 /** Sign in without a password: a code by email or text message. */
@@ -14,6 +15,7 @@ export default function CodeSignInForm() {
       schema={codeSignInSchema}
       defaultValues={{ channel: "email", identifier: "", code: "" }}
       mutation={useSignInWithCode()}
+      onSuccess={useAfterSignIn()}
       submitLabel="Sign in"
       wideSubmit
       sections={[

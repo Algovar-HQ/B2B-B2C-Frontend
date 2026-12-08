@@ -3,7 +3,7 @@
 
 import type { ReactNode } from "react";
 import { Form } from "@/components/common";
-import { useAddToCart } from "@/hooks/use-cart";
+import { useAddToCart } from "@/hooks/queries/use-cart";
 import { addToCartSchema } from "@/schemas/cart.schema";
 import type { ProductDetail } from "@/types/product";
 

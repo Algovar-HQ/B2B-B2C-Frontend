@@ -26,7 +26,7 @@ Create only the files the feature needs. `rfq` has no type, service or store of 
 | **Schema** | `src/schemas/rfq.schema.ts` | `zod` schema + inferred form type |
 | **Service** | `src/services/rfq.ts` | Server-only reads |
 | **Server Action** | `src/lib/actions/rfq.ts` | Writes, returns a `FormResult` |
-| **Mutation hook** | `src/hooks/use-rfq.ts` | `useMutation` with `callAction` |
+| **Mutation hook** | `src/hooks/queries/use-rfq.ts` | `useMutation` with `callAction` |
 | **Store** *(if client state needed)* | `src/stores/rfq.store.ts` | `zustand` client state |
 | **Feature UI** | `src/features/rfq/RfqForm.tsx` | Feature-specific components (`"use client"` only if interactive) |
 | **Route Page** | `src/app/(storefront)/rfq/page.tsx` | Thin route that renders `<RfqView />` |

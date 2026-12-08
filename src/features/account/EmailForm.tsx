@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useChangeEmail } from "@/hooks/use-account";
+import { useChangeEmail } from "@/hooks/queries/use-account";
 import { changeEmailSchema } from "@/schemas/account.schema";
 
 export default function EmailForm() {

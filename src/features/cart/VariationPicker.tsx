@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Popover } from "@/components/common";
 import { Button, Legend, Text } from "@/components/ui";
-import { useChangeCartOptions } from "@/hooks/use-cart";
+import { useChangeCartOptions } from "@/hooks/queries/use-cart";
 import { cn, sanitize } from "@/lib/utils";
 import type { ProductDetail } from "@/types/product";
 

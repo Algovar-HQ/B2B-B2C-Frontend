@@ -4,7 +4,7 @@
 import { FileImage, FileSpreadsheet, FileText, Sparkles, Upload, X } from "lucide-react";
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { Button, Input, Paragraph, Title } from "@/components/ui";
-import { useUploadSearch } from "@/hooks/use-sourcing";
+import { useUploadSearch } from "@/hooks/queries/use-sourcing";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { uploadSearchKinds } from "@/schemas/sourcing.schema";

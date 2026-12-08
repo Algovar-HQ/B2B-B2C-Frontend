@@ -1,6 +1,8 @@
 // coding-standard: maintained
 import "server-only";
 import account from "@/data/account.json";
+import { authApi } from "@/lib/api/auth";
+import { usersApi } from "@/lib/api/users";
 import { getSupplier } from "@/services/suppliers";
 import type {
   Conversation,
@@ -13,20 +15,38 @@ import type {
 } from "@/types/account";
 import { sanitize } from "@/lib/utils";
 
-// Sample account until the API exists. Nobody is signed in.
+// The profile and the devices come from the API. Everything else is a sample account until its API exists.
 
 async function supplierSummary(slug: string) {
   const supplier = await getSupplier(slug);
   return { slug, name: supplier?.name ?? slug, responseTime: supplier?.responseTime ?? "" };
 }
 
+/** The signed-in person. Only on pages behind the proxy's sign-in check. */
 export async function getProfile(): Promise<Profile> {
-  return account.profile;
+  const user = sanitize(await usersApi.me());
+  return {
+    fullName: user?.full_name ?? "",
+    email: user?.email ?? "",
+    phone: user?.phone ?? "",
+    country: user?.country_code ?? "",
+    emailVerified: Boolean(user?.email_verified_at),
+    phoneVerified: Boolean(user?.phone_verified_at),
+    offers: Boolean(user?.marketing_opt_in),
+  };
 }
 
 /** Devices where the account is signed in, this one first. */
 export async function getSessions(): Promise<Session[]> {
-  return sanitize(account?.sessions, "array");
+  return sanitize(await authApi.sessions(), "array")
+    .map((session) => ({
+      id: session?.id ?? "",
+      userAgent: session?.user_agent ?? "",
+      ipAddress: session?.ip_address ?? "",
+      lastUsedAt: session?.last_used_at ?? "",
+      current: Boolean(session?.is_current),
+    }))
+    .sort((first, second) => Number(second.current) - Number(first.current));
 }
 
 export async function getAddresses(): Promise<SavedAddress[]> {

@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useBusinessContact } from "@/hooks/use-business-account";
+import { useBusinessContact } from "@/hooks/queries/use-business-account";
 import { marketOptions } from "@/lib/marketOptions";
 import { createAccountSchema, type ContactDetails } from "@/schemas/businessAccount.schema";
 import type { Market } from "@/types/market";

@@ -8,6 +8,8 @@ export type Profile = {
   country: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  /** News, tips and offers by email. */
+  offers: boolean;
 };
 
 /** A device where the account is signed in. */

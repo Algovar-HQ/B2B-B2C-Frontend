@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { LoadingText } from "@/components/common";
 import ProductCard from "@/components/product/ProductCard";
 import { Button, Paragraph, Title } from "@/components/ui";
-import { useRecommendations, type RecommendationPage } from "@/hooks/use-recommendations";
+import { useRecommendations, type RecommendationPage } from "@/hooks/queries/use-recommendations";
 import { sanitize } from "@/lib/utils";
 import type { HomepageData } from "@/types/homepage";
 

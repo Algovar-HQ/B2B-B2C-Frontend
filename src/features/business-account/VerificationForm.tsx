@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useRegisterBusinessAccount } from "@/hooks/use-business-account";
+import { useRegisterBusinessAccount } from "@/hooks/queries/use-business-account";
 import {
   verificationSchema,
   type ContactDetails,

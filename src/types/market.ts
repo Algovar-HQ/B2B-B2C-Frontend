@@ -3,6 +3,8 @@
 export type Market = {
   country: string;
   name: string;
+  /** What companies of the country buy and sell in, such as "EUR". */
+  currency: string;
   dialCode: string;
   /** Name of the number on the registration document of a company. */
   registrationLabel: string;

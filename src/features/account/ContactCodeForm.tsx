@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useRequestContactCode, useVerifyContact } from "@/hooks/use-account";
+import { useRequestContactCode, useVerifyContact } from "@/hooks/queries/use-account";
 import { contactCodeSchema, type ContactKind } from "@/schemas/account.schema";
 
 /** Proves the email address or the phone number of the account with a code sent to it. */

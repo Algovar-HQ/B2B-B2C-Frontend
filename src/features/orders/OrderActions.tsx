@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ConfirmDialog } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
 import { Button } from "@/components/ui";
-import { useChangeOrder, useReorder } from "@/hooks/use-orders";
+import { useChangeOrder, useReorder } from "@/hooks/queries/use-orders";
 import type { Order } from "@/types/order";
 
 type OrderActionsProps = {

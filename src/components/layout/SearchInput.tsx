@@ -4,7 +4,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent } from "react";
 import { Input, Label, Textarea } from "@/components/ui";
-import { useSearchSuggestions } from "@/hooks/use-search-suggestions";
+import { useSearchSuggestions } from "@/hooks/queries/use-search-suggestions";
 import { clearRecentSearches, readRecentSearches, saveRecentSearch } from "@/lib/recentSearches";
 import { siteData } from "@/lib/site";
 import { cn, sanitize } from "@/lib/utils";

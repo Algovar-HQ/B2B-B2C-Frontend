@@ -24,7 +24,7 @@ export default async function AccountOverview() {
       <div className="grid gap-4 md:grid-cols-3">
         <Panel title={profile.fullName}>
           <Paragraph className="wrap-break-word">{profile.email}</Paragraph>
-          <Paragraph tone="muted">{countryName(profile.country)}</Paragraph>
+          {profile.country && <Paragraph tone="muted">{countryName(profile.country)}</Paragraph>}
           <Button asChild variant="secondary" className="mt-4">
             <Link href="/account/settings">Account settings</Link>
           </Button>

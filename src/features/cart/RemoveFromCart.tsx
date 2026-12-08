@@ -4,7 +4,7 @@
 import { Trash2 } from "lucide-react";
 import { ConfirmDialog, Tooltip } from "@/components/common";
 import { Button } from "@/components/ui";
-import { useRemoveFromCart } from "@/hooks/use-cart";
+import { useRemoveFromCart } from "@/hooks/queries/use-cart";
 
 type RemoveFromCartProps = {
   /** The lines it removes: one variation, or every line of a product. */

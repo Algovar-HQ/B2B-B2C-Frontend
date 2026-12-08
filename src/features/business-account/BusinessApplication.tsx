@@ -3,6 +3,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import SignOutButton from "@/components/layout/SignOutButton";
 import { Button, Paragraph, Text, Title } from "@/components/ui";
 import type { ContactDetails, VerificationDetails } from "@/schemas/businessAccount.schema";
 import type { Market } from "@/types/market";
@@ -10,11 +11,17 @@ import ApplicationCodeForm from "./ApplicationCodeForm";
 import ContactForm from "./ContactForm";
 import VerificationForm from "./VerificationForm";
 
+type BusinessApplicationProps = {
+  markets: Market[];
+  /** Name of the signed-in person; undefined for a visitor. */
+  signedInAs?: string;
+};
+
 /**
  * Three steps. The hidden ones stay mounted, so going back loses nothing. The second one creates the account,
  * so the third, the code from the email, has no way back.
  */
-export default function BusinessApplication({ markets }: { markets: Market[] }) {
+export default function BusinessApplication({ markets, signedInAs }: BusinessApplicationProps) {
   const [contact, setContact] = useState<ContactDetails>();
   const [details, setDetails] = useState<VerificationDetails>();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -26,6 +33,20 @@ export default function BusinessApplication({ markets }: { markets: Market[] }) 
     // Not on the first visit, when nothing has been entered yet.
     if (contact) [firstStep, secondStep, thirdStep][step - 1].current?.focus();
   }, [step, contact]);
+
+  // The code of the last step signs the applicant in, so only a session from before the application stops it.
+  if (signedInAs !== undefined && !contact) {
+    return (
+      <section aria-label="Open a business account" className="flex flex-col items-start gap-4">
+        <Title level={1}>Open a business account</Title>
+        <Paragraph tone="muted">
+          You are signed in{signedInAs && <> as <Text strong>{signedInAs}</Text></>}. A business account starts
+          with its own sign-up: sign out, then apply with the email of your company.
+        </Paragraph>
+        <SignOutButton className="-ml-3.5" />
+      </section>
+    );
+  }
 
   return (
     <>

@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Form } from "@/components/common";
 import { Button, Paragraph, Title } from "@/components/ui";
-import { useSaveDestination } from "@/hooks/use-destination";
+import { useSaveDestination } from "@/hooks/queries/use-destination";
 import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
 import { createDestinationSchema } from "@/schemas/destination.schema";

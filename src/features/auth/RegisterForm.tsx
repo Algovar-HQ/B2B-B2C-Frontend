@@ -3,7 +3,7 @@
 
 import { useRouter } from "next/navigation";
 import { Form, type FieldConfig } from "@/components/common";
-import { useRegister } from "@/hooks/use-auth";
+import { useRegister } from "@/hooks/queries/use-auth";
 import { registerSchema, type RegisterDetails } from "@/schemas/auth.schema";
 
 const fields: FieldConfig<RegisterDetails>[] = [

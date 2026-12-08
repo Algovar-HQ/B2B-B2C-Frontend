@@ -3,8 +3,8 @@
 
 import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
-import { useResendRegistrationCode } from "@/hooks/use-auth";
-import { useApplyForBusinessAccount } from "@/hooks/use-business-account";
+import { useResendRegistrationCode } from "@/hooks/queries/use-auth";
+import { useApplyForBusinessAccount } from "@/hooks/queries/use-business-account";
 import {
   applicationCodeSchema,
   type ContactDetails,

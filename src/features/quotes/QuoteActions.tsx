@@ -3,7 +3,7 @@
 
 import { ConfirmDialog } from "@/components/common";
 import { Button } from "@/components/ui";
-import { useChangeOrder } from "@/hooks/use-orders";
+import { useChangeOrder } from "@/hooks/queries/use-orders";
 
 export function AcceptQuote({ id, supplierName }: { id: string; supplierName: string }) {
   const { mutate, isPending } = useChangeOrder();

@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useSaveTaxDetails } from "@/hooks/use-account";
+import { useSaveTaxDetails } from "@/hooks/queries/use-account";
 import { marketOptions } from "@/lib/marketOptions";
 import { createTaxFormSchema, type TaxFormDetails } from "@/schemas/account.schema";
 import type { Market } from "@/types/market";

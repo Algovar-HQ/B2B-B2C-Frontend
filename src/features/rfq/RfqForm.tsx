@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useCheckRfqDetails } from "@/hooks/use-rfq";
+import { useCheckRfqDetails } from "@/hooks/queries/use-rfq";
 import { marketOptions } from "@/lib/marketOptions";
 import { createRfqSchema, type RfqDetails } from "@/schemas/rfq.schema";
 import type { Market } from "@/types/market";

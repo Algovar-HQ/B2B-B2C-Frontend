@@ -2,7 +2,7 @@
 "use client";
 
 import { ConfirmDialog } from "@/components/common";
-import { useClearHistory } from "@/hooks/use-account";
+import { useClearHistory } from "@/hooks/queries/use-account";
 
 export default function ClearHistory() {
   const { mutateAsync } = useClearHistory();

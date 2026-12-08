@@ -2,7 +2,8 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useResendRegistrationCode, useVerifyEmail } from "@/hooks/use-auth";
+import { useResendRegistrationCode, useVerifyEmail } from "@/hooks/queries/use-auth";
+import { useAfterSignIn } from "@/hooks/use-after-sign-in";
 import { verifyEmailSchema } from "@/schemas/auth.schema";
 
 /** Second step of registering: the code from the email creates the account. */
@@ -14,6 +15,7 @@ export default function VerifyEmailForm({ email }: { email: string }) {
       schema={verifyEmailSchema}
       defaultValues={{ email, code: "" }}
       mutation={useVerifyEmail()}
+      onSuccess={useAfterSignIn()}
       submitLabel="Create account"
       wideSubmit
       sections={[

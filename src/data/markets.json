@@ -1,6 +1,7 @@
 [
   {
     "country": "AE",
+    "currency": "AED",
     "dialCode": "+971",
     "registrationLabel": "Trade license number",
     "taxIdLabel": "Tax registration number (TRN)",
@@ -8,6 +9,7 @@
   },
   {
     "country": "BD",
+    "currency": "BDT",
     "dialCode": "+880",
     "registrationLabel": "Trade license number",
     "taxIdLabel": "Business identification number (BIN)",
@@ -16,6 +18,7 @@
   },
   {
     "country": "DE",
+    "currency": "EUR",
     "dialCode": "+49",
     "registrationLabel": "Commercial register number (HRB or HRA)",
     "taxIdLabel": "VAT ID (USt-IdNr.)",
@@ -23,6 +26,7 @@
   },
   {
     "country": "GB",
+    "currency": "GBP",
     "dialCode": "+44",
     "registrationLabel": "Company number",
     "taxIdLabel": "VAT number",
@@ -36,6 +40,7 @@
   },
   {
     "country": "US",
+    "currency": "USD",
     "dialCode": "+1",
     "registrationLabel": "State registration number",
     "taxIdLabel": "Employer identification number (EIN)",

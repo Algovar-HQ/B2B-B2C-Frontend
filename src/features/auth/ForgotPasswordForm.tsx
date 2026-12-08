@@ -3,7 +3,7 @@
 
 import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
-import { useRequestPasswordReset } from "@/hooks/use-auth";
+import { useRequestPasswordReset } from "@/hooks/queries/use-auth";
 import { forgotPasswordSchema } from "@/schemas/auth.schema";
 
 export default function ForgotPasswordForm() {

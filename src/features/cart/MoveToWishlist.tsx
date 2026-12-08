@@ -4,7 +4,7 @@
 import { HeartPlus } from "lucide-react";
 import { Tooltip } from "@/components/common";
 import { Button } from "@/components/ui";
-import { useMoveToWishlist } from "@/hooks/use-cart";
+import { useMoveToWishlist } from "@/hooks/queries/use-cart";
 
 /** Heart icon of a product in the cart: saves it to the wishlist and takes its lines out of the cart. */
 export default function MoveToWishlist({ keys, label = "" }: { keys: string[]; label?: string }) {

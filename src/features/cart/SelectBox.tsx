@@ -3,7 +3,7 @@
 
 import { Check, Minus } from "lucide-react";
 import { Checkbox } from "@/components/ui";
-import { useSetCartSelection } from "@/hooks/use-cart";
+import { useSetCartSelection } from "@/hooks/queries/use-cart";
 
 type SelectBoxProps = {
   /** The lines it ticks or unticks together. */

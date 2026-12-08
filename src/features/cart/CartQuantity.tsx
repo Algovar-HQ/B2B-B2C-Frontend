@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { QuantityStepper } from "@/components/common";
 import { Paragraph } from "@/components/ui";
-import { useUpdateCartQuantity } from "@/hooks/use-cart";
+import { useUpdateCartQuantity } from "@/hooks/queries/use-cart";
 import { ActionError } from "@/lib/callAction";
 
 type CartQuantityProps = {

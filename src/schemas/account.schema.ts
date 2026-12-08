@@ -30,12 +30,8 @@ export const contactKindSchema = z.object({ contact: z.enum(["email", "phone"]) 
 
 export const contactCodeSchema = contactKindSchema.extend({ code: verificationCode });
 
-/** Emails about orders always come: they are part of the order. */
-export const notificationsSchema = z.object({
-  messages: z.boolean(),
-  quotes: z.boolean(),
-  offers: z.boolean(),
-});
+/** Emails about orders, messages and quotes always come: they are part of the order or the request. */
+export const notificationsSchema = z.object({ offers: z.boolean() });
 
 export const createAddressSchema = (markets: Market[]) =>
   z

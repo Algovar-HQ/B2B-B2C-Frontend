@@ -13,7 +13,7 @@ import RemoveButton from "./RemoveButton";
 import SessionList from "./SessionList";
 
 export default async function SettingsView() {
-  const { fullName, phone, email, emailVerified, phoneVerified } = await getProfile();
+  const { fullName, phone, email, emailVerified, phoneVerified, offers } = await getProfile();
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,16 +32,22 @@ export default async function SettingsView() {
       >
         <EmailForm />
       </ContactPanel>
-      <ContactPanel
-        title="Phone number"
-        contact="phone"
-        verified={phoneVerified}
-        summary={
-          <>
-            Sign-in codes by text message go to <Text strong>{phone}</Text>.
-          </>
-        }
-      />
+      {phone ? (
+        <ContactPanel
+          title="Phone number"
+          contact="phone"
+          verified={phoneVerified}
+          summary={
+            <>
+              Sign-in codes by text message go to <Text strong>{phone}</Text>.
+            </>
+          }
+        />
+      ) : (
+        <Panel title="Phone number">
+          <Paragraph tone="muted">Add your phone number to the profile to sign in with a code by text message.</Paragraph>
+        </Panel>
+      )}
       <Panel title="Password">
         <Paragraph tone="muted" className="mb-4">
           Your other devices are signed out after the change.
@@ -53,9 +59,9 @@ export default async function SettingsView() {
       </Panel>
       <Panel title="Email notifications">
         <Paragraph tone="muted" className="mb-4">
-          Emails about your orders always come.
+          Emails about your orders, messages from suppliers and quotes always come.
         </Paragraph>
-        <NotificationsForm />
+        <NotificationsForm offers={offers} />
       </Panel>
       <Panel title="Language and currency">
         <Paragraph>{siteData.language}</Paragraph>

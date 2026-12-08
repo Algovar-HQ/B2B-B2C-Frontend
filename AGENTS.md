@@ -106,8 +106,10 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
-  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
-  and suppliers) and the browsing history work; the last two are cookies until accounts exist.
+  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. It needs a
+  signed-in account (`src/proxy.ts`). Profile, password, email and phone verification, signed-in devices and sign out use
+  the API; the other pages and forms keep sample data and save nothing. Buy again, the wishlist (products and suppliers)
+  and the browsing history work; the last two are cookies until their API exists.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
   missing data. The product rules below still apply: no copied Alibaba name, logo, text or images, and no invented prices,
@@ -118,7 +120,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
-- No backend API is connected yet, so pages read placeholder content from `src/data/`.
+- Connected to the backend (`docs/auth-api-plan.md`): sign in (password or code), register with the email code, password reset,
+  sign out, the profile, email and phone verification, signed-in devices, and the business application. Everything else
+  still reads placeholder content from `src/data/`.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
   checkout, missing status columns). Do not copy types or rules from it without asking.
 
@@ -204,12 +208,13 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Client root providers | `src/providers/` |
 | Domain type shared by features | `src/types/<entity>.ts` |
 | Helpers, no JSX | `src/lib/` |
-| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
+| Backend endpoint calls, one file per domain (`authApi`, `usersApi`, …) | `src/lib/api/<domain>.ts` |
 | Server-only reads, cached or per user | `src/services/<domain>.ts` |
 | Server Actions | `src/lib/actions/<domain>.ts` |
 | Route Handler | `src/app/api/<name>/route.ts` |
 | Zod schemas | `src/schemas/<domain>.schema.ts` |
-| Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
+| TanStack Query hooks, one file per domain | `src/hooks/queries/use-<domain>.ts` |
+| Other client hooks (no server data) | `src/hooks/use-<name>.ts` |
 | Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
 | Static placeholder content until the API exists | `src/data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
@@ -246,7 +251,7 @@ first (search `llms.txt` there).
 | Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
 | Endpoint for browser reads or webhooks | Route Handler: `src/app/api/<name>/route.ts` |
-| Redirect before rendering | `proxy.ts` in the project root |
+| Redirect before rendering, renewing the session | `src/proxy.ts` |
 | Links and navigation | `next/link`, `next/navigation` |
 | Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
 | SEO | `metadata` / `generateMetadata` (title without the site name: the root layout adds it), `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, JSON-LD on product pages |
@@ -376,7 +381,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
-| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
+| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/queries/use-recommendations` |
 | Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
@@ -415,6 +420,12 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Call the backend (server only): `get`, `post`, `patch`, `delete`, `upload`; `ApiClientError` | `api` | `@/lib/api-client` |
+| Failed API call as the result of a Server Action | `apiFailure(error, { api_field: "formField" })` | `@/lib/apiFailure` |
+| Session cookies of the signed-in person (server only) | `saveSession`, `clearSession`, `getAccessToken`, `getSignedInName()` (undefined for a visitor) | `@/lib/session` |
+| Safe `?next=` path after sign-in | `nextPath(value)` | `@/lib/nextPath` |
+| Go on after a sign-in form: `?next=` or the account | `useAfterSignIn()` (as the form's `onSuccess`) | `@/hooks/use-after-sign-in` |
+| Sign out of this browser | `SignOutButton` (`<SignOutButton className?>`) | `@/components/layout/SignOutButton` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
 | Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
@@ -460,7 +471,7 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 | Variable | Meaning |
 |---|---|
 | `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
-| `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
+| `API_BASE_URL` | Backend origin, server only, without `/api/v1`. For now one backend for all three |
 
 - Read env values **only** in `src/lib/config.ts`, `src/lib/env.ts` (public) and `src/lib/server-config.ts` (server only);
   everything else imports from there.
@@ -476,13 +487,22 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 
 ## Data & API
 
-- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server.
+- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server: one object per domain,
+  such as `authApi.login(body)`, on the shared `api` client of `src/lib/api-client.ts`. Bodies and answers stay
+  snake_case there; actions and services map them to our camelCase. The browser never calls the backend: its CORS does
+  not allow our origin, and the tokens stay in `httpOnly` cookies.
+- **Session:** `src/lib/session.ts` keeps the access token, the refresh token and the name for the header in our own
+  cookies. `src/proxy.ts` renews an expired access token once (parallel requests share the refresh: the backend ends a
+  session whose refresh token is used twice), sends visitors from `/account` to `/sign-in?next=` and signed-in
+  people from the sign-in pages to the account.
+- **Failed calls:** the client throws `ApiClientError`; an action returns `apiFailure(error, fields)`, which puts the
+  backend's messages below the mapped fields or in the notification.
 - **Reads:** Server Components call `src/services/<domain>.ts` (`import "server-only"`, with `"use cache"`
   for shared data), which calls `lib/api`.
 - **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
   Components call it through a mutation hook, see below.
 - **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
-  in `src/hooks/` that calls a Route Handler. Set it up as in
+  in `src/hooks/queries/` that calls a Route Handler. Set it up as in
   `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
 - Client Components never import `lib/api`, `services` or `lib/actions`.
 - Zustand holds client UI state only, never server data.
@@ -492,7 +512,7 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 ### Writes and notifications (mandatory)
 
 ```
-component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
+component → hooks/queries/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
                      ↓ answer
             QueryProvider (MutationCache) → notification
 ```

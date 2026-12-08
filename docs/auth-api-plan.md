@@ -1,7 +1,8 @@
 # Auth API integration plan
 
-Status: **UI ready, API not connected.** Every auth form checks its input and answers "not available yet".
-Do not start a step until the owner says so.
+Status (8 December 2026): **connected**, steps 1 to 9 below are built. Step 10, the walk through every flow with a
+real account, is left to do. The API is called from the server only, in the folder structure of TanStack Query
+projects: `lib/api-client.ts` → `lib/api/<domain>.ts` → actions and services → `hooks/queries/use-<domain>.ts`.
 
 Backend: `B2B-B2C-Backend` (NestJS). Live: `https://b2b-b2c-backend.onrender.com`, prefix `/api/v1`,
 Swagger at `/docs`, OpenAPI JSON at `/docs-json`. All JSON is **snake_case**.
@@ -36,45 +37,40 @@ between sends (the `code` field waits the same).
 Error answer of every endpoint:
 `{ success: false, status_code, error: { code, message, details?: [{ field, message, code }] }, path, request_id }`.
 
-## 2. Step by step
+## 2. Steps, as built
 
-Each step is one change that works on its own. Check it in the browser before the next.
-
-1. **Env.** Set `API_BASE_URL` to the live backend in `.env.staging` and `.env.production`
-   (`https://b2b-b2c-backend.onrender.com`); keep `http://localhost:8000` for development or override in
-   `.env.development.local`. The prefix `/api/v1` goes in `lib/api`, not in the env value.
-2. **API client** `src/lib/api/client.ts` (`import "server-only"`):
-   - `apiFetch(path, { method, body, token })` on `apiBaseUrl + "/api/v1"`, JSON both ways.
-   - Turns camelCase input into snake_case and the answer back.
-   - Forwards the visitor's `user-agent` and `x-forwarded-for` from `headers()`, so sessions show the right device and IP.
-   - A failed answer becomes one result: `message` → `{ error }`, `details[].field` (snake_case, mapped to our field
-     names) → `{ fieldErrors }`, 429 → "Too many tries. Wait a minute.", network error or 5xx → general error.
-   - A time-out of about 60 s: the free Render service sleeps and the first request is slow.
-3. **Session cookies** `src/lib/session.ts` (`server-only`): after login, verify or code sign-in, store
-   `access_token` and `refresh_token` in our own `httpOnly`, `secure`, `sameSite: "lax"` cookies (`cookieOptions`).
-   The backend's own refresh cookie is set on its domain and never reaches the browser, because only our server calls it.
-   `proxy.ts`: when the access token is missing or expired and a refresh token exists, call `/auth/refresh`, write both new
-   cookies on the response; on 401 delete both. Pages under `/account` (and later `/business`) without a session go to
-   `/sign-in?next=<path>`.
-4. **`src/lib/api/auth.ts`**: one function per endpoint of the table. Replace each stub in `src/lib/actions/auth.ts` with
-   the call; validate with the same schema first (already done). Success answers: register and forgot password `{}` (the
-   next page says where the code went), verify / sign-in `{}` then navigate, reset `{ message: "Password changed. Sign in
-   with the new one." }`.
-5. **Navigation after sign-in:** `SignInForm`, `CodeSignInForm`, `VerifyEmailForm`: `onSuccess` → `router.push(next ?? "/account")`
-   and `router.refresh()`; read `next` from the URL and only accept paths that start with `/`.
-6. **`src/services/account.ts`**: `getProfile()` and `getSessions()` call `GET /users/me` and `GET /auth/sessions`
-   with the access token, `sanitize` + `?.` on every field. Map `email_verified_at` / `phone_verified_at` to the
-   `emailVerified` / `phoneVerified` booleans and `is_current` to `current`. Remove `profile` and `sessions` from
-   `src/data/account.json`.
-7. **Header and account panel:** read the session on the server (`getProfile()` in `<Suspense>`); show the name and Sign out
-   instead of Sign in / Create account when signed in.
-8. **Settings writes:** `saveProfile` → `PATCH /users/me`, `changePassword`, `verifyContact`, `requestContactCode`,
-   `removeFromAccount` for `session` / `allSessions`, each followed by `updateTag` of the account data. After logout,
-   logout-all, password change or reset, delete our cookies.
-9. **Business application:** as in decision 1 below.
-10. **Verify** with `npm run verify` (ask first) and walk every flow against the live API: register → code → signed in,
-    wrong code, resend after 60 s, forgot → reset → sign in, code sign-in by email, sessions list and sign out, business
-    application → code → company pending review.
+1. **Env.** `API_BASE_URL` is the live backend in all three env files (no `/api/v1`). A local backend runs on
+   `http://localhost:5000`: set it in `.env.development.local`. Restart `npm run dev` after a change.
+2. **API client** `src/lib/api-client.ts` (server only): `api.get / post / patch / delete / upload` on
+   `API_BASE_URL/api/v1`, the access token from our cookie, the visitor's `User-Agent` and `X-Forwarded-For`, a 60 s
+   time-out (the free service sleeps), and `ApiClientError` with the backend's message and its field messages.
+   The browser never calls the backend: its CORS does not allow our origin.
+3. **Session** `src/lib/session.ts`: access token (until 30 s before it expires), refresh token (7 days) and the name for
+   the header, in our own `httpOnly` cookies. `src/proxy.ts` renews an expired access token for `/account` and
+   `/api/business-application`, shares one refresh between parallel requests (the backend ends a session whose
+   refresh token is used twice), sends visitors from `/account` to `/sign-in?next=` and signed-in people from the
+   sign-in pages to `next` or `/account`.
+4. **`src/lib/api/auth.ts`, `users.ts`, `companies.ts`, `sellers.ts`**: one object per domain (`authApi`, …), snake_case.
+   `src/lib/actions/auth.ts` calls them; `apiFailure(error, fields)` maps the backend's field messages to the form.
+   Login with two-step sign-in on answers with a clear error (decision 2).
+5. **After sign-in:** `useAfterSignIn()` as the `onSuccess` of `SignInForm`, `CodeSignInForm` and `VerifyEmailForm`:
+   on to `?next=` (only a path of this site) or `/account`.
+6. **`src/services/account.ts`**: `getProfile()` → `GET /users/me`, `getSessions()` → `GET /auth/sessions`, with
+   `sanitize` and `?.`. `profile` and `sessions` are gone from `src/data/account.json`. Without a phone number the
+   settings ask for one in the profile instead of a code form.
+7. **Header:** the account panel greets the signed-in person and has Sign out; Create account shows to visitors only.
+   Both read the name cookie, not the API. The mobile menu does the same (`MobileAccountLinks`).
+8. **Settings writes:** profile (`PATCH /users/me`, also renames the header), offers by email (`marketing_opt_in`;
+   emails about orders, messages and quotes always come), password, email and phone codes, sign out one device or
+   every device. Each calls `refresh()` so the page shows the new data.
+9. **Business application:** decision 1 below. Step 2 registers with `account_type`, step 3 verifies the code (the
+   session starts) and posts the company with its document to `/api/business-application`, which forwards it as
+   multipart to `POST /companies` or `POST /sellers`. A second try after a failed upload skips the used code.
+   A visitor who was signed in before the application is asked to sign out first.
+10. **To do:** `npm run verify` (ask first), then walk every flow with a real account: register → code → signed in,
+    wrong code, send again after 60 s, forgot → reset → sign in, code sign-in by email and by phone, profile, password,
+    verification codes, devices, sign out, business application → company pending review, and an expired access token
+    (wait 15 minutes) renewed by the proxy.
 
 ## 3. Decisions (8 December 2026, owner: "do what you recommend")
 
@@ -92,16 +88,35 @@ Each step is one change that works on its own. Check it in the browser before th
      `trade_license_number` = registration number, `tax_id`, `email`, `phone` with the dial code, `country_code`,
      `default_currency_code` from the market (never the BD / BDT defaults of the backend). Proof of registration →
      `trade_license`. Proof of address has no slot in the backend: ask the backend team. Then go to `/account`.
-   - A signed-in applicant skips the password and the code (integration step: pass `signedIn` to the view).
+   - A visitor signed in before the application is asked to sign out first: the backend gives a `customer` no way to
+     become a business (backend task).
    - Backend tasks: "both" needs a user with both roles (company and seller store); the registered address has no
      field in `POST /companies`.
-2. **Two-factor: not built** (P1 in the PRD, and nobody can turn it on from this site). At integration, when login answers
+2. **Two-factor: not built** (P1 in the PRD, and nobody can turn it on from this site). When login answers
    `mfa_required`, `signIn` returns `{ error: "This account uses two-step sign-in, which this site does not offer yet." }`.
 3. **Invitations: not built.** Seller staff invitations come with the seller area (`/business`), which is not built;
    platform staff invitations belong to the admin panel, never here.
-4. **Missing endpoints: keep the UI, ask the backend.** Change email, delete account and notification settings other than
-   offers keep answering "not available yet" until the backend adds them. Offers by email = `marketing_opt_in` in
-   `PATCH /users/me`.
+4. **Missing endpoints: keep the UI, ask the backend** (section 4). Change email and delete account answer "not
+   available yet" until then. Offers by email are saved (`marketing_opt_in`).
 5. **Locale:** always send `locale: "en"` until the site has other languages.
-6. **Backend task:** `extractRequestClientContext` trusts `x-forwarded-for` from any caller, so a caller can fake the IP
-   that sessions and rate limits use. Set Express `trust proxy` for Render and read `req.ip` instead.
+6. **Company currency:** from the market of its country (`currency` in `src/data/markets.json`), never the backend's
+   BDT default.
+
+## 4. Backend requests
+
+The live service runs code that is in no branch of the repository (for example the `documents` module and
+multipart on `POST /companies`), so these belong to the backend team, after that code is pushed.
+
+1. **Change email:** `POST /users/me/email` with `new_email` and `current_password` sends a code to the new address;
+   `POST /users/me/email/confirm` with `code` switches it. Frontend: `changeEmail` in `src/lib/actions/account.ts`
+   and a code step in `EmailForm`.
+2. **Delete account:** `DELETE /users/me` with `password`: anonymise the profile, keep the records the law requires,
+   revoke every session. Frontend: `removeFromAccount` with `kind: "account"`, then `clearSession()`.
+3. **Company fields:** a registered address (as the seller fields `address_line1` … `postal_code`), the contact
+   person's job title, and the document types `company_address_proof` and `seller_address_proof`. Frontend: add
+   them in `src/app/api/business-application/route.ts`; the form already asks for them.
+4. **Buy and sell:** a `b2b_buyer` can not open a seller store, and a signed-in `customer` can not become a
+   business. Let one user hold both roles, and let `POST /companies` give a customer the `b2b_buyer` role (then the
+   business application needs no sign-out first).
+5. **Client address:** `extractRequestClientContext` trusts `x-forwarded-for` from any caller, so a caller can fake the
+   IP that sessions and rate limits use. Set Express `trust proxy` for Render and read `req.ip`.

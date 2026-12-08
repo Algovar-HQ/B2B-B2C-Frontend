@@ -45,7 +45,7 @@ export async function sendContact(input: ContactDetails): Promise<FormResult<Con
 
 What it returns decides the notification, see "Writes and notifications" in `AGENTS.md`.
 
-**3. Mutation hook** in `src/hooks/use-<domain>.ts`.
+**3. Mutation hook** in `src/hooks/queries/use-<domain>.ts`.
 
 ```ts
 export const useSendContact = () => useMutation({ mutationFn: callAction(sendContact) });

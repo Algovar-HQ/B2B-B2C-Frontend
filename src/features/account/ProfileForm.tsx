@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useSaveProfile } from "@/hooks/use-account";
+import { useSaveProfile } from "@/hooks/queries/use-account";
 import { profileSchema, type ProfileDetails } from "@/schemas/account.schema";
 
 export default function ProfileForm({ fullName, phone }: ProfileDetails) {

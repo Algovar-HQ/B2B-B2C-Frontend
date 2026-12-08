@@ -3,7 +3,7 @@
 
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui";
-import { useToggleWishlist } from "@/hooks/use-wishlist";
+import { useToggleWishlist } from "@/hooks/queries/use-wishlist";
 import { cn } from "@/lib/utils";
 import type { WishlistItem } from "@/schemas/wishlist.schema";
 

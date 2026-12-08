@@ -2,7 +2,7 @@
 "use client";
 
 import { addressFields, Form } from "@/components/common";
-import { useSaveAddress } from "@/hooks/use-account";
+import { useSaveAddress } from "@/hooks/queries/use-account";
 import { createAddressSchema, type SavedAddressDetails } from "@/schemas/account.schema";
 import type { Market } from "@/types/market";
 

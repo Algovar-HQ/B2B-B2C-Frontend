@@ -1,41 +1,40 @@
 // coding-standard: maintained
 "use server";
 
+import { authApi } from "@/lib/api/auth";
+import { apiFailure } from "@/lib/apiFailure";
 import { getMarkets } from "@/services/markets";
 import {
-  applicationCodeSchema,
   companySchema,
   createAccountSchema,
-  createContactSchema,
-  type ApplicationCode,
   type BusinessApplication,
 } from "@/schemas/businessAccount.schema";
 import { validateForm } from "@/lib/validateForm";
 import type { FormResult } from "@/types/form";
 
-// These only check the application. Nothing is stored or sent until the account API exists.
-
-/** Creates the account of the applicant, which sends a code to the email. */
+/**
+ * Creates the account of the applicant, which sends a code to the email. Selling needs the `seller` role,
+ * buying the `b2b_buyer` one; buying and selling start as a buyer.
+ */
 export async function registerBusinessAccount(
   input: BusinessApplication,
 ): Promise<FormResult<BusinessApplication>> {
   const schema = createAccountSchema(await getMarkets()).extend(companySchema.shape);
   const { fieldErrors } = validateForm(schema, input);
-  return fieldErrors
-    ? { fieldErrors }
-    : { error: "No account was created. Business accounts are not available yet." };
-}
-
-/** The code proves the email, then the company is sent for review. */
-export async function applyForBusinessAccount(
-  input: Omit<BusinessApplication, "password" | "confirmPassword"> & ApplicationCode,
-): Promise<FormResult<ApplicationCode>> {
-  const schema = createContactSchema(await getMarkets())
-    .extend(companySchema.shape)
-    .extend(applicationCodeSchema.shape);
-  const { fieldErrors } = validateForm(schema, input);
-  // The code is the only field of the last step: the others were checked in the steps before.
-  if (fieldErrors?.code) return { fieldErrors: { code: fieldErrors.code } };
-  if (fieldErrors) return { error: "Some details of the application are missing. Start again." };
-  return { error: "Your application was not sent. Business accounts are not available yet." };
+  if (fieldErrors) return { fieldErrors };
+  const { email, password, fullName, news, terms, role } = schema.parse(input);
+  try {
+    await authApi.register({
+      email,
+      password,
+      full_name: fullName,
+      locale: "en",
+      account_type: role === "sell" ? "seller" : "b2b_buyer",
+      marketing_opt_in: news,
+      terms_accepted: terms,
+    });
+    return {};
+  } catch (error) {
+    return apiFailure(error, { email: "email", password: "password", full_name: "fullName" });
+  }
 }

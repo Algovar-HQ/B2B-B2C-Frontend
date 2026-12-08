@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 import { Form } from "@/components/common";
-import { useUploadSearch } from "@/hooks/use-sourcing";
+import { useUploadSearch } from "@/hooks/queries/use-sourcing";
 import { uploadSearchKinds } from "@/schemas/sourcing.schema";
 
 export default function UploadSearchForm({ kind }: { kind: keyof typeof uploadSearchKinds }) {
