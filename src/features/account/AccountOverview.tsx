@@ -35,8 +35,8 @@ export default async function AccountOverview({ orders }: { orders: ReactNode })
 
   return (
     <main className="flex flex-col gap-5 px-2 py-3 lg:py-5 lg:pr-5 lg:pl-0">
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_23.75rem]">
-        <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_23.75rem]">
+        <div className="flex min-w-0 flex-col gap-5">
           <DashboardProfile />
           {orders}
           <AccountCard title="Payment & financing">

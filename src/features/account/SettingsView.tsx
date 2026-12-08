@@ -15,8 +15,8 @@ const rowClassName = "flex min-h-5 items-center gap-3 hover:underline focus-visi
 function SettingsRow({ label, href, value }: { label: string; href?: string; value?: string }) {
   const content = (
     <>
-      {label}
-      <Text tone="muted" className="ml-auto truncate">{value}</Text>
+      <span className="shrink-0">{label}</span>
+      <Text tone="muted" className="ml-auto min-w-0 truncate">{value}</Text>
       {href && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
     </>
   );
@@ -45,17 +45,17 @@ export default async function SettingsView() {
       <div className="flex flex-wrap items-center gap-6">
         <Text
           aria-hidden="true"
-          className="flex size-25 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-4xl font-bold text-primary-text"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-2xl font-bold text-primary-text sm:size-25 sm:text-4xl"
         >
           {profile?.fullName?.charAt(0)}
         </Text>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-52">
           <Title level={2} as="p" className="leading-6.5 font-bold">{profile?.fullName}</Title>
           <dl className="mt-2 flex flex-col gap-1">
             {facts.map(({ name, value }) => (
               <div key={name} className="flex gap-2">
                 <dt className="text-muted-foreground">{name}</dt>
-                <dd>{value}</dd>
+                <dd className="min-w-0 break-words">{value}</dd>
               </div>
             ))}
           </dl>
@@ -65,7 +65,7 @@ export default async function SettingsView() {
         </Button>
       </div>
 
-      <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-2">
         <Panel title="Account information" icon={CircleUserRound}>
           <Rows>
             <SettingsRow label="My profile" href="/account/settings/profile" />

@@ -9,7 +9,7 @@ import { cn, sanitize } from "@/lib/utils";
 import { getQuoteRequests } from "@/services/account";
 
 const tabClassName = "-mb-px rounded-t-xl border px-5 py-2.5 focus-visible:outline-2 focus-visible:outline-ring";
-const cellClassName = "px-5 py-4 align-middle";
+const cellClassName = "px-3 py-4 align-middle sm:px-5";
 
 /**
  * Quote requests as the reference site lists them: folder tabs with the messages, the button for a new request, then a
@@ -44,9 +44,9 @@ export default async function QuotesView() {
       <table className="mt-5 w-full text-left">
         <thead className="bg-muted">
           <tr>
-            <th scope="col" className="h-10 px-5 font-normal">Request</th>
-            <th scope="col" className="h-10 px-5 font-normal">Quotes from</th>
-            <th scope="col" className="h-10 px-5 text-right font-normal">Status</th>
+            <th scope="col" className="h-10 px-3 font-normal sm:px-5">Request</th>
+            <th scope="col" className="hidden h-10 px-5 font-normal sm:table-cell">Quotes from</th>
+            <th scope="col" className="h-10 px-3 text-right font-normal sm:px-5">Status</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
@@ -63,7 +63,7 @@ export default async function QuotesView() {
                   {request?.id} · {formatQuantity(request?.quantity, request?.unit)} · {formatDate(request?.created)}
                 </Paragraph>
               </td>
-              <td className={cellClassName}>
+              <td className={cn(cellClassName, "hidden sm:table-cell")}>
                 {sanitize(request?.quotes, "array")
                   .map((quote) => quote?.supplier?.name)
                   .join(", ") || <Text tone="muted">No quotes yet</Text>}

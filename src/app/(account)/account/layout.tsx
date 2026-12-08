@@ -1,12 +1,11 @@
 // coding-standard: maintained
 import { Suspense } from "react";
-import { Sheet } from "@/components/common";
 import { AccountHeader } from "@/components/layout";
 import AccountNav from "@/components/layout/AccountNav";
 
 /**
- * Customer area with its own chrome, as on the reference site: a gray header bar, round buttons and a gray page with the side menu
- * from `lg`, a menu panel below it.
+ * Customer area with its own chrome, as on the reference site: a gray header bar, round buttons and a gray page with
+ * the side menu from `lg`; below it the menu opens from the header.
  */
 export default function AccountLayout({ children }: LayoutProps<"/account">) {
   return (
@@ -18,16 +17,7 @@ export default function AccountLayout({ children }: LayoutProps<"/account">) {
             <AccountNav />
           </Suspense>
         </div>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="px-4 pt-3 lg:hidden print:hidden">
-            <Sheet triggerLabel="Account menu" title="Account">
-              <Suspense>
-                <AccountNav expanded />
-              </Suspense>
-            </Sheet>
-          </div>
-          {children}
-        </div>
+        <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </div>
     </>
   );

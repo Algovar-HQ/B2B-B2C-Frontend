@@ -19,7 +19,7 @@ export default async function CartView() {
   return (
     <div className="flex flex-col items-start gap-7 lg:flex-row">
       <div className="w-full min-w-0 flex-1">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
           <SelectBox
             keys={items.map((item) => item?.key)}
             selectedCount={sanitize(cart?.selectedItems, "array").length}

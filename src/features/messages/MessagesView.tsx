@@ -24,7 +24,7 @@ export default async function MessagesView({ searchParams }: MessagesViewProps) 
     return <EmptyState text="You have no messages." href="/manufacturers" linkLabel="Find manufacturers" />;
   }
   return (
-    <div className="grid min-h-full md:grid-cols-[18.75rem_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 md:grid-cols-[18.75rem_minmax(0,1fr)]">
       <div className="border-b border-border pb-4 md:border-r md:border-b-0 md:pr-4">
         <Title level={4} as="h1" className="leading-5.5 font-bold">Inbox</Title>
         <div className="mt-4">

@@ -26,8 +26,8 @@ export type AccountSection = {
   href: string;
   /** Pages in the column next to the side rail; a `group` title goes above its first page. */
   pages?: { label: string; href: string; group?: string }[];
-  /** Other pages that belong to the section without a column of their own. */
-  paths?: string[];
+  /** Other pages of the section without a column of their own; the menu of small screens lists them. */
+  more?: { label: string; href: string }[];
 };
 
 /**
@@ -39,7 +39,11 @@ export const accountSections: { title?: string; sections: AccountSection[] }[] =
   {
     title: "Online trading",
     sections: [
-      { label: "Messages", href: "/account/messages", paths: ["/account/quotes"] },
+      {
+        label: "Messages",
+        href: "/account/messages",
+        more: [{ label: "Quote requests", href: "/account/quotes" }],
+      },
       {
         label: "Orders",
         href: "/account/orders",
@@ -67,7 +71,13 @@ export const accountSections: { title?: string; sections: AccountSection[] }[] =
   },
   {
     title: "Settings",
-    sections: [{ label: "Account settings", href: "/account/settings", paths: ["/account/addresses"] }],
+    sections: [
+      {
+        label: "Account settings",
+        href: "/account/settings",
+        more: [{ label: "Addresses", href: "/account/addresses" }],
+      },
+    ],
   },
 ];
 
@@ -76,8 +86,8 @@ export function accountSectionOf(pathname: string) {
   const inside = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   return accountSections
     .flatMap(({ sections }) => sections)
-    .find(({ href, pages = [], paths = [] }) =>
-      href === "/account" ? pathname === href : [href, ...pages.map((page) => page.href), ...paths].some(inside),
+    .find(({ href, pages = [], more = [] }) =>
+      href === "/account" ? pathname === href : inside(href) || [...pages, ...more].some((page) => inside(page.href)),
     );
 }
 

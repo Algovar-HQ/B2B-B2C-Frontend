@@ -36,8 +36,13 @@ function SectionIcon({ href }: { href: string }) {
   return Icon ? <Icon aria-hidden="true" className="size-4 shrink-0" /> : null;
 }
 
-/** Every section with its name and icon, grouped under small titles, as on the dashboard of the reference site. */
-function SectionList({ current }: { current?: AccountSection }) {
+/**
+ * Every section with its name and icon, grouped under small titles, as on the dashboard of the reference site. `nested`
+ * lists the other pages of each section below it, for the menu of small screens.
+ */
+function SectionList({ current, nested }: { current?: AccountSection; nested: boolean }) {
+  const pathname = usePathname();
+
   return (
     <nav aria-label="Account" className="flex w-58 flex-col px-2 py-3 text-sm">
       {accountSections.map(({ title, sections }) => (
@@ -53,10 +58,27 @@ function SectionList({ current }: { current?: AccountSection }) {
                 >
                   <SectionIcon href={section.href} />
                   {section.label}
-                  {(section.pages || section.paths) && (
+                  {!nested && (section.pages || section.more) && (
                     <ChevronRight aria-hidden="true" className="ml-auto size-4 text-muted-foreground" />
                   )}
                 </Link>
+                {nested && (
+                  <ul className="pl-6">
+                    {[...(section.pages ?? []), ...(section.more ?? [])]
+                      .filter(({ href }) => href !== section.href)
+                      .map(({ label, href }) => (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            aria-current={pathname.startsWith(href) ? "page" : undefined}
+                            className={cn(itemClassName, "text-muted-foreground aria-[current=page]:text-foreground")}
+                          >
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -68,13 +90,14 @@ function SectionList({ current }: { current?: AccountSection }) {
 
 /**
  * Side menu of the customer area, after the reference site: on the dashboard every section with its name; elsewhere a
- * rail of icons, and the pages of the open section in a column next to it. `expanded` always shows the names, as in the
- * menu panel of small screens. Wrap in `<Suspense>`: the path can be unknown while prerendering.
+ * rail of icons, and the pages of the open section in a column next to it. `expanded` always shows the names with the
+ * pages of each section, as in the menu panel of small screens. Wrap in `<Suspense>`: the path can be unknown while
+ * prerendering.
  */
 export default function AccountNav({ expanded = false }: { expanded?: boolean }) {
   const pathname = usePathname();
   const current = accountSectionOf(pathname);
-  if (expanded || pathname === "/account") return <SectionList current={current} />;
+  if (expanded || pathname === "/account") return <SectionList current={current} nested={expanded} />;
 
   return (
     <div className="flex">

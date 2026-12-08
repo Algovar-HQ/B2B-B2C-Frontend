@@ -12,8 +12,8 @@ type AccountHeadingProps = {
 export default function AccountHeading({ title, children }: AccountHeadingProps) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-3">
-      <Title level={1} className="leading-9 font-extrabold">
-        <span className="text-tab">{title}</span>
+      <Title level={1} className="leading-8 font-extrabold sm:leading-9">
+        <span className="text-2xl sm:text-tab">{title}</span>
       </Title>
       {children && <div className="ml-auto flex flex-wrap gap-3 print:hidden">{children}</div>}
     </div>

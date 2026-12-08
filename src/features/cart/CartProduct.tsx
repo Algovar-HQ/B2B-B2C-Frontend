@@ -27,7 +27,7 @@ export default function CartProduct({ product, items, text }: CartProductProps) 
 
   return (
     <div className="py-3.5">
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-3 sm:gap-6">
         <SelectBox
           keys={keys}
           selectedCount={lines.filter((item) => item?.selected).length}

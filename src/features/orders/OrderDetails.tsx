@@ -35,7 +35,7 @@ export default async function OrderDetails({ params }: OrderDetailsProps) {
         <OrderActions order={order} />
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-6 xl:col-span-2">
           <Panel title="Progress">
             {status === "cancelled" ? (

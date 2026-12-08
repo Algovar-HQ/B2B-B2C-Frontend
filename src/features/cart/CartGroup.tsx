@@ -20,7 +20,7 @@ export default function CartGroup({ supplier, products, text }: CartGroupProps) 
   return (
     <section aria-label={supplier?.name} className="pb-3.5">
       <div className="rounded-xl bg-surface">
-        <div className="flex items-center gap-6 pt-6">
+        <div className="flex items-center gap-3 pt-6 sm:gap-6">
           <SelectBox
             keys={items.map((item) => item?.key)}
             selectedCount={items.filter((item) => item?.selected).length}

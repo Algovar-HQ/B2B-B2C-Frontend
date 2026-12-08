@@ -46,13 +46,16 @@ export default async function DashboardProfile() {
         </div>
         <Link href="/help/buyer-help-center" className={`flex items-center gap-1 text-xs font-semibold ${linkClassName}`}>
           <Headset aria-hidden="true" className="size-4" />
-          Online support
+          <span className="sr-only sm:not-sr-only">Online support</span>
         </Link>
       </div>
       <ul className="mt-5 grid grid-cols-3 divide-x divide-border">
         {figures.map(({ label, href, value }) => (
           <li key={label}>
-            <Link href={href} className={`flex h-8 items-center justify-center gap-1.5 ${linkClassName}`}>
+            <Link
+              href={href}
+              className={`flex flex-col items-center justify-center text-center sm:h-8 sm:flex-row sm:gap-1.5 ${linkClassName}`}
+            >
               <Text className="text-xl leading-6.5 font-bold">{value}</Text>
               {label}
             </Link>
