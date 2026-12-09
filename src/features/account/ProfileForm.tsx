@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useSaveProfile } from "@/hooks/use-account";
+import { useSaveProfile } from "@/hooks/queries/use-account";
 import { sanitize } from "@/lib/utils";
 import { profileSchema, type ProfileDetails } from "@/schemas/account.schema";
 

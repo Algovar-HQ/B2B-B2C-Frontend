@@ -1,10 +1,11 @@
 // coding-standard: maintained
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authApi, type AuthResponse } from "@/lib/api/auth";
 import { endSession, saveSession } from "@/lib/api-client";
 import { ActionError } from "@/lib/callAction";
+import { sanitize } from "@/lib/utils";
 import type {
   CodeRecipient,
   CodeSignInDetails,
@@ -24,16 +25,27 @@ function startSession(answer: AuthResponse): FormResult {
       error: "This account uses two-step sign-in, which this site does not offer yet.",
     });
   }
-  const token = answer?.tokens?.access_token;
-  if (!token) throw new ActionError({ error: "You could not be signed in. Try again." });
-  saveSession(token);
+  const { access_token, refresh_token } = sanitize(answer?.tokens);
+  if (!access_token || !refresh_token) {
+    throw new ActionError({ error: "You could not be signed in. Try again." });
+  }
+  saveSession({ access_token, refresh_token });
   return {};
 }
 
-export const useSignIn = () =>
-  useMutation<FormResult, Error, SignInDetails>({
+/** Forgets every read when the session starts or ends: none may show for another account. */
+export function useClearReads() {
+  const queryClient = useQueryClient();
+  return () => queryClient.removeQueries();
+}
+
+export const useSignIn = () => {
+  const clearReads = useClearReads();
+  return useMutation<FormResult, Error, SignInDetails>({
     mutationFn: async (input) => startSession(await authApi.login(input)),
+    onSuccess: clearReads,
   });
+};
 
 export const useRegister = () =>
   useMutation<FormResult, Error, RegisterDetails>({
@@ -51,10 +63,13 @@ export const useRegister = () =>
       }),
   });
 
-export const useVerifyEmail = () =>
-  useMutation<FormResult, Error, VerifyEmailDetails>({
+export const useVerifyEmail = () => {
+  const clearReads = useClearReads();
+  return useMutation<FormResult, Error, VerifyEmailDetails>({
     mutationFn: async (input) => startSession(await authApi.verifyRegistration(input)),
+    onSuccess: clearReads,
   });
+};
 
 export const useResendRegistrationCode = () =>
   useMutation<FormResult, Error, Pick<VerifyEmailDetails, "email">>({
@@ -65,12 +80,17 @@ export const useRequestPasswordReset = () =>
   useMutation<FormResult, Error, ForgotPasswordDetails>({ mutationFn: authApi.forgotPassword });
 
 /** Every device is signed out after it, this one too. */
-export const useResetPassword = () =>
-  useMutation<FormResult, Error, ResetPasswordDetails>({
+export const useResetPassword = () => {
+  const clearReads = useClearReads();
+  return useMutation<FormResult, Error, ResetPasswordDetails>({
     mutationFn: ({ email, code, password }) =>
       authApi.resetPassword({ email, code, new_password: password }),
-    onSuccess: endSession,
+    onSuccess: () => {
+      endSession();
+      clearReads();
+    },
   });
+};
 
 export const useRequestSignInCode = () =>
   useMutation<FormResult, Error, CodeRecipient>({
@@ -78,18 +98,26 @@ export const useRequestSignInCode = () =>
       authApi.requestCode({ channel, purpose: "login", identifier }),
   });
 
-export const useSignInWithCode = () =>
-  useMutation<FormResult, Error, CodeSignInDetails>({
+export const useSignInWithCode = () => {
+  const clearReads = useClearReads();
+  return useMutation<FormResult, Error, CodeSignInDetails>({
     mutationFn: async ({ channel, identifier, code }) =>
       startSession(await authApi.verifyCode({ channel, purpose: "login", identifier, code })),
+    onSuccess: clearReads,
   });
+};
 
 /** Ends the session in this browser even when the backend cannot end it, such as after it expired. */
-export const useSignOut = () =>
-  useMutation<FormResult, Error, void>({
+export const useSignOut = () => {
+  const clearReads = useClearReads();
+  return useMutation<FormResult, Error, void>({
     mutationFn: () =>
       authApi
         .logout()
         .catch(() => ({}))
-        .finally(endSession),
+        .finally(() => {
+          endSession();
+          clearReads();
+        }),
   });
+};

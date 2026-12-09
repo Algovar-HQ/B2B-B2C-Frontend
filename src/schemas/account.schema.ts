@@ -11,6 +11,7 @@ import {
 import {
   destinationCountry,
   emailText,
+  optionalPhoneText,
   phoneText,
   requiredText,
   uploadedFile,
@@ -23,7 +24,7 @@ const countryCode = z.string().regex(/^(?:[A-Z]{2})?$/, "Choose a country from t
 
 export const profileSchema = z.object({
   fullName,
-  phone: phoneText,
+  phone: optionalPhoneText,
   country: countryCode,
   phoneCountry: countryCode,
   timeZone: z.string().max(64, "Choose a time zone from the list."),
@@ -77,7 +78,7 @@ export const createTaxFormSchema = (markets: Market[]) =>
 
 /** What can be removed from the account. */
 export const removalSchema = z.object({
-  kind: z.enum(["address", "paymentMethod", "account", "session", "allSessions"]),
+  kind: z.enum(["address", "paymentMethod", "account"]),
   id: z.string(),
 });
 

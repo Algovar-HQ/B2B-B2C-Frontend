@@ -13,7 +13,7 @@ type RemoveButtonProps = Removal & {
   confirmLabel: string;
 };
 
-/** Removes an address, a payment method, a signed-in device or the whole account after a question. */
+/** Removes an address, a payment method or the whole account after a question. */
 export default function RemoveButton({ kind, id, ...dialog }: RemoveButtonProps) {
   const { mutateAsync } = useRemoveFromAccount();
 

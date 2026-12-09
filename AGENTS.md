@@ -106,7 +106,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
-  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Account settings load from the backend for the signed-in user (sign-in prompt
+  without a session); there, only Change email and Delete account have no endpoint yet and save nothing. The other pages
+  of the customer area show sample data, and their forms check the input and save nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
@@ -118,7 +120,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
-- The auth pages call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
+- The auth pages and account settings call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
 - **Owner's decision (9 December 2026):** no Route Handlers in `src/app/api/`; the browser calls the backend through
   TanStack Query hooks. Until the backend serves products, the home feed shows its first page only and the search box
   shows no suggestions while typing.
@@ -414,7 +416,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
 | Backend origin | `apiBaseUrl` | `@/lib/config` |
-| Call the backend from a hook; keep or end the session of this browser | `api`, `saveSession(token)`, `endSession()` | `@/lib/api-client` |
+| Call the backend from a hook; the session of this browser | `api` (`get`, `post`, `patch`, `delete`; refusals throw `ApiError` with `status`), `hasSession()`, `saveSession(tokens)`, `endSession()` | `@/lib/api-client` |
+| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
+| The signed-in user (`null` without a session) / their devices | `useProfile()` / `useSessions()` | `@/hooks/queries/use-account` |
+| Forget every read when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
 | Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
@@ -487,7 +492,7 @@ component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api
 
 | Layer | File | Job |
 |---|---|---|
-| Client | `src/lib/api-client.ts` | `api.post(...)` on `apiBaseUrl` + `/api/v1`: JSON, the session token as Bearer. A refused request throws `ActionError` with the backend's message, or its field errors (`full_name` → `fullName`; an endpoint function names the others, such as `{ new_password: "password" }`). The session: `saveSession(token)`, `endSession()` |
+| Client | `src/lib/api-client.ts` | `api.get/post/patch/delete` on `apiBaseUrl` + `/api/v1`: JSON, the access token as Bearer; an expired one (`TOKEN_EXPIRED`) is renewed once with the refresh token, one renewal at a time. A refused request throws `ActionError` with the backend's message, or its field errors (`full_name` → `fullName`; an endpoint function names the others, such as `{ new_password: "password" }`). The session: `saveSession(token)`, `endSession()` |
 | Endpoints | `src/lib/api/<domain>.ts` | One `<domain>Api` object, one function per endpoint. Body and answer in the backend's snake_case |
 | Hooks | `src/hooks/queries/use-<domain>.ts` | One hook per endpoint. Turns form values into the body; may keep the session or update query data in `onSuccess` |
 | Keys | `src/lib/queryKeys.ts` | Every query key, from the second one on |
@@ -495,7 +500,7 @@ component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api
 - Components call the hooks only, never `lib/api`, `api-client`, `services` or `lib/actions`.
 - The access token lives in `localStorage`, so the server does not know who is signed in. Per-user data the backend
   serves loads in the browser with a `useQuery` hook; interactive reads (infinite scroll, autocomplete, polling) too.
-- The auth pages use this already. Domains the backend does not serve yet (account area, cart, checkout, RFQ, wishlist,
+- The auth pages and account settings use this already. Domains the backend does not serve yet (the rest of the account area, cart, checkout, RFQ, wishlist,
   business application…) keep a Server Action in `src/lib/actions/<domain>.ts`, called through `callAction` in
   `src/hooks/use-<domain>.ts`, and read placeholder data in `src/services/<domain>.ts` (`import "server-only"`,
   `"use cache"` for shared data). When the backend adds their endpoints, move them to the layers above and delete

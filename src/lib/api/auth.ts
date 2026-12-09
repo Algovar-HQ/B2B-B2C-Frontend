@@ -1,9 +1,9 @@
 // coding-standard: maintained
-import { api } from "@/lib/api-client";
+import { api, type SessionTokens } from "@/lib/api-client";
 
 /** Answer of every sign-in. Without tokens the account asks for a second step first. */
 export type AuthResponse = {
-  tokens?: { access_token?: string } | null;
+  tokens?: Partial<SessionTokens> | null;
   mfa_required?: boolean;
 };
 
@@ -11,6 +11,15 @@ export type AuthResponse = {
 type CodeSent = { message?: string; expires_in_seconds?: number };
 
 type Done = { message?: string };
+
+/** A device where the account is signed in. */
+export type SessionSummary = {
+  id?: string;
+  ip_address?: string | null;
+  user_agent?: string | null;
+  last_used_at?: string | null;
+  is_current?: boolean;
+};
 
 type CodeRecipient = { channel: "email" | "phone"; purpose: "login"; identifier: string };
 
@@ -51,4 +60,23 @@ export const authApi = {
     api.post<Done>("/auth/password/reset", data, { new_password: "password" }),
 
   logout: () => api.post<Done>("/auth/logout"),
+
+  changePassword: (data: { current_password: string; new_password: string }) =>
+    api.post<Done>("/auth/password/change", data, {
+      current_password: "currentPassword",
+      new_password: "password",
+    }),
+
+  /** Sends a code to the email address or the phone number of the account. */
+  requestContactCode: (contact: "email" | "phone") =>
+    api.post<CodeSent>(`/auth/verify-${contact}/request`),
+
+  confirmContact: (contact: "email" | "phone", code: string) =>
+    api.post<Done>(`/auth/verify-${contact}/confirm`, { code }),
+
+  sessions: () => api.get<SessionSummary[]>("/auth/sessions"),
+
+  revokeSession: (id: string) => api.delete<Done>(`/auth/sessions/${encodeURIComponent(id)}`),
+
+  logoutAll: () => api.post<Done>("/auth/logout-all"),
 };

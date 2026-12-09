@@ -12,6 +12,8 @@ export type Profile = {
   timeZone?: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  /** News, tips and offers by email. */
+  marketingOptIn?: boolean;
 };
 
 /** A device where the account is signed in. */
