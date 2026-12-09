@@ -77,8 +77,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   `/image-search`, `/file-search`. The last two are not in the PRD, only check the input and say
   they are not available: they need a backend service.
 - AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
-  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
-  as on the reference site for visitors; no AI service is connected. `/ai-mode?q=` fills the ask.
+  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form
+  for a visitor, as on the reference site; a signed-in user gets a notification instead, since no AI service is connected. `/ai-mode?q=` fills the ask.
 - Manufacturers `/manufacturers`, built after alibaba.com: a line below the large search (its search looks in the Suppliers tab), the
   greeting, a row of cards (categories, samples, live Q&A, best rated manufacturers, the visitor and a quote request), then
   category tabs with View more, customization chips and the country above supplier cards that load while scrolling. Logos,
@@ -106,9 +106,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   and a coupon that checkout does not take. Chat checks the message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
-  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Account settings load from the backend for the signed-in user (sign-in prompt
-  without a session); there, only Change email and Delete account have no endpoint yet and save nothing. The other pages
-  of the customer area show sample data, and their forms check the input and save nothing. Buy again, the wishlist (products
+  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Only a signed-in user sees it: a visitor goes to `/sign-in?next=<path>` and comes back
+  after signing in. Account settings load from the backend; there, only Change email and Delete account have no endpoint yet and save nothing. The overview shows the
+  name, email and country of the signed-in user, and the tax form starts with that country. Orders, messages, quote requests,
+  addresses, payments, coupons and tax IDs have no endpoint yet: they show sample data, and their forms check the input and
+  save nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
@@ -120,7 +122,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
-- The auth pages and account settings call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
+- The auth pages, account settings and the signed-in state of the header (greeting and Sign out in the account panel and
+  the mobile menu, no Create account; the delivery panel links to the addresses) call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
 - **Owner's decision (9 December 2026):** no Route Handlers in `src/app/api/`; the browser calls the backend through
   TanStack Query hooks. Until the backend serves products, the home feed shows its first page only and the search box
   shows no suggestions while typing.
@@ -377,7 +380,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Header bar and footer bar of the cart page | `CartHeader` / `FooterBar` (rendered by the `(cart)` layout; `SiteFooter` ends with `FooterBar` too) | `@/components/layout` |
 | Logos of payment methods and social networks by name | `brandIcons` | `@/components/layout/brandIcons` |
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
-| Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
+| Sign-in form for a dialog over a page that needs an account; the page stays after signing in | `SignInPrompt` (pass it from the page) | `@/features/auth` |
+| An action of AI Mode: sign-in dialog for a visitor, a notification once signed in | `useAiModeAction()` (`act`, `signInOpen`, `setSignInOpen`) | `@/hooks/use-ai-mode` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
@@ -419,7 +423,10 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Call the backend from a hook; the session of this browser | `api` (`get`, `post`, `patch`, `delete`; refusals throw `ApiError` with `status`), `hasSession()`, `saveSession(tokens)`, `endSession()` | `@/lib/api-client` |
 | Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | The signed-in user (`null` without a session) / their devices | `useProfile()` / `useSessions()` | `@/hooks/queries/use-account` |
-| Forget every read when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
+| A page only the signed-in user may see (wraps the customer area layout) | `RequireSignIn` | `@/features/account` |
+| Where to go after signing in (`?next=` of this site, else `/account`) | `pathAfterSignIn()` (browser only) | `@/lib/pathAfterSignIn` |
+| Read everything again when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
+| Sign out, then the home page (account menu, header panel, mobile menu) | `SignOutButton` (`<SignOutButton className? sheetClose?>`; `sheetClose` inside a `Sheet`) | `@/components/layout/SignOutButton` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
 | Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
@@ -448,7 +455,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Reviews of products | `getReviews(productSlugs)` | `@/services/reviews` |
 | Saved products or suppliers | `getWishlist(kind)` | `@/services/wishlist` |
 | Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
-| Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
+| Addresses, payment methods, coupons, messages, quote requests (sample data; the profile is `useProfile()`) | `getAddresses()`, … | `@/services/account` |
 | Viewed products | `getHistory()` | `@/services/history` |
 | Help topics | `getHelpTopic(slug)`, `getHelpSlugs()` | `@/services/help` |
 | Product type | `Product` | `@/types/product` |

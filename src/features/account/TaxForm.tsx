@@ -2,19 +2,20 @@
 "use client";
 
 import { Form } from "@/components/common";
+import { useProfile } from "@/hooks/queries/use-account";
 import { useSaveTaxDetails } from "@/hooks/use-account";
 import { marketOptions } from "@/lib/marketOptions";
 import { createTaxFormSchema, type TaxFormDetails } from "@/schemas/account.schema";
 import type { Market } from "@/types/market";
 
-type TaxFormProps = { markets: Market[]; country: string };
+/** The tax ID has another name in each country. It starts with the country of the profile. */
+export default function TaxForm({ markets }: { markets: Market[] }) {
+  const { data: profile } = useProfile();
 
-/** The tax ID has another name in each country. */
-export default function TaxForm({ markets, country }: TaxFormProps) {
   return (
     <Form
       schema={createTaxFormSchema(markets)}
-      defaultValues={{ country, registeredName: "", taxId: "" }}
+      defaultValues={{ country: profile?.country ?? "", registeredName: "", taxId: "" }}
       mutation={useSaveTaxDetails()}
       submitLabel="Save tax information"
       sections={[

@@ -1,19 +1,16 @@
 // coding-standard: maintained
 "use client";
 
-import { LogOut } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { Button, Paragraph } from "@/components/ui";
-import { useSignOut } from "@/hooks/queries/use-auth";
+import { usePathname } from "next/navigation";
+import { Paragraph } from "@/components/ui";
 import { accountNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import SignOutButton from "./SignOutButton";
 
 /** Side menu of the customer area. Wrap in `<Suspense>`: the path can be unknown while prerendering. */
 export default function AccountNav() {
   const pathname = usePathname();
-  const router = useRouter();
-  const signOut = useSignOut();
 
   return (
     <nav aria-label="Account" className="flex flex-col gap-4">
@@ -42,15 +39,7 @@ export default function AccountNav() {
         </div>
       ))}
       <div className="border-t border-border pt-4">
-        <Button
-          variant="ghost"
-          isLoading={signOut.isPending}
-          onClick={() => signOut.mutate(undefined, { onSuccess: () => router.push("/") })}
-          className="w-full justify-start px-3 font-normal"
-        >
-          <LogOut aria-hidden="true" className="size-4" />
-          Sign out
-        </Button>
+        <SignOutButton className="w-full px-3" />
       </div>
     </nav>
   );

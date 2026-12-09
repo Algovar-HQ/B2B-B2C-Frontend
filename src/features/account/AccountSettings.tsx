@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { EmptyState, ErrorMessage, LoadingText, Panel } from "@/components/common";
+import { Panel } from "@/components/common";
 import { Button, Paragraph, Text } from "@/components/ui";
 import { useProfile } from "@/hooks/queries/use-account";
 import { siteData } from "@/lib/site";
@@ -16,7 +16,7 @@ import SessionList from "./SessionList";
 
 type Option = { value: string; label: string };
 
-/** Every setting of the signed-in account, read from the backend. */
+/** Every setting of the signed-in account, read from the backend. `RequireSignIn` loaded it first. */
 export default function AccountSettings({
   countries,
   timeZones,
@@ -24,19 +24,8 @@ export default function AccountSettings({
   countries?: Option[];
   timeZones?: Option[];
 }) {
-  const { data: profile, isPending, isError, refetch } = useProfile();
-
-  if (isPending) return <LoadingText>Loading your settings</LoadingText>;
-  if (isError) return <ErrorMessage retry={() => refetch()} />;
-  if (!profile) {
-    return (
-      <EmptyState
-        text="Sign in to see and change the settings of your account."
-        href="/sign-in"
-        linkLabel="Sign in"
-      />
-    );
-  }
+  const { data: profile } = useProfile();
+  if (!profile) return null;
 
   return (
     <div className="flex flex-col gap-6">

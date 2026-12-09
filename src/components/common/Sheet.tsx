@@ -14,7 +14,10 @@ type SheetProps = {
   children: ReactNode;
 };
 
-/** Side panel from the left. Submitting a form or following a link inside closes it. */
+/**
+ * Side panel from the left. Submitting a form, following a link or clicking a `data-sheet-close`
+ * element inside closes it.
+ */
 export default function Sheet({
   triggerLabel,
   triggerIcon,
@@ -31,7 +34,7 @@ export default function Sheet({
         aria-describedby={undefined}
         onSubmit={() => setOpen(false)}
         onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+          if (event.target instanceof Element && event.target.closest("a, [data-sheet-close]")) setOpen(false);
         }}
         className="top-0 left-0 h-dvh max-h-none w-full max-w-xs translate-x-0 translate-y-0 rounded-none border-0 data-closed:slide-out-to-left data-closed:zoom-out-100 data-open:slide-in-from-left data-open:zoom-in-100"
       >

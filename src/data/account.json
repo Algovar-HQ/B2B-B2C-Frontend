@@ -1,12 +1,4 @@
 {
-  "profile": {
-    "fullName": "Alex Morgan",
-    "email": "alex.morgan@example.com",
-    "phone": "+1 555 010 2846",
-    "country": "US",
-    "emailVerified": true,
-    "phoneVerified": false
-  },
   "addresses": [
     {
       "id": "address-1",

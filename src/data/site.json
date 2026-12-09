@@ -164,7 +164,7 @@
         }
       ]
     },
-    "account": { "welcome": "Welcome to the marketplace!" },
+    "account": { "welcome": "Welcome to the marketplace!", "greeting": "Hi," },
     "cart": {
       "title": "Shopping cart",
       "empty": "Your cart is empty",

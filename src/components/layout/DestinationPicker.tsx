@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Form } from "@/components/common";
 import { Button, Paragraph, Title } from "@/components/ui";
+import { useProfile } from "@/hooks/queries/use-account";
 import { useSaveDestination } from "@/hooks/use-destination";
 import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
@@ -21,6 +22,7 @@ type DestinationPickerProps = {
 /** Content of the delivery country panel: sign in for an address, or pick a country. */
 export default function DestinationPicker({ markets, countries, country, postalCode }: DestinationPickerProps) {
   const text = siteData.menus.destination;
+  const { data: profile } = useProfile();
   const suggested = sanitize(countries?.suggested, "array");
   const others = sanitize(countries?.others, "array");
   const codes = [...suggested, ...others].map((option) => option?.value);
@@ -32,7 +34,7 @@ export default function DestinationPicker({ markets, countries, country, postalC
       {/* One line as on alibaba.com: Inter runs a little wider than its font. */}
       <Paragraph className="mt-2 leading-5.5 whitespace-nowrap tracking-tight">{text?.text}</Paragraph>
       <Button asChild variant="cta" size="md" className="mt-5 w-full">
-        <Link href={siteData.signIn.href}>{text?.signIn}</Link>
+        <Link href={profile ? "/account/addresses" : siteData.signIn.href}>{text?.signIn}</Link>
       </Button>
       <div className="my-4 flex items-center gap-3 text-xs text-subtle">
         <span className="h-px flex-1 bg-border" />

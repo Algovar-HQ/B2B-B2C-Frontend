@@ -4,6 +4,7 @@
 import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
 import { useRequestSignInCode, useSignInWithCode } from "@/hooks/queries/use-auth";
+import { pathAfterSignIn } from "@/lib/pathAfterSignIn";
 import { codeSignInSchema } from "@/schemas/auth.schema";
 
 /** Sign in without a password: a code by email or text message. */
@@ -16,7 +17,7 @@ export default function CodeSignInForm() {
       schema={codeSignInSchema}
       defaultValues={{ channel: "email", identifier: "", code: "" }}
       mutation={useSignInWithCode()}
-      onSuccess={() => router.push("/account")}
+      onSuccess={() => router.push(pathAfterSignIn())}
       submitLabel="Sign in"
       wideSubmit
       sections={[

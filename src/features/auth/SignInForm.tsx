@@ -4,9 +4,14 @@
 import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
 import { useSignIn } from "@/hooks/queries/use-auth";
+import { pathAfterSignIn } from "@/lib/pathAfterSignIn";
 import { signInSchema } from "@/schemas/auth.schema";
 
-export default function SignInForm() {
+/**
+ * After signing in it opens `?next=` or the account; with `stay` the page stays, as under a dialog
+ * that closes once the user is known.
+ */
+export default function SignInForm({ stay = false }: { stay?: boolean }) {
   const router = useRouter();
 
   return (
@@ -14,7 +19,7 @@ export default function SignInForm() {
       schema={signInSchema}
       defaultValues={{ email: "", password: "" }}
       mutation={useSignIn()}
-      onSuccess={() => router.push("/account")}
+      onSuccess={() => !stay && router.push(pathAfterSignIn())}
       submitLabel="Sign in"
       sections={[
         {

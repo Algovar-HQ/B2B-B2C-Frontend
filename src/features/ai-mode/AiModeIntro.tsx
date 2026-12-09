@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { Modal } from "@/components/common";
 import { Title } from "@/components/ui";
+import { useAiModeAction } from "@/hooks/use-ai-mode";
 import { siteData } from "@/lib/site";
 import type { AiModeData, AiModeIntroData, AiModePrompt } from "@/types/aiMode";
 import IntroFlow from "./IntroFlow";
@@ -22,12 +23,11 @@ type AiModeIntroProps = {
   signIn: ReactNode;
 };
 
-/** Page that presents AI Mode; every ask on it asks the visitor to sign in first, as the workspace does. */
+/** Page that presents AI Mode; an ask on it asks a visitor to sign in first, as the workspace does. */
 export default function AiModeIntro({ data, box, signIn }: AiModeIntroProps) {
-  const [signInOpen, setSignInOpen] = useState(false);
+  const { act, signInOpen, setSignInOpen } = useAiModeAction();
   const [prompt, setPrompt] = useState<AiModePrompt>({ text: "" });
   const field = useRef<HTMLTextAreaElement>(null);
-  const askToSignIn = () => setSignInOpen(true);
 
   return (
     <>
@@ -49,11 +49,11 @@ export default function AiModeIntro({ data, box, signIn }: AiModeIntroProps) {
             onChange={setPrompt}
             placeholder={data.cta.placeholder}
             text={box}
-            onAction={askToSignIn}
+            onAction={act}
           />
         </div>
       </section>
-      <IntroPromptPill prompts={data.prompts} send={data.send} onSend={askToSignIn} />
+      <IntroPromptPill prompts={data.prompts} send={data.send} onSend={act} />
       <Modal
         open={signInOpen}
         onOpenChange={setSignInOpen}

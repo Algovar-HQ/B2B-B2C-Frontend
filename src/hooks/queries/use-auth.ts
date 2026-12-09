@@ -33,10 +33,15 @@ function startSession(answer: AuthResponse): FormResult {
   return {};
 }
 
-/** Forgets every read when the session starts or ends: none may show for another account. */
+/**
+ * Reads everything again from the start when the session starts or ends, such as the name in the
+ * header: nothing may show for another account.
+ */
 export function useClearReads() {
   const queryClient = useQueryClient();
-  return () => queryClient.removeQueries();
+  return () => {
+    void queryClient.resetQueries();
+  };
 }
 
 export const useSignIn = () => {

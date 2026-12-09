@@ -53,13 +53,14 @@ Check it in the browser before the next.
    `/auth/refresh` with it in the body, one call at a time, and sends the request again; when that fails the session ends.
    The backend's refresh cookie does not help: it is set on the backend's domain with `sameSite: lax`, so a call from the
    site never sends it.
-4. **Signed-in state in the header:** `useProfile()` for the name and Sign out instead of Sign in / Create account. Send
-   visitors without a session from `/account` to `/sign-in?next=<path>`, and after sign-in go to `next` when it starts
-   with `/`.
+4. **Done (9 December 2026): signed-in state in the header.** `useProfile()` gives the greeting and Sign out in the
+   account panel and the mobile menu, and hides Create account. `RequireSignIn` sends visitors from `/account` to
+   `/sign-in?next=<path>`; sign-in and code sign-in go back to `next` when it is a path of this site.
 5. **Done (9 December 2026): account settings.** Profile, email and phone codes, password, signed-in devices, sign out
    everywhere and offers load and save in the browser (`src/lib/api/users.ts`, `src/lib/api/auth.ts`,
    `src/hooks/queries/use-account.ts`). Left: Change email and Delete account (no endpoint: ask the backend team), and
-   the other pages of the account area (overview, orders, addresses, tax…) still read `src/data/account.json`.
+   the overview and the tax form show the profile from the backend too; orders, messages, quotes, addresses,
+   payments, coupons and tax IDs have no endpoint and still read `src/data/`.
 6. **Business application:** as in decision 1 below.
 7. **Verify** with `npm run verify` (ask first) and walk every flow against the live API: register → code → signed in,
    wrong code, resend after 60 s, forgot → reset → sign in, code sign-in by email, sign out, business
