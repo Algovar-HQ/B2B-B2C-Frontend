@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Phones on the local network open the dev server by its LAN address. Next blocks the dev
+  // scripts for any origin not listed here, so the page never hydrates and no button works.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   // Dev logs would print Server Action arguments, including passwords and addresses.
   logging: { serverFunctions: false },
   cacheComponents: true,

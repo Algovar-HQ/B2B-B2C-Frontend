@@ -176,7 +176,7 @@ browser, Zustand holds the notifications. Use these for their jobs; do not add a
 ## Commands
 
 ```bash
-npm run dev       # dev server, http://localhost:6001
+npm run dev       # dev server, http://localhost:6001 (phones: http://<LAN IP>:6001, see allowedDevOrigins in next.config.ts)
 npm run build     # production build, includes the type check
 npm run build:rc  # staging build, uses .env.staging
 npm run lint      # ESLint
