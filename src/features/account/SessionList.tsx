@@ -1,7 +1,6 @@
 // coding-standard: maintained
 "use client";
 
-import { useRouter } from "next/navigation";
 import { ConfirmDialog, ErrorMessage, LoadingText } from "@/components/common";
 import { Badge, Paragraph } from "@/components/ui";
 import { useRevokeSession, useSessions, useSignOutEverywhere } from "@/hooks/queries/use-account";
@@ -11,7 +10,6 @@ import { sanitize } from "@/lib/utils";
 
 /** Devices where the account is signed in, each with a way to sign it out. */
 export default function SessionList() {
-  const router = useRouter();
   const { data, isPending, isError, refetch } = useSessions();
   const revoke = useRevokeSession();
   const signOutEverywhere = useSignOutEverywhere();
@@ -61,7 +59,7 @@ export default function SessionList() {
         title="Sign out of every device?"
         description="This device too. Each one needs your password or a code to sign in again."
         confirmLabel="Sign out everywhere"
-        onConfirm={() => signOutEverywhere.mutateAsync().then(() => router.push("/sign-in"))}
+        onConfirm={() => signOutEverywhere.mutateAsync()}
       />
     </>
   );

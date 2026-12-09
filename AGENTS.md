@@ -109,7 +109,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
   settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Only a signed-in user sees it: a visitor goes to `/sign-in?next=<path>` and comes back
-  after signing in. Account settings load from the backend; there, only Change email and Delete account have no endpoint yet and save nothing. The overview shows the
+  after signing in; when the session ends there (Sign out, Sign out everywhere, an expired session), the home page opens. Account settings load from the backend; there, only Change email and Delete account have no endpoint yet and save nothing. The overview shows the
   name, email and country of the signed-in user, and the tax form starts with that country. Orders, messages, quote requests,
   addresses, payments, coupons and tax IDs have no endpoint yet: they show sample data, and their forms check the input and
   save nothing. Buy again, the wishlist (products
