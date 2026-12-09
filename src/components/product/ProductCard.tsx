@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Paragraph, Text, Title } from "@/components/ui";
-import { searchHref } from "@/lib/searchHref";
+import { similarHref } from "@/lib/searchHref";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
@@ -29,7 +29,7 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
         />
         {product.category && (
           <Link
-            href={searchHref({ category: product.category })}
+            href={similarHref(product.slug)}
             aria-label={`Similar to ${product.title}`}
             className="absolute bottom-3 left-3 z-10 flex size-9 items-center justify-center rounded-full bg-surface text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
           >

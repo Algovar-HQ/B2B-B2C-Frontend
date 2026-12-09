@@ -1,17 +1,28 @@
 // coding-standard: maintained
+"use client";
+
 import Link from "next/link";
 import { Button, Title } from "@/components/ui";
+import { useProfile } from "@/hooks/queries/use-account";
 import { accountMenu } from "@/lib/navigation";
 import { siteData } from "@/lib/site";
+import SignOutButton from "../SignOutButton";
 
-/** Below the account icon: sign in, then the pages of the customer area. */
+/** Below the account icon: a greeting or sign in, the pages of the customer area, and sign out. */
 export default function AccountPanel() {
+  const { data: profile } = useProfile();
+  const text = siteData?.menus?.account;
+
   return (
     <div className="flex flex-col">
-      <Title level={5} as="p">{siteData.menus.account.welcome}</Title>
-      <Button asChild variant="cta" size="md" className="mt-5 w-full">
-        <Link href={siteData.signIn.href}>{siteData.signIn.label}</Link>
-      </Button>
+      <Title level={5} as="p" className="truncate">
+        {profile ? `${text?.greeting} ${profile?.fullName}` : text?.welcome}
+      </Title>
+      {!profile && (
+        <Button asChild variant="cta" size="md" className="mt-5 w-full">
+          <Link href={siteData.signIn.href}>{siteData.signIn.label}</Link>
+        </Button>
+      )}
       <ul className="mt-5 border-t border-border pt-2">
         {accountMenu.map(({ label, href }) => (
           <li key={href}>
@@ -21,6 +32,11 @@ export default function AccountPanel() {
           </li>
         ))}
       </ul>
+      {profile && (
+        <div className="mt-2 border-t border-border pt-2">
+          <SignOutButton className="w-full px-0" />
+        </div>
+      )}
     </div>
   );
 }

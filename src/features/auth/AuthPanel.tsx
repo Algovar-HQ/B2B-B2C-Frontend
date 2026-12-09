@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import type { ReactNode } from "react";
-import { Alert, Paragraph, Title } from "@/components/ui";
+import { Paragraph, Title } from "@/components/ui";
 
 type AuthPanelProps = {
   title: string;
@@ -16,9 +16,6 @@ export default function AuthPanel({ title, description, children }: AuthPanelPro
           <Title level={1}>{title}</Title>
           <Paragraph tone="muted" className="mt-1">{description}</Paragraph>
         </div>
-        <Alert title="Accounts are not available yet">
-          You can fill in the form. Nothing is saved.
-        </Alert>
         {children}
       </section>
     </div>

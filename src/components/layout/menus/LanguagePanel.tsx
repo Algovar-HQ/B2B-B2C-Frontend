@@ -1,7 +1,8 @@
 // coding-standard: maintained
-import { ChevronDown } from "lucide-react";
-import { HoverPanelClose } from "@/components/common";
-import { Button, Label, Paragraph, Select, Text } from "@/components/ui";
+"use client";
+
+import { HoverPanelClose, Select } from "@/components/common";
+import { Button, Label, Paragraph, Text } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import ThemeToggle from "../ThemeToggle";
 
@@ -23,14 +24,14 @@ export default function LanguagePanel() {
       {fixed.map(({ id, label, value }) => (
         <div key={id} className="mt-4 flex flex-col gap-2">
           <Label htmlFor={id} className="text-sm leading-4.5 font-normal">{label}</Label>
-          <span className="relative flex">
-            <Select id={id} defaultValue={value} className="h-9.5 appearance-none rounded-none border-input pr-12 pl-2.5">
-              <option>{value}</option>
-            </Select>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-2 right-0 flex items-center border-l border-input px-2">
-              <ChevronDown className="size-5 text-input" />
-            </span>
-          </span>
+          {/* One option only, so a choice changes nothing. */}
+          <Select
+            id={id}
+            value={value}
+            onChange={() => undefined}
+            options={[{ value, label: value }]}
+            className="h-9.5 rounded-none"
+          />
         </div>
       ))}
       <HoverPanelClose asChild>

@@ -52,15 +52,24 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
     | {
         type: "select";
         options: FieldOption[];
-        /** Empty first option. Without it the first real option is preselected. */
+        /** Empty first option, which also shows while nothing is chosen. */
         placeholder?: string;
-        inputProps?: ComponentProps<"select">;
       }
     /** Short options side by side as boxes, such as sizes. */
     | { type: "radio"; options: FieldOption[] }
     | { type: "checkbox" }
     /** The value is a `File`, or undefined: leave it out of `defaultValues`. */
     | { type: "file"; accept: string }
+    /** A 6-digit code beside a button that sends it, then waits a minute before it sends again. */
+    | {
+        type: "code";
+        /** Sends the code, such as the `mutateAsync` of a hook. */
+        send: (values: Values) => Promise<unknown>;
+        /** Fields the code goes to. They are checked before sending. */
+        sendTo?: Path<Values>[];
+        /** The code went out before the form opened, as after registering. */
+        sent?: boolean;
+      }
     | { type: "custom"; render: (props: CustomFieldProps) => ReactNode }
   );
 
@@ -71,14 +80,15 @@ export type FormSection<Values extends FieldValues> = {
   fields: FieldConfig<Values>[];
 };
 
-export type FormProps<Values extends FieldValues> = {
+/** `Result` is the answer of the mutation, when it holds more than a `FormResult`, such as the next step. */
+export type FormProps<Values extends FieldValues, Result extends FormResult = FormResult> = {
   schema: ZodType<Values, Values>;
   /** Give every field a value: "" for text, false for a checkbox. */
   defaultValues: DefaultValues<NoInfer<Values>>;
   /** A hook from `hooks/`, such as `useSignIn()`. Its answer becomes the notification. */
-  mutation: UseMutationResult<FormResult, Error, Values>;
+  mutation: UseMutationResult<Result, Error, Values>;
   /** What else happens after success, such as closing a panel or going to another page. */
-  onSuccess?: (answer: FormResult, values: Values) => void;
+  onSuccess?: (answer: Result, values: Values) => void;
 } & (
   | {
       sections: FormSection<Values>[];

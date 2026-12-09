@@ -3,7 +3,7 @@ import { ChevronRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import CountryFlag from "@/components/common/CountryFlag";
-import { Badge, Paragraph, Text } from "@/components/ui";
+import { Paragraph, Text } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { cn, sanitize } from "@/lib/utils";
 import type { Supplier } from "@/types/supplier";
@@ -16,7 +16,7 @@ type SupplierBoxProps = {
 
 /**
  * Who sells the product, as the reference site shows it next to a product: logo, name, country and years, four figures
- * in a row and a supplier check with AI Mode. Sample figures until the API exists.
+ * in a row and a supplier check with AI Mode.
  */
 export default function SupplierBox({ supplier, detailed = false }: SupplierBoxProps) {
   const reviews = sanitize(supplier?.reviews, "array");
@@ -56,7 +56,6 @@ export default function SupplierBox({ supplier, detailed = false }: SupplierBoxP
             {supplier?.country} · {supplier?.years} · {supplier?.type}
           </Paragraph>
         </div>
-        <Badge variant="outline">Sample data</Badge>
       </div>
       <dl
         className={cn(

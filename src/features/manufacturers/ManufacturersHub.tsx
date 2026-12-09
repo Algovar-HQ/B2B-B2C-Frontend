@@ -2,7 +2,6 @@
 import { ChevronRight, LayoutGrid, Radio } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { getHomepage } from "@/services/homepage";
 import { getSuppliers } from "@/services/suppliers";
@@ -93,7 +92,6 @@ export default async function ManufacturersHub({ text }: { text: ManufacturersDa
 
       <HubCard id="top-ranking" title={text.ranking.title}>
         <HubTiles square tiles={rankingTiles} />
-        <Badge variant="outline" className="mt-2">Sample data</Badge>
       </HubCard>
 
       <GuestCard guest={text.guest} quote={text.quote} />

@@ -1,35 +1,54 @@
 // coding-standard: maintained
 import { z } from "zod";
 import { addressShape, checkAddress } from "@/schemas/address.schema";
-import { newPassword } from "@/schemas/auth.schema";
+import {
+  checkPasswordsMatch,
+  confirmPassword,
+  enteredPassword,
+  fullName,
+  newPassword,
+  twoStepCode,
+} from "@/schemas/auth.schema";
 import {
   destinationCountry,
   emailText,
+  optionalPhoneText,
   phoneText,
   requiredText,
   uploadedFile,
+  verificationCode,
 } from "@/schemas/fields.schema";
 import type { Market } from "@/types/market";
 
+/** Two-letter code of a country picked from the list, or nothing. */
+const countryCode = z.string().regex(/^(?:[A-Z]{2})?$/, "Choose a country from the list.");
+
 export const profileSchema = z.object({
-  fullName: requiredText("Enter your name."),
-  phone: phoneText,
+  fullName,
+  phone: optionalPhoneText,
+  country: countryCode,
+  phoneCountry: countryCode,
+  timeZone: z.string().max(64, "Choose a time zone from the list."),
 });
 
-const currentPassword = z.string().min(1, "Enter your current password.");
+const currentPassword = enteredPassword("Enter your current password.");
 
 export const changeEmailSchema = z.object({ email: emailText, currentPassword });
 
 export const changePasswordSchema = z
-  .object({
-    currentPassword,
-    password: newPassword,
-    confirmPassword: z.string().min(1, "Enter the password again."),
-  })
-  .refine(({ password, confirmPassword }) => password === confirmPassword, {
-    path: ["confirmPassword"],
-    message: "The passwords do not match.",
-  });
+  .object({ currentPassword, password: newPassword, confirmPassword })
+  .superRefine(checkPasswordsMatch);
+
+/** The email address or the phone number of the account, which a code proves. */
+export const contactKindSchema = z.object({ contact: z.enum(["email", "phone"]) });
+
+export const contactCodeSchema = contactKindSchema.extend({ code: verificationCode });
+
+/** The first code of the authenticator app turns two-step sign-in on. */
+export const twoStepOnSchema = z.object({ code: verificationCode });
+
+/** A code of the app or a backup code, and the password, turn it off. */
+export const twoStepOffSchema = z.object({ code: twoStepCode, currentPassword });
 
 /** Emails about orders always come: they are part of the order. */
 export const notificationsSchema = z.object({
@@ -73,6 +92,10 @@ export const removalSchema = z.object({
 export type ProfileDetails = z.infer<typeof profileSchema>;
 export type ChangeEmailDetails = z.infer<typeof changeEmailSchema>;
 export type ChangePasswordDetails = z.infer<typeof changePasswordSchema>;
+export type ContactKind = z.infer<typeof contactKindSchema>;
+export type ContactCodeDetails = z.infer<typeof contactCodeSchema>;
+export type TwoStepOnDetails = z.infer<typeof twoStepOnSchema>;
+export type TwoStepOffDetails = z.infer<typeof twoStepOffSchema>;
 export type NotificationsDetails = z.infer<typeof notificationsSchema>;
 export type SavedAddressDetails = z.infer<ReturnType<typeof createAddressSchema>>;
 export type TaxDetails = z.infer<ReturnType<typeof createTaxSchema>>;

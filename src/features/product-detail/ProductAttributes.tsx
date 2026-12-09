@@ -3,18 +3,19 @@ import { BadgeCheck, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { AttributeTable } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
-import { Badge, Paragraph, Text, Title } from "@/components/ui";
+import { Paragraph, Text, Title } from "@/components/ui";
+import { chatProduct } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { sanitize } from "@/lib/utils";
+import type { ChatContact } from "@/types/chat";
 import type { ProductDetail } from "@/types/product";
-import type { Supplier } from "@/types/supplier";
 
 type ProductAttributesProps = {
   product: ProductDetail;
   attributes: { name: string; value: string }[];
   /** What the product can be customized with, such as logo printing. */
   customization: string[];
-  supplier?: Pick<Supplier, "name" | "responseTime">;
+  supplier?: ChatContact;
 };
 
 const blockTitleClassName = "text-xl leading-6.5 font-bold";
@@ -53,9 +54,7 @@ export default function ProductAttributes({ product, attributes, customization, 
           as="summary"
           className={`flex cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden ${blockTitleClassName}`}
         >
-          <span className="flex items-center gap-2">
-            Lead time <Badge variant="outline">Sample data</Badge>
-          </span>
+          <span>Lead time</span>
           <ChevronDown aria-hidden="true" className="size-6 transition-transform duration-fast group-open:rotate-180" />
         </Title>
         <div className="mt-4">
@@ -89,7 +88,7 @@ export default function ProductAttributes({ product, attributes, customization, 
           </Link>
           {supplier && (
             <div className="mt-5">
-              <ChatButton pill {...supplier} className="w-43 font-bold" />
+              <ChatButton pill contact={supplier} product={chatProduct(product)} className="w-43 font-bold" />
             </div>
           )}
         </section>
@@ -97,9 +96,7 @@ export default function ProductAttributes({ product, attributes, customization, 
 
       {certificates.length > 0 && (
         <section className="mt-8">
-          <Title level={3} className={`flex items-center gap-2 ${blockTitleClassName}`}>
-            Certificates <Badge variant="outline">Sample data</Badge>
-          </Title>
+          <Title level={3} className={blockTitleClassName}>Certificates</Title>
           <ul className="mt-4 flex flex-wrap gap-3">
             {certificates.map((certificate) => (
               <li

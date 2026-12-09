@@ -2,15 +2,16 @@
 import { ScanSearch } from "lucide-react";
 import Link from "next/link";
 import { HoverGallery } from "@/components/common";
-import CountryFlag from "@/components/common/CountryFlag";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Text, Title } from "@/components/ui";
+import { chatProduct } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
-import { searchHref } from "@/lib/searchHref";
+import { similarHref } from "@/lib/searchHref";
 import type { ResultProduct } from "@/types/product";
 import type { SearchText } from "@/types/searchText";
 import CompareToggle from "./CompareToggle";
 import FactTicker from "./FactTicker";
+import ResultSupplier from "./ResultSupplier";
 
 type ResultCardProps = { product: ResultProduct; query: string; text: SearchText["card"] };
 
@@ -40,7 +41,7 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
           item={{ slug: product?.slug, title: product?.title, image: product?.image, price: product?.price }}
         />
         <Link
-          href={searchHref({ category: product?.category })}
+          href={similarHref(product?.slug)}
           aria-label={`${text?.similar} ${product?.title}`}
           className="absolute bottom-3 left-3 z-10 flex size-9 items-center justify-center rounded-full bg-surface text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
         >
@@ -74,29 +75,15 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
           </Paragraph>
         )}
 
-        {supplier && (
-          <>
-            <Link
-              href={`/suppliers/${supplier?.slug}`}
-              className="relative z-10 mt-0.5 truncate text-xs leading-4 text-subtle underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              {supplier?.name}
-            </Link>
-            <Paragraph size="xs" tone="subtle" className="mt-0.5 flex flex-wrap items-center gap-x-1.5 leading-4">
-              <span className="whitespace-nowrap">{supplier?.years}</span>
-              <CountryFlag code={product?.country} className="h-2.75 w-4" />
-              {product?.country}
-              {supplier?.rating !== undefined && (
-                <>
-                  <Text className="text-foreground">{supplier?.rating?.toFixed(1)}/5.0</Text>({supplier?.reviewCount})
-                </>
-              )}
-            </Paragraph>
-          </>
-        )}
+        {supplier && <ResultSupplier supplier={supplier} country={product?.country} />}
 
         <div className="mt-auto pt-2">
-          <ChatButton pill name={supplier?.name ?? product?.title} className="w-full max-w-39" />
+          <ChatButton
+            pill
+            contact={{ slug: supplier?.slug ?? product?.slug, name: supplier?.name ?? product?.title }}
+            product={chatProduct(product)}
+            className="w-full max-w-39"
+          />
         </div>
       </div>
 

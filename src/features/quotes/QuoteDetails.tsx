@@ -27,7 +27,7 @@ export default async function QuoteDetails({ params }: QuoteDetailsProps) {
   return (
     <>
       <Breadcrumb items={[{ label: "Quote requests", href: "/account/quotes" }, { label: id }]} />
-      <AccountHeading sample title={product}>
+      <AccountHeading title={product}>
         {(status === "open" || status === "quoted") && <CloseRequest id={id} />}
       </AccountHeading>
       <AttributeTable
@@ -65,7 +65,7 @@ export default async function QuoteDetails({ params }: QuoteDetailsProps) {
               <Paragraph size="xs" tone="muted">Valid until {formatDate(quote.validUntil)}</Paragraph>
               <div className="mt-auto flex flex-wrap gap-3">
                 <AcceptQuote id={quote.id} supplierName={quote.supplier.name} />
-                <ChatButton name={quote.supplier.name} responseTime={quote.supplier.responseTime} />
+                <ChatButton contact={quote.supplier} />
               </div>
             </li>
           ))}

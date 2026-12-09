@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function QuotesPage() {
   return (
     <>
-      <AccountHeading sample title="Quote requests" />
+      <AccountHeading title="Quote requests" />
       <Suspense fallback={<LoadingText>Loading your requests</LoadingText>}>
         <QuotesView />
       </Suspense>

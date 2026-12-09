@@ -3,14 +3,13 @@ import { Globe, User } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HoverPanel, LoadingText } from "@/components/common";
-import { Button } from "@/components/ui";
-import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import CartLink, { CartIcon, iconLinkClassName } from "./CartLink";
 import Destination from "./Destination";
 import AccountPanel from "./menus/AccountPanel";
 import CartPanel from "./menus/CartPanel";
 import LanguagePanel from "./menus/LanguagePanel";
+import VisitorLinks from "./VisitorLinks";
 
 /**
  * Right side of the header bar. From `lg` every icon opens its panel on hover; below, they are links.
@@ -31,7 +30,7 @@ export default function HeaderActions({ cart = true }: { cart?: boolean }) {
         <>
           <div className="hidden lg:block">
             <HoverPanel label="Cart" flush trigger={<CartIcon />}>
-              <Suspense fallback={<LoadingText />}>
+              <Suspense fallback={<LoadingText>Loading the cart</LoadingText>}>
                 <CartPanel />
               </Suspense>
             </HoverPanel>
@@ -50,11 +49,7 @@ export default function HeaderActions({ cart = true }: { cart?: boolean }) {
           <AccountPanel />
         </HoverPanel>
       </div>
-      {siteData.accountLinks.map(({ label, href }) => (
-        <Button key={label} asChild variant="cta" size="md" className="hidden lg:inline-flex">
-          <Link href={href}>{label}</Link>
-        </Button>
-      ))}
+      <VisitorLinks />
     </div>
   );
 }

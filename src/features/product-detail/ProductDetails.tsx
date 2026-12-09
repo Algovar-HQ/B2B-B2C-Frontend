@@ -9,6 +9,7 @@ import { ProductCard, ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
 import { Paragraph, Title } from "@/components/ui";
+import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { searchHref } from "@/lib/searchHref";
 import { sanitize } from "@/lib/utils";
@@ -60,7 +61,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
     .filter((specification) => specification?.name === "Customization")
     .flatMap((specification) => specification?.value?.split(", "));
   const moreFromSupplier = sanitize(supplier?.products, "array").filter((item) => item?.slug !== slug);
-  const contact = supplier && { name: supplier?.name, responseTime: supplier?.responseTime };
+  const contact = supplier && chatContact(supplier);
   const relatedSearches = [...new Set([product?.category, product?.brand, ...specifications.map((specification) => specification?.value)])];
 
   return (
@@ -78,7 +79,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
       <PurchaseForm product={product}>
         <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)_minmax(0,283fr)]">
           <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-(--layout-header-height)">
-            <ProductGallery images={product?.images}>
+            <ProductGallery images={product?.images} slug={slug}>
               <Suspense>
                 <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
               </Suspense>

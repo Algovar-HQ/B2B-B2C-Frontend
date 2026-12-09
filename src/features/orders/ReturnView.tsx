@@ -22,7 +22,7 @@ export default async function ReturnView({ params }: ReturnViewProps) {
           { label: "Return or refund" },
         ]}
       />
-      <AccountHeading sample title="Return or refund" />
+      <AccountHeading title="Return or refund" />
       {returnable ? (
         <>
           <Paragraph tone="muted" className="mb-6 max-w-prose">

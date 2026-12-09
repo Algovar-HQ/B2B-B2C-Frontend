@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Paragraph } from "@/components/ui";
 import { accountNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import SignOutButton from "./SignOutButton";
 
 /** Side menu of the customer area. Wrap in `<Suspense>`: the path can be unknown while prerendering. */
 export default function AccountNav() {
@@ -37,6 +38,9 @@ export default function AccountNav() {
           </ul>
         </div>
       ))}
+      <div className="border-t border-border pt-4">
+        <SignOutButton className="w-full px-3" />
+      </div>
     </nav>
   );
 }

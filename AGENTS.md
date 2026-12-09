@@ -67,16 +67,25 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 ### Current state
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
-  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/register`, `/forgot-password`;
-  no accounts yet), business application (`/business-account`; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/sign-in/code`, `/register` then
+  `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; they call the backend, the rest of the plan in
+  `docs/auth-api-plan.md`), business application (`/business-account`; it creates a buying or selling account, then
+  the code from the email creates its company or store for review; a signed-in business account without one finishes in two
+  steps; the documents are not sent: no upload endpoint), business status and details in account settings (with the currency, the time zone and a
+  tax exemption), two-step sign-in (authenticator app: the second step of both sign-in forms, setup with backup codes and turning it off in settings), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
-  `/image-search`, `/file-search`. The last two are not in the PRD, only check the input and say
-  they are not available: they need a backend service.
+  `/image-search`, `/file-search`. The last two are not in the PRD. `/file-search` only checks the input and says it is
+  not available: it needs a backend service.
+- Image search `/image-search`, built after alibaba.com (owner's request, 9 December 2026): a picture chosen in the header panel
+  or on the page stays in the browser and opens its results; Find similar on a product opens `?product=<slug>` with that
+  product in a gray box above. The header box shows the picture and its words narrow the results; the result tabs show; filters
+  in a column on the left apply at once (a side panel below `lg`). No image search API exists: the results are the sample
+  products, and after a reload the buyer's picture is gone, so the upload area shows again.
 - AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
-  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form,
-  as on the reference site for visitors; no AI service is connected. `/ai-mode?q=` fills the ask.
+  tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form
+  for a visitor, as on the reference site; a signed-in user gets a notification instead, since no AI service is connected. `/ai-mode?q=` fills the ask.
 - Manufacturers `/manufacturers`, built after alibaba.com: a line below the large search (its search looks in the Suppliers tab), the
   greeting, a row of cards (categories, samples, live Q&A, best rated manufacturers, the visitor and a quote request), then
   category tabs with View more, customization chips and the country above supplier cards that load while scrolling. Logos,
@@ -101,10 +110,20 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   (title, description, button and list labels). The same goes for the cart panel and the cart page (labels such as "Select all
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
-  and a coupon that checkout does not take. Chat checks the message and sends nothing.
+  and a coupon that checkout does not take.
+- Chat, built after alibaba.com (owner's request, 9 December 2026): every Chat now opens one window at the bottom right (the whole
+  screen on a phone; a visitor signs in first in a dialog): the conversation on the left (header with the More menu, Go to messages
+  and AI Mode; a protection notice; the product bar above the box; emoji, picture, file, call, business card, address card and
+  translation tools; a full-screen box; Enter sends) and all conversations on the right. No chat endpoint exists: the account's
+  sample conversations show, and what the buyer writes stays in this visit marked "Not delivered". Pin, mute, block and delete
+  last for the visit; calls and address cards say they are not available. `/account/messages` checks a message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
-  settings. Nobody is signed in: every form there checks the input and saves nothing. Buy again, the wishlist (products
+  settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Only a signed-in user sees it: a visitor goes to `/sign-in?next=<path>` and comes back
+  after signing in; when the session ends there (Sign out, Sign out everywhere, an expired session), the home page opens. Account settings load from the backend; there, only Change email and Delete account have no endpoint yet and save nothing. The overview shows the
+  name, email and country of the signed-in user, and the tax form starts with that country. Orders, messages, quote requests,
+  addresses, payments, coupons and tax IDs have no endpoint yet: they show sample data, and their forms check the input and
+  save nothing. Buy again, the wishlist (products
   and suppliers) and the browsing history work; the last two are cookies until accounts exist.
 - **Owner's standing decision (6 December 2026):** screens match alibaba.com in layout, sizes, colors and behavior. When a
   feature needs data the API does not serve yet, add sample data in `src/data/` and build it; never leave the feature out for
@@ -116,7 +135,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
-- No backend API is connected yet, so pages read placeholder content from `src/data/`.
+- The auth pages, account settings and the signed-in state of the header (greeting and Sign out in the account panel and
+  the mobile menu, no Create account; the delivery panel links to the addresses) call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
+- **Owner's decision (9 December 2026):** no Route Handlers in `src/app/api/`; the browser calls the backend through
+  TanStack Query hooks. Until the backend serves products, the home feed shows its first page only and the search box
+  shows no suggestions while typing.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
   checkout, missing status columns). Do not copy types or rules from it without asking.
 
@@ -134,12 +157,14 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 | Global | Destination country, currency, country-specific address forms, translation-ready text (English first) |
 
 **Later (P1), do not build unless asked:** company-specific prices and catalogs, quick order by SKU / CSV,
-saved reorder lists, writing reviews, backorders / pre-orders, two-factor authentication.
+saved reorder lists, writing reviews, backorders / pre-orders. Two-step sign-in was built on the owner's request
+(9 December 2026).
 
 ### Product rules
 
-- **Sample data** (see Current state) is only in `src/data/`, uses neutral names such as "Supplier A" and "Buyer 1",
-  and has a "Sample data" `Badge` next to it. Never put it in JSON-LD. Replace it with the API or remove it before
+- **Sample data** (see Current state) is only in `src/data/`. **Owner's decision (8 December 2026):** it reads as demo data,
+  with made-up but realistic names, addresses, numbers and codes, and the pages show no "Sample data" badge or notice
+  that the account or a form is a sample. Never put it in JSON-LD. Replace it with the API or remove it before
   launch: made-up reviews, certificates and figures must not reach real customers. Add more only when the owner asks.
 - **Never invent** a price, tax, shipping fee, credit approval or refund promise. If the data is missing,
   say so in the UI. Show conversions, duties and delivery dates as estimates unless the API says otherwise.
@@ -164,7 +189,7 @@ browser, Zustand holds the notifications. Use these for their jobs; do not add a
 ## Commands
 
 ```bash
-npm run dev       # dev server, http://localhost:6001
+npm run dev       # dev server, http://localhost:6001 (phones: http://<LAN IP>:6001, see allowedDevOrigins in next.config.ts)
 npm run build     # production build, includes the type check
 npm run build:rc  # staging build, uses .env.staging
 npm run lint      # ESLint
@@ -201,12 +226,13 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Client root providers | `src/providers/` |
 | Domain type shared by features | `src/types/<entity>.ts` |
 | Helpers, no JSX | `src/lib/` |
-| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
+| API client: fetch, session token, errors | `src/lib/api-client.ts` |
+| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` |
 | Server-only reads, cached or per user | `src/services/<domain>.ts` |
-| Server Actions | `src/lib/actions/<domain>.ts` |
-| Route Handler | `src/app/api/<name>/route.ts` |
+| Server Actions, for domains the backend does not serve yet | `src/lib/actions/<domain>.ts` |
 | Zod schemas | `src/schemas/<domain>.schema.ts` |
-| Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
+| TanStack Query hooks that call the backend, one file per domain | `src/hooks/queries/use-<domain>.ts` |
+| Other client hooks; hooks around a Server Action, one file per domain | `src/hooks/use-<domain>.ts` |
 | Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
 | Static placeholder content until the API exists | `src/data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
@@ -240,9 +266,8 @@ first (search `llms.txt` there).
 | Read data for a page | `async` Server Component |
 | Shared data (catalog, categories) | `"use cache"` + `cacheLife` + `cacheTag` |
 | Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
-| Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
+| Create, update, delete, form submit | Mutation hook in `src/hooks/queries/` that calls `lib/api`; a Server Action (`"use server"`) through a mutation hook while the backend lacks the endpoint |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
-| Endpoint for browser reads or webhooks | Route Handler: `src/app/api/<name>/route.ts` |
 | Redirect before rendering | `proxy.ts` in the project root |
 | Links and navigation | `next/link`, `next/navigation` |
 | Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
@@ -257,7 +282,6 @@ first (search `llms.txt` there).
 - Server Actions are public endpoints: check the user, their permission and the Zod-validated input
   inside **every** action. `proxy.ts` and layouts are not enough.
 - Start independent requests together (`Promise.all`), not one after another.
-- Server Components call data functions directly, never our own Route Handlers.
 - Modules that use secrets or cookies start with `import "server-only"`.
 
 Do not use:
@@ -340,13 +364,14 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Heading | `Title` (`<Title level as?>`; `level` 1-5 is the look, `as` the tag) | `@/components/ui` |
 | Block of text / styled text inside a line | `Paragraph` / `Text` (`size`, `tone`, `strong`) | `@/components/ui` |
 | Low-emphasis action that navigates, link in text | `TextLink` (`<TextLink href size?>`) | `@/components/ui` |
-| Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
+| Text input / multi-line | `Input` / `Textarea` | `@/components/ui` |
+| Choice from a list, as on alibaba.com: box with a line before its chevron, a list below that typing filters, the chosen option orange (never a native `<select>`) | `Select` (`<Select value onChange options | groups placeholder? icon? plainSelected? className? optionClassName?>`; a form field `type: "select"` renders it) | `@/components/common` |
 | Field label, title of a `fieldset`, checkbox, radio | `Label` / `Legend` / `Checkbox` / `Radio` | `@/components/ui` |
 | Titled panel | `Card` with `CardHeader`, `CardTitle`, `CardContent` | `@/components/ui` |
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to the image search of the product when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
@@ -357,7 +382,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
 | Flag of a country code | `CountryFlag` (`<CountryFlag code className? preserveAspectRatio?>`; server only, not in the barrel: it holds every flag) | `@/components/common/CountryFlag` |
 | Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
-| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`; `trigger` for an own element, `cancelLabel`, `pill`: two round buttons as in the cart) | `@/components/common` |
+| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`; `trigger` for an own element, `open` / `onOpenChange` when code opens it, such as from a menu, `cancelLabel`, `pill`: two round buttons as in the cart) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title hideTitle? className?>`) | `@/components/common` |
 | Red SALE tag before a discounted product title | `SaleTag` (`<SaleTag className>`; `className` sizes it) | `@/components/common` |
@@ -365,22 +390,22 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | What the marketplace offers for every order | `OrderProtection` (`<OrderProtection large? paymentLogos?>`) | `@/components/product` |
 | Name of an icon on hover and focus | `Tooltip` (`<Tooltip content>`; other props reach the trigger, so it can sit inside a dialog trigger); never the `title` attribute | `@/components/common` |
 | Site name link | `Logo` | `@/components/layout` |
-| Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title sample? />`) | `@/components/layout` |
+| Title row of a page in the customer area | `AccountHeading` (`<AccountHeading title />`) | `@/components/layout` |
 | Site header / footer | `SiteHeader` / `SiteFooter` (rendered by the storefront layout) | `@/components/layout` |
 | Header bar and footer bar of the cart page | `CartHeader` / `FooterBar` (rendered by the `(cart)` layout; `SiteFooter` ends with `FooterBar` too) | `@/components/layout` |
 | Logos of payment methods and social networks by name | `brandIcons` | `@/components/layout/brandIcons` |
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
-| Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
+| Sign-in form for a dialog over a page that needs an account; the page stays after signing in | `SignInPrompt` (pass it from the page) | `@/features/auth` |
+| An action of AI Mode: sign-in dialog for a visitor, a notification once signed in | `useAiModeAction()` (`act`, `signInOpen`, `setSignInOpen`) | `@/hooks/use-ai-mode` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
-| Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
-| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
-| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
-| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, suggestions from the first letter, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
-| Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
+| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Tabs of `/search` and of the image search results in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
+| Dashed area to drop, paste or upload a picture (opens its results) or a file to search with | `UploadDropzone` (`<UploadDropzone kind onSearch?>`) | `@/components/layout/UploadDropzone` |
+| Picture of the image search (the buyer's file or a product's picture) / open the results of a file | `useImageSearchStore`, `setSearchImage(image)` / `useImageSearch()` | `@/stores/imageSearch.store` / `@/hooks/use-sourcing` |
 | List of suppliers with their figures, products and pictures (save, Chat now, Contact us) | `SupplierList` (`<SupplierList suppliers batch?>`; `batch`: more appear while scrolling; not in the barrel: its cards read the wishlist on the server) | `@/components/supplier/SupplierList` |
 | List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
 | Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
@@ -411,24 +436,38 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
-| Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Backend origin | `apiBaseUrl` | `@/lib/config` |
+| Call the backend from a hook; the session of this browser | `api` (`get`, `post`, `patch`, `delete`; refusals throw `ApiError` with `status`), `hasSession()`, `saveSession(tokens)`, `endSession()` | `@/lib/api-client` |
+| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
+| The signed-in user (`null` without a session) / their devices | `useProfile()` / `useSessions()` | `@/hooks/queries/use-account` |
+| A page only the signed-in user may see (wraps the customer area layout) | `RequireSignIn` | `@/features/account` |
+| Where to go after signing in (`?next=` of this site, else `/account`) | `pathAfterSignIn()` (browser only) | `@/lib/pathAfterSignIn` |
+| Read everything again when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
+| Company or store of the signed-in account and what it runs (`role`: buy / sell) | `useBusiness()` (`business` is `null` before it exists) | `@/hooks/queries/use-business-account` |
+| QR code of a value, or of this site's address (drawn in the browser) | `QrCode` (`<QrCode value? label className>`; not in the barrel: it holds the QR library) | `@/components/common/QrCode` |
+| Sign out, then the home page (account menu, header panel, mobile menu) | `SignOutButton` (`<SignOutButton className? sheetClose? stay?>`; `sheetClose` inside a `Sheet`, `stay` keeps the page) | `@/components/layout/SignOutButton` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
+| 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
+| Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
 | Destination countries as select options | `marketOptions(markets)` | `@/lib/marketOptions` |
 | Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
+| What the chat needs of a supplier or a product, without sending the whole object to the browser | `chatContact(supplier)`, `chatProduct(product)` | `@/lib/chatTopics` |
+| The chat window of an area (already in the storefront and auth layouts) / open it from code | `ChatHost` (`<ChatHost signIn={<SignInPrompt />} />`) / `openChat(contact?, product?)` | `@/features/chat` / `@/stores/chat.store` |
 | Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |
 | Amount with its currency | `formatMoney(amount, currency)` | `@/lib/formatMoney` |
 | Save a product or supplier | `WishlistToggle` (`<WishlistToggle kind slug className?>`, in `<Suspense>`; not in the barrel: it is server-only) | `@/components/product/WishlistToggle` |
 | Date such as "Nov 27, 2026" | `formatDate(date)` | `@/lib/formatDate` |
+| "Chrome on Windows" from a user agent | `deviceName(userAgent)` | `@/lib/deviceName` |
 | Order, payment and return status: labels and tabs | `orderStatusLabels`, `orderGroups`, … | `@/lib/orderStatus` |
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
-| `/search` URL from filters; an attribute as its `spec` param | `searchHref(...)`, `specParam({ name, value })` | `@/lib/searchHref` |
+| `/search` URL from filters (or one of another results page); an attribute as its `spec` param; the image search of a product | `searchHref(search, path?)`, `specParam({ name, value })`, `similarHref(slug)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |
 | Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |
@@ -437,7 +476,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Reviews of products | `getReviews(productSlugs)` | `@/services/reviews` |
 | Saved products or suppliers | `getWishlist(kind)` | `@/services/wishlist` |
 | Orders | `getOrders()`, `getOrder(id)` | `@/services/orders` |
-| Profile, addresses, payment methods, coupons, messages, quote requests | `getProfile()`, … | `@/services/account` |
+| Addresses, payment methods, coupons, messages, quote requests (sample data; the profile is `useProfile()`) | `getAddresses()`, … | `@/services/account` |
 | Viewed products | `getHistory()` | `@/services/history` |
 | Help topics | `getHelpTopic(slug)`, `getHelpSlugs()` | `@/services/help` |
 | Product type | `Product` | `@/types/product` |
@@ -454,9 +493,9 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 | Variable | Meaning |
 |---|---|
 | `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
-| `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
+| `NEXT_PUBLIC_API_BASE_URL` | Backend origin, without `/api/v1`. The browser calls it, so the backend must allow the site's origin (CORS) |
 
-- Read env values **only** in `src/lib/config.ts`, `src/lib/env.ts` (public) and `src/lib/server-config.ts` (server only);
+- Read env values **only** in `src/lib/config.ts` and `src/lib/env.ts` (both public);
   everything else imports from there.
 - Variables without `NEXT_PUBLIC_` are read when the server **starts**. Run a staging build with
   `npm run start:rc`, or set them on the host: plain `npm run start` uses the production values.
@@ -470,44 +509,54 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 
 ## Data & API
 
-- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server.
-- **Reads:** Server Components call `src/services/<domain>.ts` (`import "server-only"`, with `"use cache"`
-  for shared data), which calls `lib/api`.
-- **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
-  Components call it through a mutation hook, see below.
-- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
-  in `src/hooks/` that calls a Route Handler. Set it up as in
-  `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
-- Client Components never import `lib/api`, `services` or `lib/actions`.
+**Owner's decision (9 December 2026):** the browser calls the backend directly through TanStack Query hooks.
+Never add a Route Handler in `src/app/api/` for it.
+
+```
+component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api/<domain>.ts → lib/api-client.ts → backend
+                          ↓ answer
+               QueryProvider (MutationCache) → notification
+```
+
+| Layer | File | Job |
+|---|---|---|
+| Client | `src/lib/api-client.ts` | `api.get/post/patch/delete` on `apiBaseUrl` + `/api/v1`: JSON, the access token as Bearer; an expired one (`TOKEN_EXPIRED`) is renewed once with the refresh token, one renewal at a time. A refused request throws `ActionError` with the backend's message, or its field errors (`full_name` → `fullName`; an endpoint function names the others, such as `{ new_password: "password" }`). The session: `saveSession(token)`, `endSession()` |
+| Endpoints | `src/lib/api/<domain>.ts` | One `<domain>Api` object, one function per endpoint. Body and answer in the backend's snake_case |
+| Hooks | `src/hooks/queries/use-<domain>.ts` | One hook per endpoint. Turns form values into the body; may keep the session or update query data in `onSuccess` |
+| Keys | `src/lib/queryKeys.ts` | Every query key, from the second one on |
+
+- Components call the hooks only, never `lib/api`, `api-client`, `services` or `lib/actions`.
+- The access token lives in `localStorage`, so the server does not know who is signed in. Per-user data the backend
+  serves loads in the browser with a `useQuery` hook; interactive reads (infinite scroll, autocomplete, polling) too.
+- The auth pages, account settings and the business application use this already. Domains the backend does not serve
+  yet (the rest of the account area, cart, checkout, RFQ, wishlist…) keep a Server Action in `src/lib/actions/<domain>.ts`, called through `callAction` in
+  `src/hooks/use-<domain>.ts`, and read placeholder data in `src/services/<domain>.ts` (`import "server-only"`,
+  `"use cache"` for shared data). When the backend adds their endpoints, move them to the layers above and delete
+  the action. Ask the owner before a service reads from the backend.
 - Zustand holds client UI state only, never server data.
 - **Always guard API data** with `sanitize` and `?.`, see below.
 - Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
 
 ### Writes and notifications (mandatory)
 
-```
-component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
-                     ↓ answer
-            QueryProvider (MutationCache) → notification
-```
-
-- **One hook per write:** `export const useSignIn = () => useMutation({ mutationFn: callAction(signIn) })`.
-  It may also update TanStack Query data in `onSuccess`. No notification or navigation inside.
+- **One hook per write:** `export const useSignIn = () => useMutation<FormResult, Error, SignInDetails>({ mutationFn })`.
+  It may also keep the session or update TanStack Query data in `onSuccess`. No notification or navigation inside.
 - A form gets the hook as `<Form mutation={useSignIn()}>`. Elsewhere call `mutate` or `mutateAsync`.
 - **Notifications come from one place:** `QueryProvider` reads the answer to every write. Never call `addToast`
-  in a component, hook or action, and never show the answer in an `Alert`. The action decides by what it returns:
+  in a component, hook or action, and never show the answer in an `Alert` (except a success the hook leaves to the component, see the
+  last row). The answer decides:
 
-| The action returns | The user sees |
+| The hook answers | The user sees |
 |---|---|
-| `{ message }`, optionally with `link` | Success notification |
-| `{}` | Nothing. Use it when the page already shows the result, such as a new quantity |
-| `{ error }` | Error notification |
-| `{ fieldErrors }` | The message below each field, no notification |
-| Nothing: offline, or the action threw | Error notification with a general text |
+| `{ message }` (the backend's own, or a Server Action's), optionally with `link` | Success notification |
+| `{}` | Nothing. Use it when the page already shows the result, such as after signing in |
+| `ActionError` with a message: the backend refused, or a Server Action returned `{ error }` | Error notification |
+| `ActionError` with field errors | The message below each field, no notification |
+| Anything else: offline, or the request threw | Error notification with a general text |
+| Any success of a hook with `meta: { showNotification: false }` in its `useMutation` | No notification: the component shows the answer (`data`) itself. Its errors still notify. Typed in `src/types/tanstack-query.d.ts` |
 
-- The action turns the API's response into this result: its message, its error or its field errors. **Return**
-  errors, do not throw them: Next.js hides the text of thrown errors in production.
-- Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
+- A Server Action returns its errors, it does not throw them: Next.js hides the text of thrown errors in production.
+  Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
 - Failed reads show no notification. The component that needs the data shows its own error state.
 - With the second query key, put all keys in `src/lib/queryKeys.ts`.
 

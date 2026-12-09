@@ -1,7 +1,8 @@
 // coding-standard: maintained
 import Image from "next/image";
 import { ChatButton } from "@/components/supplier";
-import { Alert, Paragraph, Title } from "@/components/ui";
+import { Paragraph, Title } from "@/components/ui";
+import { env } from "@/lib/env";
 import { getMarkets } from "@/services/markets";
 import BusinessApplication from "./BusinessApplication";
 
@@ -31,12 +32,9 @@ export default async function BusinessAccountView() {
 
       <div className="mx-auto flex w-full max-w-lg flex-col gap-6 px-6 py-8 lg:py-12">
         <BusinessApplication markets={await getMarkets()} />
-        <Alert title="Applications cannot be sent yet">
-          You can fill in the form. Nothing is saved.
-        </Alert>
         <div className="flex flex-col items-start gap-4 border-t border-border pt-6">
           <Title level={3} as="h2">Questions? Talk to us.</Title>
-          <ChatButton name="our team" />
+          <ChatButton contact={{ slug: "support", name: `${env.NEXT_PUBLIC_APP_NAME} support` }} />
         </div>
       </div>
     </div>

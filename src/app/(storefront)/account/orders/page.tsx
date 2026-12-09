@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function OrdersPage({ searchParams }: PageProps<"/account/orders">) {
   return (
     <>
-      <AccountHeading sample title="Orders" />
+      <AccountHeading title="Orders" />
       <Suspense fallback={<LoadingText>Loading your orders</LoadingText>}>
         <OrdersView searchParams={searchParams} />
       </Suspense>

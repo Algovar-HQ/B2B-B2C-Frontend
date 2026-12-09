@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useChangePassword } from "@/hooks/use-account";
+import { useChangePassword } from "@/hooks/queries/use-account";
 import { changePasswordSchema } from "@/schemas/account.schema";
 
 export default function PasswordForm() {
@@ -27,7 +27,7 @@ export default function PasswordForm() {
               name: "password",
               type: "password",
               label: "New password",
-              description: "At least 8 characters",
+              description: "At least 8 characters, with a letter and a number",
               inputProps: { autoComplete: "new-password" },
             },
             {

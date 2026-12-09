@@ -7,3 +7,6 @@ export const envMode = process.env.NEXT_PUBLIC_ENV_MODE as
   | "development"
   | "rc"
   | "production";
+
+/** Backend origin, without a trailing slash. */
+export const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/+$/, "");

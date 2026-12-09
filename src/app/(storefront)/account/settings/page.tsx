@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <>
-      <AccountHeading sample title="Account settings" />
+      <AccountHeading title="Account settings" />
       <Suspense fallback={<LoadingText>Loading your settings</LoadingText>}>
         <SettingsView />
       </Suspense>

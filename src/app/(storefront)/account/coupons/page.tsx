@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function CouponsPage({ searchParams }: PageProps<"/account/coupons">) {
   return (
     <>
-      <AccountHeading sample title="Coupons" />
+      <AccountHeading title="Coupons" />
       <Suspense fallback={<LoadingText>Loading your coupons</LoadingText>}>
         <CouponsView searchParams={searchParams} />
       </Suspense>

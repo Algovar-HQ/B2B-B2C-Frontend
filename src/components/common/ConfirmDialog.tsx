@@ -20,6 +20,9 @@ type ConfirmDialogProps = {
   pill?: boolean;
   /** The `mutateAsync` of a hook. `QueryProvider` shows its answer. */
   onConfirm: () => Promise<unknown>;
+  /** Opened by code, without a trigger, such as from a menu that closes first. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 /** Asks before an action that removes something. Locked while it runs, open if it fails. */
@@ -32,8 +35,12 @@ export default function ConfirmDialog({
   cancelLabel = "Cancel",
   pill = false,
   onConfirm,
+  open: controlledOpen,
+  onOpenChange,
 }: ConfirmDialogProps) {
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = controlledOpen ?? ownOpen;
+  const setOpen = onOpenChange ?? setOwnOpen;
   const [pending, startTransition] = useTransition();
 
   function changeOpen(next: boolean) {

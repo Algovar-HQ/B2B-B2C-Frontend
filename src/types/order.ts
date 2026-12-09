@@ -76,6 +76,8 @@ export type Order = {
   total: number;
   address: OrderAddress;
   dates: Partial<Record<OrderStage, string>>;
+  /** Issued by the API: its number and the day payment is due. */
+  invoice?: { number: string; due: string };
   /** A refund has a negative amount. */
   payments: { date: string; method: string; amount: number; reference: string }[];
   shipments: Shipment[];

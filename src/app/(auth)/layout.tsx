@@ -1,5 +1,7 @@
 // coding-standard: maintained
 import { Logo } from "@/components/layout";
+import { SignInPrompt } from "@/features/auth";
+import { ChatHost } from "@/features/chat";
 
 /** Plain chrome without search and menus, so the form is the only task. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -11,6 +13,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
       <main className="flex flex-1 flex-col">{children}</main>
+      <ChatHost signIn={<SignInPrompt />} />
     </>
   );
 }

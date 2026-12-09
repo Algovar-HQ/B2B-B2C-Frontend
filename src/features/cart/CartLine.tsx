@@ -17,7 +17,7 @@ export default function CartLine({ item, text }: { item?: CartItem; text?: Parti
   const currency = product?.currency;
 
   return (
-    <li className="flex items-center gap-6">
+    <li className="flex items-center gap-3 sm:gap-6">
       <SelectBox
         keys={[item.key]}
         selectedCount={item.selected ? 1 : 0}
@@ -43,7 +43,7 @@ export default function CartLine({ item, text }: { item?: CartItem; text?: Parti
             text={text}
           />
         </div>
-        <div className="ml-auto flex items-center pl-5">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-y-2 px-3 pb-3 sm:flex-nowrap sm:px-0 sm:pb-0 sm:pl-5">
           <div className="text-right text-sm leading-4.5">
             <Text className="text-base font-bold">{currency && formatMoney(item.unitPrice, currency)}</Text>
             <Text className="ml-1">/{product?.unit}</Text>{" "}
@@ -71,7 +71,7 @@ export default function CartLine({ item, text }: { item?: CartItem; text?: Parti
               orderIncrement={product?.orderIncrement ?? 1}
             />
           </div>
-          <div className="flex w-18 pl-7">
+          <div className="flex pl-3 sm:w-18 sm:pl-7">
             <RemoveFromCart keys={[item.key]} text={text?.removeVariation} keepLabel={text?.keep} />
           </div>
         </div>

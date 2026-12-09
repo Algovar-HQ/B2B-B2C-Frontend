@@ -38,7 +38,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--primary-text` | `#cc4900` | `#ffa76b` | `text-primary-text` | Small inline links & labels (`>= 4.5:1` contrast) |
 | `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
 | `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
-| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | same | `bg-menu-deal` and so on | Dropshipping panel of the header only |
+| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | the first two: 10% / 28% `primary-500` over `neutral-900`; the others the same | `bg-menu-deal` and so on | Tinted cards: dropshipping panel, search suggestions, recommended suppliers, a home banner; orange buttons of the compare bar |
 | `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
 | `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace only |
 | `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
@@ -132,11 +132,13 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Titles of the page about AI Mode | `text-intro-lead`, `text-intro-strong`, `text-intro-section` | `--text-intro-*` | Up to `60px`, `88px` and `64px`, smaller on narrow screens |
 | AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
 | Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
+| Thin scroll bar: 6px, rounded `--border-strong` thumb, no track | `scrollbar-slim` | `--border-strong`, `--radius-control` | The text of the search box. Other scroll bars are the browser's own, as on the reference site; they follow the theme (`color-scheme`) |
 | Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
 | Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
 | Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
 | Cart panel footer | `shadow-panel-footer` | `--shadow-panel-footer` | `0 -2px 6px 2px rgb(0 0 0 / 0.12)`; fixed footer of the cart panel of the header only |
 | Cart order summary | `shadow-cart-summary` | `--shadow-cart-summary` | `0 -4px 20px rgb(0 0 0 / 0.06)`; order summary of the cart page only |
+| Chat window shadow | `shadow-chat-window` | `--shadow-chat-window` | `-4px -4px 14px rgb(0 0 0 / 0.1)`; the chat window at the bottom right |
 | Country list shadow | `shadow-select-menu` | `--shadow-select-menu` | `0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1)`; country list of the delivery panel only |
 | Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |

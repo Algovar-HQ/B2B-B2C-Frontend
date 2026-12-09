@@ -173,11 +173,7 @@
     "href": "/search"
   },
   "feed": {
-    "title": "Recommended for you",
-    "loading": "Loading more products",
-    "error": "More products could not be loaded.",
-    "retry": "Try again",
-    "end": "You have reached the end of the recommendations"
+    "title": "Recommended for you"
   },
   "featured": {
     "products": [

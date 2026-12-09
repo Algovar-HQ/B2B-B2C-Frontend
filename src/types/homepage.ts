@@ -51,6 +51,6 @@ export type HomepageData = {
   trending: TrendingItem[];
   banner: BannerSlide[];
   promotion: Promotion;
-  feed: { title: string; loading: string; error: string; retry: string; end: string };
+  feed: { title: string };
   featured: { products: Product[] };
 };

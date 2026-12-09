@@ -1,6 +1,7 @@
 // coding-standard: maintained
-/** Keys of the reads TanStack Query makes in the browser. */
+/** Keys of the TanStack Query reads. */
 export const queryKeys = {
-  searchSuggestions: (query: string) => ["search-suggestions", query] as const,
-  recommendations: ["recommendations"] as const,
+  profile: ["profile"] as const,
+  sessions: ["sessions"] as const,
+  business: ["business"] as const,
 };

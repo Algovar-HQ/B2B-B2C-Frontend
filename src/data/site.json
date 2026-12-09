@@ -43,7 +43,8 @@
     "image": {
       "title": "Find products with a photo",
       "paste": "Paste an image you copied with",
-      "drop": "Drag and drop an image here or upload a file"
+      "drop": "Drag and drop an image here or upload a file",
+      "refine": "Add words to narrow your search"
     },
     "document": {
       "title": "Search with a file",
@@ -64,7 +65,7 @@
   },
   "toolbar": {
     "label": "Shortcuts",
-    "messages": { "label": "Messages", "href": "/account/messages" },
+    "messages": { "label": "Messages" },
     "imageSearch": {
       "label": "Image search",
       "href": "/image-search",
@@ -164,7 +165,7 @@
         }
       ]
     },
-    "account": { "welcome": "Welcome to the marketplace!" },
+    "account": { "welcome": "Welcome to the marketplace!", "greeting": "Hi," },
     "cart": {
       "title": "Shopping cart",
       "empty": "Your cart is empty",

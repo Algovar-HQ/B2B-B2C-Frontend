@@ -3,7 +3,8 @@ import { Check, ChevronRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChatButton } from "@/components/supplier";
-import { Badge, Paragraph, Text, TextLink, Title } from "@/components/ui";
+import { Paragraph, Text, TextLink, Title } from "@/components/ui";
+import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
@@ -36,12 +37,11 @@ export default function RecommendedSuppliers({ suppliers, query, text, minOrderL
           {text.more}
           <ChevronRight aria-hidden="true" className="size-4" />
         </TextLink>
-        <Badge variant="outline">Sample data</Badge>
         <div className="ml-auto">
           <SupplierFeedback text={text} />
         </div>
       </div>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {suppliers.slice(0, SHOWN).map((supplier) => {
           const matching = supplier.products.filter((product) => matchesQuery(product, query)).length;
           return (
@@ -57,7 +57,7 @@ export default function RecommendedSuppliers({ suppliers, query, text, minOrderL
                     {supplier.type} · {supplier.years} · {countryName(supplier.country)}
                   </Paragraph>
                 </div>
-                <ChatButton pill name={supplier.name} responseTime={supplier.responseTime} />
+                <ChatButton pill contact={chatContact(supplier)} />
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Text size="xs" className="inline-flex items-center gap-1 rounded-sm bg-menu-deal-border/50 px-2 py-1">

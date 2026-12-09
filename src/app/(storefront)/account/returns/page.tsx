@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ReturnsPage() {
   return (
     <>
-      <AccountHeading sample title="Refunds and after-sales" />
+      <AccountHeading title="Refunds and after-sales" />
       <Suspense fallback={<LoadingText>Loading your requests</LoadingText>}>
         <ReturnsView />
       </Suspense>

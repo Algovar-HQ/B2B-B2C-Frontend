@@ -1,7 +1,33 @@
 // coding-standard: maintained
 import type { OrderAddress } from "@/types/order";
 
-export type Profile = { fullName: string; email: string; phone: string; country: string };
+export type Profile = {
+  fullName: string;
+  email: string;
+  phone: string;
+  country: string;
+  /** Country the phone number belongs to. */
+  phoneCountry?: string;
+  /** Such as "Europe/Berlin". */
+  timeZone?: string;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  /** Signing in asks for a code of an authenticator app too. */
+  twoStep?: boolean;
+  /** News, tips and offers by email. */
+  marketingOptIn?: boolean;
+  /** Such as "customer", "b2b_buyer" or "seller". */
+  roles?: string[];
+};
+
+/** A device where the account is signed in. */
+export type Session = {
+  id: string;
+  userAgent: string;
+  ipAddress: string;
+  lastUsedAt: string;
+  current: boolean;
+};
 
 export type SavedAddress = OrderAddress & {
   id: string;
@@ -23,7 +49,7 @@ export type Coupon = {
 };
 
 export type Conversation = {
-  supplier: { slug: string; name: string; responseTime: string };
+  supplier: { slug: string; name: string; responseTime: string; logo?: string };
   unread: boolean;
   messages: { from: "buyer" | "supplier"; date: string; text: string }[];
 };

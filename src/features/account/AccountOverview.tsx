@@ -2,16 +2,15 @@
 import Link from "next/link";
 import { Panel } from "@/components/common";
 import { ProductList } from "@/components/product";
-import { Button, Paragraph, Text, TextLink, Title } from "@/components/ui";
-import { countryName } from "@/lib/countryName";
+import { Paragraph, Text, TextLink, Title } from "@/components/ui";
 import { accountNavigation } from "@/lib/navigation";
-import { getConversations, getProfile, getQuoteRequests } from "@/services/account";
+import { getConversations, getQuoteRequests } from "@/services/account";
 import { getHistory } from "@/services/history";
+import ProfileSummary from "./ProfileSummary";
 
 /** Who is signed in, what is new, and the way to every other page. */
 export default async function AccountOverview() {
-  const [profile, conversations, requests, history] = await Promise.all([
-    getProfile(),
+  const [conversations, requests, history] = await Promise.all([
     getConversations(),
     getQuoteRequests(),
     getHistory(),
@@ -22,13 +21,7 @@ export default async function AccountOverview() {
   return (
     <div className="flex flex-col gap-8">
       <div className="grid gap-4 md:grid-cols-3">
-        <Panel title={profile.fullName}>
-          <Paragraph className="wrap-break-word">{profile.email}</Paragraph>
-          <Paragraph tone="muted">{countryName(profile.country)}</Paragraph>
-          <Button asChild variant="secondary" className="mt-4">
-            <Link href="/account/settings">Account settings</Link>
-          </Button>
-        </Panel>
+        <ProfileSummary />
         <Panel title="Messages">
           <Paragraph>
             <Text strong>{unread.length}</Text> unread

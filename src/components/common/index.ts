@@ -25,6 +25,8 @@ export { default as Popover } from "./Popover";
 export { default as QuantityStepper } from "./QuantityStepper";
 export { default as Rating } from "./Rating";
 export { default as SaleTag } from "./SaleTag";
+export { default as Select } from "./Select";
+export type { SelectOption } from "./Select";
 export { default as RevealOnScroll } from "./RevealOnScroll";
 export { default as ScrollRow } from "./ScrollRow";
 export { default as Toaster } from "./Toaster";

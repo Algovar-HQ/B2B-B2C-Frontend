@@ -65,7 +65,6 @@ export default async function CouponsView({ searchParams }: CouponsViewProps) {
           <EmptyState text="No coupons here." href="/search" linkLabel="Browse products" />
         </div>
       )}
-      <Paragraph tone="muted" className="mt-6">Coupons cannot be used at checkout yet.</Paragraph>
     </>
   );
 }
