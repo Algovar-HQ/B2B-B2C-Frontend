@@ -19,7 +19,7 @@ function fileSize(bytes: number) {
 function Body({ message }: { message: ChatMessage }) {
   switch (message.kind) {
     case "text":
-      return <Paragraph className="whitespace-pre-wrap break-words">{message.text}</Paragraph>;
+      return <Paragraph className="whitespace-pre-wrap wrap-anywhere">{message.text}</Paragraph>;
     case "product":
       return (
         <Link
@@ -80,7 +80,8 @@ export default function ChatMessageItem({ message, contactName }: { message: Cha
   return (
     <li className={cn("flex max-w-4/5 flex-col gap-1", mine ? "items-end self-end" : "items-start")}>
       <Text className="sr-only">{mine ? "You" : contactName}:</Text>
-      <div className={cn("rounded-xl px-3 py-2", mine ? "bg-primary-subtle" : "bg-surface")}>
+      {/* Never wider than the thread: a long word or a card wraps or shrinks. */}
+      <div className={cn("max-w-full min-w-0 rounded-xl px-3 py-2", mine ? "bg-primary-subtle" : "bg-surface")}>
         <Body message={message} />
       </div>
       <Text size="xs" tone="muted" className="flex items-center gap-1">

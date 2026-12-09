@@ -73,7 +73,7 @@ export default function ChatWindow({ conversations, signIn }: ChatWindowProps) {
   return (
     <section
       aria-label="Chat"
-      className="fixed inset-0 z-overlay flex bg-surface text-foreground lg:inset-auto lg:right-15 lg:bottom-0 lg:h-144.5 lg:w-211 lg:overflow-hidden lg:rounded-t-xl lg:shadow-chat-window print:hidden"
+      className="fixed inset-0 z-overlay flex bg-surface text-foreground lg:inset-auto lg:right-15 lg:bottom-0 lg:h-144.5 lg:max-h-dvh lg:w-211 lg:overflow-hidden lg:rounded-t-xl lg:shadow-chat-window print:hidden"
     >
       {current ? (
         <ConversationPane
