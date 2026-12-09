@@ -13,7 +13,7 @@ function createQueryClient() {
     // The one place that turns the answer to a write into a notification.
     mutationCache: new MutationCache({
       onSuccess: (result) => {
-        // `callAction` gives every mutation this result.
+        // Every mutation answers with this result: the backend's answer or a Server Action's.
         const { message, link } = result as FormResult;
         if (message) addToast({ tone: "success", title: message, link });
       },

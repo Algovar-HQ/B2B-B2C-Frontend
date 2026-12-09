@@ -1,16 +1,20 @@
 // coding-standard: maintained
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
-import { useSignIn } from "@/hooks/use-auth";
+import { useSignIn } from "@/hooks/queries/use-auth";
 import { signInSchema } from "@/schemas/auth.schema";
 
 export default function SignInForm() {
+  const router = useRouter();
+
   return (
     <Form
       schema={signInSchema}
       defaultValues={{ email: "", password: "" }}
       mutation={useSignIn()}
+      onSuccess={() => router.push("/account")}
       submitLabel="Sign in"
       sections={[
         {

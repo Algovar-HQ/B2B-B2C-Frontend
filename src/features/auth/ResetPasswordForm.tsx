@@ -3,7 +3,7 @@
 
 import { useRouter } from "next/navigation";
 import { Form } from "@/components/common";
-import { useRequestPasswordReset, useResetPassword } from "@/hooks/use-auth";
+import { useRequestPasswordReset, useResetPassword } from "@/hooks/queries/use-auth";
 import { resetPasswordSchema } from "@/schemas/auth.schema";
 
 /** The code from the email and a new password. Every device is signed out after it. */

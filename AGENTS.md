@@ -68,7 +68,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/sign-in/code`, `/register` then
-  `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; no accounts yet, plan in
+  `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; they call the backend, the rest of the plan in
   `docs/auth-api-plan.md`), business application (`/business-account`; it creates the account, then the code from
   the email sends it; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
@@ -118,10 +118,10 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Help topics `/help/[topic]` (buyer help center, dispute, IP and violation reports) with sample text from `src/data/help.json`,
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
-- No backend API is connected yet, so pages read placeholder content from `src/data/`.
-- **Owner's decision (9 December 2026):** the API is not called through Route Handlers in `src/app/api/`; another
-  mechanism for API calls comes later. Until then the home feed shows its first page only and the search box shows no
-  suggestions while typing.
+- The auth pages call the backend (see Data & API). Every other page reads placeholder content from `src/data/`.
+- **Owner's decision (9 December 2026):** no Route Handlers in `src/app/api/`; the browser calls the backend through
+  TanStack Query hooks. Until the backend serves products, the home feed shows its first page only and the search box
+  shows no suggestions while typing.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
   checkout, missing status columns). Do not copy types or rules from it without asking.
 
@@ -207,11 +207,13 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Client root providers | `src/providers/` |
 | Domain type shared by features | `src/types/<entity>.ts` |
 | Helpers, no JSX | `src/lib/` |
-| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
+| API client: fetch, session token, errors | `src/lib/api-client.ts` |
+| Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` |
 | Server-only reads, cached or per user | `src/services/<domain>.ts` |
-| Server Actions | `src/lib/actions/<domain>.ts` |
+| Server Actions, for domains the backend does not serve yet | `src/lib/actions/<domain>.ts` |
 | Zod schemas | `src/schemas/<domain>.schema.ts` |
-| Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
+| TanStack Query hooks that call the backend, one file per domain | `src/hooks/queries/use-<domain>.ts` |
+| Other client hooks; hooks around a Server Action, one file per domain | `src/hooks/use-<domain>.ts` |
 | Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
 | Static placeholder content until the API exists | `src/data/` |
 | Project agent skills | `.claude/skills/<name>/SKILL.md` |
@@ -245,7 +247,7 @@ first (search `llms.txt` there).
 | Read data for a page | `async` Server Component |
 | Shared data (catalog, categories) | `"use cache"` + `cacheLife` + `cacheTag` |
 | Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
-| Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
+| Create, update, delete, form submit | Mutation hook in `src/hooks/queries/` that calls `lib/api`; a Server Action (`"use server"`) through a mutation hook while the backend lacks the endpoint |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
 | Redirect before rendering | `proxy.ts` in the project root |
 | Links and navigation | `next/link`, `next/navigation` |
@@ -411,7 +413,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
 | Site name | `env.NEXT_PUBLIC_APP_NAME` | `@/lib/env` |
 | Environment mode | `envMode` | `@/lib/config` |
-| Backend origin (server only) | `apiBaseUrl` | `@/lib/server-config` |
+| Backend origin | `apiBaseUrl` | `@/lib/config` |
+| Call the backend from a hook; keep or end the session of this browser | `api`, `saveSession(token)`, `endSession()` | `@/lib/api-client` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
 | Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
@@ -457,9 +460,9 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 | Variable | Meaning |
 |---|---|
 | `NEXT_PUBLIC_ENV_MODE` | `development`, `rc` (staging) or `production` |
-| `API_BASE_URL` | Backend origin, server only. Staging and production are placeholders until the API exists |
+| `NEXT_PUBLIC_API_BASE_URL` | Backend origin, without `/api/v1`. The browser calls it, so the backend must allow the site's origin (CORS) |
 
-- Read env values **only** in `src/lib/config.ts`, `src/lib/env.ts` (public) and `src/lib/server-config.ts` (server only);
+- Read env values **only** in `src/lib/config.ts` and `src/lib/env.ts` (both public);
   everything else imports from there.
 - Variables without `NEXT_PUBLIC_` are read when the server **starts**. Run a staging build with
   `npm run start:rc`, or set them on the host: plain `npm run start` uses the production values.
@@ -473,43 +476,52 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
 
 ## Data & API
 
-- **Every endpoint is a function in `src/lib/api/<domain>.ts`**, called only from the server.
-- **Reads:** Server Components call `src/services/<domain>.ts` (`import "server-only"`, with `"use cache"`
-  for shared data), which calls `lib/api`.
-- **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
-  Components call it through a mutation hook, see below.
-- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): not available until the new API
-  mechanism exists. Never add a Route Handler in `src/app/api/` for them.
-- Client Components never import `lib/api`, `services` or `lib/actions`.
+**Owner's decision (9 December 2026):** the browser calls the backend directly through TanStack Query hooks.
+Never add a Route Handler in `src/app/api/` for it.
+
+```
+component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api/<domain>.ts → lib/api-client.ts → backend
+                          ↓ answer
+               QueryProvider (MutationCache) → notification
+```
+
+| Layer | File | Job |
+|---|---|---|
+| Client | `src/lib/api-client.ts` | `api.post(...)` on `apiBaseUrl` + `/api/v1`: JSON, the session token as Bearer. A refused request throws `ActionError` with the backend's message, or its field errors (`full_name` → `fullName`; an endpoint function names the others, such as `{ new_password: "password" }`). The session: `saveSession(token)`, `endSession()` |
+| Endpoints | `src/lib/api/<domain>.ts` | One `<domain>Api` object, one function per endpoint. Body and answer in the backend's snake_case |
+| Hooks | `src/hooks/queries/use-<domain>.ts` | One hook per endpoint. Turns form values into the body; may keep the session or update query data in `onSuccess` |
+| Keys | `src/lib/queryKeys.ts` | Every query key, from the second one on |
+
+- Components call the hooks only, never `lib/api`, `api-client`, `services` or `lib/actions`.
+- The access token lives in `localStorage`, so the server does not know who is signed in. Per-user data the backend
+  serves loads in the browser with a `useQuery` hook; interactive reads (infinite scroll, autocomplete, polling) too.
+- The auth pages use this already. Domains the backend does not serve yet (account area, cart, checkout, RFQ, wishlist,
+  business application…) keep a Server Action in `src/lib/actions/<domain>.ts`, called through `callAction` in
+  `src/hooks/use-<domain>.ts`, and read placeholder data in `src/services/<domain>.ts` (`import "server-only"`,
+  `"use cache"` for shared data). When the backend adds their endpoints, move them to the layers above and delete
+  the action. Ask the owner before a service reads from the backend.
 - Zustand holds client UI state only, never server data.
 - **Always guard API data** with `sanitize` and `?.`, see below.
 - Customer and business data are separate. Hiding UI is not access control: the API must enforce it.
 
 ### Writes and notifications (mandatory)
 
-```
-component → hooks/use-<domain>.ts (useMutation) → lib/actions/<domain>.ts → lib/api/<domain>.ts → backend
-                     ↓ answer
-            QueryProvider (MutationCache) → notification
-```
-
-- **One hook per write:** `export const useSignIn = () => useMutation({ mutationFn: callAction(signIn) })`.
-  It may also update TanStack Query data in `onSuccess`. No notification or navigation inside.
+- **One hook per write:** `export const useSignIn = () => useMutation<FormResult, Error, SignInDetails>({ mutationFn })`.
+  It may also keep the session or update TanStack Query data in `onSuccess`. No notification or navigation inside.
 - A form gets the hook as `<Form mutation={useSignIn()}>`. Elsewhere call `mutate` or `mutateAsync`.
 - **Notifications come from one place:** `QueryProvider` reads the answer to every write. Never call `addToast`
-  in a component, hook or action, and never show the answer in an `Alert`. The action decides by what it returns:
+  in a component, hook or action, and never show the answer in an `Alert`. The answer decides:
 
-| The action returns | The user sees |
+| The hook answers | The user sees |
 |---|---|
-| `{ message }`, optionally with `link` | Success notification |
-| `{}` | Nothing. Use it when the page already shows the result, such as a new quantity |
-| `{ error }` | Error notification |
-| `{ fieldErrors }` | The message below each field, no notification |
-| Nothing: offline, or the action threw | Error notification with a general text |
+| `{ message }` (the backend's own, or a Server Action's), optionally with `link` | Success notification |
+| `{}` | Nothing. Use it when the page already shows the result, such as after signing in |
+| `ActionError` with a message: the backend refused, or a Server Action returned `{ error }` | Error notification |
+| `ActionError` with field errors | The message below each field, no notification |
+| Anything else: offline, or the request threw | Error notification with a general text |
 
-- The action turns the API's response into this result: its message, its error or its field errors. **Return**
-  errors, do not throw them: Next.js hides the text of thrown errors in production.
-- Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
+- A Server Action returns its errors, it does not throw them: Next.js hides the text of thrown errors in production.
+  Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.
 - Failed reads show no notification. The component that needs the data shows its own error state.
 - With the second query key, put all keys in `src/lib/queryKeys.ts`.
 

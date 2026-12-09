@@ -1,6 +1,6 @@
 ---
 name: form
-description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + mutation hook + Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
+description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + a mutation hook that calls the backend, or a Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
 ---
 
 # Form (schema-driven)
@@ -29,26 +29,39 @@ export const contactSchema = z.object({
 export type ContactDetails = z.infer<typeof contactSchema>;
 ```
 
-**2. Server Action** in `src/lib/actions/<domain>.ts`. It validates again with the same schema, because an
-action is a public endpoint. Check the user and their permission here too, once accounts exist.
+**2. Endpoint** in `src/lib/api/<domain>.ts`, with the body and answer as the backend names them.
+
+```ts
+export const contactApi = {
+  send: (data: { email: string; topic: string; order_number?: string }) =>
+    api.post<{ message?: string }>("/contact", data),
+};
+```
+
+**3. Mutation hook** in `src/hooks/queries/use-<domain>.ts`. It turns the form values into the body.
+
+```ts
+export const useSendContact = () =>
+  useMutation<FormResult, Error, ContactDetails>({
+    mutationFn: ({ email, topic, orderNumber }) =>
+      contactApi.send({ email, topic, order_number: orderNumber || undefined }),
+  });
+```
+
+The backend's `message` becomes the success notification and its field errors appear below the fields,
+see "Writes and notifications" in `AGENTS.md`. Return `{}` when the page shows the result itself.
+
+**While the backend lacks the endpoint**, use a Server Action in `src/lib/actions/<domain>.ts` instead of steps
+2 and 3. It validates again with the same schema, because an action is a public endpoint. Its hook is in
+`src/hooks/use-<domain>.ts`: `useMutation({ mutationFn: callAction(sendContact) })`.
 
 ```ts
 "use server";
 
 export async function sendContact(input: ContactDetails): Promise<FormResult<ContactDetails>> {
   const { fieldErrors } = validateForm(contactSchema, input);
-  if (fieldErrors) return { fieldErrors };
-  // Call lib/api here, then updateTag(...).
-  return { message: "Message sent" };
+  return fieldErrors ? { fieldErrors } : { error: "Messages are not available yet." };
 }
-```
-
-What it returns decides the notification, see "Writes and notifications" in `AGENTS.md`.
-
-**3. Mutation hook** in `src/hooks/use-<domain>.ts`.
-
-```ts
-export const useSendContact = () => useMutation({ mutationFn: callAction(sendContact) });
 ```
 
 **4. Form** in `src/features/<feature>/`, as a Client Component: the fields can hold functions.

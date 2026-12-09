@@ -37,11 +37,14 @@ src/
   stores/                         # Zustand client state stores (toast.store.ts)
   schemas/                        # Zod validation schemas (rfq.schema.ts)
   services/                       # Server-only data loaders (products.ts)
-  hooks/                          # Shared React hooks and one TanStack Query file per domain (use-cart.ts)
+  hooks/                          # Shared React hooks; hooks around a Server Action (use-cart.ts)
+    queries/                      # TanStack Query hooks that call the backend, one file per domain (use-auth.ts)
   types/                          # Shared TypeScript domain contracts (product.ts)
   data/                           # Static fixture data (homepage.json)
   lib/                            # Pure utilities (utils.ts -> cn, navigation.ts, env.ts)
-    actions/                      # Server Actions, one file per domain
+    api-client.ts                 # fetch to the backend: session token, errors
+    api/                          # Backend endpoints, one file per domain (auth.ts)
+    actions/                      # Server Actions for domains the backend does not serve yet
   styles/
     tokens.css                    # Single source of truth for all design tokens
 ```

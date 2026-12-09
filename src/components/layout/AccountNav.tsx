@@ -5,7 +5,7 @@ import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Button, Paragraph } from "@/components/ui";
-import { useSignOut } from "@/hooks/use-auth";
+import { useSignOut } from "@/hooks/queries/use-auth";
 import { accountNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
