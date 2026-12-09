@@ -52,9 +52,8 @@ export type FieldConfig<Values extends FieldValues> = BaseField<Values> &
     | {
         type: "select";
         options: FieldOption[];
-        /** Empty first option. Without it the first real option is preselected. */
+        /** Empty first option, which also shows while nothing is chosen. */
         placeholder?: string;
-        inputProps?: ComponentProps<"select">;
       }
     /** Short options side by side as boxes, such as sizes. */
     | { type: "radio"; options: FieldOption[] }

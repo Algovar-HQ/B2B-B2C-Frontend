@@ -55,7 +55,6 @@ export default function ContactForm({ markets, onContinue, signedInEmail }: Cont
               label: "Country or region",
               placeholder: "Choose a country",
               options: marketOptions(markets),
-              inputProps: { autoComplete: "country" },
             },
             {
               name: "phone",

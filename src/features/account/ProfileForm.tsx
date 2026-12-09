@@ -33,7 +33,6 @@ export default function ProfileForm({ countries, timeZones, ...profile }: Profil
               label: "Country or region",
               placeholder: "Not set",
               options: sanitize(countries, "array"),
-              inputProps: { autoComplete: "country" },
             },
             {
               name: "phone",

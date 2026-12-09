@@ -2,11 +2,10 @@
 "use client";
 
 import { useState } from "react";
-import { Rating } from "@/components/common";
+import { Rating, Select } from "@/components/common";
 import {
   Button,
   Paragraph,
-  Select,
   Tabs,
   TabsContent,
   TabsList,
@@ -78,27 +77,28 @@ function Reviews({ reviews: list }: { reviews: Review[] }) {
           <Select
             aria-label="Rating"
             value={rating}
-            onChange={(event) => setRating(event.target.value)}
-            className={cn(pillClassName, "w-auto", rating && "border border-foreground font-semibold")}
-          >
-            <option value="">Rating</option>
-            {[5, 4, 3, 2, 1].map((stars) => (
-              <option key={stars} value={stars}>
-                {stars} {stars === 1 ? "star" : "stars"}
-              </option>
-            ))}
-          </Select>
+            onChange={setRating}
+            options={[
+              { value: "", label: "Rating" },
+              ...[5, 4, 3, 2, 1].map((stars) => ({
+                value: String(stars),
+                label: `${stars} ${stars === 1 ? "star" : "stars"}`,
+              })),
+            ]}
+            className={cn(pillClassName, "px-1", rating && "border border-foreground font-semibold")}
+          />
         </div>
         <Select
           aria-label="Sort by"
           value={sort}
-          onChange={(event) => setSort(event.target.value)}
-          className="h-8 min-h-0 w-auto border-0 bg-transparent py-0 text-sm font-bold"
-        >
-          <option value="newest">Sort by: Newest</option>
-          <option value="highest">Sort by: Highest rating</option>
-          <option value="lowest">Sort by: Lowest rating</option>
-        </Select>
+          onChange={setSort}
+          options={[
+            { value: "newest", label: "Sort by: Newest" },
+            { value: "highest", label: "Sort by: Highest rating" },
+            { value: "lowest", label: "Sort by: Lowest rating" },
+          ]}
+          className="h-8 border-0 bg-transparent font-bold"
+        />
       </div>
 
       <ul className="mt-4 divide-y divide-border">

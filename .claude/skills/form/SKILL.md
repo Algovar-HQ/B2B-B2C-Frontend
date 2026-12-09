@@ -138,7 +138,7 @@ and `onChange`.
 |---|---|
 | `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
 | `textarea` | `inputProps?` |
-| `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
+| `select` | `options`, `placeholder?` (an empty first option, also shown while nothing is chosen). Renders the shared `Select`, not a native one |
 | `radio` | `options`, shown side by side as boxes; `image` in an option replaces its text |
 | `checkbox` | none, the value is a boolean |
 | `code` | `send(values)` (the `mutateAsync` of the hook that sends the code), `sendTo?` (fields checked before sending), `sent?` (the code went out before the form opened). A 6-digit code beside Send code, which waits 60 seconds before it sends again. Schema: `verificationCode` from `src/schemas/fields.schema.ts` |

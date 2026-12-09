@@ -1,8 +1,9 @@
 // coding-standard: maintained
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Form } from "@/components/common";
+import { Form, Select, type SelectOption } from "@/components/common";
 import { Button, Paragraph, Title } from "@/components/ui";
 import { useProfile } from "@/hooks/queries/use-account";
 import { useSaveDestination } from "@/hooks/use-destination";
@@ -10,14 +11,19 @@ import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
 import { createDestinationSchema } from "@/schemas/destination.schema";
 import type { Market } from "@/types/market";
-import CountryCombobox, { type CountryOption } from "./CountryCombobox";
 
 type DestinationPickerProps = {
   markets: Market[];
-  countries?: { suggested?: CountryOption[]; others?: CountryOption[] };
+  countries?: { suggested?: SelectOption[]; others?: SelectOption[] };
   country?: string;
   postalCode?: string;
 };
+
+/** Flag from `public/flags`, loaded only while the list shows it. */
+function Flag({ code }: { code?: string }) {
+  if (!code) return null;
+  return <Image src={`/flags/${code}.svg`} alt="" width={23} height={16} unoptimized className="h-4 w-5.75 shrink-0" />;
+}
 
 /** Content of the delivery country panel: sign in for an address, or pick a country. */
 export default function DestinationPicker({ markets, countries, country, postalCode }: DestinationPickerProps) {
@@ -56,12 +62,21 @@ export default function DestinationPicker({ markets, countries, country, postalC
                 type: "custom",
                 label: "Destination country",
                 hideLabel: true,
-                render: (control) => (
-                  <CountryCombobox
+                render: ({ value, onChange, ...control }) => (
+                  <Select
                     {...control}
-                    suggested={suggested}
-                    others={others}
-                    text={text}
+                    value={String(value ?? "")}
+                    onChange={onChange}
+                    groups={[
+                      { label: text?.suggestedLabel, options: suggested },
+                      { label: text?.allLabel, options: others },
+                    ]}
+                    placeholder={text?.placeholder}
+                    noMatch={text?.noMatch}
+                    icon={(code) => <Flag code={code} />}
+                    plainSelected
+                    className="h-9.5 cursor-text border-delivery-select ring-1 ring-delivery-select has-aria-invalid:ring-destructive has-focus-visible:outline-0"
+                    optionClassName="h-9"
                   />
                 ),
               },

@@ -353,7 +353,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Heading | `Title` (`<Title level as?>`; `level` 1-5 is the look, `as` the tag) | `@/components/ui` |
 | Block of text / styled text inside a line | `Paragraph` / `Text` (`size`, `tone`, `strong`) | `@/components/ui` |
 | Low-emphasis action that navigates, link in text | `TextLink` (`<TextLink href size?>`) | `@/components/ui` |
-| Text input / multi-line / native select | `Input` / `Textarea` / `Select` | `@/components/ui` |
+| Text input / multi-line | `Input` / `Textarea` | `@/components/ui` |
+| Choice from a list, as on alibaba.com: box with a line before its chevron, a list below that typing filters, the chosen option orange (never a native `<select>`) | `Select` (`<Select value onChange options | groups placeholder? icon? plainSelected? className? optionClassName?>`; a form field `type: "select"` renders it) | `@/components/common` |
 | Field label, title of a `fieldset`, checkbox, radio | `Label` / `Legend` / `Checkbox` / `Radio` | `@/components/ui` |
 | Titled panel | `Card` with `CardHeader`, `CardTitle`, `CardContent` | `@/components/ui` |
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |

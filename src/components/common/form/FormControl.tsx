@@ -3,7 +3,8 @@
 
 import Image from "next/image";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
-import { Checkbox, Input, Label, Radio, Select, Textarea } from "@/components/ui";
+import { Checkbox, Input, Label, Radio, Textarea } from "@/components/ui";
+import Select from "../Select";
 import CodeInput from "./CodeInput";
 import type { FieldConfig } from "./types";
 
@@ -51,6 +52,30 @@ export default function FormControl<Values extends FieldValues>({
     );
   }
 
+  if (field.type === "select") {
+    return (
+      <Controller
+        control={form.control}
+        name={field.name}
+        render={({ field: { ref, value, onChange, onBlur } }) => (
+          <Select
+            ref={ref}
+            id={id}
+            value={String(value ?? "")}
+            onChange={onChange}
+            onBlur={onBlur}
+            placeholder={field.placeholder}
+            options={[
+              ...(field.placeholder ? [{ value: "", label: field.placeholder }] : []),
+              ...field.options,
+            ]}
+            {...describe}
+          />
+        )}
+      />
+    );
+  }
+
   if (field.type === "file") {
     return (
       <Controller
@@ -78,17 +103,6 @@ export default function FormControl<Values extends FieldValues>({
   switch (field.type) {
     case "textarea":
       return <Textarea {...field.inputProps} {...control} />;
-    case "select":
-      return (
-        <Select {...field.inputProps} {...control}>
-          {field.placeholder && <option value="">{field.placeholder}</option>}
-          {field.options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      );
     case "radio":
       return (
         <div className="flex flex-wrap gap-2">
