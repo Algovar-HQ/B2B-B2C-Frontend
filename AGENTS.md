@@ -69,8 +69,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 - Built: home page, product listing (`/search`), product page (`/products/[slug]`), quote request
   (`/rfq`; checks the request, sends nothing), auth forms (`/sign-in`, `/sign-in/code`, `/register` then
   `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; they call the backend, the rest of the plan in
-  `docs/auth-api-plan.md`), business application (`/business-account`; it creates the account, then the code from
-  the email sends it; checks it, sends nothing), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  `docs/auth-api-plan.md`), business application (`/business-account`; it creates a buying or selling account, then
+  the code from the email creates its company or store for review; a signed-in business account without one finishes in two
+  steps; the documents are not sent: no upload endpoint), business status and details in account settings, cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
@@ -426,7 +427,8 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | A page only the signed-in user may see (wraps the customer area layout) | `RequireSignIn` | `@/features/account` |
 | Where to go after signing in (`?next=` of this site, else `/account`) | `pathAfterSignIn()` (browser only) | `@/lib/pathAfterSignIn` |
 | Read everything again when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
-| Sign out, then the home page (account menu, header panel, mobile menu) | `SignOutButton` (`<SignOutButton className? sheetClose?>`; `sheetClose` inside a `Sheet`) | `@/components/layout/SignOutButton` |
+| Company or store of the signed-in account and what it runs (`role`: buy / sell) | `useBusiness()` (`business` is `null` before it exists) | `@/hooks/queries/use-business-account` |
+| Sign out, then the home page (account menu, header panel, mobile menu) | `SignOutButton` (`<SignOutButton className? sheetClose? stay?>`; `sheetClose` inside a `Sheet`, `stay` keeps the page) | `@/components/layout/SignOutButton` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |
 | Step after a code went to `?email=`: where it went, then its form | `EmailCodeStep` (`<EmailCodeStep searchParams startHref form>`, in `<Suspense>`) | `@/features/auth` |
@@ -507,8 +509,8 @@ component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api
 - Components call the hooks only, never `lib/api`, `api-client`, `services` or `lib/actions`.
 - The access token lives in `localStorage`, so the server does not know who is signed in. Per-user data the backend
   serves loads in the browser with a `useQuery` hook; interactive reads (infinite scroll, autocomplete, polling) too.
-- The auth pages and account settings use this already. Domains the backend does not serve yet (the rest of the account area, cart, checkout, RFQ, wishlist,
-  business application…) keep a Server Action in `src/lib/actions/<domain>.ts`, called through `callAction` in
+- The auth pages, account settings and the business application use this already. Domains the backend does not serve
+  yet (the rest of the account area, cart, checkout, RFQ, wishlist…) keep a Server Action in `src/lib/actions/<domain>.ts`, called through `callAction` in
   `src/hooks/use-<domain>.ts`, and read placeholder data in `src/services/<domain>.ts` (`import "server-only"`,
   `"use cache"` for shared data). When the backend adds their endpoints, move them to the layers above and delete
   the action. Ask the owner before a service reads from the backend.

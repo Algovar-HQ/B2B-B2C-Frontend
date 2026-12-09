@@ -1,11 +1,12 @@
 // coding-standard: maintained
 "use client";
 
-import Link from "next/link";
 import { Panel } from "@/components/common";
-import { Button, Paragraph, Text } from "@/components/ui";
+import { Paragraph, Text } from "@/components/ui";
 import { useProfile } from "@/hooks/queries/use-account";
 import { siteData } from "@/lib/site";
+import type { Market } from "@/types/market";
+import BusinessPanel from "./BusinessPanel";
 import ContactPanel from "./ContactPanel";
 import EmailForm from "./EmailForm";
 import NotificationsForm from "./NotificationsForm";
@@ -20,9 +21,12 @@ type Option = { value: string; label: string };
 export default function AccountSettings({
   countries,
   timeZones,
+  markets,
 }: {
   countries?: Option[];
   timeZones?: Option[];
+  /** Names the numbers of the company or store after its country. */
+  markets?: Market[];
 }) {
   const { data: profile } = useProfile();
   if (!profile) return null;
@@ -89,14 +93,7 @@ export default function AccountSettings({
         <Paragraph>{siteData.language}</Paragraph>
         <Paragraph tone="muted" className="mt-1">Others are not available yet.</Paragraph>
       </Panel>
-      <Panel title="Business account">
-        <Paragraph tone="muted" className="mb-4">
-          Companies get wholesale prices and order references after approval.
-        </Paragraph>
-        <Button asChild variant="secondary">
-          <Link href="/business-account">Apply for a business account</Link>
-        </Button>
-      </Panel>
+      <BusinessPanel markets={markets} />
       <Panel title="Delete account">
         <Paragraph tone="muted">
           Your profile, addresses and lists are removed. Records the law requires, such as invoices,

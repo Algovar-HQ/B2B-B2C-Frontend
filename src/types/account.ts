@@ -14,6 +14,8 @@ export type Profile = {
   phoneVerified: boolean;
   /** News, tips and offers by email. */
   marketingOptIn?: boolean;
+  /** Such as "customer", "b2b_buyer" or "seller". */
+  roles?: string[];
 };
 
 /** A device where the account is signed in. */

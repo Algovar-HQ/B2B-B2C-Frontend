@@ -18,7 +18,7 @@ import type {
 import type { FormResult } from "@/types/form";
 
 /** Keeps the session. The page shows the result, so there is no notification. */
-function startSession(answer: AuthResponse): FormResult {
+export function startSession(answer: AuthResponse): FormResult {
   // Two-step sign-in is not offered yet (P1 in the PRD).
   if (answer?.mfa_required) {
     throw new ActionError({

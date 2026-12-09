@@ -1,7 +1,7 @@
 # Auth API integration plan
 
-Status: **the auth pages and account settings call the backend** (9 December 2026); the rest of the account area and the
-business application do not yet.
+Status: **the auth pages, account settings and the business application call the backend** (9 December 2026); the rest
+of the account area does not yet.
 Do not start a step until the owner says so.
 
 Backend: `B2B-B2C-Backend` (NestJS). Live: `https://b2b-b2c-backend.onrender.com`, prefix `/api/v1`,
@@ -61,7 +61,7 @@ Check it in the browser before the next.
    `src/hooks/queries/use-account.ts`). Left: Change email and Delete account (no endpoint: ask the backend team), and
    the overview and the tax form show the profile from the backend too; orders, messages, quotes, addresses,
    payments, coupons and tax IDs have no endpoint and still read `src/data/`.
-6. **Business application:** as in decision 1 below.
+6. **Done (9 December 2026): business application and business status**, as in decision 1 below.
 7. **Verify** with `npm run verify` (ask first) and walk every flow against the live API: register → code → signed in,
    wrong code, resend after 60 s, forgot → reset → sign in, code sign-in by email, sign out, business
    application → code → company pending review.
@@ -69,22 +69,26 @@ Check it in the browser before the next.
 ## 3. Decisions (8 December 2026, owner: "do what you recommend")
 
 1. **Business account creates its own account.** The backend cannot turn a `customer` into a `b2b_buyer`
-   (`POST /companies` needs that role), so `/business-account` registers the applicant. UI built:
+   (`POST /companies` needs that role), so `/business-account` registers the applicant. Built (9 December 2026), in
+   `src/hooks/queries/use-business-account.ts` with `src/lib/api/companies.ts` and `src/lib/api/sellers.ts`:
    - Step 1: company, email, country, phone **and password**. Sends nothing.
-   - Step 2: role, numbers, contact person, documents **and terms** → `registerBusinessAccount` →
-     `POST /auth/register` with `full_name` = contact person, `terms_accepted`, `marketing_opt_in` = news and
-     `account_type`: buy or both → `b2b_buyer`, sell → `seller`.
-   - Step 3: code from the email (Send again → `/auth/register/resend`) → `/auth/register/verify`, keep the session
-     token, then create the company with its documents in **one multipart request**: `POST /companies` (buy, both) or
-     `POST /sellers` (sell, `store_name` = company too). The browser sends it straight to the backend with the
-     access token (an `api` method for `FormData`, added with this step), after checking the fields with the same
-     schemas. Fields: `legal_name` = company,
-     `trade_license_number` = registration number, `tax_id`, `email`, `phone` with the dial code, `country_code`,
-     `default_currency_code` from the market (never the BD / BDT defaults of the backend). Proof of registration →
-     `trade_license`. Proof of address has no slot in the backend: ask the backend team. Then go to `/account`.
-   - A signed-in applicant skips the password and the code (integration step: pass `signedIn` to the view).
-   - Backend tasks: "both" needs a user with both roles (company and seller store); the registered address has no
-     field in `POST /companies`.
+   - Step 2: role, numbers, address, contact person, documents **and terms** → `POST /auth/register` with `full_name` =
+     contact person, `phone` = dial code and digits, `marketing_opt_in` = news, `account_type`: buy or both → `b2b_buyer`,
+     sell → `seller`.
+   - Step 3: code (Send again → `/auth/register/resend`) → `/auth/register/verify`, keep the session, then
+     `POST /companies` (buy, both) or `POST /sellers` (sell; `store_name` = company, `store_slug` from it, a few letters
+     added when taken, `address_line1` = address), with `legal_name`, `trade_license_number`, `tax_id`, `email`, `phone`,
+     `country_code` and `default_currency_code` from the market (`currency` in `src/data/markets.json`; never the BD /
+     BDT defaults of the backend). A new store goes to review by itself. When the creation fails after the code, the
+     next try skips the code. Then `/account/settings`.
+   - A signed-in business account without its company or store finishes in two steps: no password, no code. A signed-in
+     customer is asked to sign out and apply with another email. One that has its business is sent to the settings.
+   - Account settings, `BusinessPanel`: the review (`GET /companies/me` or `/sellers/mine`; under review, approved,
+     rejected with the reason; a rejected store can be sent again, `POST /sellers/:id/verifications`) and the details
+     (`PATCH /companies/:id` or `/sellers/:id`).
+   - Backend tasks: an upload for the proofs of registration and address (the form asks for them but sends nothing);
+     "both" needs a user with both roles (it creates a company only now); `POST /companies` has no address and no job title;
+     a rejected company cannot be sent for review again.
 2. **Two-factor: not built** (P1 in the PRD, and nobody can turn it on from this site). At integration, when login answers
    `mfa_required`, `signIn` returns `{ error: "This account uses two-step sign-in, which this site does not offer yet." }`.
 3. **Invitations: not built.** Seller staff invitations come with the seller area (`/business`), which is not built;

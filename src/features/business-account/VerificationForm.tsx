@@ -2,7 +2,7 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useRegisterBusinessAccount } from "@/hooks/use-business-account";
+import { useCreateBusiness, useRegisterBusinessAccount } from "@/hooks/queries/use-business-account";
 import {
   verificationSchema,
   type ContactDetails,
@@ -13,16 +13,26 @@ import type { Market } from "@/types/market";
 type VerificationFormProps = {
   contact: ContactDetails;
   market?: Market;
-  /** The account exists and the code went to its email. */
-  onRegistered: (details: VerificationDetails) => void;
+  /** A signed-in business account: what it runs. The company or store is created at once. */
+  signedInRole?: "buy" | "sell";
+  /** A visitor: the account exists and the code went to its email. Signed in: the application was sent. */
+  onSubmitted: (details: VerificationDetails) => void;
 };
 
-export default function VerificationForm({ contact, market, onRegistered }: VerificationFormProps) {
+export default function VerificationForm({
+  contact,
+  market,
+  signedInRole,
+  onSubmitted,
+}: VerificationFormProps) {
+  const register = useRegisterBusinessAccount(contact, market);
+  const create = useCreateBusiness(contact, market);
+
   return (
     <Form
       schema={verificationSchema}
       defaultValues={{
-        role: "buy",
+        role: signedInRole ?? "buy",
         registrationNumber: "",
         taxId: "",
         address: "",
@@ -31,9 +41,9 @@ export default function VerificationForm({ contact, market, onRegistered }: Veri
         authorized: false,
         terms: false,
       }}
-      mutation={useRegisterBusinessAccount(contact)}
-      onSuccess={(answer, details) => onRegistered(details)}
-      submitLabel="Create account"
+      mutation={signedInRole ? create : register}
+      onSuccess={(answer, details) => onSubmitted(details)}
+      submitLabel={signedInRole ? "Send application" : "Create account"}
       wideSubmit
       sections={[
         {
@@ -43,6 +53,8 @@ export default function VerificationForm({ contact, market, onRegistered }: Veri
               name: "role",
               type: "radio",
               label: "What will your company do?",
+              // The account already buys or sells.
+              showWhen: () => !signedInRole,
               options: [
                 { value: "buy", label: "Buy" },
                 { value: "sell", label: "Sell" },

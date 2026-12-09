@@ -3,4 +3,5 @@
 export const queryKeys = {
   profile: ["profile"] as const,
   sessions: ["sessions"] as const,
+  business: ["business"] as const,
 };

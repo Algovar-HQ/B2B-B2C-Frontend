@@ -30,6 +30,7 @@ function toProfile(user: UserProfile): Profile {
     emailVerified: Boolean(profile?.email_verified_at),
     phoneVerified: Boolean(profile?.phone_verified_at),
     marketingOptIn: Boolean(profile?.marketing_opt_in),
+    roles: sanitize(profile?.roles, "array"),
   };
 }
 

@@ -12,6 +12,8 @@ export type UserProfile = {
   phone_country_code?: string | null;
   timezone?: string | null;
   marketing_opt_in?: boolean;
+  /** Such as "customer", "b2b_buyer" or "seller". */
+  roles?: string[];
 };
 
 export type ProfileChanges = Partial<{

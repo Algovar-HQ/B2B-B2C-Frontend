@@ -31,7 +31,8 @@ export const authApi = {
     full_name: string;
     phone?: string;
     locale: "en";
-    account_type: "customer";
+    /** A business account buys (`b2b_buyer`) or sells (`seller`). */
+    account_type: "customer" | "b2b_buyer" | "seller";
     marketing_opt_in: boolean;
     terms_accepted: boolean;
     referral_code?: string;
