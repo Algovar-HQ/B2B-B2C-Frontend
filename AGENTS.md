@@ -527,7 +527,8 @@ component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api
   It may also keep the session or update TanStack Query data in `onSuccess`. No notification or navigation inside.
 - A form gets the hook as `<Form mutation={useSignIn()}>`. Elsewhere call `mutate` or `mutateAsync`.
 - **Notifications come from one place:** `QueryProvider` reads the answer to every write. Never call `addToast`
-  in a component, hook or action, and never show the answer in an `Alert`. The answer decides:
+  in a component, hook or action, and never show the answer in an `Alert` (except a success the hook leaves to the component, see the
+  last row). The answer decides:
 
 | The hook answers | The user sees |
 |---|---|
@@ -536,6 +537,7 @@ component → hooks/queries/use-<domain>.ts (useMutation / useQuery) → lib/api
 | `ActionError` with a message: the backend refused, or a Server Action returned `{ error }` | Error notification |
 | `ActionError` with field errors | The message below each field, no notification |
 | Anything else: offline, or the request threw | Error notification with a general text |
+| Any success of a hook with `meta: { showNotification: false }` in its `useMutation` | No notification: the component shows the answer (`data`) itself. Its errors still notify. Typed in `src/types/tanstack-query.d.ts` |
 
 - A Server Action returns its errors, it does not throw them: Next.js hides the text of thrown errors in production.
   Do not call `redirect()` in an action that a hook calls: it counts as a failure. Navigate in `onSuccess`.

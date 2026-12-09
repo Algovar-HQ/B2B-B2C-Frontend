@@ -12,7 +12,9 @@ function createQueryClient() {
   return new QueryClient({
     // The one place that turns the answer to a write into a notification.
     mutationCache: new MutationCache({
-      onSuccess: (result) => {
+      onSuccess: (result, variables, onMutateResult, mutation) => {
+        // A hook with `meta: { showNotification: false }` leaves its success to the component.
+        if (mutation.meta?.showNotification === false) return;
         // Every mutation answers with this result: the backend's answer or a Server Action's.
         const { message, link } = result as FormResult;
         if (message) addToast({ tone: "success", title: message, link });
