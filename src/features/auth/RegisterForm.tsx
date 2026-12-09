@@ -10,6 +10,13 @@ const fields: FieldConfig<RegisterDetails>[] = [
   { name: "fullName", type: "text", label: "Full name", inputProps: { autoComplete: "name" } },
   { name: "email", type: "email", label: "Email", inputProps: { autoComplete: "email" } },
   {
+    name: "phone",
+    type: "tel",
+    label: "Phone number",
+    description: "Start with + and the country code",
+    inputProps: { autoComplete: "tel" },
+  },
+  {
     name: "password",
     type: "password",
     label: "Password",
@@ -22,6 +29,7 @@ const fields: FieldConfig<RegisterDetails>[] = [
     label: "Confirm password",
     inputProps: { autoComplete: "new-password" },
   },
+  { name: "referralCode", type: "text", label: "Referral code", inputProps: { autoComplete: "off" } },
   { name: "news", type: "checkbox", label: "Send me news, tips and offers by email" },
   { name: "terms", type: "checkbox", label: "I accept the terms of use and the privacy policy" },
 ];
@@ -36,8 +44,10 @@ export default function RegisterForm() {
       defaultValues={{
         fullName: "",
         email: "",
+        phone: "",
         password: "",
         confirmPassword: "",
+        referralCode: "",
         news: false,
         terms: false,
       }}

@@ -6,6 +6,10 @@ export type Profile = {
   email: string;
   phone: string;
   country: string;
+  /** Country the phone number belongs to. */
+  phoneCountry?: string;
+  /** Such as "Europe/Berlin". */
+  timeZone?: string;
   emailVerified: boolean;
   phoneVerified: boolean;
 };

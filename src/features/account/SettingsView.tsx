@@ -4,6 +4,7 @@ import { Panel } from "@/components/common";
 import { Button, Paragraph, Text } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { getProfile } from "@/services/account";
+import { getDestinationCountries } from "@/services/destination";
 import ContactPanel from "./ContactPanel";
 import EmailForm from "./EmailForm";
 import NotificationsForm from "./NotificationsForm";
@@ -13,12 +14,25 @@ import RemoveButton from "./RemoveButton";
 import SessionList from "./SessionList";
 
 export default async function SettingsView() {
-  const { fullName, phone, email, emailVerified, phoneVerified } = await getProfile();
+  const [profile, { suggested, others }] = await Promise.all([getProfile(), getDestinationCountries()]);
+  const { fullName, phone, email, emailVerified, phoneVerified } = profile;
+  const timeZones = Intl.supportedValuesOf("timeZone").map((zone) => ({
+    value: zone,
+    label: zone.replaceAll("_", " "),
+  }));
 
   return (
     <div className="flex flex-col gap-6">
       <Panel title="Profile">
-        <ProfileForm fullName={fullName} phone={phone} />
+        <ProfileForm
+          fullName={fullName}
+          phone={phone}
+          country={profile?.country ?? ""}
+          phoneCountry={profile?.phoneCountry ?? ""}
+          timeZone={profile?.timeZone ?? ""}
+          countries={[...suggested, ...others]}
+          timeZones={timeZones}
+        />
       </Panel>
       <ContactPanel
         title="Email"

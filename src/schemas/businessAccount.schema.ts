@@ -1,6 +1,6 @@
 // coding-standard: maintained
 import { z } from "zod";
-import { checkPasswordsMatch, confirmPassword, newPassword } from "@/schemas/auth.schema";
+import { checkPasswordsMatch, confirmPassword, fullName, newPassword } from "@/schemas/auth.schema";
 import {
   destinationCountry,
   emailText,
@@ -41,7 +41,7 @@ export const companySchema = z.object({
   registrationNumber: requiredText("Enter the number on your registration document."),
   taxId: optionalText,
   address: requiredText("Enter the registered address."),
-  fullName: requiredText("Enter your name."),
+  fullName,
   jobTitle: requiredText("Enter your job title."),
   authorized: z.boolean().refine((authorized) => authorized, "Confirm that you may act for the company."),
   terms: z.boolean().refine((accepted) => accepted, "Accept the terms to create an account."),

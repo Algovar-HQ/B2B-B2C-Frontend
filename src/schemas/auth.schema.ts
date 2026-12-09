@@ -1,10 +1,17 @@
 // coding-standard: maintained
 import { z } from "zod";
-import { emailText, phoneText, requiredText, verificationCode } from "@/schemas/fields.schema";
+import { emailText, optionalPhoneText, phoneText, verificationCode } from "@/schemas/fields.schema";
+
+/** The longest password the API takes. */
+const MAX_PASSWORD = 128;
+
+/** A password the user already has, such as the one to sign in with. */
+export const enteredPassword = (message: string) =>
+  z.string().min(1, message).max(MAX_PASSWORD, `Use ${MAX_PASSWORD} characters or fewer.`);
 
 export const signInSchema = z.object({
   email: emailText,
-  password: z.string().min(1, "Enter your password."),
+  password: enteredPassword("Enter your password."),
 });
 
 export const forgotPasswordSchema = z.object({ email: emailText });
@@ -12,8 +19,15 @@ export const forgotPasswordSchema = z.object({ email: emailText });
 export const newPassword = z
   .string()
   .min(8, "Use at least 8 characters.")
-  .max(128, "Use 128 characters or fewer.")
+  .max(MAX_PASSWORD, `Use ${MAX_PASSWORD} characters or fewer.`)
   .regex(/^(?=.*[A-Za-z])(?=.*\d)/, "Use at least one letter and one number.");
+
+/** The name of the person on the account, as the API takes it. */
+export const fullName = z
+  .string()
+  .trim()
+  .min(2, "Enter your full name.")
+  .max(120, "Use 120 characters or fewer.");
 
 /** Puts an error on `confirmPassword` when it differs from `password`. */
 export function checkPasswordsMatch(
@@ -33,10 +47,12 @@ export const confirmPassword = z.string().min(1, "Enter the password again.");
 
 export const registerSchema = z
   .object({
-    fullName: requiredText("Enter your name."),
+    fullName,
     email: emailText,
+    phone: optionalPhoneText,
     password: newPassword,
     confirmPassword,
+    referralCode: z.string().trim().regex(/^(?:.{4,32})?$/, "A referral code has 4 to 32 characters."),
     terms: z.boolean().refine((accepted) => accepted, "Accept the terms to create an account."),
     news: z.boolean(),
   })

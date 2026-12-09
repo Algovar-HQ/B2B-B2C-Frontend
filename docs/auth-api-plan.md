@@ -10,7 +10,7 @@ Swagger at `/docs`, OpenAPI JSON at `/docs-json`. All JSON is **snake_case**.
 
 | Endpoint | Auth | Body → answer | UI (route / component) | Action → hook |
 | --- | --- | --- | --- | --- |
-| `POST /auth/register` | public, 10/min | `email, password, full_name, phone?, locale, account_type, marketing_opt_in, terms_accepted, referral_code?` → `{ message, email, expires_in_seconds }` | `/register` `RegisterForm` → goes to `/register/verify?email=` | `register` → `useRegister` |
+| `POST /auth/register` | public, 10/min | `email, password, full_name, phone?, locale, account_type, marketing_opt_in, terms_accepted, referral_code?` → `{ message, email, expires_in_seconds }` | `/register` `RegisterForm` (name, email, phone, password, referral code, news, terms; `account_type: customer`; an empty phone or referral code is left out of the body) → goes to `/register/verify?email=` | `register` → `useRegister` |
 | `POST /auth/register/verify` | public, 15/min | `email, code` → `AuthResponse` (user + tokens) | `/register/verify` `VerifyEmailForm` | `verifyEmail` → `useVerifyEmail` |
 | `POST /auth/register/resend` | public, 5/min | `email` → pending answer | Send again on `/register/verify` | `resendRegistrationCode` → `useResendRegistrationCode` |
 | `POST /auth/login` | public, 15/min | `email, password` → `AuthResponse`, or `mfa_required + mfa_token` | `/sign-in` `SignInForm`, `SignInPrompt` | `signIn` → `useSignIn` |
@@ -26,7 +26,7 @@ Swagger at `/docs`, OpenAPI JSON at `/docs-json`. All JSON is **snake_case**.
 | `POST /auth/logout-all` | bearer | – | Sign out everywhere, `SessionList` | `removeFromAccount({ kind: "allSessions" })` |
 | `GET /auth/sessions` | bearer | → `[{ id, ip_address, user_agent, last_used_at, expires_at, created_at, is_current }]` | Signed-in devices, `SessionList` (`getSessions()`) | – |
 | `DELETE /auth/sessions/:id` | bearer | – | Sign out per device | `removeFromAccount({ kind: "session", id })` |
-| `GET /users/me` · `PATCH /users/me` | bearer | profile: `full_name, phone, avatar_url, locale, country_code, phone_country_code, timezone, marketing_opt_in`; answer also has `email_verified_at, phone_verified_at, mfa_enabled, roles, permissions` | `getProfile()`, `ProfileForm`, `NotificationsForm` (offers) | `saveProfile` |
+| `GET /users/me` · `PATCH /users/me` | bearer | profile: `full_name, phone, avatar_url, locale, country_code, phone_country_code, timezone, marketing_opt_in`; answer also has `email_verified_at, phone_verified_at, mfa_enabled, roles, permissions` | `getProfile()`, `ProfileForm` (name, phone, country, country of the phone number, time zone; an empty choice is sent as `null`), `NotificationsForm` (offers) | `saveProfile` |
 | `POST /auth/mfa/setup` · `enable` · `disable` · `verify` | bearer / public | TOTP two-factor | **not built** (P1 in the PRD) | – |
 
 `AuthResponse` = `{ user: UserProfile | null, tokens: { access_token, refresh_token, token_type, expires_in } | null, mfa_required?, mfa_token? }`.
@@ -64,7 +64,9 @@ Each step is one change that works on its own. Check it in the browser before th
    and `router.refresh()`; read `next` from the URL and only accept paths that start with `/`.
 6. **`src/services/account.ts`**: `getProfile()` and `getSessions()` call `GET /users/me` and `GET /auth/sessions`
    with the access token, `sanitize` + `?.` on every field. Map `email_verified_at` / `phone_verified_at` to the
-   `emailVerified` / `phoneVerified` booleans and `is_current` to `current`. Remove `profile` and `sessions` from
+   `emailVerified` / `phoneVerified` booleans, `is_current` to `current`, `country_code`, `phone_country_code` and
+   `timezone` to `country`, `phoneCountry` and `timeZone`, and pass `marketing_opt_in` to `NotificationsForm` as the
+   start value of offers. Remove `profile` and `sessions` from
    `src/data/account.json`.
 7. **Header and account panel:** read the session on the server (`getProfile()` in `<Suspense>`); show the name and Sign out
    instead of Sign in / Create account when signed in.

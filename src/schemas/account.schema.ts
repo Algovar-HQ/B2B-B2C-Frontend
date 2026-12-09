@@ -1,7 +1,13 @@
 // coding-standard: maintained
 import { z } from "zod";
 import { addressShape, checkAddress } from "@/schemas/address.schema";
-import { checkPasswordsMatch, confirmPassword, newPassword } from "@/schemas/auth.schema";
+import {
+  checkPasswordsMatch,
+  confirmPassword,
+  enteredPassword,
+  fullName,
+  newPassword,
+} from "@/schemas/auth.schema";
 import {
   destinationCountry,
   emailText,
@@ -12,12 +18,18 @@ import {
 } from "@/schemas/fields.schema";
 import type { Market } from "@/types/market";
 
+/** Two-letter code of a country picked from the list, or nothing. */
+const countryCode = z.string().regex(/^(?:[A-Z]{2})?$/, "Choose a country from the list.");
+
 export const profileSchema = z.object({
-  fullName: requiredText("Enter your name."),
+  fullName,
   phone: phoneText,
+  country: countryCode,
+  phoneCountry: countryCode,
+  timeZone: z.string().max(64, "Choose a time zone from the list."),
 });
 
-const currentPassword = z.string().min(1, "Enter your current password.");
+const currentPassword = enteredPassword("Enter your current password.");
 
 export const changeEmailSchema = z.object({ email: emailText, currentPassword });
 
