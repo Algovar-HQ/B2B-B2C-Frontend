@@ -18,7 +18,7 @@ export default function ResultSupplier({ supplier, country }: ResultSupplierProp
       </Link>
       <Paragraph size="xs" tone="subtle" className="mt-0.5 flex flex-wrap items-center gap-x-1.5 leading-4">
         <span className="whitespace-nowrap">{supplier?.years}</span>
-        <CountryFlag code={country} className="h-2.75 w-4" />
+        {country && <CountryFlag code={country} className="h-2.75 w-4" />}
         {country}
         {supplier?.rating !== undefined && (
           <>
