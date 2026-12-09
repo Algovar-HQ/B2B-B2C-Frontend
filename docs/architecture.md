@@ -16,7 +16,6 @@ src/
                                   # checkout, rfq, manufacturers, worldwide, sourcing tools, account
     (cart)/                       # Cart, with one header bar (no cart icon) and the gray footer bar
     (auth)/                       # Sign in, register, password reset, business application, with a plain header
-    api/                          # Route Handlers for reads in the browser
     (dev)/                        # Internal design-system & architecture reference pages
       layout.tsx
       components/page.tsx         # /components

@@ -119,6 +119,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   linked from the Help Center menu and the footer. They send nothing.
 - Not built: every other page and flow below.
 - No backend API is connected yet, so pages read placeholder content from `src/data/`.
+- **Owner's decision (9 December 2026):** the API is not called through Route Handlers in `src/app/api/`; another
+  mechanism for API calls comes later. Until then the home feed shows its first page only and the search box shows no
+  suggestions while typing.
 - The draft database schema is incomplete and differs from the PRD (Bangladesh-only defaults, no guest
   checkout, missing status columns). Do not copy types or rules from it without asking.
 
@@ -207,7 +210,6 @@ folders. More detail: `docs/architecture.md` and `docs/adding-features.md`.
 | Backend endpoint calls, one file per domain | `src/lib/api/<domain>.ts` * |
 | Server-only reads, cached or per user | `src/services/<domain>.ts` |
 | Server Actions | `src/lib/actions/<domain>.ts` |
-| Route Handler | `src/app/api/<name>/route.ts` |
 | Zod schemas | `src/schemas/<domain>.schema.ts` |
 | Client hooks; TanStack Query hooks, one file per domain | `src/hooks/use-<domain>.ts` |
 | Zustand stores (client state only, never server data) | `src/stores/<name>.store.ts` |
@@ -245,7 +247,6 @@ first (search `llms.txt` there).
 | Per-user or live data (cart, orders, account) | Uncached, inside `<Suspense>` with a fallback |
 | Create, update, delete, form submit | Server Action (`"use server"`), called through a mutation hook |
 | Refresh cached data after a write | `updateTag(tag)` in the action; `revalidateTag(tag, "max")` when slightly stale is fine |
-| Endpoint for browser reads or webhooks | Route Handler: `src/app/api/<name>/route.ts` |
 | Redirect before rendering | `proxy.ts` in the project root |
 | Links and navigation | `next/link`, `next/navigation` |
 | Images, fonts, third-party scripts | `next/image` (`preload` only for the main hero image), `next/font`, `next/script` |
@@ -260,7 +261,6 @@ first (search `llms.txt` there).
 - Server Actions are public endpoints: check the user, their permission and the Zod-validated input
   inside **every** action. `proxy.ts` and layouts are not enough.
 - Start independent requests together (`Promise.all`), not one after another.
-- Server Components call data functions directly, never our own Route Handlers.
 - Modules that use secrets or cookies start with `import "server-only"`.
 
 Do not use:
@@ -375,12 +375,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
 | Sign-in form for a dialog over a page that needs an account | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
-| Value that changes fast, such as typing | `useDebounce(value, delayMs?)` | `@/hooks/use-debounce` |
-| Products of the home feed, page by page (`/api/recommendations`) | `useRecommendations(firstPage)` | `@/hooks/use-recommendations` |
-| Keys of the TanStack Query reads | `queryKeys` | `@/lib/queryKeys` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
-| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, suggestions from the first letter, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
@@ -481,9 +478,8 @@ No `.env`. `.env.example` only lists the optional public values of `src/lib/env.
   for shared data), which calls `lib/api`.
 - **Writes:** a Server Action in `src/lib/actions/<domain>.ts`, then `updateTag` for the cached data it changed.
   Components call it through a mutation hook, see below.
-- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): a TanStack Query hook
-  in `src/hooks/` that calls a Route Handler. Set it up as in
-  `node_modules/next/dist/docs/app/guides/client-side-data-fetching/tanstack-query.md`.
+- **Interactive reads in the browser** (infinite scroll, autocomplete, polling): not available until the new API
+  mechanism exists. Never add a Route Handler in `src/app/api/` for them.
 - Client Components never import `lib/api`, `services` or `lib/actions`.
 - Zustand holds client UI state only, never server data.
 - **Always guard API data** with `sanitize` and `?.`, see below.

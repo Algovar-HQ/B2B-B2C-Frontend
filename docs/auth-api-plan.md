@@ -86,8 +86,8 @@ Each step is one change that works on its own. Check it in the browser before th
      `account_type`: buy or both → `b2b_buyer`, sell → `seller`.
    - Step 3: code from the email (Send again → `/auth/register/resend`) → `/auth/register/verify`, store the session
      cookies, then create the company with its documents in **one multipart request**: `POST /companies` (buy, both) or
-     `POST /sellers` (sell, `store_name` = company too). A Server Action takes only 1 MB, so this part goes from the
-     browser to a Route Handler (`src/app/api/business-application/route.ts`) that checks the session and the fields
+     `POST /sellers` (sell, `store_name` = company too). A Server Action takes only 1 MB, so this part goes through the new
+     API mechanism (owner's decision, 9 December 2026: no Route Handler in `src/app/api/`) that checks the session and the fields
      with the same schemas and forwards the multipart with the access token. Fields: `legal_name` = company,
      `trade_license_number` = registration number, `tax_id`, `email`, `phone` with the dial code, `country_code`,
      `default_currency_code` from the market (never the BD / BDT defaults of the backend). Proof of registration →

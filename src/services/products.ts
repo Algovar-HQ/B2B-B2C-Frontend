@@ -8,13 +8,11 @@ import searchText from "@/data/search.json";
 import suppliers from "@/data/suppliers.json";
 import type { ProductSearch } from "@/schemas/productSearch.schema";
 import { averageRating } from "@/lib/averageRating";
-import { searchHref, specParam } from "@/lib/searchHref";
+import { specParam } from "@/lib/searchHref";
 import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/types/product";
 import type { Review } from "@/types/review";
-import type { SearchSuggestion } from "@/types/searchSuggestion";
 
 const PAGE_SIZE = 10;
-const MAX_SUGGESTIONS = 10;
 const MAX_RELATED = 8;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
@@ -123,25 +121,6 @@ export async function searchProducts(search: ProductSearch) {
     page,
     pageCount,
   };
-}
-
-/** Categories and products for the search box. */
-export async function getSearchSuggestions(query: string): Promise<SearchSuggestion[]> {
-  const categories = unique(products.map((product) => product.category)).filter((category) =>
-    category.toLowerCase().includes(query.toLowerCase()),
-  );
-  return [
-    ...categories.map((category) => ({
-      label: category,
-      href: searchHref({ category }),
-    })),
-    ...products
-      .filter((product) => matchesQuery(product, query))
-      .map((product) => ({
-        label: product.title,
-        href: `/products/${product.slug}`,
-      })),
-  ].slice(0, MAX_SUGGESTIONS);
 }
 
 export async function getProductSlugs() {

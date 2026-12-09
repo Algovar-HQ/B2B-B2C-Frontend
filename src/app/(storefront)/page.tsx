@@ -34,7 +34,7 @@ export default async function Home() {
           <HomeBanner slides={home.banner} />
         </div>
         <PromoStrip promotion={home.promotion} />
-        <RecommendedFeed firstPage={firstPage} text={home.feed} />
+        <RecommendedFeed products={firstPage.products} text={home.feed} />
       </div>
       <SideToolbar />
     </>
