@@ -10,7 +10,7 @@ import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { chatContact } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
-import { searchHref } from "@/lib/searchHref";
+import { similarHref } from "@/lib/searchHref";
 import { sanitize } from "@/lib/utils";
 import type { Supplier } from "@/types/supplier";
 import ChatButton from "./ChatButton";
@@ -122,7 +122,7 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               {/* Over the picture only: the frame lets clicks through to the product. */}
               <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square">
                 <Link
-                  href={searchHref({ category: product?.category })}
+                  href={similarHref(product?.slug)}
                   aria-label={`Find similar to ${product?.title}`}
                   className="pointer-events-auto absolute bottom-1 left-1 flex size-9 items-center justify-center rounded-full bg-surface hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                 >

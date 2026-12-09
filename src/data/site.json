@@ -43,7 +43,8 @@
     "image": {
       "title": "Find products with a photo",
       "paste": "Paste an image you copied with",
-      "drop": "Drag and drop an image here or upload a file"
+      "drop": "Drag and drop an image here or upload a file",
+      "refine": "Add words to narrow your search"
     },
     "document": {
       "title": "Search with a file",

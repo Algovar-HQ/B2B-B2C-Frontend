@@ -7,6 +7,7 @@ import { productSearchSchema, type ProductSearch } from "@/schemas/productSearch
 import { searchHref } from "@/lib/searchHref";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { useImageSearchStore } from "@/stores/imageSearch.store";
 
 const tabs: { value: ProductSearch["tab"]; label: string }[] = [
   { value: "products", label: "Products" },
@@ -17,12 +18,15 @@ const tabs: { value: ProductSearch["tab"]; label: string }[] = [
 const tabClassName = "relative flex h-10.5 shrink-0 text-xl leading-6.5";
 
 /**
- * Second row of the header on `/search`, in place of the links: the same words in AI Mode or in the other result tabs.
+ * Second row of the header on `/search` and on the results of a picture, in place of the links: the same words in AI Mode
+ * or in the other result tabs. The results of a picture are products.
  * The open tab is not a link. Wrap in `<Suspense>`: it reads the URL.
  */
 export default function ResultTabs() {
   const params = useSearchParams();
-  if (usePathname() !== "/search") return null;
+  const pathname = usePathname();
+  const hasImage = useImageSearchStore((state) => !!state.image);
+  if (pathname !== "/search" && !(pathname === "/image-search" && hasImage)) return null;
   const { q, tab } = productSearchSchema.pick({ q: true, tab: true }).parse(Object.fromEntries(params));
 
   return (

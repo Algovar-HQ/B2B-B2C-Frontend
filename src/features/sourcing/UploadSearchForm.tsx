@@ -6,8 +6,9 @@ import { Form } from "@/components/common";
 import { useUploadSearch } from "@/hooks/use-sourcing";
 import { uploadSearchKinds } from "@/schemas/sourcing.schema";
 
-export default function UploadSearchForm({ kind }: { kind: keyof typeof uploadSearchKinds }) {
-  const { file, accept, label, description } = uploadSearchKinds[kind];
+/** The file search form of its page. */
+export default function UploadSearchForm() {
+  const { file, accept, label, description } = uploadSearchKinds.document;
 
   return (
     <Form

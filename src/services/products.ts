@@ -123,6 +123,11 @@ export async function searchProducts(search: ProductSearch) {
   };
 }
 
+/** A product as the search results show it, such as the one an image search starts from. */
+export async function getResultProduct(slug: string) {
+  return products.find((product) => product.slug === slug);
+}
+
 export async function getProductSlugs() {
   return products.map((product) => product.slug);
 }

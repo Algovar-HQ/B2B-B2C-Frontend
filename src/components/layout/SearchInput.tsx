@@ -1,12 +1,14 @@
 // coding-standard: maintained
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent } from "react";
 import { Input, Label, Textarea } from "@/components/ui";
 import { clearRecentSearches, readRecentSearches, saveRecentSearch } from "@/lib/recentSearches";
 import { siteData } from "@/lib/site";
 import { cn, sanitize } from "@/lib/utils";
+import { useImageSearchStore } from "@/stores/imageSearch.store";
 import SearchHints from "./SearchHints";
 import SearchStartPanel from "./SearchStartPanel";
 
@@ -47,6 +49,11 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   const [hintIndex, setHintIndex] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const submitted = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const image = useImageSearchStore((state) => state.image);
+  const pathname = usePathname();
+  // On the results of a picture the header box shows it, and words narrow those results, as on the reference site.
+  const searchImage = compact && pathname === "/image-search" ? image : null;
   const typing = text.trim().length > 0;
   // The page's own line is no search: an empty search then looks for the next example.
   const hint = hints[hintIndex % hints.length];
@@ -63,13 +70,21 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
   useEffect(() => {
     const form = submitted.current?.form;
     if (!form) return;
-    const finish = () => {
+    const finish = (event: SubmitEvent) => {
       saveRecentSearch(submitted.current?.value ?? "");
       leaveField();
+      if (!searchImage) return;
+      // Stops next/form, which would open `/search`: the picture's results take the words, with their filters.
+      event.preventDefault();
+      event.stopPropagation();
+      const params = new URLSearchParams(window.location.search);
+      params.delete("page");
+      params.set("q", submitted.current?.value ?? "");
+      router.push(`/image-search?${params}`);
     };
     form.addEventListener("submit", finish);
     return () => form.removeEventListener("submit", finish);
-  }, []);
+  }, [searchImage, router]);
 
   function handleBlur(event: FocusEvent) {
     if (event.currentTarget.contains(event.relatedTarget)) return;
@@ -124,10 +139,21 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
       <Label htmlFor={id} className="sr-only">
         Search products
       </Label>
+      {searchImage && (
+        <Image
+          src={searchImage.url}
+          alt={searchImage.name}
+          width={22}
+          height={22}
+          unoptimized
+          className="ml-4 size-5.5 shrink-0 rounded-xs object-cover group-focus-within/search:float-left group-focus-within/search:mr-2 group-focus-within/search:ml-0"
+        />
+      )}
       <Textarea
         {...field}
         rows={1}
         maxLength={MAX_LENGTH}
+        placeholder={searchImage ? siteData.search.image.refine : undefined}
         className={cn(
           fieldClassName,
           "block resize-none rounded-none field-sizing-content scrollbar-slim",
@@ -135,10 +161,11 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
             ? // One line in the header bar; its open box shows up to five lines, as the large search.
               "h-8 min-h-0 flex-1 overflow-hidden py-1.25 pr-4 pl-5 group-focus-within/search:h-auto group-focus-within/search:max-h-27.5 group-focus-within/search:min-h-5.5 group-focus-within/search:overflow-auto group-focus-within/search:p-0"
             : "max-h-27.5 min-h-5.5 p-0",
+          searchImage && "pl-2 placeholder:text-subtle",
         )}
       />
-      <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || example} />
-      {!text && <SearchHints hints={hints} index={hintIndex % hints.length} compact={compact} />}
+      <Input ref={submitted} type="hidden" name="q" readOnly value={text.trim() || (searchImage ? "" : example)} />
+      {!text && !searchImage && <SearchHints hints={hints} index={hintIndex % hints.length} compact={compact} />}
       {open && !typing && (
         <div className={cn(panelClassName, "py-6")}>
           <SearchStartPanel

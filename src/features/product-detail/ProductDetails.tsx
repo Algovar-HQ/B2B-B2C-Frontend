@@ -79,7 +79,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
       <PurchaseForm product={product}>
         <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)_minmax(0,283fr)]">
           <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-(--layout-header-height)">
-            <ProductGallery images={product?.images}>
+            <ProductGallery images={product?.images} slug={slug}>
               <Suspense>
                 <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
               </Suspense>

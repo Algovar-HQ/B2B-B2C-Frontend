@@ -8,12 +8,13 @@ import { useRef, useState, type ReactNode } from "react";
 import { useWatch } from "react-hook-form";
 import { Tooltip } from "@/components/common";
 import { Button } from "@/components/ui";
+import { similarHref } from "@/lib/searchHref";
 import { cn, sanitize } from "@/lib/utils";
 import type { AddToCartDetails } from "@/schemas/cart.schema";
 import type { ProductDetail } from "@/types/product";
 import { roundButtonClassName } from "./roundButton";
 
-type ProductGalleryProps = Pick<ProductDetail, "images"> & {
+type ProductGalleryProps = Pick<ProductDetail, "images" | "slug"> & {
   /** More round buttons on the large image, such as save. */
   children: ReactNode;
 };
@@ -27,7 +28,7 @@ const THUMBNAIL_STEP = 82;
  * Column of thumbnails beside the large image, as on the reference site: the open one has a dark border, a round arrow
  * scrolls the column, round buttons lie on the image. Choosing a color shows the image of that color.
  */
-export default function ProductGallery({ images: imageList, children }: ProductGalleryProps) {
+export default function ProductGallery({ images: imageList, slug, children }: ProductGalleryProps) {
   const images = sanitize(imageList, "array");
   const options = sanitize(useWatch<AddToCartDetails, "options">({ name: "options" }), "array");
   const chosenIndex = images.findIndex((image) => image?.option && options.includes(image?.option));
@@ -100,7 +101,7 @@ export default function ProductGallery({ images: imageList, children }: ProductG
           {children}
           <Tooltip content="Image Search">
             <Button asChild variant="outline" className={roundButtonClassName}>
-              <Link href="/image-search">
+              <Link href={similarHref(slug)}>
                 <ScanSearch aria-hidden="true" className="size-4" />
                 <span className="sr-only">Image Search</span>
               </Link>

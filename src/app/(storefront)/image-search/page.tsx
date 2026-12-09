@@ -1,16 +1,14 @@
 // coding-standard: maintained
 import type { Metadata } from "next";
-import { SourcingPanel, UploadSearchForm } from "@/features/sourcing";
+import { Suspense } from "react";
+import { ImageSearchResults, SearchSkeleton } from "@/features/search";
 
 export const metadata: Metadata = { title: "Image Search", robots: { index: false } };
 
-export default function ImageSearchPage() {
+export default function ImageSearchPage({ searchParams }: PageProps<"/image-search">) {
   return (
-    <SourcingPanel
-      title="Image Search"
-      description="Choose a photo to find the same or similar products."
-    >
-      <UploadSearchForm kind="image" />
-    </SourcingPanel>
+    <Suspense fallback={<SearchSkeleton />}>
+      <ImageSearchResults searchParams={searchParams} />
+    </Suspense>
   );
 }

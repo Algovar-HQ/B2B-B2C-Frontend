@@ -46,7 +46,13 @@
     "countries": "Supplier country/region",
     "brands": "Brand",
     "certificates": "Product certifications",
-    "apply": "Apply"
+    "apply": "Apply",
+    "ok": "OK"
+  },
+  "image": {
+    "title": "Products that look like your picture",
+    "searched": "Product you searched with",
+    "filters": "Filters"
   },
   "card": {
     "select": "Select",

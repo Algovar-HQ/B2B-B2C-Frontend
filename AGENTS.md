@@ -76,8 +76,13 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
-  `/image-search`, `/file-search`. The last two are not in the PRD, only check the input and say
-  they are not available: they need a backend service.
+  `/image-search`, `/file-search`. The last two are not in the PRD. `/file-search` only checks the input and says it is
+  not available: it needs a backend service.
+- Image search `/image-search`, built after alibaba.com (owner's request, 9 December 2026): a picture chosen in the header panel
+  or on the page stays in the browser and opens its results; Find similar on a product opens `?product=<slug>` with that
+  product in a gray box above. The header box shows the picture and its words narrow the results; the result tabs show; filters
+  in a column on the left apply at once (a side panel below `lg`). No image search API exists: the results are the sample
+  products, and after a reload the buyer's picture is gone, so the upload area shows again.
 - AI Mode (not in the PRD), built after alibaba.com as a visitor sees it: the workspace `/ai-mode` (sidebar, ask with example
   tasks) and the page about it `/ai-mode/intro`, text in `src/data/ai-mode*.json`. Every action there opens the sign-in form
   for a visitor, as on the reference site; a signed-in user gets a notification instead, since no AI service is connected. `/ai-mode?q=` fills the ask.
@@ -366,7 +371,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to similar products when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to the image search of the product when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
@@ -396,9 +401,11 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
 | Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
-| Tabs of `/search` in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
+| Tabs of `/search` and of the image search results in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
+| Dashed area to drop, paste or upload a picture (opens its results) or a file to search with | `UploadDropzone` (`<UploadDropzone kind onSearch?>`) | `@/components/layout/UploadDropzone` |
+| Picture of the image search (the buyer's file or a product's picture) / open the results of a file | `useImageSearchStore`, `setSearchImage(image)` / `useImageSearch()` | `@/stores/imageSearch.store` / `@/hooks/use-sourcing` |
 | List of suppliers with their figures, products and pictures (save, Chat now, Contact us) | `SupplierList` (`<SupplierList suppliers batch?>`; `batch`: more appear while scrolling; not in the barrel: its cards read the wishlist on the server) | `@/components/supplier/SupplierList` |
 | List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
 | Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
@@ -460,7 +467,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Quantity with its unit, such as "10 pieces" | `formatQuantity(quantity, unit)` | `@/lib/formatQuantity` |
 | Average of reviews, such as "4.3" | `averageRating(reviews)` | `@/lib/averageRating` |
 | Unit price and total of a quantity, until the API resolves them | `resolvePrice(tiers, quantity)` | `@/lib/resolvePrice` |
-| `/search` URL from filters; an attribute as its `spec` param | `searchHref(...)`, `specParam({ name, value })` | `@/lib/searchHref` |
+| `/search` URL from filters (or one of another results page); an attribute as its `spec` param; the image search of a product | `searchHref(search, path?)`, `specParam({ name, value })`, `similarHref(slug)` | `@/lib/searchHref` |
 | Destination countries and address fields | `getMarkets()` | `@/services/markets` |
 | Delivery country chosen in the header (may be missing) | `getDestination()` | `@/services/destination` |
 | Options for our own cookies | `cookieOptions(days)` | `@/lib/cookieOptions` |

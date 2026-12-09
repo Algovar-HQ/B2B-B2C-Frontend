@@ -8,7 +8,7 @@ const limit = z.preprocess(
   z.coerce.number().nonnegative().optional().catch(undefined),
 );
 
-/** URL search params of `/search`. Invalid values fall back instead of failing. */
+/** URL search params of `/search` and `/image-search`. Invalid values fall back instead of failing. */
 export const productSearchSchema = z.object({
   q: urlText,
   /** Which results the page shows for the same words. */
@@ -30,6 +30,8 @@ export const productSearchSchema = z.object({
   inStock: z.literal("on").optional().catch(undefined),
   sort: z.enum(["best", "price-asc", "price-desc", "moq"]).catch("best"),
   page: z.coerce.number().int().positive().catch(1),
+  /** `/image-search` only: the product whose picture it looks for. */
+  product: urlText,
 });
 
 export type ProductSearch = z.infer<typeof productSearchSchema>;
