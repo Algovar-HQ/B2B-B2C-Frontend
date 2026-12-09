@@ -28,7 +28,8 @@ Swagger at `/docs`, OpenAPI JSON at `/docs-json`. All JSON is **snake_case**.
 | `GET /auth/sessions` | bearer | → `[{ id, ip_address, user_agent, last_used_at, expires_at, created_at, is_current }]` | Signed-in devices, `SessionList` | `authApi.sessions` → `useSessions` |
 | `DELETE /auth/sessions/:id` | bearer | – | Sign out per device | `authApi.revokeSession` → `useRevokeSession` |
 | `GET /users/me` · `PATCH /users/me` | bearer | profile: `full_name, phone, avatar_url, locale, country_code, phone_country_code, timezone, marketing_opt_in`; answer also has `email_verified_at, phone_verified_at, mfa_enabled, roles, permissions` | `AccountSettings`, `ProfileForm` (name, phone, country, country of the phone number, time zone; an empty choice is sent as `null`), `NotificationsForm` (offers) | `usersApi.me` / `updateMe` → `useProfile`, `useSaveProfile`, `useSaveNotifications` |
-| `POST /auth/mfa/setup` · `enable` · `disable` · `verify` | bearer / public | TOTP two-factor | **not built** (P1 in the PRD) | – |
+| `POST /auth/mfa/verify` | public, 10/min | `mfa_token, code` (app code or backup code) → `AuthResponse` | Second step of `SignInForm` and `CodeSignInForm`: `TwoStepForm` | `authApi.verifyTwoStep` → `useVerifyTwoStep` |
+| `POST /auth/mfa/setup` · `enable` · `disable` | bearer | – → `secret, otpauth_uri` · `code` (6 digits) → `backup_codes` · `code, password` | Two-step sign-in, `TwoStepPanel` (QR code and key, backup codes shown once, turn off) | `authApi.setUpTwoStep` / `enableTwoStep` / `disableTwoStep` → `useSetUpTwoStep` / `useTurnOnTwoStep` / `useTurnOffTwoStep` |
 
 `AuthResponse` = `{ user: UserProfile | null, tokens: { access_token, refresh_token, token_type, expires_in } | null, mfa_required?, mfa_token? }`.
 Access token lives 15 minutes, refresh token 7 days. A code lives 300 seconds; the backend waits 60 seconds
@@ -85,12 +86,14 @@ Check it in the browser before the next.
      customer is asked to sign out and apply with another email. One that has its business is sent to the settings.
    - Account settings, `BusinessPanel`: the review (`GET /companies/me` or `/sellers/mine`; under review, approved,
      rejected with the reason; a rejected store can be sent again, `POST /sellers/:id/verifications`) and the details
-     (`PATCH /companies/:id` or `/sellers/:id`).
+     (`PATCH /companies/:id` or `/sellers/:id`, with the currency and the time zone). An approved company that buys
+     without tax shows its exemption (`is_tax_exempt`, `tax_exempt_reference`, `tax_exempt_until`; the review sets them).
    - Backend tasks: an upload for the proofs of registration and address (the form asks for them but sends nothing);
      "both" needs a user with both roles (it creates a company only now); `POST /companies` has no address and no job title;
      a rejected company cannot be sent for review again.
-2. **Two-factor: not built** (P1 in the PRD, and nobody can turn it on from this site). At integration, when login answers
-   `mfa_required`, `signIn` returns `{ error: "This account uses two-step sign-in, which this site does not offer yet." }`.
+2. **Two-step sign-in: built on the owner's request** (9 December 2026; P1 in the PRD). When a sign-in answers
+   `mfa_required`, the hook answers `{ mfaToken }` and the form asks for the code of the authenticator app or a backup code.
+   Not used: `avatar_url` (no upload endpoint) and `default_locale` / `locale` (always `"en"`, see 5).
 3. **Invitations: not built.** Seller staff invitations come with the seller area (`/business`), which is not built;
    platform staff invitations belong to the admin panel, never here.
 4. **Missing endpoints: keep the UI, ask the backend.** Change email, delete account and notification settings other than

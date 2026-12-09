@@ -7,6 +7,7 @@ export type UserProfile = {
   phone?: string | null;
   email_verified_at?: string | null;
   phone_verified_at?: string | null;
+  mfa_enabled?: boolean;
   full_name?: string;
   country_code?: string | null;
   phone_country_code?: string | null;

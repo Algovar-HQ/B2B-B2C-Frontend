@@ -71,7 +71,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   `/register/verify?email=`, `/forgot-password` then `/reset-password?email=`; they call the backend, the rest of the plan in
   `docs/auth-api-plan.md`), business application (`/business-account`; it creates a buying or selling account, then
   the code from the email creates its company or store for review; a signed-in business account without one finishes in two
-  steps; the documents are not sent: no upload endpoint), business status and details in account settings, cart (`/cart`), checkout details (`/checkout`; checks the address, places no
+  steps; the documents are not sent: no upload endpoint), business status and details in account settings (with the currency, the time zone and a
+  tax exemption), two-step sign-in (authenticator app: the second step of both sign-in forms, setup with backup codes and turning it off in settings), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
   order), shared header / footer / search box, light and dark theme, design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
@@ -145,7 +146,8 @@ building a feature; if it does not answer the question, ask. Do not guess requir
 | Global | Destination country, currency, country-specific address forms, translation-ready text (English first) |
 
 **Later (P1), do not build unless asked:** company-specific prices and catalogs, quick order by SKU / CSV,
-saved reorder lists, writing reviews, backorders / pre-orders, two-factor authentication.
+saved reorder lists, writing reviews, backorders / pre-orders. Two-step sign-in was built on the owner's request
+(9 December 2026).
 
 ### Product rules
 
@@ -428,6 +430,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Where to go after signing in (`?next=` of this site, else `/account`) | `pathAfterSignIn()` (browser only) | `@/lib/pathAfterSignIn` |
 | Read everything again when a session starts or ends | `useClearReads()` | `@/hooks/queries/use-auth` |
 | Company or store of the signed-in account and what it runs (`role`: buy / sell) | `useBusiness()` (`business` is `null` before it exists) | `@/hooks/queries/use-business-account` |
+| QR code of a value, or of this site's address (drawn in the browser) | `QrCode` (`<QrCode value? label className>`; not in the barrel: it holds the QR library) | `@/components/common/QrCode` |
 | Sign out, then the home page (account menu, header panel, mobile menu) | `SignOutButton` (`<SignOutButton className? sheetClose? stay?>`; `sheetClose` inside a `Sheet`, `stay` keeps the page) | `@/components/layout/SignOutButton` |
 | **Every form** (only exceptions: see Forms) | `Form` (schema-driven, see skill `form`) | `@/components/common` |
 | 6-digit code with a Send code button and a 60-second wait | `Form` field `type: "code"` with `verificationCode` | `@/schemas/fields.schema` |

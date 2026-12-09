@@ -90,6 +90,8 @@ export const createBusinessDetailsSchema = (kind: Business["kind"]) =>
       ),
     phone: optionalPhoneText,
     address: optionalNamedText(200),
+    currency: z.string().regex(/^[A-Z]{3}$/, "Choose a currency from the list."),
+    timeZone: z.string().max(64, "Choose a time zone from the list."),
   });
 
 export type ContactDetails = z.infer<ReturnType<typeof createAccountSchema>>;

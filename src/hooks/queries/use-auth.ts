@@ -13,18 +13,18 @@ import type {
   RegisterDetails,
   ResetPasswordDetails,
   SignInDetails,
+  TwoStepSignInDetails,
   VerifyEmailDetails,
 } from "@/schemas/auth.schema";
 import type { FormResult } from "@/types/form";
 
+/** A sign-in: done, or `mfaToken` asks for the code of the authenticator app first. */
+export type SignInResult = FormResult & { mfaToken?: string };
+
 /** Keeps the session. The page shows the result, so there is no notification. */
-export function startSession(answer: AuthResponse): FormResult {
-  // Two-step sign-in is not offered yet (P1 in the PRD).
-  if (answer?.mfa_required) {
-    throw new ActionError({
-      error: "This account uses two-step sign-in, which this site does not offer yet.",
-    });
-  }
+export function startSession(answer: AuthResponse): SignInResult {
+  const mfaToken = sanitize(answer)?.mfa_token;
+  if (answer?.mfa_required && mfaToken) return { mfaToken };
   const { access_token, refresh_token } = sanitize(answer?.tokens);
   if (!access_token || !refresh_token) {
     throw new ActionError({ error: "You could not be signed in. Try again." });
@@ -46,7 +46,7 @@ export function useClearReads() {
 
 export const useSignIn = () => {
   const clearReads = useClearReads();
-  return useMutation<FormResult, Error, SignInDetails>({
+  return useMutation<SignInResult, Error, SignInDetails>({
     mutationFn: async (input) => startSession(await authApi.login(input)),
     onSuccess: clearReads,
   });
@@ -105,9 +105,19 @@ export const useRequestSignInCode = () =>
 
 export const useSignInWithCode = () => {
   const clearReads = useClearReads();
-  return useMutation<FormResult, Error, CodeSignInDetails>({
+  return useMutation<SignInResult, Error, CodeSignInDetails>({
     mutationFn: async ({ channel, identifier, code }) =>
       startSession(await authApi.verifyCode({ channel, purpose: "login", identifier, code })),
+    onSuccess: clearReads,
+  });
+};
+
+/** Second step of a sign-in that answered with `mfaToken`. */
+export const useVerifyTwoStep = (mfaToken: string) => {
+  const clearReads = useClearReads();
+  return useMutation<SignInResult, Error, TwoStepSignInDetails>({
+    mutationFn: async ({ code }) =>
+      startSession(await authApi.verifyTwoStep({ mfa_token: mfaToken, code })),
     onSuccess: clearReads,
   });
 };

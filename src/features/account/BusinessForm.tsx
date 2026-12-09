@@ -3,13 +3,29 @@
 
 import { Form } from "@/components/common";
 import { useSaveBusinessDetails } from "@/hooks/queries/use-business-account";
+import { sanitize } from "@/lib/utils";
 import { createBusinessDetailsSchema } from "@/schemas/businessAccount.schema";
 import type { Business } from "@/types/business";
 import type { Market } from "@/types/market";
 
+type BusinessFormProps = {
+  business: Business;
+  /** Name the numbers after the country of the business, and offer their currencies. */
+  markets?: Market[];
+  timeZones?: { value: string; label: string }[];
+};
+
+const currencyNames = new Intl.DisplayNames(["en"], { type: "currency" });
+
 /** The details of the company or store that can change. The numbers have the names of its country. */
-export default function BusinessForm({ business, market }: { business: Business; market?: Market }) {
+export default function BusinessForm({ business, markets, timeZones }: BusinessFormProps) {
   const store = business?.kind === "store";
+  const market = sanitize(markets, "array").find((option) => option?.country === business?.country);
+  const currencies = [
+    ...new Set([business?.currency, ...sanitize(markets, "array").map((option) => option?.currency)]),
+  ]
+    .filter((code): code is string => Boolean(code))
+    .map((code) => ({ value: code, label: `${currencyNames.of(code)} (${code})` }));
 
   return (
     <Form
@@ -23,6 +39,8 @@ export default function BusinessForm({ business, market }: { business: Business;
         email: business?.email ?? "",
         phone: business?.phone ?? "",
         address: business?.address ?? "",
+        currency: business?.currency ?? "",
+        timeZone: business?.timeZone ?? "",
       }}
       mutation={useSaveBusinessDetails(business)}
       submitLabel="Save business details"
@@ -58,6 +76,14 @@ export default function BusinessForm({ business, market }: { business: Business;
               fullWidth: true,
               showWhen: () => store,
               inputProps: { autoComplete: "street-address" },
+            },
+            { name: "currency", type: "select", label: "Currency", options: currencies },
+            {
+              name: "timeZone",
+              type: "select",
+              label: "Time zone",
+              placeholder: "Not set",
+              options: sanitize(timeZones, "array"),
             },
           ],
         },

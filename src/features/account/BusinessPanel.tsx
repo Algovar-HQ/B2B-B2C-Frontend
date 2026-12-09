@@ -5,15 +5,19 @@ import Link from "next/link";
 import { ErrorMessage, LoadingText, Panel } from "@/components/common";
 import { Button, Paragraph } from "@/components/ui";
 import { useBusiness } from "@/hooks/queries/use-business-account";
-import { sanitize } from "@/lib/utils";
 import type { Market } from "@/types/market";
 import BusinessForm from "./BusinessForm";
 import BusinessReviewStatus from "./BusinessReviewStatus";
 
 /** The company or store of the account in settings, the way to finish the application, or to apply. */
-export default function BusinessPanel({ markets }: { markets?: Market[] }) {
+export default function BusinessPanel({
+  markets,
+  timeZones,
+}: {
+  markets?: Market[];
+  timeZones?: { value: string; label: string }[];
+}) {
   const { role, business, isLoading, isError, refetch } = useBusiness();
-  const market = sanitize(markets, "array").find((option) => option?.country === business?.country);
 
   return (
     <Panel title="Business account">
@@ -42,7 +46,7 @@ export default function BusinessPanel({ markets }: { markets?: Market[] }) {
       ) : (
         <>
           <BusinessReviewStatus business={business} />
-          <BusinessForm business={business} market={market} />
+          <BusinessForm business={business} markets={markets} timeZones={timeZones} />
         </>
       )}
     </Panel>

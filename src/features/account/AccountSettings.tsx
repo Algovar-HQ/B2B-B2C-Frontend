@@ -14,6 +14,7 @@ import PasswordForm from "./PasswordForm";
 import ProfileForm from "./ProfileForm";
 import RemoveButton from "./RemoveButton";
 import SessionList from "./SessionList";
+import TwoStepPanel from "./TwoStepPanel";
 
 type Option = { value: string; label: string };
 
@@ -80,6 +81,7 @@ export default function AccountSettings({
         </Paragraph>
         <PasswordForm />
       </Panel>
+      <TwoStepPanel on={Boolean(profile?.twoStep)} />
       <Panel title="Signed-in devices">
         <SessionList />
       </Panel>
@@ -93,7 +95,7 @@ export default function AccountSettings({
         <Paragraph>{siteData.language}</Paragraph>
         <Paragraph tone="muted" className="mt-1">Others are not available yet.</Paragraph>
       </Panel>
-      <BusinessPanel markets={markets} />
+      <BusinessPanel markets={markets} timeZones={timeZones} />
       <Panel title="Delete account">
         <Paragraph tone="muted">
           Your profile, addresses and lists are removed. Records the law requires, such as invoices,

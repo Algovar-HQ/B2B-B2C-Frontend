@@ -14,6 +14,8 @@ import type {
   ContactKind,
   NotificationsDetails,
   ProfileDetails,
+  TwoStepOffDetails,
+  TwoStepOnDetails,
 } from "@/schemas/account.schema";
 import type { Profile, Session } from "@/types/account";
 import type { FormResult } from "@/types/form";
@@ -29,6 +31,7 @@ function toProfile(user: UserProfile): Profile {
     timeZone: profile?.timezone ?? "",
     emailVerified: Boolean(profile?.email_verified_at),
     phoneVerified: Boolean(profile?.phone_verified_at),
+    twoStep: Boolean(profile?.mfa_enabled),
     marketingOptIn: Boolean(profile?.marketing_opt_in),
     roles: sanitize(profile?.roles, "array"),
   };
@@ -101,6 +104,41 @@ export const useVerifyContact = () => {
   const queryClient = useQueryClient();
   return useMutation<FormResult, Error, ContactCodeDetails>({
     mutationFn: ({ contact, code }) => authApi.confirmContact(contact, code),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
+  });
+};
+
+/** A new secret for the authenticator app. Nothing changes until `useTurnOnTwoStep` gets its first code. */
+export const useSetUpTwoStep = () =>
+  useMutation<{ secret: string; uri: string }, Error, void>({
+    mutationFn: async () => {
+      const setup = sanitize(await authApi.setUpTwoStep());
+      return { secret: setup?.secret ?? "", uri: setup?.otpauth_uri ?? "" };
+    },
+  });
+
+/** Answers with the backup codes, which the backend shows this once. */
+export const useTurnOnTwoStep = () => {
+  const queryClient = useQueryClient();
+  return useMutation<FormResult & { backupCodes: string[] }, Error, TwoStepOnDetails>({
+    mutationFn: async ({ code }) => {
+      const answer = sanitize(await authApi.enableTwoStep(code));
+      return {
+        message: "Two-step sign-in is on",
+        backupCodes: sanitize(answer?.backup_codes, "array"),
+      };
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
+  });
+};
+
+export const useTurnOffTwoStep = () => {
+  const queryClient = useQueryClient();
+  return useMutation<FormResult, Error, TwoStepOffDetails>({
+    mutationFn: async ({ code, currentPassword }) => {
+      await authApi.disableTwoStep({ code, password: currentPassword });
+      return { message: "Two-step sign-in is off" };
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.profile }),
   });
 };

@@ -7,6 +7,7 @@ import {
   enteredPassword,
   fullName,
   newPassword,
+  twoStepCode,
 } from "@/schemas/auth.schema";
 import {
   destinationCountry,
@@ -42,6 +43,12 @@ export const changePasswordSchema = z
 export const contactKindSchema = z.object({ contact: z.enum(["email", "phone"]) });
 
 export const contactCodeSchema = contactKindSchema.extend({ code: verificationCode });
+
+/** The first code of the authenticator app turns two-step sign-in on. */
+export const twoStepOnSchema = z.object({ code: verificationCode });
+
+/** A code of the app or a backup code, and the password, turn it off. */
+export const twoStepOffSchema = z.object({ code: twoStepCode, currentPassword });
 
 /** Emails about orders always come: they are part of the order. */
 export const notificationsSchema = z.object({
@@ -87,6 +94,8 @@ export type ChangeEmailDetails = z.infer<typeof changeEmailSchema>;
 export type ChangePasswordDetails = z.infer<typeof changePasswordSchema>;
 export type ContactKind = z.infer<typeof contactKindSchema>;
 export type ContactCodeDetails = z.infer<typeof contactCodeSchema>;
+export type TwoStepOnDetails = z.infer<typeof twoStepOnSchema>;
+export type TwoStepOffDetails = z.infer<typeof twoStepOffSchema>;
 export type NotificationsDetails = z.infer<typeof notificationsSchema>;
 export type SavedAddressDetails = z.infer<ReturnType<typeof createAddressSchema>>;
 export type TaxDetails = z.infer<ReturnType<typeof createTaxSchema>>;

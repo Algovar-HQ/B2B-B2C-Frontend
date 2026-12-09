@@ -92,6 +92,15 @@ export const codeSignInSchema = codeRecipient
   .extend({ code: verificationCode })
   .superRefine(checkIdentifier);
 
+/** The 6-digit code of the authenticator app, or a backup code such as "A1B2-C3D4". */
+export const twoStepCode = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9-]{6,16}$/, "Enter the code from your authenticator app, or a backup code.");
+
+/** Second step of a sign-in. */
+export const twoStepSignInSchema = z.object({ code: twoStepCode });
+
 export type SignInDetails = z.infer<typeof signInSchema>;
 export type ForgotPasswordDetails = z.infer<typeof forgotPasswordSchema>;
 export type RegisterDetails = z.infer<typeof registerSchema>;
@@ -99,3 +108,4 @@ export type VerifyEmailDetails = z.infer<typeof verifyEmailSchema>;
 export type ResetPasswordDetails = z.infer<typeof resetPasswordSchema>;
 export type CodeRecipient = z.infer<typeof codeRecipientSchema>;
 export type CodeSignInDetails = z.infer<typeof codeSignInSchema>;
+export type TwoStepSignInDetails = z.infer<typeof twoStepSignInSchema>;

@@ -50,6 +50,14 @@ function fromCompany(record: CompanyRecord): Business {
     email: company?.email ?? "",
     phone: company?.phone ?? "",
     country: company?.country_code ?? "",
+    currency: company?.default_currency_code ?? "",
+    timeZone: company?.timezone ?? "",
+    taxExemption: company?.is_tax_exempt
+      ? {
+          reference: company?.tax_exempt_reference ?? "",
+          until: company?.tax_exempt_until ?? "",
+        }
+      : undefined,
     address: "",
     status: reviewStatus(company?.verification_status),
     rejectionReason: company?.rejection_reason ?? "",
@@ -69,6 +77,8 @@ function fromStore(record: StoreRecord): Business {
     email: store?.email ?? "",
     phone: store?.phone ?? "",
     country: store?.country_code ?? "",
+    currency: store?.default_currency_code ?? "",
+    timeZone: store?.timezone ?? "",
     address: store?.address_line1 ?? "",
     status: reviewStatus(store?.verification_status),
     rejectionReason: store?.rejection_reason ?? "",
@@ -221,6 +231,8 @@ export const useSaveBusinessDetails = (business: Business) => {
         vat_number: details.vatNumber || null,
         email: details.email || null,
         phone: details.phone || null,
+        default_currency_code: details.currency,
+        timezone: details.timeZone || null,
       };
       if (business.kind === "store") {
         await sellersApi.update(business.id, {

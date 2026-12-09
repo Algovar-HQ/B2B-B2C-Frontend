@@ -113,7 +113,7 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
 | `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
 | `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox. When they change, fields the user has not touched follow |
 | `mutation` | The hook of step 3 |
-| `onSuccess?` | `(answer, values)`. What else happens after success: close a panel, next step, `router.push`. The action must not call `redirect()` |
+| `onSuccess?` | `(answer, values)`. What else happens after success: close a panel, next step, `router.push`. The action must not call `redirect()`. `answer` has the type the hook answers with, such as `SignInResult` with its `mfaToken` |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
 | `wideSubmit?` | Submit button as wide as the form, for a narrow column |

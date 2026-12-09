@@ -12,6 +12,8 @@ export type Profile = {
   timeZone?: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  /** Signing in asks for a code of an authenticator app too. */
+  twoStep?: boolean;
   /** News, tips and offers by email. */
   marketingOptIn?: boolean;
   /** Such as "customer", "b2b_buyer" or "seller". */

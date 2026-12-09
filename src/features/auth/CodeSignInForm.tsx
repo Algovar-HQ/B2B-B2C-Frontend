@@ -6,18 +6,25 @@ import { Form } from "@/components/common";
 import { useRequestSignInCode, useSignInWithCode } from "@/hooks/queries/use-auth";
 import { pathAfterSignIn } from "@/lib/pathAfterSignIn";
 import { codeSignInSchema } from "@/schemas/auth.schema";
+import TwoStepForm from "./TwoStepForm";
 
 /** Sign in without a password: a code by email or text message. */
 export default function CodeSignInForm() {
   const router = useRouter();
   const sendCode = useRequestSignInCode();
+  const signIn = useSignInWithCode();
+  const finish = () => router.push(pathAfterSignIn());
+
+  if (signIn.data?.mfaToken) {
+    return <TwoStepForm mfaToken={signIn.data.mfaToken} onSuccess={finish} onRestart={signIn.reset} />;
+  }
 
   return (
     <Form
       schema={codeSignInSchema}
       defaultValues={{ channel: "email", identifier: "", code: "" }}
-      mutation={useSignInWithCode()}
-      onSuccess={() => router.push(pathAfterSignIn())}
+      mutation={signIn}
+      onSuccess={(answer) => !answer.mfaToken && finish()}
       submitLabel="Sign in"
       wideSubmit
       sections={[

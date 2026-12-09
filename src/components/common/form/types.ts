@@ -81,14 +81,15 @@ export type FormSection<Values extends FieldValues> = {
   fields: FieldConfig<Values>[];
 };
 
-export type FormProps<Values extends FieldValues> = {
+/** `Result` is the answer of the mutation, when it holds more than a `FormResult`, such as the next step. */
+export type FormProps<Values extends FieldValues, Result extends FormResult = FormResult> = {
   schema: ZodType<Values, Values>;
   /** Give every field a value: "" for text, false for a checkbox. */
   defaultValues: DefaultValues<NoInfer<Values>>;
   /** A hook from `hooks/`, such as `useSignIn()`. Its answer becomes the notification. */
-  mutation: UseMutationResult<FormResult, Error, Values>;
+  mutation: UseMutationResult<Result, Error, Values>;
   /** What else happens after success, such as closing a panel or going to another page. */
-  onSuccess?: (answer: FormResult, values: Values) => void;
+  onSuccess?: (answer: Result, values: Values) => void;
 } & (
   | {
       sections: FormSection<Values>[];

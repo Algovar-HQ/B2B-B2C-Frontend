@@ -13,6 +13,8 @@ export type StoreRecord = {
   phone?: string | null;
   address_line1?: string | null;
   country_code?: string;
+  default_currency_code?: string;
+  timezone?: string | null;
   /** "pending", "approved" or "rejected". */
   verification_status?: string;
   rejection_reason?: string | null;
@@ -27,6 +29,8 @@ type StoreDetails = {
   email: string | null;
   phone: string | null;
   address_line1: string | null;
+  default_currency_code: string;
+  timezone: string | null;
 };
 
 /** Backend names of the fields of the business details form. */
@@ -34,6 +38,7 @@ const formFields = {
   store_name: "displayName",
   trade_license_number: "registrationNumber",
   address_line1: "address",
+  default_currency_code: "currency",
 };
 
 export const sellersApi = {

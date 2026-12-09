@@ -12,6 +12,12 @@ export type Business = {
   email: string;
   phone: string;
   country: string;
+  /** Such as "EUR". */
+  currency: string;
+  /** Such as "Europe/Berlin". */
+  timeZone: string;
+  /** Of an approved company that buys without tax; the review decides it. */
+  taxExemption?: { reference: string; until: string };
   /** Of a store only. */
   address: string;
   status: "pending" | "approved" | "rejected";
