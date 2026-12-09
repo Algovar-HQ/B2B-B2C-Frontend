@@ -132,6 +132,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Titles of the page about AI Mode | `text-intro-lead`, `text-intro-strong`, `text-intro-section` | `--text-intro-*` | Up to `60px`, `88px` and `64px`, smaller on narrow screens |
 | AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
 | Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
+| Thin scroll bar: 6px, rounded `--border-strong` thumb, no track | `scrollbar-slim` | `--border-strong`, `--radius-control` | The text of the search box. Other scroll bars are the browser's own, as on the reference site; they follow the theme (`color-scheme`) |
 | Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
 | Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
 | Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |

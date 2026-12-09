@@ -232,6 +232,13 @@ body {
 }
 
 @layer base {
+  /* The browser's own scroll bars and controls follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -278,6 +285,25 @@ body {
   }
   &::-webkit-scrollbar-thumb {
     background: var(--foreground);
+  }
+}
+
+/* Thin bar with a rounded light thumb and no track, as the search box of the reference site. */
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-control);
+  }
+  /* Firefox has no ::-webkit-scrollbar. */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
   }
 }
 

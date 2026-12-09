@@ -130,7 +130,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
         maxLength={MAX_LENGTH}
         className={cn(
           fieldClassName,
-          "block resize-none rounded-none field-sizing-content",
+          "block resize-none rounded-none field-sizing-content scrollbar-slim",
           compact
             ? // One line in the header bar; its open box shows up to five lines, as the large search.
               "h-8 min-h-0 flex-1 overflow-hidden py-1.25 pr-4 pl-5 group-focus-within/search:h-auto group-focus-within/search:max-h-27.5 group-focus-within/search:min-h-5.5 group-focus-within/search:overflow-auto group-focus-within/search:p-0"

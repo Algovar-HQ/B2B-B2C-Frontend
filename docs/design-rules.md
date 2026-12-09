@@ -127,7 +127,7 @@ All text goes through `src/components/ui/typography.tsx`: `Title`, `Paragraph`, 
 
 - **Interactive states**: Every button, link, input, and card trigger must visibly style `default`, `hover`, `focus-visible`, `active`, `disabled`, and `loading` / `aria-invalid`.
 - **Data view states**: Every data block defines `loading`, `empty` (with next action), `error` (explaining what happened + how to retry, never apologizing), and `success`.
-- **Result of a write**: a notification (`src/components/ui/toast.tsx`): top right, below the header from `lg`, success for 5 seconds, errors for 10. `Alert` is for messages that belong to the page. Add-to-cart must show confirmation.
+- **Result of a write**: a notification (`src/components/ui/toast.tsx`): top right corner of the window, over the header, success for 5 seconds, errors for 10. `Alert` is for messages that belong to the page. Add-to-cart must show confirmation.
 - **Motion**: Use `duration-fast` (`120ms`), `duration-base` (`200ms`), or `duration-slow` (`320ms`) with `ease-standard` / `ease-out`. Avoid decorative entrance animations on every card. `prefers-reduced-motion: reduce` collapses motion automatically.
 - **Accessibility**: Semantic HTML first (`<button>`, `<a>`, `<nav>`, `<main>`), explicit `<label>` for inputs, descriptive `alt` on product images, `44px` minimum touch targets on primary interactive elements, and `lucide-react` icons with `aria-hidden="true"` when paired with text (or `aria-label` when standalone).
 
