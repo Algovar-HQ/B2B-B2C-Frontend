@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AddressesPage() {
   return (
     <>
-      <AccountHeading sample title="Addresses" />
+      <AccountHeading title="Addresses" />
       <Suspense fallback={<LoadingText>Loading your addresses</LoadingText>}>
         <AddressesView />
       </Suspense>

@@ -42,9 +42,6 @@ export type { LabelProps } from "./label";
 export { Radio } from "./radio";
 export type { RadioProps } from "./radio";
 
-export { Select } from "./select";
-export type { SelectProps } from "./select";
-
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
 export { Textarea } from "./textarea";

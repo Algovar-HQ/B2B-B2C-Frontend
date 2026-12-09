@@ -86,7 +86,7 @@ export default function FormField<Values extends FieldValues>({
   }
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id} className={field.hideLabel ? "sr-only" : undefined}>{label}</Label>
       {control}
       {message}
     </div>

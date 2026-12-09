@@ -2,27 +2,48 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useApplyForBusinessAccount } from "@/hooks/use-business-account";
-import { verificationSchema, type ContactDetails } from "@/schemas/businessAccount.schema";
+import { useCreateBusiness, useRegisterBusinessAccount } from "@/hooks/queries/use-business-account";
+import {
+  verificationSchema,
+  type ContactDetails,
+  type VerificationDetails,
+} from "@/schemas/businessAccount.schema";
 import type { Market } from "@/types/market";
 
-type VerificationFormProps = { contact: ContactDetails; market?: Market };
+type VerificationFormProps = {
+  contact: ContactDetails;
+  market?: Market;
+  /** A signed-in business account: what it runs. The company or store is created at once. */
+  signedInRole?: "buy" | "sell";
+  /** A visitor: the account exists and the code went to its email. Signed in: the application was sent. */
+  onSubmitted: (details: VerificationDetails) => void;
+};
 
-export default function VerificationForm({ contact, market }: VerificationFormProps) {
+export default function VerificationForm({
+  contact,
+  market,
+  signedInRole,
+  onSubmitted,
+}: VerificationFormProps) {
+  const register = useRegisterBusinessAccount(contact, market);
+  const create = useCreateBusiness(contact, market);
+
   return (
     <Form
       schema={verificationSchema}
       defaultValues={{
-        role: "buy",
+        role: signedInRole ?? "buy",
         registrationNumber: "",
         taxId: "",
         address: "",
         fullName: "",
         jobTitle: "",
         authorized: false,
+        terms: false,
       }}
-      mutation={useApplyForBusinessAccount(contact)}
-      submitLabel="Send application"
+      mutation={signedInRole ? create : register}
+      onSuccess={(answer, details) => onSubmitted(details)}
+      submitLabel={signedInRole ? "Send application" : "Create account"}
       wideSubmit
       sections={[
         {
@@ -32,6 +53,8 @@ export default function VerificationForm({ contact, market }: VerificationFormPr
               name: "role",
               type: "radio",
               label: "What will your company do?",
+              // The account already buys or sells.
+              showWhen: () => !signedInRole,
               options: [
                 { value: "buy", label: "Buy" },
                 { value: "sell", label: "Sell" },
@@ -94,6 +117,11 @@ export default function VerificationForm({ contact, market }: VerificationFormPr
               description:
                 "Utility bill of the last 3 months, phone bill, bank statement, lease or tax registration. PDF, JPG or PNG, up to 5 MB",
             },
+          ],
+        },
+        {
+          fields: [
+            { name: "terms", type: "checkbox", label: "I accept the terms of use and the privacy policy" },
           ],
         },
       ]}

@@ -2,15 +2,15 @@
 "use client";
 
 import { Form } from "@/components/common";
-import { useSaveNotifications } from "@/hooks/use-account";
+import { useSaveNotifications } from "@/hooks/queries/use-account";
 import { notificationsSchema } from "@/schemas/account.schema";
 
-/** Offers are off until the customer turns them on. */
-export default function NotificationsForm() {
+/** `offers` is the saved choice: off until the customer turns it on. */
+export default function NotificationsForm({ offers = false }: { offers?: boolean }) {
   return (
     <Form
       schema={notificationsSchema}
-      defaultValues={{ messages: true, quotes: true, offers: false }}
+      defaultValues={{ messages: true, quotes: true, offers }}
       mutation={useSaveNotifications()}
       submitLabel="Save notifications"
       sections={[

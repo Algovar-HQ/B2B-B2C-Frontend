@@ -1,7 +1,7 @@
 // coding-standard: maintained
 import { ChevronRight, Info, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { Badge, Paragraph, Text, Title } from "@/components/ui";
+import { Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { cn, sanitize } from "@/lib/utils";
@@ -50,7 +50,6 @@ export default function ProductOverview({ product, reviews, attributes, customiz
                 <Text>{product?.sold}</Text>
               </>
             )}
-            <Badge variant="outline">Sample data</Badge>
           </div>
         </div>
 

@@ -6,10 +6,11 @@ import { Suspense } from "react";
 import { HoverGallery } from "@/components/common";
 import CountryFlag from "@/components/common/CountryFlag";
 import WishlistToggle from "@/components/product/WishlistToggle";
-import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
+import { chatContact } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
-import { searchHref } from "@/lib/searchHref";
+import { similarHref } from "@/lib/searchHref";
 import { sanitize } from "@/lib/utils";
 import type { Supplier } from "@/types/supplier";
 import ChatButton from "./ChatButton";
@@ -58,7 +59,6 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               <CountryFlag code={supplier?.country} className="h-3 w-4.5" />
               {supplier?.country}
             </Text>
-            <Badge variant="outline">Sample data</Badge>
           </div>
           <Paragraph className="mt-2 flex flex-wrap items-center gap-x-1.5 leading-4.5">
             {supplier?.verified && <VerifiedMark />}
@@ -73,7 +73,7 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               className="size-8 min-h-0 border-0 text-border-strong hover:bg-transparent [&_svg]:fill-current"
             />
           </Suspense>
-          <ChatButton pill name={supplier?.name} responseTime={supplier?.responseTime} className={roundButtonClassName} />
+          <ChatButton pill contact={chatContact(supplier)} className={roundButtonClassName} />
           <Button asChild variant="outline" className={`${roundButtonClassName} rounded-full border-foreground px-4`}>
             <Link href="/account/messages" target="_blank">
               Contact us
@@ -122,7 +122,7 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               {/* Over the picture only: the frame lets clicks through to the product. */}
               <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square">
                 <Link
-                  href={searchHref({ category: product?.category })}
+                  href={similarHref(product?.slug)}
                   aria-label={`Find similar to ${product?.title}`}
                   className="pointer-events-auto absolute bottom-1 left-1 flex size-9 items-center justify-center rounded-full bg-surface hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                 >

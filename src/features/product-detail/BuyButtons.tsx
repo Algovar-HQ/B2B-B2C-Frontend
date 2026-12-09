@@ -6,12 +6,13 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { ChatButton } from "@/components/supplier";
 import { Button } from "@/components/ui";
 import type { AddToCartDetails } from "@/schemas/cart.schema";
+import { chatProduct } from "@/lib/chatTopics";
+import type { ChatContact } from "@/types/chat";
 import type { ProductDetail } from "@/types/product";
-import type { Supplier } from "@/types/supplier";
 
 type BuyButtonsProps = {
-  product: Pick<ProductDetail, "slug" | "inStock" | "minOrder">;
-  supplier?: Pick<Supplier, "name" | "responseTime">;
+  product: Pick<ProductDetail, "slug" | "inStock" | "minOrder" | "title" | "image" | "price" | "moq">;
+  supplier?: ChatContact;
 };
 
 const pillClassName = "h-12 w-full rounded-full text-sm font-bold";
@@ -31,7 +32,9 @@ export default function BuyButtons({ product, supplier }: BuyButtonsProps) {
       <Button asChild variant="outline" className={`${pillClassName} border-foreground`}>
         <Link href={`/rfq?product=${slug}${valid ? `&quantity=${quantity}` : ""}`}>Request a quote</Link>
       </Button>
-      {supplier && <ChatButton pill {...supplier} className="h-12 w-full text-sm font-bold" />}
+      {supplier && (
+        <ChatButton pill contact={supplier} product={chatProduct(product)} className="h-12 w-full text-sm font-bold" />
+      )}
     </div>
   );
 }

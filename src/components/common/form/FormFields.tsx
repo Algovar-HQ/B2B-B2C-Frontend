@@ -21,12 +21,15 @@ function isRequired<Values extends FieldValues>(schema: ZodType, field: FieldCon
 type FormFieldsProps<Values extends FieldValues> = {
   schema: ZodType<Values, Values>;
   sections: FormSection<Values>[];
+  /** Fields 10px apart, as in the header panels. */
+  compact?: boolean;
 };
 
 /** The sections of a `Form`. Only a form with its own layout renders it directly. */
 export default function FormFields<Values extends FieldValues>({
   schema,
   sections,
+  compact,
 }: FormFieldsProps<Values>) {
   const { control } = useFormContext<Values>();
   const values = useWatch({ control }) as Values;
@@ -36,7 +39,7 @@ export default function FormFields<Values extends FieldValues>({
       {title && (
         <Title level={3} as="legend" className="mb-4">{title}</Title>
       )}
-      <div className={cn("grid gap-4", columns === 2 && "sm:grid-cols-2")}>
+      <div className={cn("grid", compact ? "gap-1" : "gap-4", columns === 2 && "sm:grid-cols-2")}>
         {fields.map((field, index) =>
           field.showWhen && !field.showWhen(values) ? null : (
             // The index allows one name to appear in several exclusive variants.

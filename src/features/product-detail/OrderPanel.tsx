@@ -1,14 +1,14 @@
 // coding-standard: maintained
 import { Paragraph, Title } from "@/components/ui";
 import type { ProductDetail } from "@/types/product";
-import type { Supplier } from "@/types/supplier";
+import type { ChatContact } from "@/types/chat";
 import BuyButtons from "./BuyButtons";
-import OrderProtection from "./OrderProtection";
+import { OrderProtection } from "@/components/product";
 import OrderSubtotal from "./OrderSubtotal";
 
 type OrderPanelProps = {
   product: ProductDetail;
-  supplier?: Pick<Supplier, "name" | "responseTime">;
+  supplier?: ChatContact;
 };
 
 /** Right column of the product page as on the reference site: shipping, the subtotal, order protection and the buttons. */

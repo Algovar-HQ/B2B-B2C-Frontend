@@ -2,11 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siApple, siGoogleplay, type SimpleIcon } from "simple-icons";
+import QrCode from "@/components/common/QrCode";
 import { Paragraph, Title } from "@/components/ui";
 import { env } from "@/lib/env";
 import { siteData } from "@/lib/site";
 import BrandIcon from "../BrandIcon";
-import SiteQrCode from "./SiteQrCode";
 
 const stores: { icon: SimpleIcon; small: string; name: string }[] = [
   { icon: siGoogleplay, small: "Get it on", name: "Google Play" },
@@ -36,7 +36,7 @@ export default function AboutPanel() {
         <Title level={4} as="p" className="leading-5.5 font-bold">Get the {env.NEXT_PUBLIC_APP_NAME} app</Title>
         <Paragraph size="xs" tone="muted" className="mt-1.5 leading-4.5">{app.text}</Paragraph>
         <div className="mt-4 flex gap-3">
-          <SiteQrCode label={app.qr} />
+          <QrCode label={app.qr} className="size-22" />
           {/* Sample badges: the apps do not exist yet, so they lead nowhere. */}
           <ul className="flex flex-col gap-2">
             {stores.map(({ icon, small, name }) => (

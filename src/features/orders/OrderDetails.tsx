@@ -25,7 +25,7 @@ export default async function OrderDetails({ params }: OrderDetailsProps) {
   return (
     <>
       <Breadcrumb items={[{ label: "Orders", href: "/account/orders" }, { label: id }]} />
-      <AccountHeading sample title={`Order ${id}`}>
+      <AccountHeading title={`Order ${id}`}>
         <Button asChild variant="outline">
           <Link href={`/account/orders/${id}/invoice`}>Invoice</Link>
         </Button>

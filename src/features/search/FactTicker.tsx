@@ -17,9 +17,10 @@ export default function FactTicker({ facts }: { facts: string[] }) {
         style={{ transform: `translateY(-${index * 1.875}rem)` }}
       >
         {facts.map((fact, factIndex) => (
-          <li key={fact} aria-hidden={factIndex !== index} className="flex h-7.5 items-center gap-2 truncate">
+          <li key={fact} aria-hidden={factIndex !== index} className="flex h-7.5 items-center gap-2">
             <span aria-hidden="true" className="size-1 shrink-0 rounded-full bg-foreground" />
-            {fact}
+            {/* In its own box: a flex row does not end its text with an ellipsis. */}
+            <span className="truncate">{fact}</span>
           </li>
         ))}
       </ul>

@@ -41,7 +41,6 @@ export function addressFields<Values extends AddressDetails>(markets: Market[]) 
       label: "Destination country",
       placeholder: "Choose a country",
       options: marketOptions(markets),
-      inputProps: { autoComplete: "country" },
       onChange: (form) => {
         form.resetField("region");
         form.resetField("postalCode");

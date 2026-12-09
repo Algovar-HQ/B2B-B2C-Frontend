@@ -1,11 +1,12 @@
+// coding-standard: maintained
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label, Legend } from "@/components/ui/label";
 import { Radio } from "@/components/ui/radio";
-import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Paragraph } from "@/components/ui/typography";
+import SelectDemo from "./SelectDemo";
 import ShowcaseSection from "./ShowcaseSection";
 
 export default function FormShowcase() {
@@ -50,14 +51,7 @@ export default function FormShowcase() {
 
         <div className="space-y-1.5">
           <Label htmlFor="category">Category</Label>
-          <Select id="category" name="category" defaultValue="apparel">
-            <option value="apparel">Apparel</option>
-            <option value="electronics">Electronics</option>
-            <option value="home">Home &amp; Garden</option>
-            <option value="other" disabled>
-              Coming soon
-            </option>
-          </Select>
+          <SelectDemo />
         </div>
 
         <div className="space-y-1.5 sm:col-span-2">

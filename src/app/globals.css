@@ -44,6 +44,10 @@
   --color-hub-4: var(--hub-4);
   --color-hub-5: var(--hub-5);
   --color-pick-info: var(--pick-info);
+  --color-delivery-select: var(--delivery-select);
+  --color-saving: var(--saving);
+  --color-certificate-tag: var(--certificate-tag);
+  --color-certificate-tag-foreground: var(--certificate-tag-foreground);
   --color-sale: var(--sale);
   --color-offer: var(--offer);
   --color-offer-foreground: var(--offer-foreground);
@@ -154,6 +158,10 @@
   --shadow-search-button: var(--shadow-search-button);
   --shadow-float: var(--shadow-float);
   --shadow-card: var(--shadow-card);
+  --shadow-select-menu: var(--shadow-select-menu);
+  --shadow-chat-window: var(--shadow-chat-window);
+  --shadow-panel-footer: var(--shadow-panel-footer);
+  --shadow-cart-summary: var(--shadow-cart-summary);
   --shadow-prompt: var(--shadow-prompt);
 
   /* Containers & spacing */
@@ -225,6 +233,13 @@ body {
 }
 
 @layer base {
+  /* The browser's own scroll bars and controls follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -271,6 +286,25 @@ body {
   }
   &::-webkit-scrollbar-thumb {
     background: var(--foreground);
+  }
+}
+
+/* Thin bar with a rounded light thumb and no track, as the search box of the reference site. */
+@utility scrollbar-slim {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-control);
+  }
+  /* Firefox has no ::-webkit-scrollbar. */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
   }
 }
 

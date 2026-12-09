@@ -13,7 +13,7 @@ export const ToastAction = ToastPrimitive.Action;
 
 export function ToastViewport() {
   return (
-    <ToastPrimitive.Viewport className="fixed top-0 right-0 z-toast flex w-full max-w-sm flex-col gap-2 p-4 outline-none lg:top-(--layout-header-height)" />
+    <ToastPrimitive.Viewport className="fixed top-0 right-0 z-toast flex w-full max-w-sm flex-col gap-2 p-4 outline-none" />
   );
 }
 

@@ -53,7 +53,7 @@ export default function OrderActions({ order, detailsLink = false }: OrderAction
           <Link href={`/account/orders/${id}/return`}>Return or refund</Link>
         </Button>
       )}
-      {supplier && <ChatButton name={supplier.name} responseTime={supplier.responseTime} />}
+      {supplier && <ChatButton contact={supplier} />}
       {status === "pending" && (
         <ConfirmDialog
           triggerLabel="Cancel order"

@@ -6,20 +6,16 @@ import type {
   Conversation,
   Coupon,
   PaymentMethod,
-  Profile,
   QuoteRequest,
   SavedAddress,
 } from "@/types/account";
 
-// Sample account until the API exists. Nobody is signed in.
+// Sample data for the parts of the account the backend does not serve yet. The profile comes from
+// the backend: `useProfile()`.
 
 async function supplierSummary(slug: string) {
   const supplier = await getSupplier(slug);
-  return { slug, name: supplier?.name ?? slug, responseTime: supplier?.responseTime ?? "" };
-}
-
-export async function getProfile(): Promise<Profile> {
-  return account.profile;
+  return { slug, name: supplier?.name ?? slug, responseTime: supplier?.responseTime ?? "", logo: supplier?.logo };
 }
 
 export async function getAddresses(): Promise<SavedAddress[]> {

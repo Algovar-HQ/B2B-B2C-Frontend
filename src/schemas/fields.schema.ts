@@ -42,16 +42,28 @@ export const destinationCountry = (
       message,
     );
 
+const PHONE_PATTERN = /^\+[1-9](?:[ ()-]*\d){6,14}$/;
+const PHONE_MESSAGE = "Start with + and the country code, for example +1 555 010 0000.";
+
 /** International number that starts with the country code. */
 export const phoneText = z
   .string()
   .trim()
-  .regex(
-    /^\+[1-9](?:[ ()-]*\d){6,14}$/,
-    "Start with + and the country code, for example +1 555 010 0000.",
-  );
+  .regex(PHONE_PATTERN, PHONE_MESSAGE);
+
+/** The same number in a field that may stay empty. */
+export const optionalPhoneText = z
+  .string()
+  .trim()
+  .refine((phone) => !phone || PHONE_PATTERN.test(phone), PHONE_MESSAGE);
 
 export const emailText = z
   .string()
   .trim()
   .pipe(z.email("Enter an email address, for example name@example.com."));
+
+/** The code we send by email or text message. */
+export const verificationCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, "Enter the 6-digit code.");

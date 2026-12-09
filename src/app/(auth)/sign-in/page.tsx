@@ -10,6 +10,7 @@ export default function SignInPage() {
       <SignInForm />
       <div className="flex flex-col gap-2">
         <AuthLink label="Forgot your password?" href="/forgot-password" />
+        <AuthLink label="Sign in with a code instead" href="/sign-in/code" />
         <AuthLink question="New here?" label="Create an account" href="/register" />
       </div>
     </AuthPanel>

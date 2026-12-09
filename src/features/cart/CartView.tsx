@@ -1,53 +1,47 @@
 // coding-standard: maintained
-import Link from "next/link";
-import { AmountRow, EmptyState } from "@/components/common";
-import { Button, Card, CardContent, CardHeader, CardTitle, Paragraph } from "@/components/ui";
-import { getCart } from "@/services/cart";
-import { formatMoney } from "@/lib/formatMoney";
-import CartLineItem from "./CartLineItem";
+import { EmptyState } from "@/components/common";
+import { Text } from "@/components/ui";
+import { sanitize } from "@/lib/utils";
+import { getCart, getCartText } from "@/services/cart";
+import CartGroup from "./CartGroup";
+import CartSummary from "./CartSummary";
+import SelectBox from "./SelectBox";
 
+/** The cart as on the reference site: tick boxes for all, each supplier, product and variation, and the order summary. */
 export default async function CartView() {
-  const { items, currency, subtotal } = await getCart();
+  const [cart, text] = await Promise.all([getCart(), getCartText()]);
+  const items = sanitize(cart?.items, "array");
 
-  if (!currency) {
-    return (
-      <EmptyState text="Your cart is empty." href="/search" linkLabel="Browse products" />
-    );
+  if (items.length === 0) {
+    return <EmptyState text={text?.empty?.text ?? ""} href="/search" linkLabel={text?.empty?.link ?? ""} />;
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-3">
-      <ul className="border-t border-border lg:col-span-2">
-        {items.map((item) => (
-          <CartLineItem key={item.key} item={item} />
+    <div className="flex flex-col items-start gap-7 lg:flex-row">
+      <div className="w-full min-w-0 flex-1">
+        <div className="flex items-center gap-3 sm:gap-6">
+          <SelectBox
+            keys={items.map((item) => item?.key)}
+            selectedCount={sanitize(cart?.selectedItems, "array").length}
+            label={text?.selectAll ?? ""}
+          />
+          <div className="flex flex-1 items-center gap-5">
+            <Text className="text-base leading-5.5 font-semibold">
+              {text?.selectAll} ({items.length})
+            </Text>
+            <span aria-hidden="true" className="h-px flex-1 bg-border-strong" />
+          </div>
+        </div>
+        {sanitize(cart?.groups, "array").map((group) => (
+          <CartGroup
+            key={group?.supplier?.slug ?? "none"}
+            supplier={group?.supplier}
+            products={group?.products}
+            text={text}
+          />
         ))}
-      </ul>
-
-      <Card className="lg:sticky lg:top-(--layout-header-height)">
-        <CardHeader>
-          <CardTitle as="h2">Summary</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <AmountRow label={`Subtotal (${currency})`} value={formatMoney(subtotal, currency)} />
-          <Paragraph size="xs" tone="muted" className="mt-2">
-            Shipping, tax and duties are not included.
-          </Paragraph>
-          {items.every((item) => item.product.inStock) ? (
-            <Button asChild className="mt-4 w-full">
-              <Link href="/checkout">Go to checkout</Link>
-            </Button>
-          ) : (
-            <>
-              <Button disabled className="mt-4 w-full">
-                Go to checkout
-              </Button>
-              <Paragraph size="xs" tone="accent" className="mt-2">
-                Remove the out-of-stock items to continue.
-              </Paragraph>
-            </>
-          )}
-        </CardContent>
-      </Card>
+      </div>
+      <CartSummary cart={cart} text={text?.summary} />
     </div>
   );
 }

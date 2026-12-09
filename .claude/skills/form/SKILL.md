@@ -1,6 +1,6 @@
 ---
 name: form
-description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + mutation hook + Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
+description: How to build forms in this project with the schema-driven Form component (React Hook Form + Zod + a mutation hook that calls the backend, or a Server Action). Use whenever creating or editing a form, a form field or form validation. Prefer it over hand-written form, label and error markup.
 ---
 
 # Form (schema-driven)
@@ -29,26 +29,39 @@ export const contactSchema = z.object({
 export type ContactDetails = z.infer<typeof contactSchema>;
 ```
 
-**2. Server Action** in `src/lib/actions/<domain>.ts`. It validates again with the same schema, because an
-action is a public endpoint. Check the user and their permission here too, once accounts exist.
+**2. Endpoint** in `src/lib/api/<domain>.ts`, with the body and answer as the backend names them.
+
+```ts
+export const contactApi = {
+  send: (data: { email: string; topic: string; order_number?: string }) =>
+    api.post<{ message?: string }>("/contact", data),
+};
+```
+
+**3. Mutation hook** in `src/hooks/queries/use-<domain>.ts`. It turns the form values into the body.
+
+```ts
+export const useSendContact = () =>
+  useMutation<FormResult, Error, ContactDetails>({
+    mutationFn: ({ email, topic, orderNumber }) =>
+      contactApi.send({ email, topic, order_number: orderNumber || undefined }),
+  });
+```
+
+The backend's `message` becomes the success notification and its field errors appear below the fields,
+see "Writes and notifications" in `AGENTS.md`. Return `{}` when the page shows the result itself.
+
+**While the backend lacks the endpoint**, use a Server Action in `src/lib/actions/<domain>.ts` instead of steps
+2 and 3. It validates again with the same schema, because an action is a public endpoint. Its hook is in
+`src/hooks/use-<domain>.ts`: `useMutation({ mutationFn: callAction(sendContact) })`.
 
 ```ts
 "use server";
 
 export async function sendContact(input: ContactDetails): Promise<FormResult<ContactDetails>> {
   const { fieldErrors } = validateForm(contactSchema, input);
-  if (fieldErrors) return { fieldErrors };
-  // Call lib/api here, then updateTag(...).
-  return { message: "Message sent" };
+  return fieldErrors ? { fieldErrors } : { error: "Messages are not available yet." };
 }
-```
-
-What it returns decides the notification, see "Writes and notifications" in `AGENTS.md`.
-
-**3. Mutation hook** in `src/hooks/use-<domain>.ts`.
-
-```ts
-export const useSendContact = () => useMutation({ mutationFn: callAction(sendContact) });
 ```
 
 **4. Form** in `src/features/<feature>/`, as a Client Component: the fields can hold functions.
@@ -100,11 +113,11 @@ Existing forms to copy from: `src/features/auth/RegisterForm.tsx` (one column),
 | `schema` | Zod object. Its input and output types must match: no `z.coerce`, no type-changing `transform` |
 | `defaultValues` | A value for **every** field: `""` for text, `false` for a checkbox. When they change, fields the user has not touched follow |
 | `mutation` | The hook of step 3 |
-| `onSuccess?` | `(answer, values)`. What else happens after success: close a panel, next step, `router.push`. The action must not call `redirect()` |
+| `onSuccess?` | `(answer, values)`. What else happens after success: close a panel, next step, `router.push`. The action must not call `redirect()`. `answer` has the type the hook answers with, such as `SignInResult` with its `mfaToken` |
 | `sections` | `{ title?, columns?: 1 \| 2, fields }[]`. Two columns start at the `sm` breakpoint |
 | `submitLabel` | Says what happens: "Create account", not "Submit" |
 | `wideSubmit?` | Submit button as wide as the form, for a narrow column |
-| `submitVariant?` | `"cta"`: the rounded 36px button of the header panels |
+| `submitVariant?` | `"cta"`: the rounded 36px button and the tight spacing (fields 10px apart) of the header panels |
 | `children` | Own layout instead of `sections` and `submitLabel`, see below |
 
 ## Own layout
@@ -118,16 +131,17 @@ instead of `sections` and `submitLabel`, and render these inside:
 
 ## Field config
 
-Every field has `name`, `type`, `label`, and can have `description`, `required`, `fullWidth`, `showWhen`
+Every field has `name`, `type`, `label`, and can have `hideLabel`, `description`, `required`, `fullWidth`, `showWhen`
 and `onChange`.
 
 | `type` | Extra |
 |---|---|
 | `text`, `email`, `tel`, `password`, `date` | `inputProps?` |
 | `textarea` | `inputProps?` |
-| `select` | `options`, `placeholder?` (an empty first option), `inputProps?` |
+| `select` | `options`, `placeholder?` (an empty first option, also shown while nothing is chosen). Renders the shared `Select`, not a native one |
 | `radio` | `options`, shown side by side as boxes; `image` in an option replaces its text |
 | `checkbox` | none, the value is a boolean |
+| `code` | `send(values)` (the `mutateAsync` of the hook that sends the code), `sendTo?` (fields checked before sending), `sent?` (the code went out before the form opened). A 6-digit code beside Send code, which waits 60 seconds before it sends again. Schema: `verificationCode` from `src/schemas/fields.schema.ts` |
 | `file` | `accept`. Schema: `uploadedFile(mimeTypes, message)` from `src/schemas/fields.schema.ts`. Leave the field out of `defaultValues`. A Server Action takes 1 MB in total: do not send files through it |
 | `custom` | `render(props)`, see below |
 
@@ -138,6 +152,8 @@ and `onChange`.
 - **`inputProps`:** always set `autoComplete` for personal details and passwords.
 - **`description`** is the hint below the control. The error replaces it.
 - **`fullWidth`** takes the whole row in a two-column section.
+- **`hideLabel`** keeps the label for screen readers only, where a placeholder or the panel title says what to enter
+  (the delivery panel of the header).
 
 ## Dependent fields
 

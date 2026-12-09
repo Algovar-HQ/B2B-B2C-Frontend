@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function AccountPage() {
   return (
     <>
-      <AccountHeading sample title="My account" />
+      <AccountHeading title="My account" />
       <Suspense fallback={<LoadingText>Loading your account</LoadingText>}>
         <section className="mb-8">
           <Title level={2} className="mb-4">Orders</Title>

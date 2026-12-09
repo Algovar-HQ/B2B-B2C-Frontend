@@ -84,7 +84,6 @@ export default function RfqForm({
               label: "Destination country",
               placeholder: "Choose a country",
               options: marketOptions(markets),
-              inputProps: { autoComplete: "country" },
             },
             { name: "neededBy", type: "date", label: "Needed by" },
           ],

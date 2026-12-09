@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function MessagesPage({ searchParams }: PageProps<"/account/messages">) {
   return (
     <>
-      <AccountHeading sample title="Messages" />
+      <AccountHeading title="Messages" />
       <Suspense fallback={<LoadingText>Loading your messages</LoadingText>}>
         <MessagesView searchParams={searchParams} />
       </Suspense>

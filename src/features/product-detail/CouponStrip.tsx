@@ -1,11 +1,11 @@
 // coding-standard: maintained
 import { ChevronRight, TicketPercent } from "lucide-react";
 import { Modal } from "@/components/common";
-import { Badge, Button, Paragraph, Text, Title } from "@/components/ui";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { formatMoney } from "@/lib/formatMoney";
 import type { ProductDetail } from "@/types/product";
 
-/** Coupon line below the prices; it opens the store coupons. Sample coupon: checkout does not take coupons yet. */
+/** Coupon line below the prices; it opens the store coupons. */
 export default function CouponStrip({ coupon, currency }: Pick<ProductDetail, "coupon" | "currency">) {
   const amount = formatMoney(coupon?.amount, currency);
   const minimum = formatMoney(coupon?.minimumOrder, currency);
@@ -27,9 +27,7 @@ export default function CouponStrip({ coupon, currency }: Pick<ProductDetail, "c
         </Button>
       }
     >
-      <Title level={4} as="h3" className="flex items-center gap-2">
-        Store coupons <Badge variant="outline">Sample data</Badge>
-      </Title>
+      <Title level={4} as="h3">Store coupons</Title>
       <div className="mt-3 overflow-hidden rounded-xl bg-offer sm:max-w-84">
         <Text className="block bg-sale/10 px-3 py-1 text-xs leading-4 text-sale">Store</Text>
         <div className="px-3 py-3">
@@ -42,7 +40,7 @@ export default function CouponStrip({ coupon, currency }: Pick<ProductDetail, "c
           </Paragraph>
         </div>
         <Paragraph size="xs" tone="muted" className="border-t border-surface px-3 py-2">
-          Valid for products of this store only. Checkout does not take coupons yet.
+          Valid for products of this store only.
         </Paragraph>
       </div>
     </Modal>

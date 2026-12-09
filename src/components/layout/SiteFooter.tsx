@@ -1,46 +1,12 @@
 // coding-standard: maintained
-import {
-  siAmericanexpress,
-  siApplepay,
-  siDinersclub,
-  siDiscover,
-  siFacebook,
-  siGooglepay,
-  siInstagram,
-  siJcb,
-  siMastercard,
-  siPaypal,
-  siTiktok,
-  siVisa,
-  siX,
-  siYoutube,
-  type SimpleIcon,
-} from "simple-icons";
-import { Paragraph, Title } from "@/components/ui";
-import { env } from "@/lib/env";
+import { Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import BrandIcon from "./BrandIcon";
+import { brandIcons } from "./brandIcons";
+import FooterBar from "./FooterBar";
 import FooterLink from "./FooterLink";
 
-const { columns, social, paymentMethods, areas, legal } = siteData.footer;
-
-/** Logos by the name used in the footer content. A name without one is shown as text. */
-const brandIcons: Record<string, SimpleIcon | undefined> = {
-  Visa: siVisa,
-  Mastercard: siMastercard,
-  "American Express": siAmericanexpress,
-  "Apple Pay": siApplepay,
-  PayPal: siPaypal,
-  "Google Pay": siGooglepay,
-  Discover: siDiscover,
-  "Diners Club": siDinersclub,
-  JCB: siJcb,
-  Facebook: siFacebook,
-  X: siX,
-  Instagram: siInstagram,
-  YouTube: siYoutube,
-  TikTok: siTiktok,
-};
+const { columns, social, paymentMethods } = siteData.footer;
 
 /** Footer of the marketplace layout: link columns, payment methods and the legal bar. */
 export default function SiteFooter() {
@@ -95,23 +61,7 @@ export default function SiteFooter() {
             })}
           </div>
         </div>
-        <div className="flex flex-col items-center gap-3 bg-surface-muted px-7.5 py-5 text-center text-sm leading-4.5 text-muted-foreground">
-          <ul aria-label="Marketplace areas" className="flex flex-wrap justify-center gap-1.5">
-            {areas.map((link) => (
-              <li key={link.label} className="before:pr-1.5 before:content-['|'] first:before:hidden">
-                <FooterLink {...link} />
-              </li>
-            ))}
-          </ul>
-          <ul aria-label="Legal" className="flex flex-wrap justify-center gap-1.5">
-            {legal.map((link) => (
-              <li key={link.label} className="before:pr-1.5 before:content-['·'] first:before:hidden">
-                <FooterLink {...link} />
-              </li>
-            ))}
-          </ul>
-          <Paragraph tone="muted">&copy; {env.NEXT_PUBLIC_APP_NAME}. All rights reserved.</Paragraph>
-        </div>
+        <FooterBar />
       </div>
     </footer>
   );

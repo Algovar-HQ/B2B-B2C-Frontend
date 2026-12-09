@@ -1,7 +1,7 @@
 [
   {
-    "slug": "supplier-a",
-    "name": "Supplier A",
+    "slug": "amberline-apparel",
+    "name": "Amberline Apparel Co., Ltd.",
     "type": "Manufacturer",
     "country": "PK",
     "years": "3 yrs",
@@ -10,7 +10,7 @@
     "responseTime": "2 hours",
     "onTimeDispatch": "97.5%",
     "averageDispatch": "3 days",
-    "logo": "/logos/supplier-a.svg",
+    "logo": "/logos/amberline-apparel.svg",
     "region": "Punjab",
     "verified": true,
     "staff": "60+ staff",
@@ -19,15 +19,15 @@
     "factoryImages": [
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier A"
+        "alt": "Factory building of Amberline Apparel Co., Ltd."
       },
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier A"
+        "alt": "Production line of Amberline Apparel Co., Ltd."
       },
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier A"
+        "alt": "Warehouse with packed goods of Amberline Apparel Co., Ltd."
       }
     ],
     "productSlugs": [
@@ -36,8 +36,8 @@
     ]
   },
   {
-    "slug": "supplier-b",
-    "name": "Supplier B",
+    "slug": "bayview-home-outdoor",
+    "name": "Bayview Home & Outdoor Co., Ltd.",
     "type": "Manufacturer",
     "country": "CN",
     "years": "6 yrs",
@@ -46,7 +46,7 @@
     "responseTime": "3 hours",
     "onTimeDispatch": "98.2%",
     "averageDispatch": "5 days",
-    "logo": "/logos/supplier-b.svg",
+    "logo": "/logos/bayview-home-outdoor.svg",
     "region": "Guangdong",
     "verified": true,
     "staff": "120+ staff",
@@ -55,15 +55,15 @@
     "factoryImages": [
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier B"
+        "alt": "Production line of Bayview Home & Outdoor Co., Ltd."
       },
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier B"
+        "alt": "Warehouse with packed goods of Bayview Home & Outdoor Co., Ltd."
       },
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier B"
+        "alt": "Factory building of Bayview Home & Outdoor Co., Ltd."
       }
     ],
     "productSlugs": [
@@ -73,8 +73,8 @@
     ]
   },
   {
-    "slug": "supplier-c",
-    "name": "Supplier C",
+    "slug": "cloudpeak-electronics",
+    "name": "Cloudpeak Electronics Co., Ltd.",
     "type": "Trading company",
     "country": "CN",
     "years": "4 yrs",
@@ -83,22 +83,22 @@
     "responseTime": "1 hour",
     "onTimeDispatch": "96.1%",
     "averageDispatch": "2 days",
-    "logo": "/logos/supplier-c.svg",
+    "logo": "/logos/cloudpeak-electronics.svg",
     "region": "Zhejiang",
     "verified": false,
     "live": true,
     "factoryImages": [
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier C"
+        "alt": "Warehouse with packed goods of Cloudpeak Electronics Co., Ltd."
       },
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier C"
+        "alt": "Factory building of Cloudpeak Electronics Co., Ltd."
       },
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier C"
+        "alt": "Production line of Cloudpeak Electronics Co., Ltd."
       }
     ],
     "productSlugs": [
@@ -107,8 +107,8 @@
     ]
   },
   {
-    "slug": "supplier-d",
-    "name": "Supplier D",
+    "slug": "dragonport-mobile",
+    "name": "Dragonport Mobile Ltd.",
     "type": "Trading company",
     "country": "HK",
     "years": "2 yrs",
@@ -117,22 +117,22 @@
     "responseTime": "1 hour",
     "onTimeDispatch": "99.0%",
     "averageDispatch": "2 days",
-    "logo": "/logos/supplier-d.svg",
+    "logo": "/logos/dragonport-mobile.svg",
     "region": "Kowloon",
     "verified": false,
     "live": false,
     "factoryImages": [
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier D"
+        "alt": "Factory building of Dragonport Mobile Ltd."
       },
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier D"
+        "alt": "Production line of Dragonport Mobile Ltd."
       },
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier D"
+        "alt": "Warehouse with packed goods of Dragonport Mobile Ltd."
       }
     ],
     "productSlugs": [
@@ -140,8 +140,8 @@
     ]
   },
   {
-    "slug": "supplier-e",
-    "name": "Supplier E",
+    "slug": "emberleaf-textiles",
+    "name": "Emberleaf Textiles Pvt. Ltd.",
     "type": "Manufacturer",
     "country": "IN",
     "years": "5 yrs",
@@ -150,7 +150,7 @@
     "responseTime": "4 hours",
     "onTimeDispatch": "95.4%",
     "averageDispatch": "4 days",
-    "logo": "/logos/supplier-e.svg",
+    "logo": "/logos/emberleaf-textiles.svg",
     "region": "Rajasthan",
     "verified": true,
     "staff": "40+ staff",
@@ -159,15 +159,15 @@
     "factoryImages": [
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier E"
+        "alt": "Production line of Emberleaf Textiles Pvt. Ltd."
       },
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier E"
+        "alt": "Warehouse with packed goods of Emberleaf Textiles Pvt. Ltd."
       },
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier E"
+        "alt": "Factory building of Emberleaf Textiles Pvt. Ltd."
       }
     ],
     "productSlugs": [
@@ -176,8 +176,8 @@
     ]
   },
   {
-    "slug": "supplier-f",
-    "name": "Supplier F",
+    "slug": "funwood-toys",
+    "name": "Funwood Toys Co., Ltd.",
     "type": "Manufacturer",
     "country": "CN",
     "years": "8 yrs",
@@ -186,7 +186,7 @@
     "responseTime": "2 hours",
     "onTimeDispatch": "98.8%",
     "averageDispatch": "4 days",
-    "logo": "/logos/supplier-f.svg",
+    "logo": "/logos/funwood-toys.svg",
     "region": "Fujian",
     "verified": true,
     "staff": "90+ staff",
@@ -195,15 +195,15 @@
     "factoryImages": [
       {
         "src": "/factory/warehouse.svg",
-        "alt": "Warehouse with packed goods of Supplier F"
+        "alt": "Warehouse with packed goods of Funwood Toys Co., Ltd."
       },
       {
         "src": "/factory/building.svg",
-        "alt": "Factory building of Supplier F"
+        "alt": "Factory building of Funwood Toys Co., Ltd."
       },
       {
         "src": "/factory/line.svg",
-        "alt": "Production line of Supplier F"
+        "alt": "Production line of Funwood Toys Co., Ltd."
       }
     ],
     "productSlugs": [

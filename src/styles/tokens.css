@@ -109,6 +109,12 @@
   --palette-hub-4: #c45516;
   --palette-hub-5: #378276;
   --palette-pick-info: #0066cc;
+  /* Delivery panel of the header (alibaba.com look, owner's decision): border of the country box */
+  --palette-delivery-select: #2684ff;
+  /* Cart panel and cart page (alibaba.com look, owner's decision): savings, certificate tags */
+  --palette-saving: #f7421e;
+  --palette-certificate-tag: #e7f4ff;
+  --palette-certificate-tag-foreground: #0a3d8f;
   /* Sale red of discounts (alibaba.com look, owner's decision): worldwide picks and the product page */
   --palette-sale: #de0505;
   /* Product page (alibaba.com look, owner's decision): coupon and offer text, protection icons, the sale strip */
@@ -225,6 +231,10 @@
   --hub-4: var(--palette-hub-4);
   --hub-5: var(--palette-hub-5);
   --pick-info: var(--palette-pick-info);
+  --delivery-select: var(--palette-delivery-select);
+  --saving: var(--palette-saving);
+  --certificate-tag: var(--palette-certificate-tag);
+  --certificate-tag-foreground: var(--palette-certificate-tag-foreground);
   --sale: var(--palette-sale);
   --offer: var(--palette-offer-50);
   --offer-foreground: var(--palette-offer-800);
@@ -301,6 +311,11 @@
   --shadow-search-button: inset 0 0 8px rgb(255 255 255 / 0.4); /* soft light inside the search button */
   --shadow-float: 0 2px 6px 2px rgb(0 0 0 / 0.12);     /* home page: pills, carousel arrows, side toolbar */
   --shadow-card: 0 0 8px rgb(0 0 0 / 0.06);           /* cards of the product page */
+  --shadow-select-menu: 0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1); /* country list of the delivery panel */
+  --shadow-chat-window: -4px -4px 14px rgb(0 0 0 / 0.1); /* chat window at the bottom right */
+  --surface-sale-tag: linear-gradient(90deg, #ff1a4b, #ff4d6d); /* SALE tag of the cart */
+  --shadow-panel-footer: 0 -2px 6px 2px rgb(0 0 0 / 0.12); /* fixed footer of the cart panel */
+  --shadow-cart-summary: 0 -4px 20px rgb(0 0 0 / 0.06);    /* order summary of the cart page */
   --shadow-prompt: 0 0 8px rgb(250 100 0 / 0.12);      /* prompt box of AI Mode */
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
@@ -330,6 +345,10 @@
   --offer: var(--palette-accent-900);
   --offer-foreground: var(--palette-primary-300);
   --shadow-card: 0 0 8px rgb(0 0 0 / 0.5);
+  --shadow-select-menu: 0 0 0 1px rgb(255 255 255 / 0.12), 0 4px 11px rgb(0 0 0 / 0.5);
+  --shadow-chat-window: 0 0 0 1px rgb(255 255 255 / 0.12), -4px -4px 14px rgb(0 0 0 / 0.5);
+  --shadow-panel-footer: 0 -2px 6px 2px rgb(0 0 0 / 0.5);
+  --shadow-cart-summary: 0 -4px 20px rgb(0 0 0 / 0.5);
 
   --background: var(--palette-neutral-950);
   --foreground: var(--palette-neutral-50);
@@ -378,6 +397,10 @@
 
   --promo-foreground: var(--palette-neutral-0);
   --backdrop: rgb(0 0 0 / 0.72);
+
+  /* Tinted cards (dropshipping, search suggestions, recommended suppliers): a warm tint of the dark surface. */
+  --menu-deal: color-mix(in srgb, var(--palette-primary-500) 10%, var(--palette-neutral-900));
+  --menu-deal-border: color-mix(in srgb, var(--palette-primary-500) 28%, var(--palette-neutral-900));
 
   --sidebar: var(--palette-neutral-900);
   --ai-intro: var(--palette-neutral-950);

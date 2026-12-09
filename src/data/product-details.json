@@ -89,8 +89,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "Textile test report",
+        "description": "Fabric safety and color fastness"
       }
     ]
   },
@@ -265,8 +265,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "CE",
+        "description": "European conformity"
       }
     ]
   },
@@ -351,8 +351,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "CE",
+        "description": "European conformity"
       }
     ]
   },
@@ -658,8 +658,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "EN 71",
+        "description": "Toy safety"
       }
     ]
   },
@@ -813,8 +813,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "FCC",
+        "description": "Radio frequency"
       }
     ]
   },
@@ -958,8 +958,8 @@
     },
     "certificates": [
       {
-        "name": "Certificate A",
-        "description": "Product safety"
+        "name": "EN 71",
+        "description": "Toy safety"
       }
     ]
   }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PaymentsPage() {
   return (
     <>
-      <AccountHeading sample title="Payments and invoices" />
+      <AccountHeading title="Payments and invoices" />
       <Suspense fallback={<LoadingText>Loading your payments</LoadingText>}>
         <PaymentsView />
       </Suspense>

@@ -10,7 +10,7 @@ export default function FileSearchPage() {
       title="Search with File"
       description="Choose a product list or specification to find matching products."
     >
-      <UploadSearchForm kind="document" />
+      <UploadSearchForm />
     </SourcingPanel>
   );
 }

@@ -6,7 +6,7 @@
   "features": [
     { "icon": "design", "title": "AI design", "caption": "From a product photo to a sale poster", "image": "/products/watch-set.svg" },
     { "icon": "trends", "title": "Trend discovery", "caption": "Monthly demand for smart watches", "image": "/products/phone-set.svg" },
-    { "icon": "vetting", "title": "Supplier vetting", "caption": "Supplier A · manufacturer since 2018", "image": "/products/chair-set.svg" },
+    { "icon": "vetting", "title": "Supplier vetting", "caption": "Amberline Apparel · manufacturer since 2018", "image": "/products/chair-set.svg" },
     { "icon": "negotiation", "title": "AI negotiation", "caption": "Could you share your best price and delivery time?", "image": "/products/shirt.svg" },
     { "icon": "sourcing", "title": "Sourcing and comparison", "caption": "Four suppliers compared by price and MOQ", "image": "/products/bag-set.svg" }
   ],
@@ -53,7 +53,7 @@
         "icon": "vetting",
         "title": "Supplier vetting",
         "text": "Look past badges and product pages. See the signals that tell you whether a supplier can meet your needs.",
-        "prompt": "Is Supplier A a good fit for 5,000 units a month?",
+        "prompt": "Is Amberline Apparel a good fit for 5,000 units a month?",
         "image": "/products/chair-set.svg"
       },
       {

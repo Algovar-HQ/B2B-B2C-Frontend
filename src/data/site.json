@@ -43,7 +43,8 @@
     "image": {
       "title": "Find products with a photo",
       "paste": "Paste an image you copied with",
-      "drop": "Drag and drop an image here or upload a file"
+      "drop": "Drag and drop an image here or upload a file",
+      "refine": "Add words to narrow your search"
     },
     "document": {
       "title": "Search with a file",
@@ -64,7 +65,7 @@
   },
   "toolbar": {
     "label": "Shortcuts",
-    "messages": { "label": "Messages", "href": "/account/messages" },
+    "messages": { "label": "Messages" },
     "imageSearch": {
       "label": "Image search",
       "href": "/image-search",
@@ -99,10 +100,11 @@
       "primary": { "label": "Browse products", "href": "/search" },
       "secondary": { "label": "Request a quote", "href": "/rfq" },
       "note": "Order single items for your own customers, or ask suppliers for a quote.",
+      "noteLink": { "label": "Read the buyer guide", "href": "/help/buyer-help-center" },
       "slides": [
-        { "title": "Sell trending products", "text": "Single items, shipped to your customer", "cta": { "label": "Browse products", "href": "/search" }, "image": "/products/watch-set.svg" },
-        { "title": "Custom logo orders", "text": "Ask suppliers for your own branding", "cta": { "label": "Request a quote", "href": "/rfq" }, "image": "/products/bag-set.svg" },
-        { "title": "Ship worldwide", "text": "Choose the country of your customer", "cta": { "label": "See worldwide", "href": "/worldwide" }, "image": "/products/phone-set.svg" }
+        { "eyebrow": "Dropshipping", "title": "Sell trending products", "cta": { "label": "Browse products", "href": "/search" }, "image": "/products/watch-set.svg" },
+        { "eyebrow": "Your own brand", "title": "Custom logo orders", "cta": { "label": "Request a quote", "href": "/rfq" }, "image": "/products/bag-set.svg" },
+        { "eyebrow": "Global reach", "title": "Ship to your customers worldwide", "cta": { "label": "See worldwide", "href": "/worldwide" }, "image": "/products/phone-set.svg" }
       ]
     },
     "about": {
@@ -163,16 +165,28 @@
         }
       ]
     },
-    "account": { "welcome": "Welcome to the marketplace!" },
-    "cart": { "title": "Shopping cart", "empty": "Your cart is empty", "link": "Go to cart" },
+    "account": { "welcome": "Welcome to the marketplace!", "greeting": "Hi," },
+    "cart": {
+      "title": "Shopping cart",
+      "empty": "Your cart is empty",
+      "link": "Go to cart",
+      "subtotal": "Subtotal excl. tax",
+      "savings": "Savings:"
+    },
     "destination": {
-      "title": "Choose your delivery location",
-      "text": "Delivery options and costs depend on the country.",
-      "signIn": "Sign in to add an address"
+      "title": "Specify your location",
+      "text": "Shipping options and fees vary based on your location",
+      "signIn": "Add address",
+      "placeholder": "Select...",
+      "suggestedLabel": "Suggested",
+      "allLabel": "All countries/regions",
+      "noMatch": "No options",
+      "postalCode": "ZIP or postal code"
     },
     "language": {
       "title": "Language and currency",
-      "text": "Only English and US dollars are available for now."
+      "text": "Only English and US dollars are available for now.",
+      "save": "Save"
     }
   },
   "footer": {

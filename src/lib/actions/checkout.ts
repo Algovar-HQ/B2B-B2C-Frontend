@@ -14,8 +14,8 @@ import type { FormResult } from "@/types/form";
 export async function checkCheckoutDetails(
   input: CheckoutDetails,
 ): Promise<FormResult<CheckoutDetails>> {
-  const [markets, { items }] = await Promise.all([getMarkets(), getCart()]);
-  if (items.length === 0) return { error: "Your cart is empty." };
+  const [markets, { selectedItems: items }] = await Promise.all([getMarkets(), getCart()]);
+  if (items.length === 0) return { error: "Select the items to order in your cart." };
   if (items.some((item) => !item.product.inStock)) {
     return { error: "An item in your cart is out of stock. Remove it to continue." };
   }
