@@ -49,7 +49,7 @@ export type Coupon = {
 };
 
 export type Conversation = {
-  supplier: { slug: string; name: string; responseTime: string };
+  supplier: { slug: string; name: string; responseTime: string; logo?: string };
   unread: boolean;
   messages: { from: "buyer" | "supplier"; date: string; text: string }[];
 };

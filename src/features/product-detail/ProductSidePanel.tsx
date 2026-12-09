@@ -4,14 +4,14 @@ import { Paragraph, Text } from "@/components/ui";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { sanitize } from "@/lib/utils";
 import type { ProductDetail } from "@/types/product";
-import type { Supplier } from "@/types/supplier";
+import type { ChatContact } from "@/types/chat";
 import BuyButtons from "./BuyButtons";
 import DiscountLine from "./DiscountLine";
 import SelectNowButton from "./SelectNowButton";
 
 type ProductSidePanelProps = {
   product: ProductDetail;
-  supplier?: Pick<Supplier, "name" | "responseTime">;
+  supplier?: ChatContact;
   /** The sale strip, when the product has a discount. */
   banner?: ReactNode;
 };

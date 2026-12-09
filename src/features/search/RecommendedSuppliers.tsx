@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Text, TextLink, Title } from "@/components/ui";
+import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
@@ -56,7 +57,7 @@ export default function RecommendedSuppliers({ suppliers, query, text, minOrderL
                     {supplier.type} · {supplier.years} · {countryName(supplier.country)}
                   </Paragraph>
                 </div>
-                <ChatButton pill name={supplier.name} responseTime={supplier.responseTime} />
+                <ChatButton pill contact={chatContact(supplier)} />
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Text size="xs" className="inline-flex items-center gap-1 rounded-sm bg-menu-deal-border/50 px-2 py-1">

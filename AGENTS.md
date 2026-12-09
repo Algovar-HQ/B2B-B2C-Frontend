@@ -105,7 +105,13 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   (title, description, button and list labels). The same goes for the cart panel and the cart page (labels such as "Select all
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
-  and a coupon that checkout does not take. Chat checks the message and sends nothing.
+  and a coupon that checkout does not take.
+- Chat, built after alibaba.com (owner's request, 9 December 2026): every Chat now opens one window at the bottom right (the whole
+  screen on a phone; a visitor signs in first in a dialog): the conversation on the left (header with the More menu, Go to messages
+  and AI Mode; a protection notice; the product bar above the box; emoji, picture, file, call, business card, address card and
+  translation tools; a full-screen box; Enter sends) and all conversations on the right. No chat endpoint exists: the account's
+  sample conversations show, and what the buyer writes stays in this visit marked "Not delivered". Pin, mute, block and delete
+  last for the visit; calls and address cards say they are not available. `/account/messages` checks a message and sends nothing.
 - Customer area (`/account`), built on the owner's request after alibaba.com with sample data: overview, orders with details,
   invoice preview and return request, refunds, messages, quote requests, coupons, addresses, payments, tax information and
   settings (with email and phone verification by code and signed-in devices), and Sign out in its side menu. Only a signed-in user sees it: a visitor goes to `/sign-in?next=<path>` and comes back
@@ -371,7 +377,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
 | Flag of a country code | `CountryFlag` (`<CountryFlag code className? preserveAspectRatio?>`; server only, not in the barrel: it holds every flag) | `@/components/common/CountryFlag` |
 | Row of chips that scrolls sideways, with a round arrow while more is hidden | `ScrollRow` (`<ScrollRow label moreLabel className? arrowClassName?>`) | `@/components/common` |
-| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`; `trigger` for an own element, `cancelLabel`, `pill`: two round buttons as in the cart) | `@/components/common` |
+| Question before removing something | `ConfirmDialog` (`<ConfirmDialog triggerLabel title description confirmLabel onConfirm>`; `trigger` for an own element, `open` / `onOpenChange` when code opens it, such as from a menu, `cancelLabel`, `pill`: two round buttons as in the cart) | `@/components/common` |
 | Menu that picks one link, such as sorting | `DropdownMenu` (`<DropdownMenu triggerLabel items triggerClassName?>`; items: `label`, `href`, `selected`) | `@/components/common` |
 | Small panel next to its trigger | `Popover` (`<Popover triggerLabel title hideTitle? className?>`) | `@/components/common` |
 | Red SALE tag before a discounted product title | `SaleTag` (`<SaleTag className>`; `className` sizes it) | `@/components/common` |
@@ -440,7 +446,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton name responseTime? pill? className?>`), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
+| What the chat needs of a supplier or a product, without sending the whole object to the browser | `chatContact(supplier)`, `chatProduct(product)` | `@/lib/chatTopics` |
+| The chat window of an area (already in the storefront and auth layouts) / open it from code | `ChatHost` (`<ChatHost signIn={<SignInPrompt />} />`) / `openChat(contact?, product?)` | `@/features/chat` / `@/stores/chat.store` |
 | Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |
 | Label and amount in a summary | `AmountRow` (`<AmountRow label value>`) | `@/components/common` |
 | Country name from its code | `countryName(code)` | `@/lib/countryName` |

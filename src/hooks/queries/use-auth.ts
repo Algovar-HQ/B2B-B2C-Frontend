@@ -16,6 +16,7 @@ import type {
   TwoStepSignInDetails,
   VerifyEmailDetails,
 } from "@/schemas/auth.schema";
+import { forgetChat } from "@/stores/chat.store";
 import type { FormResult } from "@/types/form";
 
 /** A sign-in: done, or `mfaToken` asks for the code of the authenticator app first. */
@@ -35,12 +36,13 @@ export function startSession(answer: AuthResponse): SignInResult {
 
 /**
  * Reads everything again from the start when the session starts or ends, such as the name in the
- * header: nothing may show for another account.
+ * header, and forgets what was written in the chat window: nothing may show for another account.
  */
 export function useClearReads() {
   const queryClient = useQueryClient();
   return () => {
     void queryClient.resetQueries();
+    forgetChat();
   };
 }
 

@@ -64,7 +64,7 @@
   },
   "toolbar": {
     "label": "Shortcuts",
-    "messages": { "label": "Messages", "href": "/account/messages" },
+    "messages": { "label": "Messages" },
     "imageSearch": {
       "label": "Image search",
       "href": "/image-search",

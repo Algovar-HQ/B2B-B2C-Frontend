@@ -8,6 +8,7 @@ import CountryFlag from "@/components/common/CountryFlag";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { averageRating } from "@/lib/averageRating";
+import { chatContact } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
 import { sanitize } from "@/lib/utils";
@@ -72,7 +73,7 @@ export default function SupplierCard({ supplier }: { supplier: Supplier }) {
               className="size-8 min-h-0 border-0 text-border-strong hover:bg-transparent [&_svg]:fill-current"
             />
           </Suspense>
-          <ChatButton pill name={supplier?.name} responseTime={supplier?.responseTime} className={roundButtonClassName} />
+          <ChatButton pill contact={chatContact(supplier)} className={roundButtonClassName} />
           <Button asChild variant="outline" className={`${roundButtonClassName} rounded-full border-foreground px-4`}>
             <Link href="/account/messages" target="_blank">
               Contact us

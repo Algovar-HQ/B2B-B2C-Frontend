@@ -7,6 +7,7 @@ import { ProductList, ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { ChatButton, SupplierBox } from "@/components/supplier";
 import { Button, Title } from "@/components/ui";
+import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { getSupplier } from "@/services/suppliers";
 
@@ -31,7 +32,7 @@ export default async function SupplierProfile({ params }: SupplierProfileProps) 
             <Button asChild>
               <Link href="/rfq">Request a quote</Link>
             </Button>
-            <ChatButton name={name} responseTime={supplier.responseTime} />
+            <ChatButton contact={chatContact(supplier)} />
           </div>
         </div>
         <SupplierBox detailed supplier={supplier} />

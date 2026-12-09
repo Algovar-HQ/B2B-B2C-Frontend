@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Title } from "@/components/ui";
+import { env } from "@/lib/env";
 import { getMarkets } from "@/services/markets";
 import BusinessApplication from "./BusinessApplication";
 
@@ -33,7 +34,7 @@ export default async function BusinessAccountView() {
         <BusinessApplication markets={await getMarkets()} />
         <div className="flex flex-col items-start gap-4 border-t border-border pt-6">
           <Title level={3} as="h2">Questions? Talk to us.</Title>
-          <ChatButton name="our team" />
+          <ChatButton contact={{ slug: "support", name: `${env.NEXT_PUBLIC_APP_NAME} support` }} />
         </div>
       </div>
     </div>

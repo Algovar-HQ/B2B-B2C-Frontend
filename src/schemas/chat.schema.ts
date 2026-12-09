@@ -9,4 +9,8 @@ export const chatSchema = z.object({
     .max(1000, "Use 1000 characters or fewer."),
 });
 
+/** Translation of the chat window, for received and for sent messages. */
+export const chatTranslationSchema = z.object({ received: z.boolean(), sent: z.boolean() });
+
 export type ChatDetails = z.infer<typeof chatSchema>;
+export type ChatTranslationDetails = z.infer<typeof chatTranslationSchema>;

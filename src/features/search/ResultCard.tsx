@@ -5,6 +5,7 @@ import { HoverGallery } from "@/components/common";
 import CountryFlag from "@/components/common/CountryFlag";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Text, Title } from "@/components/ui";
+import { chatProduct } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { searchHref } from "@/lib/searchHref";
 import type { ResultProduct } from "@/types/product";
@@ -96,7 +97,12 @@ export default function ResultCard({ product, query, text }: ResultCardProps) {
         )}
 
         <div className="mt-auto pt-2">
-          <ChatButton pill name={supplier?.name ?? product?.title} className="w-full max-w-39" />
+          <ChatButton
+            pill
+            contact={{ slug: supplier?.slug ?? product?.slug, name: supplier?.name ?? product?.title }}
+            product={chatProduct(product)}
+            className="w-full max-w-39"
+          />
         </div>
       </div>
 

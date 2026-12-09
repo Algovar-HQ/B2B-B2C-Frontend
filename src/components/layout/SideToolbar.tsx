@@ -8,6 +8,7 @@ import { HoverPanel } from "@/components/common";
 import { Button, Paragraph, Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { openChat } from "@/stores/chat.store";
 
 /** Pixels scrolled before "back to top" shows. */
 const SHOW_TOP_AFTER = 200;
@@ -42,10 +43,11 @@ export default function SideToolbar() {
     >
       <ul className="flex flex-col divide-y divide-border *:py-2 *:first:pt-0 *:last:pb-0">
         <li>
-          <Link href={messages.href} className={itemClassName}>
+          {/* Opens the chat window, as on the reference site. */}
+          <Button variant="ghost" onClick={() => openChat()} className={itemClassName}>
             <MessageSquareText aria-hidden="true" className={iconClassName} />
             <span className={labelClassName}>{messages.label}</span>
-          </Link>
+          </Button>
         </li>
         <li className="grid">
           <HoverPanel

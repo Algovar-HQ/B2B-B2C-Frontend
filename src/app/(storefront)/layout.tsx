@@ -1,5 +1,7 @@
 // coding-standard: maintained
 import { SiteFooter, SiteHeader } from "@/components/layout";
+import { SignInPrompt } from "@/features/auth";
+import { ChatHost } from "@/features/chat";
 
 /** Public storefront chrome. Auth and account areas get their own route group and layout. */
 export default function MarketplaceLayout({ children }: LayoutProps<"/">) {
@@ -10,6 +12,7 @@ export default function MarketplaceLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <ChatHost signIn={<SignInPrompt />} />
     </>
   );
 }

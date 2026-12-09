@@ -138,6 +138,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
 | Cart panel footer | `shadow-panel-footer` | `--shadow-panel-footer` | `0 -2px 6px 2px rgb(0 0 0 / 0.12)`; fixed footer of the cart panel of the header only |
 | Cart order summary | `shadow-cart-summary` | `--shadow-cart-summary` | `0 -4px 20px rgb(0 0 0 / 0.06)`; order summary of the cart page only |
+| Chat window shadow | `shadow-chat-window` | `--shadow-chat-window` | `-4px -4px 14px rgb(0 0 0 / 0.1)`; the chat window at the bottom right |
 | Country list shadow | `shadow-select-menu` | `--shadow-select-menu` | `0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1)`; country list of the delivery panel only |
 | Full-width muted band | `bleed-muted` | `--surface-muted` | Background out to the window edges while the content keeps the page width (home welcome strip) |
 | Headings and text | `Title`, `Paragraph`, `Text`, `TextLink` | `src/components/ui/typography.tsx` | Levels in `design-rules.md` §6 |

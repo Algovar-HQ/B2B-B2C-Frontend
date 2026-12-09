@@ -4,17 +4,18 @@ import Link from "next/link";
 import { AttributeTable } from "@/components/common";
 import { ChatButton } from "@/components/supplier";
 import { Paragraph, Text, Title } from "@/components/ui";
+import { chatProduct } from "@/lib/chatTopics";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { sanitize } from "@/lib/utils";
+import type { ChatContact } from "@/types/chat";
 import type { ProductDetail } from "@/types/product";
-import type { Supplier } from "@/types/supplier";
 
 type ProductAttributesProps = {
   product: ProductDetail;
   attributes: { name: string; value: string }[];
   /** What the product can be customized with, such as logo printing. */
   customization: string[];
-  supplier?: Pick<Supplier, "name" | "responseTime">;
+  supplier?: ChatContact;
 };
 
 const blockTitleClassName = "text-xl leading-6.5 font-bold";
@@ -87,7 +88,7 @@ export default function ProductAttributes({ product, attributes, customization, 
           </Link>
           {supplier && (
             <div className="mt-5">
-              <ChatButton pill {...supplier} className="w-43 font-bold" />
+              <ChatButton pill contact={supplier} product={chatProduct(product)} className="w-43 font-bold" />
             </div>
           )}
         </section>

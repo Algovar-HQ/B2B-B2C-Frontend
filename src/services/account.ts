@@ -15,7 +15,7 @@ import type {
 
 async function supplierSummary(slug: string) {
   const supplier = await getSupplier(slug);
-  return { slug, name: supplier?.name ?? slug, responseTime: supplier?.responseTime ?? "" };
+  return { slug, name: supplier?.name ?? slug, responseTime: supplier?.responseTime ?? "", logo: supplier?.logo };
 }
 
 export async function getAddresses(): Promise<SavedAddress[]> {
