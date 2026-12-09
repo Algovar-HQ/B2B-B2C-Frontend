@@ -40,7 +40,7 @@ export default function RecommendedSuppliers({ suppliers, query, text, minOrderL
           <SupplierFeedback text={text} />
         </div>
       </div>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {suppliers.slice(0, SHOWN).map((supplier) => {
           const matching = supplier.products.filter((product) => matchesQuery(product, query)).length;
           return (

@@ -396,6 +396,10 @@
   --promo-foreground: var(--palette-neutral-0);
   --backdrop: rgb(0 0 0 / 0.72);
 
+  /* Tinted cards (dropshipping, search suggestions, recommended suppliers): a warm tint of the dark surface. */
+  --menu-deal: color-mix(in srgb, var(--palette-primary-500) 10%, var(--palette-neutral-900));
+  --menu-deal-border: color-mix(in srgb, var(--palette-primary-500) 28%, var(--palette-neutral-900));
+
   --sidebar: var(--palette-neutral-900);
   --ai-intro: var(--palette-neutral-950);
   --sidebar-accent: var(--palette-neutral-800);
