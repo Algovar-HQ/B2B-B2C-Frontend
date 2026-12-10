@@ -73,7 +73,7 @@ export default function HoverPanel({ trigger, label, wide = false, side, flush =
           ref={content}
           side={side}
           align={side ? "end" : "center"}
-          sideOffset={side ? 36 : 12}
+          sideOffset={side ? 14 : 12}
           collisionPadding={16}
           onPointerEnter={show}
           onPointerLeave={hide}
