@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 90 180 180" role="img" aria-label="Smart watch, close-up">
-  <rect x="160" y="55" width="80" height="95" rx="8" fill="#333333"/>
-  <rect x="160" y="250" width="80" height="95" rx="8" fill="#333333"/>
-  <rect x="125" y="140" width="150" height="120" rx="10" fill="#222222" stroke="#333333" stroke-width="6"/>
-  <rect x="140" y="155" width="120" height="90" rx="4" fill="#ffe6d5"/>
-  <circle cx="200" cy="200" r="24" fill="none" stroke="#ff2d0d" stroke-width="8"/>
-</svg>

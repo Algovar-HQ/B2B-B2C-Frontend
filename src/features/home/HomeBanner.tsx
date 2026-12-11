@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { BannerSlide } from "@/types/homepage";
 
 const tones = {
-  deal: { surface: "bg-menu-deal", title: "text-menu-deal-accent" },
+  deal: { surface: "bg-home-banner-deal", title: "text-menu-deal-accent" },
   info: { surface: "bg-menu-info", title: "text-menu-info-foreground" },
   sell: { surface: "bg-(image:--surface-menu-sell)", title: "text-menu-sell-action" },
 } satisfies Record<BannerSlide["tone"], { surface: string; title: string }>;

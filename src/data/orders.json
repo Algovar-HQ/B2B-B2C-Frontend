@@ -7,7 +7,8 @@
       {
         "slug": "adjustable-led-desk-lamp",
         "options": [
-          "Black"
+          "Black",
+          "US"
         ],
         "quantity": 50,
         "unitPrice": 9.1
@@ -43,7 +44,8 @@
       {
         "slug": "custom-logo-canvas-tote-bag",
         "options": [
-          "Natural"
+          "Natural",
+          "Long handles"
         ],
         "quantity": 150,
         "unitPrice": 2.9
@@ -51,6 +53,7 @@
       {
         "slug": "embroidered-kurta-set",
         "options": [
+          "Peach",
           "S"
         ],
         "quantity": 10,
@@ -291,7 +294,8 @@
       {
         "slug": "5g-smartphone-amoled",
         "options": [
-          "Black"
+          "Black",
+          "US"
         ],
         "quantity": 2,
         "unitPrice": 146
@@ -364,7 +368,9 @@
     "lines": [
       {
         "slug": "custom-plush-toy",
-        "options": [],
+        "options": [
+          "Brown bear"
+        ],
         "quantity": 200,
         "unitPrice": 3.75
       }

@@ -4,11 +4,11 @@
   "words": ["Design", "Discover", "Vet suppliers", "Negotiate", "Compare"],
   "rest": "with AI Mode.",
   "features": [
-    { "icon": "design", "title": "AI design", "caption": "From a product photo to a sale poster", "image": "/products/watch-set.svg" },
-    { "icon": "trends", "title": "Trend discovery", "caption": "Monthly demand for smart watches", "image": "/products/phone-set.svg" },
-    { "icon": "vetting", "title": "Supplier vetting", "caption": "Amberline Apparel · manufacturer since 2018", "image": "/products/chair-set.svg" },
-    { "icon": "negotiation", "title": "AI negotiation", "caption": "Could you share your best price and delivery time?", "image": "/products/shirt.svg" },
-    { "icon": "sourcing", "title": "Sourcing and comparison", "caption": "Four suppliers compared by price and MOQ", "image": "/products/bag-set.svg" }
+    { "icon": "design", "title": "AI design", "caption": "From a product photo to a sale poster", "image": "/products/watch-box.jpg" },
+    { "icon": "trends", "title": "Trend discovery", "caption": "Monthly demand for smart watches", "image": "/products/phone-blue.jpg" },
+    { "icon": "vetting", "title": "Supplier vetting", "caption": "Amberline Apparel · manufacturer since 2018", "image": "/products/chair-yellow.jpg" },
+    { "icon": "negotiation", "title": "AI negotiation", "caption": "Could you share your best price and delivery time?", "image": "/products/tshirt-white.jpg" },
+    { "icon": "sourcing", "title": "Sourcing and comparison", "caption": "Four suppliers compared by price and MOQ", "image": "/products/tote-brown.jpg" }
   ],
   "prompts": [
     "Make a sale poster from this product picture",
@@ -24,7 +24,7 @@
     "emphasis": "in one flow",
     "name": "AI Mode",
     "tagline": "An AI platform for B2B sourcing from start to finish",
-    "image": "/products/bag-set.svg",
+    "image": "/products/tote-brown.jpg",
     "steps": [
       { "title": "Discover and design", "text": "Find growing trends and turn what the market wants into product ideas." },
       { "title": "Source and compare", "text": "Gather matching products and suppliers and compare them side by side." },
@@ -40,46 +40,46 @@
         "title": "AI design",
         "text": "Turn a first product idea into a concept a factory understands. Try designs, logos, colors and materials for your market.",
         "prompt": "Make a sale poster for these earbuds",
-        "image": "/products/watch-set.svg"
+        "image": "/products/watch-box.jpg"
       },
       {
         "icon": "trends",
         "title": "Trend discovery",
         "text": "Turn market research into a clear starting point: what to sell and where demand is growing.",
         "prompt": "Which pet products are growing this year?",
-        "image": "/products/toy-set.svg"
+        "image": "/products/blocks-shapes.jpg"
       },
       {
         "icon": "vetting",
         "title": "Supplier vetting",
         "text": "Look past badges and product pages. See the signals that tell you whether a supplier can meet your needs.",
         "prompt": "Is Amberline Apparel a good fit for 5,000 units a month?",
-        "image": "/products/chair-set.svg"
+        "image": "/products/chair-yellow.jpg"
       },
       {
         "icon": "negotiation",
         "title": "AI negotiation",
         "text": "Reach many suppliers with less work. AI writes the inquiries, follows up and gathers the quotes while you keep the decisions.",
         "prompt": "Could you share your best price and delivery time?",
-        "image": "/products/shirt-set.svg"
+        "image": "/products/tshirt-stack.jpg"
       },
       {
         "icon": "sourcing",
         "title": "Sourcing and comparison",
         "text": "Find products and suppliers that match your needs and compare the best ones in one place.",
         "prompt": "Compare four suppliers of tote bags by price and MOQ",
-        "image": "/products/bag-set.svg"
+        "image": "/products/tote-brown.jpg"
       }
     ]
   },
   "videos": {
     "title": "See AI Mode in action",
     "items": [
-      { "title": "AI design", "text": "Turn product ideas into pictures that fit your brand with a few clear prompts.", "label": "Guide | Make pictures for marketing", "image": "/products/watch-set.svg" },
-      { "title": "AI negotiation", "text": "Send inquiries and collect quotes from several suppliers while you keep the key decisions.", "label": "Guide | Talk to several suppliers", "image": "/products/shirt-set.svg" },
-      { "title": "Supplier vetting", "text": "Check what a supplier can make, how fast it answers and how it keeps quality before you write.", "label": "Guide | Check a supplier with AI", "image": "/products/chair-set.svg" },
-      { "title": "Trend discovery", "text": "Spot the signals that matter and turn them into better product choices.", "label": "Guide | Find growing products", "image": "/products/phone-set.svg" },
-      { "title": "Sourcing and comparison", "text": "Turn a product brief into matching offers and compare them side by side.", "label": "Guide | Source and compare with AI", "image": "/products/bag-set.svg" }
+      { "title": "AI design", "text": "Turn product ideas into pictures that fit your brand with a few clear prompts.", "label": "Guide | Make pictures for marketing", "image": "/products/watch-box.jpg" },
+      { "title": "AI negotiation", "text": "Send inquiries and collect quotes from several suppliers while you keep the key decisions.", "label": "Guide | Talk to several suppliers", "image": "/products/tshirt-stack.jpg" },
+      { "title": "Supplier vetting", "text": "Check what a supplier can make, how fast it answers and how it keeps quality before you write.", "label": "Guide | Check a supplier with AI", "image": "/products/chair-yellow.jpg" },
+      { "title": "Trend discovery", "text": "Spot the signals that matter and turn them into better product choices.", "label": "Guide | Find growing products", "image": "/products/phone-blue.jpg" },
+      { "title": "Sourcing and comparison", "text": "Turn a product brief into matching offers and compare them side by side.", "label": "Guide | Source and compare with AI", "image": "/products/tote-brown.jpg" }
     ]
   },
   "cta": { "title": "Get started", "emphasis": "for free", "placeholder": "Describe what you need..." }

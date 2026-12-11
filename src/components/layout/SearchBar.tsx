@@ -4,7 +4,6 @@ import Form from "next/form";
 import { Button } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { SearchSparkIcon } from "./searchIcons";
 import SearchInput from "./SearchInput";
 import SearchTools from "./SearchTools";
 
@@ -21,15 +20,17 @@ export default function SearchBar({ compact = false, plain = false }: { compact?
         className={cn(
           "rounded-search",
           plain ? "bg-border-strong" : "bg-(image:--surface-search)",
-          compact ? "absolute inset-x-0 top-0 z-dropdown p-px focus-within:p-0.5" : "p-0.5",
+          compact
+            ? "absolute inset-x-0 top-0 z-dropdown p-px focus-within:p-0.5"
+            : "p-0.5",
         )}
       >
         <div
           className={cn(
-            "relative bg-surface focus-within:shadow-search",
+            "relative bg-surface",
             compact
-              ? "flex items-center gap-2 rounded-[calc(var(--radius-search)-1px)] py-1 pr-1 focus-within:block focus-within:rounded-[calc(var(--radius-search)-2px)] focus-within:p-4"
-              : "rounded-[calc(var(--radius-search)-2px)] p-4",
+              ? "flex items-center gap-2 rounded-[calc(var(--radius-search)-1px)] py-1 pr-1 focus-within:block focus-within:rounded-[calc(var(--radius-search)-2px)] focus-within:p-4 focus-within:shadow-search"
+              : "rounded-[calc(var(--radius-search)-2px)] px-5 pt-3 pb-2 sm:pt-4 sm:pr-5 sm:pl-7",
           )}
         >
           <SearchInput compact={compact} />
@@ -38,7 +39,7 @@ export default function SearchBar({ compact = false, plain = false }: { compact?
               "flex items-center",
               compact
                 ? "gap-2 group-focus-within/search:mt-2.5 group-focus-within/search:min-h-11 group-focus-within/search:flex-wrap group-focus-within/search:justify-between group-focus-within/search:gap-3"
-                : "mt-4 min-h-11 flex-wrap justify-between gap-3",
+                : "-mx-2 mt-2 min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:mt-3",
             )}
           >
             <SearchTools compact={compact} />
@@ -53,11 +54,7 @@ export default function SearchBar({ compact = false, plain = false }: { compact?
                   : "min-h-11 px-6 text-base",
               )}
             >
-              {plain ? (
-                <Search aria-hidden="true" className="size-4 group-focus-within/search:size-5" />
-              ) : (
-                <SearchSparkIcon aria-hidden="true" className={compact ? "size-4 group-focus-within/search:size-5" : "size-5"} />
-              )}
+              <Search aria-hidden="true" className={compact ? "size-4 group-focus-within/search:size-5" : "size-5"} />
               {siteData.search.buttonLabel}
             </Button>
           </div>

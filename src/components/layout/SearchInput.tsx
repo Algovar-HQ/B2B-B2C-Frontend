@@ -160,7 +160,7 @@ export default function SearchInput({ compact = false }: { compact?: boolean }) 
           compact
             ? // One line in the header bar; its open box shows up to five lines, as the large search.
               "h-8 min-h-0 flex-1 overflow-hidden py-1.25 pr-4 pl-5 group-focus-within/search:h-auto group-focus-within/search:max-h-27.5 group-focus-within/search:min-h-5.5 group-focus-within/search:overflow-auto group-focus-within/search:p-0"
-            : "max-h-27.5 min-h-5.5 p-0",
+            : "max-h-35 min-h-7 p-0 text-lg leading-7",
           searchImage && "pl-2 placeholder:text-subtle",
         )}
       />

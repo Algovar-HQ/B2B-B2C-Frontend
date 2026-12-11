@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bag, brown">
-  <path d="M105 150 L295 150 L280 330 L120 330 Z" fill="#8b5a2b" stroke="#999999" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M155 150 Q155 80 200 80 Q245 80 245 150" fill="none" stroke="#999999" stroke-width="8"/>
-  <rect x="175" y="210" width="50" height="40" rx="4" fill="#ff2d0d"/>
-</svg>

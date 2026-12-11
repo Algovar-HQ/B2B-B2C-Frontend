@@ -9,7 +9,7 @@
 ```text
 .claude/skills/                   # AI skills: design-system, form (.agents/skills symlinked)
 docs/                             # Design rules, token reference, architecture & feature guide
-public/                           # Static assets (/products/*.svg)
+public/                           # Static assets (/products/*.jpg)
 src/
   app/
     (storefront)/                 # Public storefront shell (SiteHeader + SiteFooter): home, search, products,
@@ -28,7 +28,7 @@ src/
   components/
     ui/                           # Lowercase shadcn & token-driven primitives (button, card, badge...)
     common/                       # Composites of ui parts: Form, Modal, Sheet, Popover, Toaster...
-    layout/                       # SiteHeader, SearchBar, SiteFooter, ThemeToggle...
+    layout/                       # SiteHeader, SearchBar, SiteFooter...
     product/, supplier/           # Used by more than one feature
     showcase/                     # /components visual test sections
   features/
@@ -62,7 +62,7 @@ src/
 
 ### Server vs Client Components (Next.js 16 + Cache Components)
 - Components are **Server Components by default**. Add `"use client"` only for `useState`, `useEffect`, event handlers, browser APIs, Zustand hooks, React Hook Form, or TanStack Query hooks.
-- **Push `"use client"` leaves as deep as possible**: keep layout shells and product grids as Server Components and wrap only interactive leaves (e.g., `ThemeToggle`, `PurchaseForm`, `SearchBar` controls) in `"use client"`.
+- **Push `"use client"` leaves as deep as possible**: keep layout shells and product grids as Server Components and wrap only interactive leaves (e.g., `PurchaseForm`, `SearchBar` controls) in `"use client"`.
 - **`cacheComponents: true` rule**: Dynamic request-time reads (`cookies()`, `headers()`, `searchParams`, uncached `fetch`) **must** live inside a `<Suspense>` boundary, or be explicitly cached with `"use cache"` + `cacheLife(...)`. Never read un-suspended dynamic request data directly in `RootLayout` or `SiteHeader`.
 
 ### State Management Split
@@ -74,4 +74,4 @@ src/
 ### UI Primitives & Imports
 - All components under `src/components/ui/` use **lowercase filenames** (`button.tsx`, `card.tsx`, `badge.tsx`) to match `npx shadcn add`.
 - Import shared utilities and primitives via `@/*` (`@/components/ui/button` or `@/components/ui`, `@/lib/utils`, `@/types/product`).
-- Prefer **direct file imports** for Client Components (`@/components/layout/ThemeToggle`) so Server Components do not accidentally pull unrelated client modules through large barrel files.
+- Prefer **direct file imports** for Client Components (`@/components/layout/SearchBar`) so Server Components do not accidentally pull unrelated client modules through large barrel files.

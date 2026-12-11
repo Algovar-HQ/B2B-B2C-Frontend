@@ -74,6 +74,21 @@ export async function addToCart(
   return { message: "Added to cart", link: { href: "/cart", label: "View cart" } };
 }
 
+/** Adds the product at its minimum order with the first value of each option, as the button of a product card does. */
+export async function addMinimumToCart(slug: string): Promise<FormResult> {
+  const parsed = z.string().min(1).safeParse(slug);
+  const product = parsed.success ? await getProduct(parsed.data) : undefined;
+  if (!product) return { error: "This product is not available." };
+
+  const { fieldErrors, ...result } = await addToCart({
+    slug: product.slug,
+    options: product.options.map((option) => option.values[0]),
+    quantity: String(product.minOrder),
+  });
+  // The card has no quantity field to show the problem below.
+  return fieldErrors ? { error: fieldErrors.quantity?.[0] ?? "This product is not available." } : result;
+}
+
 export async function updateCartQuantity({
   key,
   quantity,

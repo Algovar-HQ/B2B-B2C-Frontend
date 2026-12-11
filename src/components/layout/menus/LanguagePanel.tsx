@@ -4,7 +4,6 @@
 import { HoverPanelClose, Select } from "@/components/common";
 import { Button, Label, Paragraph, Text } from "@/components/ui";
 import { siteData } from "@/lib/site";
-import ThemeToggle from "../ThemeToggle";
 
 /**
  * Below the globe icon, laid out as on the reference site: two selects with a line before their chevron, and Save, which
@@ -37,10 +36,6 @@ export default function LanguagePanel() {
       <HoverPanelClose asChild>
         <Button variant="cta" size="md" className="mt-4 w-full">{save}</Button>
       </HoverPanelClose>
-      <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4">
-        <Text size="sm">Theme</Text>
-        <ThemeToggle />
-      </div>
     </div>
   );
 }

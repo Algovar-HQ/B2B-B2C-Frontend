@@ -73,7 +73,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   the code from the email creates its company or store for review; a signed-in business account without one finishes in two
   steps; the documents are not sent: no upload endpoint), business status and details in account settings (with the currency, the time zone and a
   tax exemption), two-step sign-in (authenticator app: the second step of both sign-in forms, setup with backup codes and turning it off in settings), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
-  order), shared header / footer / search box, light and dark theme, design system. Reference pages for
+  order), shared header / footer / search box, light theme only (no theme switch), design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
   `/image-search`, `/file-search`. The last two are not in the PRD. `/file-search` only checks the input and says it is
@@ -110,7 +110,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   (title, description, button and list labels). The same goes for the cart panel and the cart page (labels such as "Select all
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
-  and a coupon that checkout does not take.
+  and a coupon that checkout does not take; the reorder rates and Free shipping of the product cards (`homepage.json`).
 - Chat, built after alibaba.com (owner's request, 9 December 2026): every Chat now opens one window at the bottom right (the whole
   screen on a phone; a visitor signs in first in a dialog): the conversation on the left (header with the More menu, Go to messages
   and AI Mode; a protection notice; the product bar above the box; emoji, picture, file, call, business card, address card and
@@ -371,12 +371,13 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to the image search of the product when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product; square buttons on the picture: the image search of the product when it has a `category`, and Add to cart of its minimum order when in stock; tags, reorder rate or rating, free shipping; `supplier` replaces the Verified, years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
-| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover (always on a touch screen), dots, swipe | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
+| Swipe left or right on a track (touch screens) | `useSwipe(onSwipe)`: spread its handlers on the track; `onSwipe(1)` is next | `@/hooks/use-swipe` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
 | Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
@@ -397,7 +398,6 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
 | Sign-in form for a dialog over a page that needs an account; the page stays after signing in | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | An action of AI Mode: sign-in dialog for a visitor, a notification once signed in | `useAiModeAction()` (`act`, `signInOpen`, `setSignInOpen`) | `@/hooks/use-ai-mode` |
-| Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
 | Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
@@ -430,7 +430,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
-| Line with points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
+| Checked points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
 | Results tab a landing page searches, and its first rolling example | `siteData.search.pages` by path (`tab`, `lead?`; read by `SearchInput`) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |

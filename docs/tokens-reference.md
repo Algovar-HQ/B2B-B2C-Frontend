@@ -38,8 +38,9 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | `--primary-text` | `#cc4900` | `#ffa76b` | `text-primary-text` | Small inline links & labels (`>= 4.5:1` contrast) |
 | `--cta` | `#ff6600` | `#ff6600` | `bg-cta` | *Create account* button in the header (`Button variant="cta"`) |
 | `--menu-info` / `--menu-info-foreground` | `#cbeaff` / `#00346d` | same | `bg-menu-info`, `text-menu-info-foreground` | Manufacturers panel of the header only |
-| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | the first two: 10% / 28% `primary-500` over `neutral-900`; the others the same | `bg-menu-deal` and so on | Tinted cards: dropshipping panel, search suggestions, recommended suppliers, a home banner; orange buttons of the compare bar |
+| `--menu-deal` / `--menu-deal-border` / `--menu-deal-accent` / `--menu-deal-highlight` | `#fff8f6` / `#ffe2da` / `#d64000` / `#cc3d00` | the first two: 10% / 28% `primary-500` over `neutral-900`; the others the same | `bg-menu-deal` and so on | Tinted cards: dropshipping panel, search suggestions, recommended suppliers; orange buttons of the compare bar |
 | `--home-promo-foreground` | `#4b1d1f` | same | `text-home-promo-foreground`; background `bg-(image:--surface-home-promo)` (`#ffe4ca` to `#ffd3d4`) | Offer strip of the home page only |
+| `--home-banner-deal` | `#fff8f6` | same | `bg-home-banner-deal` | Orange slides of the home banner, which stay light in the dark theme |
 | `--sidebar` / `--ai-prompt-border` | `#f2f4f6` / `#ff9359` | `#1a1a1a` / same | `bg-sidebar`, `border-ai-prompt-border` | Column and ask of the AI Mode workspace only |
 | `--ai-intro` / `--ai-intro-accent` | `#fffdf0` / `#ff4d00` | `#111111` / same | `bg-ai-intro`, `text-ai-intro-accent` | Page about AI Mode only |
 | `--surface-result-card` | White, fading at the bottom to `#ffd8d8`, `#fff2eb`, `#fffce5` | `neutral-900` | `bg-(image:--surface-result-card)` | Product cards of the search results only |
@@ -123,17 +124,18 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | Page width | `max-w-page` | `--layout-page-max` | `90rem` (`1440px`) |
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
-| Display type | `text-display` | `--text-display` | `clamp(2.25rem, 4vw, 3.25rem)` |
-| Search tab type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
+| Large title type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
 | Product page price | `text-price` | `--text-price`, `--text-price-leading` | `1.625rem` (`26px`), line height `2.4375rem` (`39px`); prices of the product page only |
 | Search suggestion type | `text-suggest` | `--text-suggest`, `--text-suggest-leading` | `0.9375rem` (`15px`), line height `1.3125rem` (`21px`); header search panels only |
 | App badge type | `text-badge` | `--text-badge` | `0.5rem` (`8px`); small print of the app store badges only |
 | Fine print | `text-fine` | `--text-fine` | `0.6875rem` (`11px`), line height `1rem`; note below the AI Mode workspace |
 | Titles of the page about AI Mode | `text-intro-lead`, `text-intro-strong`, `text-intro-section` | `--text-intro-*` | Up to `60px`, `88px` and `64px`, smaller on narrow screens |
 | AI Mode ask | `rounded-prompt`, `shadow-prompt` | `--radius-prompt`, `--shadow-prompt` | `24px`; `0 0 8px rgb(250 100 0 / 0.12)` |
+| Slide in from the right edge | `enter-from-right` | `--motion-slow`, `--ease-out` | Fades in from its own width to the right (`320ms`); the side toolbar. Not `animate-*`: Tailwind takes that prefix for its own animations and drops the utility |
 | Hidden scroll bar | `scrollbar-none` | — | Rows of chips with their own arrow, the AI Mode start screen |
 | Thin scroll bar: 6px, rounded `--border-strong` thumb, no track | `scrollbar-slim` | `--border-strong`, `--radius-control` | The text of the search box. Other scroll bars are the browser's own, as on the reference site; they follow the theme (`color-scheme`) |
 | Header search shadows | `shadow-search`, `shadow-search-panel`, `shadow-search-button` | `--shadow-search`, `--shadow-search-panel`, `--shadow-search-button` | Box with the focus; panel below it; soft light inside the `search` button |
+| AI Mode tab of the large search | `bg-glass`, `line-flow` | `--surface-search`, `--surface-glass-highlight`, `--surface-glass-shine`, `--shadow-search-button`, `--motion-shine`, `--palette-search-stops`, `--motion-flow` | Glossy glass: the search gradient under a highlight on the top half (white 35% fading out by 55%) and a soft light inside, with a white 55% sheen sweeping across in the first 40% of `3.5s`, then resting; the search gradient running along its divider (`8s`) |
 | Floating pill shadow | `shadow-float` | `--shadow-float` | `0 2px 6px 2px rgb(0 0 0 / 0.12)` (dark `0.5`); home page pills, carousel arrows, the side toolbar and the round buttons of the product page |
 | Product page card | `shadow-card` | `--shadow-card` | `0 0 8px rgb(0 0 0 / 0.06)` (dark `0.5`); cards and panels of the product page only |
 | Cart panel footer | `shadow-panel-footer` | `--shadow-panel-footer` | `0 -2px 6px 2px rgb(0 0 0 / 0.12)`; fixed footer of the cart panel of the header only |

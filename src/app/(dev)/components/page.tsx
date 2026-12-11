@@ -46,7 +46,7 @@ export default function ComponentsPage() {
           <code className="rounded-xs bg-muted px-1 font-mono">
             src/styles/tokens.css
           </code>
-          . Toggle light and dark themes from the header to inspect contrast.
+          .
         </Paragraph>
         <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {anchors.map((anchor) => (

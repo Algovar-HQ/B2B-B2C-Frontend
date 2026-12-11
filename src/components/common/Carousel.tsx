@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui";
 import { useLoop } from "@/hooks/use-loop";
+import { useSwipe } from "@/hooks/use-swipe";
 import { cn } from "@/lib/utils";
 
 type CarouselProps = {
@@ -20,14 +21,15 @@ type CarouselProps = {
 
 const SLIDE_SECONDS = 5;
 
-/** Round arrow buttons, shown on hover; the caller sets the size and the side. */
+/** Round arrow buttons, shown on hover and always on a touch screen; the caller sets the size and the side. */
 export const carouselArrowClassName =
-  "absolute top-1/2 -translate-y-1/2 rounded-full bg-surface opacity-0 shadow-float group-hover:opacity-100 focus-visible:opacity-100";
+  "absolute top-1/2 -translate-y-1/2 rounded-full bg-surface opacity-0 shadow-float group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100";
 
-/** Banner whose slides move on by themselves without an end, with arrows on hover and dots below. */
+/** Banner whose slides move on by themselves without an end, with arrows on hover, dots below and swipe on touch. */
 export default function Carousel({ children, className, lightSlides, menu }: CarouselProps) {
   const slides = Children.toArray(children);
   const { slots, index, current, moving, move, show, settle } = useLoop(slides.length, 1);
+  const swipe = useSwipe(move);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -46,6 +48,7 @@ export default function Carousel({ children, className, lightSlides, menu }: Car
       className={cn("group relative overflow-hidden", className)}
     >
       <ul
+        {...swipe}
         onTransitionEnd={settle}
         className={cn("flex h-full", moving && "transition-transform duration-slide ease-standard")}
         style={{ transform: `translateX(-${index * 100}%)` }}

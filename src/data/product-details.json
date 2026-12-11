@@ -2,26 +2,41 @@
   "p1": {
     "images": [
       {
-        "src": "/products/shirt.svg",
-        "alt": "Cotton t-shirt product illustration"
+        "src": "/products/tshirt-white.jpg",
+        "alt": "Man wearing a plain white cotton t-shirt",
+        "option": "White"
       },
       {
-        "src": "/products/shirt-close.svg",
-        "alt": "Cotton t-shirt product illustration, close-up"
+        "src": "/products/tshirt-model.jpg",
+        "alt": "Model in a white crew-neck t-shirt"
       },
       {
-        "src": "/products/shirt-set.svg",
-        "alt": "Cotton t-shirt product illustration, four pieces"
+        "src": "/products/tshirt-stack.jpg",
+        "alt": "Folded cotton t-shirts in several colors"
       },
       {
-        "src": "/products/shirt-black.svg",
-        "alt": "Cotton t-shirt product illustration, black",
+        "src": "/products/tshirt-white-outdoor.jpg",
+        "alt": "White oversized t-shirt worn outdoors"
+      },
+      {
+        "src": "/products/tshirt-black.jpg",
+        "alt": "Black t-shirt on a hanger with a small chest print",
         "option": "Black"
       },
       {
-        "src": "/products/shirt-white.svg",
-        "alt": "Cotton t-shirt product illustration, white",
-        "option": "White"
+        "src": "/products/tshirt-navy.jpg",
+        "alt": "Folded navy cotton t-shirt",
+        "option": "Navy"
+      },
+      {
+        "src": "/products/tshirt-red.jpg",
+        "alt": "Folded red cotton t-shirt",
+        "option": "Red"
+      },
+      {
+        "src": "/products/tshirt-yellow.jpg",
+        "alt": "Folded yellow cotton t-shirt",
+        "option": "Yellow"
       }
     ],
     "description": "Blank oversized cotton t-shirt that can be printed with your logo.",
@@ -45,17 +60,22 @@
       {
         "name": "Color",
         "values": [
+          "White",
           "Black",
-          "White"
+          "Navy",
+          "Red",
+          "Yellow"
         ]
       },
       {
         "name": "Size",
         "values": [
+          "XS",
           "S",
           "M",
           "L",
-          "XL"
+          "XL",
+          "XXL"
         ]
       }
     ],
@@ -97,26 +117,32 @@
   "p2": {
     "images": [
       {
-        "src": "/products/jacket.svg",
-        "alt": "Soft shell jacket product illustration"
-      },
-      {
-        "src": "/products/jacket-close.svg",
-        "alt": "Soft shell jacket product illustration, close-up"
-      },
-      {
-        "src": "/products/jacket-set.svg",
-        "alt": "Soft shell jacket product illustration, four pieces"
-      },
-      {
-        "src": "/products/jacket-black.svg",
-        "alt": "Soft shell jacket product illustration, black",
+        "src": "/products/jacket-black.jpg",
+        "alt": "Man wearing a black quilted jacket",
         "option": "Black"
       },
       {
-        "src": "/products/jacket-white.svg",
-        "alt": "Soft shell jacket product illustration, white",
-        "option": "White"
+        "src": "/products/jacket-detail.jpg",
+        "alt": "Close-up of the quilted jacket and its zip"
+      },
+      {
+        "src": "/products/jacket-rack.jpg",
+        "alt": "Rack of jackets in blue and red"
+      },
+      {
+        "src": "/products/jacket-blue.jpg",
+        "alt": "Blue jackets with gray hoods on hangers",
+        "option": "Blue"
+      },
+      {
+        "src": "/products/jacket-red.jpg",
+        "alt": "Red jackets on hangers",
+        "option": "Red"
+      },
+      {
+        "src": "/products/jacket-orange.jpg",
+        "alt": "Orange zip jacket on a hanger",
+        "option": "Orange"
       }
     ],
     "description": "Windproof soft shell jacket for outdoor work, available with a custom logo.",
@@ -141,7 +167,9 @@
         "name": "Color",
         "values": [
           "Black",
-          "White"
+          "Blue",
+          "Red",
+          "Orange"
         ]
       },
       {
@@ -150,7 +178,8 @@
           "S",
           "M",
           "L",
-          "XL"
+          "XL",
+          "XXL"
         ]
       }
     ],
@@ -187,26 +216,28 @@
   "p3": {
     "images": [
       {
-        "src": "/products/phone.svg",
-        "alt": "Smartphone product illustration"
+        "src": "/products/phone.jpg",
+        "alt": "Smartphone with a full-screen display on a red background"
       },
       {
-        "src": "/products/phone-close.svg",
-        "alt": "Smartphone product illustration, close-up"
-      },
-      {
-        "src": "/products/phone-set.svg",
-        "alt": "Smartphone product illustration, four pieces"
-      },
-      {
-        "src": "/products/phone-black.svg",
-        "alt": "Smartphone product illustration, black",
+        "src": "/products/phone-black.jpg",
+        "alt": "Black smartphone showing the home screen",
         "option": "Black"
       },
       {
-        "src": "/products/phone-white.svg",
-        "alt": "Smartphone product illustration, white",
+        "src": "/products/phone-white.jpg",
+        "alt": "White smartphone lying on a sheet",
         "option": "White"
+      },
+      {
+        "src": "/products/phone-gold.jpg",
+        "alt": "Smartphone with a gold frame",
+        "option": "Gold"
+      },
+      {
+        "src": "/products/phone-blue.jpg",
+        "alt": "Blue smartphone on a laptop",
+        "option": "Blue"
       }
     ],
     "description": "Unlocked 5G smartphone with a 7.3 inch AMOLED screen.",
@@ -231,7 +262,18 @@
         "name": "Color",
         "values": [
           "Black",
-          "White"
+          "White",
+          "Gold",
+          "Blue"
+        ]
+      },
+      {
+        "name": "Charger plug",
+        "values": [
+          "US",
+          "EU",
+          "UK",
+          "AU"
         ]
       }
     ],
@@ -273,26 +315,35 @@
   "p4": {
     "images": [
       {
-        "src": "/products/watch.svg",
-        "alt": "Smart watch product illustration"
+        "src": "/products/watch-wrist.jpg",
+        "alt": "Smart watch with a white strap on a wrist"
       },
       {
-        "src": "/products/watch-close.svg",
-        "alt": "Smart watch product illustration, close-up"
-      },
-      {
-        "src": "/products/watch-set.svg",
-        "alt": "Smart watch product illustration, four pieces"
-      },
-      {
-        "src": "/products/watch-black.svg",
-        "alt": "Smart watch product illustration, black",
+        "src": "/products/watch-black.jpg",
+        "alt": "Smart watch with a black strap",
         "option": "Black"
       },
       {
-        "src": "/products/watch-white.svg",
-        "alt": "Smart watch product illustration, white",
+        "src": "/products/watch-white.jpg",
+        "alt": "Round smart watch with a white strap",
         "option": "White"
+      },
+      {
+        "src": "/products/watch-navy.jpg",
+        "alt": "Smart watch with a navy woven strap",
+        "option": "Navy"
+      },
+      {
+        "src": "/products/watch-sport.jpg",
+        "alt": "Smart watch with a black strap worn outdoors"
+      },
+      {
+        "src": "/products/watch-band.jpg",
+        "alt": "Fitness tracker band with a step counter"
+      },
+      {
+        "src": "/products/watch-box.jpg",
+        "alt": "Smart watch next to its box"
       }
     ],
     "description": "Smart watch with fitness tracking and a customizable strap.",
@@ -317,7 +368,8 @@
         "name": "Strap color",
         "values": [
           "Black",
-          "White"
+          "White",
+          "Navy"
         ]
       }
     ],
@@ -359,26 +411,24 @@
   "p5": {
     "images": [
       {
-        "src": "/products/bag.svg",
-        "alt": "Canvas tote bag product illustration"
-      },
-      {
-        "src": "/products/bag-close.svg",
-        "alt": "Canvas tote bag product illustration, close-up"
-      },
-      {
-        "src": "/products/bag-set.svg",
-        "alt": "Canvas tote bag product illustration, four pieces"
-      },
-      {
-        "src": "/products/bag-natural.svg",
-        "alt": "Canvas tote bag product illustration, natural",
+        "src": "/products/tote-natural.jpg",
+        "alt": "Blank natural canvas tote bag",
         "option": "Natural"
       },
       {
-        "src": "/products/bag-black.svg",
-        "alt": "Canvas tote bag product illustration, black",
+        "src": "/products/tote-black.jpg",
+        "alt": "Black canvas tote bag held up by hand",
         "option": "Black"
+      },
+      {
+        "src": "/products/tote-brown.jpg",
+        "alt": "Brown tote bag against a gray wall",
+        "option": "Brown"
+      },
+      {
+        "src": "/products/tote-khaki.jpg",
+        "alt": "Khaki canvas tote bag on a table",
+        "option": "Khaki"
       }
     ],
     "description": "Reusable canvas shopping bag that can be printed with your logo.",
@@ -403,7 +453,16 @@
         "name": "Color",
         "values": [
           "Natural",
-          "Black"
+          "Black",
+          "Brown",
+          "Khaki"
+        ]
+      },
+      {
+        "name": "Handles",
+        "values": [
+          "Short handles",
+          "Long handles"
         ]
       }
     ],
@@ -440,26 +499,33 @@
   "p6": {
     "images": [
       {
-        "src": "/products/chair.svg",
-        "alt": "Lounge chair product illustration"
-      },
-      {
-        "src": "/products/chair-close.svg",
-        "alt": "Lounge chair product illustration, close-up"
-      },
-      {
-        "src": "/products/chair-set.svg",
-        "alt": "Lounge chair product illustration, four pieces"
-      },
-      {
-        "src": "/products/chair-beige.svg",
-        "alt": "Lounge chair product illustration, beige",
+        "src": "/products/chair-beige.jpg",
+        "alt": "Beige upholstered lounge chair",
         "option": "Beige"
       },
       {
-        "src": "/products/chair-black.svg",
-        "alt": "Lounge chair product illustration, black",
+        "src": "/products/chair-yellow.jpg",
+        "alt": "Yellow lounge chair in a living room",
+        "option": "Yellow"
+      },
+      {
+        "src": "/products/chair-black.jpg",
+        "alt": "Black chair with wooden legs",
         "option": "Black"
+      },
+      {
+        "src": "/products/chair-gray.jpg",
+        "alt": "Gray upholstered chair with wooden legs",
+        "option": "Gray"
+      },
+      {
+        "src": "/products/chair-white.jpg",
+        "alt": "White chair with a curved wooden frame",
+        "option": "White"
+      },
+      {
+        "src": "/products/chair-boucle.jpg",
+        "alt": "Close-up of a white boucle lounge chair"
       }
     ],
     "description": "Modern lounge chair for cafes and offices.",
@@ -484,7 +550,10 @@
         "name": "Color",
         "values": [
           "Beige",
-          "Black"
+          "Black",
+          "Gray",
+          "Yellow",
+          "White"
         ]
       }
     ],
@@ -517,26 +586,27 @@
   "p7": {
     "images": [
       {
-        "src": "/products/lamp.svg",
-        "alt": "LED desk lamp product illustration"
+        "src": "/products/lamp-desk.jpg",
+        "alt": "Desk lamp on a wooden desk by a window"
       },
       {
-        "src": "/products/lamp-close.svg",
-        "alt": "LED desk lamp product illustration, close-up"
-      },
-      {
-        "src": "/products/lamp-set.svg",
-        "alt": "LED desk lamp product illustration, four pieces"
-      },
-      {
-        "src": "/products/lamp-black.svg",
-        "alt": "LED desk lamp product illustration, black",
+        "src": "/products/lamp-black.jpg",
+        "alt": "Black adjustable desk lamp on a desk",
         "option": "Black"
       },
       {
-        "src": "/products/lamp-white.svg",
-        "alt": "LED desk lamp product illustration, white",
+        "src": "/products/lamp-white.jpg",
+        "alt": "White adjustable lamp above a side table",
         "option": "White"
+      },
+      {
+        "src": "/products/lamp-gray.jpg",
+        "alt": "Gray adjustable lamp against a white wall",
+        "option": "Gray"
+      },
+      {
+        "src": "/products/lamp-night.jpg",
+        "alt": "Desk lamp switched on at night"
       }
     ],
     "description": "Adjustable LED desk lamp for home and office.",
@@ -561,7 +631,17 @@
         "name": "Color",
         "values": [
           "Black",
-          "White"
+          "White",
+          "Gray"
+        ]
+      },
+      {
+        "name": "Plug",
+        "values": [
+          "US",
+          "EU",
+          "UK",
+          "AU"
         ]
       }
     ],
@@ -598,16 +678,31 @@
   "p8": {
     "images": [
       {
-        "src": "/products/toy.svg",
-        "alt": "Plush toy product illustration"
+        "src": "/products/plush-brown.jpg",
+        "alt": "Brown plush teddy bear",
+        "option": "Brown bear"
       },
       {
-        "src": "/products/toy-close.svg",
-        "alt": "Plush toy product illustration, close-up"
+        "src": "/products/plush-closeup.jpg",
+        "alt": "Close-up of a brown plush teddy bear"
       },
       {
-        "src": "/products/toy-set.svg",
-        "alt": "Plush toy product illustration, four pieces"
+        "src": "/products/plush-white.jpg",
+        "alt": "White plush bear with a ribbon",
+        "option": "White bear"
+      },
+      {
+        "src": "/products/plush-pilot.jpg",
+        "alt": "Plush bear with pilot goggles and a scarf",
+        "option": "Pilot bear"
+      },
+      {
+        "src": "/products/plush-basket.jpg",
+        "alt": "Plush bear beside a gift basket"
+      },
+      {
+        "src": "/products/plush-friends.jpg",
+        "alt": "Assorted plush toys"
       }
     ],
     "description": "Soft plush toy that can be made as a custom mascot.",
@@ -627,7 +722,16 @@
         "unitPrice": 2.1
       }
     ],
-    "options": [],
+    "options": [
+      {
+        "name": "Style",
+        "values": [
+          "Brown bear",
+          "White bear",
+          "Pilot bear"
+        ]
+      }
+    ],
     "specifications": [
       {
         "name": "Material",
@@ -666,16 +770,29 @@
   "p9": {
     "images": [
       {
-        "src": "/products/shirt.svg",
-        "alt": "Embroidered apparel product illustration"
+        "src": "/products/kurta-peach.jpg",
+        "alt": "Woman wearing a peach embroidered kurta set",
+        "option": "Peach"
       },
       {
-        "src": "/products/shirt-close.svg",
-        "alt": "Embroidered apparel product illustration, close-up"
+        "src": "/products/kurta-cream.jpg",
+        "alt": "Cream kurta with a pink dupatta on a dress form",
+        "option": "Cream"
       },
       {
-        "src": "/products/shirt-set.svg",
-        "alt": "Embroidered apparel product illustration, four pieces"
+        "src": "/products/kurta-ivory.jpg",
+        "alt": "Woman wearing an ivory printed kurta set",
+        "option": "Ivory"
+      },
+      {
+        "src": "/products/kurta-maroon.jpg",
+        "alt": "Woman wearing a maroon embroidered kurta set",
+        "option": "Maroon"
+      },
+      {
+        "src": "/products/kurta-lilac.jpg",
+        "alt": "Woman wearing a lilac floral kurta set",
+        "option": "Lilac"
       }
     ],
     "description": "Embroidered kurta set for women.",
@@ -696,6 +813,16 @@
       }
     ],
     "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Peach",
+          "Cream",
+          "Ivory",
+          "Maroon",
+          "Lilac"
+        ]
+      },
       {
         "name": "Size",
         "values": [
@@ -735,26 +862,14 @@
   "p10": {
     "images": [
       {
-        "src": "/products/phone.svg",
-        "alt": "Portable speaker product illustration"
-      },
-      {
-        "src": "/products/phone-close.svg",
-        "alt": "Portable speaker product illustration, close-up"
-      },
-      {
-        "src": "/products/phone-set.svg",
-        "alt": "Portable speaker product illustration, four pieces"
-      },
-      {
-        "src": "/products/phone-black.svg",
-        "alt": "Portable speaker product illustration, black",
+        "src": "/products/speaker-black.jpg",
+        "alt": "Black portable speaker splashed with water",
         "option": "Black"
       },
       {
-        "src": "/products/phone-white.svg",
-        "alt": "Portable speaker product illustration, white",
-        "option": "White"
+        "src": "/products/speaker-teal.jpg",
+        "alt": "Teal round portable speaker on a phone",
+        "option": "Teal"
       }
     ],
     "description": "Portable bluetooth speaker, available with a custom logo.",
@@ -779,7 +894,7 @@
         "name": "Color",
         "values": [
           "Black",
-          "White"
+          "Teal"
         ]
       }
     ],
@@ -821,26 +936,19 @@
   "p11": {
     "images": [
       {
-        "src": "/products/bag.svg",
-        "alt": "Crossbody bag product illustration"
+        "src": "/products/crossbody-pink.jpg",
+        "alt": "Pink leather crossbody bag with a chain strap",
+        "option": "Pink"
       },
       {
-        "src": "/products/bag-close.svg",
-        "alt": "Crossbody bag product illustration, close-up"
-      },
-      {
-        "src": "/products/bag-set.svg",
-        "alt": "Crossbody bag product illustration, four pieces"
-      },
-      {
-        "src": "/products/bag-black.svg",
-        "alt": "Crossbody bag product illustration, black",
-        "option": "Black"
-      },
-      {
-        "src": "/products/bag-brown.svg",
-        "alt": "Crossbody bag product illustration, brown",
+        "src": "/products/crossbody-brown.jpg",
+        "alt": "Brown leather crossbody bag worn on the hip",
         "option": "Brown"
+      },
+      {
+        "src": "/products/crossbody-teal.jpg",
+        "alt": "Teal leather bag with a gold clasp",
+        "option": "Teal"
       }
     ],
     "description": "Leather crossbody bag for women.",
@@ -864,8 +972,9 @@
       {
         "name": "Color",
         "values": [
-          "Black",
-          "Brown"
+          "Pink",
+          "Brown",
+          "Teal"
         ]
       }
     ],
@@ -898,16 +1007,14 @@
   "p12": {
     "images": [
       {
-        "src": "/products/toy.svg",
-        "alt": "Building blocks product illustration"
+        "src": "/products/blocks-shapes.jpg",
+        "alt": "Colorful wooden building blocks",
+        "option": "Color shapes"
       },
       {
-        "src": "/products/toy-close.svg",
-        "alt": "Building blocks product illustration, close-up"
-      },
-      {
-        "src": "/products/toy-set.svg",
-        "alt": "Building blocks product illustration, four pieces"
+        "src": "/products/blocks-alphabet.jpg",
+        "alt": "Wooden alphabet blocks",
+        "option": "Alphabet"
       }
     ],
     "description": "Wooden building blocks for children.",
@@ -927,7 +1034,15 @@
         "unitPrice": 3.6
       }
     ],
-    "options": [],
+    "options": [
+      {
+        "name": "Style",
+        "values": [
+          "Color shapes",
+          "Alphabet"
+        ]
+      }
+    ],
     "specifications": [
       {
         "name": "Material",

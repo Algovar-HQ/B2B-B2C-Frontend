@@ -25,7 +25,7 @@
       "prompts": [
         {
           "text": "Change the round neck of this t-shirt to a polo collar with a thin contrast trim. Keep the fabric, color and fit the same.",
-          "image": "/products/shirt.svg"
+          "image": "/products/tshirt-white.jpg"
         },
         { "text": "Find the three fastest-growing home and kitchen categories this year and suggest products to source for each." },
         { "text": "Find manufacturers of [product], compare the top three on price, MOQ and lead time, and write a short report." },
@@ -39,32 +39,32 @@
       "cards": [
         {
           "title": "Product restyling",
-          "image": "/products/shirt-set.svg",
+          "image": "/products/tshirt-stack.jpg",
           "prompt": "Restyle this shirt in three new colors for a summer collection. Keep the cut and the logo position."
         },
         {
           "title": "Marketing posters",
-          "image": "/products/watch-set.svg",
+          "image": "/products/watch-box.jpg",
           "prompt": "Make a sale poster from this product picture with a bright background and \"Up to 30% off\" as the headline."
         },
         {
           "title": "Brand logo design",
-          "image": "/products/bag.svg",
+          "image": "/products/tote-natural.jpg",
           "prompt": "Design three simple logo ideas for a bag brand called [name] that fit on a printed label."
         },
         {
           "title": "Tech pack creation",
-          "image": "/products/jacket-set.svg",
+          "image": "/products/jacket-rack.jpg",
           "prompt": "Write a tech pack for this jacket with sizes, materials, colors and stitching details a factory can follow."
         },
         {
           "title": "Social media visuals",
-          "image": "/products/lamp-set.svg",
+          "image": "/products/lamp-gray.jpg",
           "prompt": "Create a square social media picture of this lamp in a cozy living room at night."
         },
         {
           "title": "Colorway generation",
-          "image": "/products/phone-set.svg",
+          "image": "/products/phone-blue.jpg",
           "prompt": "Show this product in five colorways that suit a young, outdoor audience."
         }
       ]
@@ -104,7 +104,7 @@
       "icon": "sourcing",
       "prompts": [
         { "text": "Find 10 suppliers of steel water bottles with logo printing and compare price, MOQ and rating." },
-        { "text": "Find the same or similar products as this picture and compare their prices and MOQs.", "image": "/products/watch.svg" },
+        { "text": "Find the same or similar products as this picture and compare their prices and MOQs.", "image": "/products/watch-wrist.jpg" },
         { "text": "I need 1,000 cotton t-shirts under 3 USD each. Which suppliers fit best?" },
         { "text": "Compare LED desk lamps from different suppliers by unit price at 500 pieces." }
       ]

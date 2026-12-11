@@ -23,7 +23,8 @@ import SearchTabs from "./SearchTabs";
 export default function SiteHeader() {
   return (
     <>
-      <aside aria-label="Announcement" className="promo-gradient text-promo-foreground print:hidden">
+      {/* Positioned above the hero background, which reaches up behind the header. */}
+      <aside aria-label="Announcement" className="promo-gradient relative z-dropdown text-promo-foreground print:hidden">
         <div className="mx-auto flex min-h-10 max-w-page flex-wrap items-center justify-center gap-x-3 px-6 py-2 text-xs lg:px-10">
           <span>{siteData.topBanner.message}</span>
           <Link href={siteData.topBanner.href} className="inline-flex items-center gap-1 font-semibold hover:underline">

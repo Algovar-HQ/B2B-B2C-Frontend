@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { QueryProvider } from "@/providers";
 import { env } from "@/lib/env";
-import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -28,11 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased lg:scroll-pt-(--layout-header-height)`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
