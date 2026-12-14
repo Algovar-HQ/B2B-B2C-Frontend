@@ -11,8 +11,8 @@ const { columns, social, paymentMethods } = siteData.footer;
 /** Footer of the marketplace layout: link columns, payment methods and the legal bar. */
 export default function SiteFooter() {
   return (
-    <footer className="mt-auto px-6 print:hidden">
-      <div className="mx-auto flex max-w-page flex-col gap-10 border-t border-border pt-10">
+    <footer className="mt-auto print:hidden">
+      <div className="mx-auto max-w-page border-t border-border px-0 pt-10">
         <div className="flex flex-col gap-10 lg:px-10">
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-5">
             {columns.map(({ title, links }, index) => (
@@ -66,6 +66,8 @@ export default function SiteFooter() {
             })}
           </div>
         </div>
+      </div>
+      <div className="mt-10">
         <FooterBar />
       </div>
     </footer>
