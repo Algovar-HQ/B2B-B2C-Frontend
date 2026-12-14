@@ -123,6 +123,7 @@ Complete mapping from [src/styles/tokens.css](../src/styles/tokens.css) → [src
 | --- | --- | --- | --- |
 | Page width | `max-w-page` | `--layout-page-max` | `90rem` (`1440px`) |
 | Prose width | `max-w-prose` | `--layout-prose-max` | `65ch` |
+| Below the sticky header, flush | `lg:top-(--layout-header-bar)` | `--layout-header-bar` | `6.8125rem` (`109px`), the header from `lg`; the section tabs of the product page |
 | Product card min | CSS grid `minmax(min(var(--layout-product-min),100%),1fr)` | `--layout-product-min` | `14rem` (`224px`) |
 | Large title type | `text-tab` | `--text-tab`, `--text-tab-leading` | `1.75rem` (`28px`), line height `2.125rem` (`34px`) |
 | Product page price | `text-price` | `--text-price`, `--text-price-leading` | `1.625rem` (`26px`), line height `2.4375rem` (`39px`); prices of the product page only |

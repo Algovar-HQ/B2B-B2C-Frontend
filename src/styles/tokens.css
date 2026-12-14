@@ -171,6 +171,7 @@
   --layout-prose-max: 65ch;
   --layout-gutter: 1.5rem;
   --layout-header-height: 8rem; /* sticky header on large screens, with some space below */
+  --layout-header-bar: 6.8125rem; /* 109px: the sticky header itself on large screens (72px bar, 36px links, 1px line) */
   --layout-sidebar-width: 15rem;
   --layout-product-min: 14rem;  /* 224px minimum grid card width */
 

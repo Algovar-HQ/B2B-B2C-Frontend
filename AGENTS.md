@@ -453,7 +453,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? iconOnly? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
 | What the chat needs of a supplier or a product, without sending the whole object to the browser | `chatContact(supplier)`, `chatProduct(product)` | `@/lib/chatTopics` |
 | The chat window of an area (already in the storefront and auth layouts) / open it from code | `ChatHost` (`<ChatHost signIn={<SignInPrompt />} />`) / `openChat(contact?, product?)` | `@/features/chat` / `@/stores/chat.store` |
 | Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |

@@ -16,6 +16,7 @@ import { sanitize } from "@/lib/utils";
 import { getProduct, getRelatedProducts } from "@/services/products";
 import { getReviews } from "@/services/reviews";
 import { getSupplierOf } from "@/services/suppliers";
+import BuyButtons from "./BuyButtons";
 import HistoryRecorder from "./HistoryRecorder";
 import KnowSupplier from "./KnowSupplier";
 import OrderPanel from "./OrderPanel";
@@ -62,6 +63,8 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
     .flatMap((specification) => specification?.value?.split(", "));
   const moreFromSupplier = sanitize(supplier?.products, "array").filter((item) => item?.slug !== slug);
   const contact = supplier && chatContact(supplier);
+  // Under the gallery from `md`; on a phone after the order panel, so the title and price come first.
+  const supplierBox = supplier && <SupplierBox supplier={supplier} />;
   const relatedSearches = [...new Set([product?.category, product?.brand, ...specifications.map((specification) => specification?.value)])];
 
   return (
@@ -78,16 +81,18 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
       <PurchaseForm product={product}>
         <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)_minmax(0,283fr)]">
-          <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-(--layout-header-height)">
+          {/* Two rows at `md`, so the order panel goes below the overview in the right column. The header is sticky from `lg` only. */}
+          <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-4 md:row-span-2 lg:top-(--layout-header-height) lg:row-span-1">
             <ProductGallery images={product?.images} slug={slug}>
               <Suspense>
                 <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
               </Suspense>
             </ProductGallery>
-            {supplier && <SupplierBox supplier={supplier} />}
+            {supplierBox && <div className="hidden md:block">{supplierBox}</div>}
           </div>
           <ProductOverview product={product} reviews={reviews} attributes={attributes} customization={customization} />
           <OrderPanel product={product} supplier={contact} />
+          {supplierBox && <div className="md:hidden">{supplierBox}</div>}
         </div>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,850fr)_minmax(0,334fr)] lg:items-start">
@@ -175,6 +180,11 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
               banner={product?.discountLabel && <SaleBanner discountLabel={product?.discountLabel} />}
             />
           </div>
+        </div>
+
+        {/* Below `lg`, where the side panel is hidden: stays at the bottom of the window until the sections end. */}
+        <div className="sticky bottom-0 z-sticky -mx-6 mt-4 border-t border-border bg-surface px-3 py-2 lg:hidden">
+          <BuyButtons row product={product} supplier={contact} />
         </div>
       </PurchaseForm>
 
