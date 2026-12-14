@@ -58,9 +58,9 @@ export default function SiteFooter() {
               return (
                 <span
                   key={method}
-                  className="inline-flex h-7 min-w-11 items-center justify-center rounded-control border border-border bg-media px-1.5 text-xs font-semibold text-media-foreground"
+                  className="inline-flex h-7 min-w-11 items-center justify-center rounded-control border border-border bg-media px-2 py-1 text-xs font-semibold text-media-foreground"
                 >
-                  {icon ? <BrandIcon icon={icon} colored className="size-6" /> : method}
+                  {icon ? <BrandIcon icon={icon} colored className="size-4.5" /> : method}
                 </span>
               );
             })}
