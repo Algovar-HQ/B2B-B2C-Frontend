@@ -36,7 +36,12 @@ export default function SiteFooter() {
                         return (
                           <li key={link.label} className="flex">
                             <FooterLink {...link}>
-                              {icon && <BrandIcon icon={icon} className="size-6" />}
+                              {icon && (
+                                <BrandIcon
+                                  icon={icon}
+                                  className="size-6 cursor-pointer transition duration-fast ease-standard hover:scale-110 hover:text-primary"
+                                />
+                              )}
                             </FooterLink>
                           </li>
                         );
