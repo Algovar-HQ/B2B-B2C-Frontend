@@ -31,6 +31,7 @@ function supplierSummary(slug: string): ResultProduct["supplier"] {
     name: supplier.name,
     type: supplier.type,
     years: supplier.years,
+    verified: supplier.verified,
     rating: supplierReviews.length ? Number(averageRating(supplierReviews)) : undefined,
     reviewCount: supplierReviews.length,
     facts: [
@@ -45,10 +46,14 @@ function supplierSummary(slug: string): ResultProduct["supplier"] {
 const products: ResultProduct[] = homepage.featured.products.map((product) => {
   const { images, unit, specifications, certificates } = details[product.id as keyof typeof details];
   const supplier = supplierSummary(product.slug);
+  const productReviews = reviewsOf([product.slug]);
   return {
     ...product,
     ...facts[product.id],
     supplierYears: supplier?.years,
+    verified: supplier?.verified,
+    rating: productReviews.length ? Number(averageRating(productReviews)) : undefined,
+    reviewCount: productReviews.length,
     images,
     unit,
     specifications,

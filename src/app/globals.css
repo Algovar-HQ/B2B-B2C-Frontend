@@ -38,6 +38,7 @@
   --color-menu-deal-accent: var(--menu-deal-accent);
   --color-menu-deal-highlight: var(--menu-deal-highlight);
   --color-home-promo-foreground: var(--home-promo-foreground);
+  --color-home-banner-deal: var(--home-banner-deal);
   --color-hub-1: var(--hub-1);
   --color-hub-2: var(--hub-2);
   --color-hub-3: var(--hub-3);
@@ -110,7 +111,6 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
-  --text-display: var(--text-display);
   --text-tab: var(--text-tab);
   --text-tab--line-height: var(--text-tab-leading);
   --text-suggest: var(--text-suggest);
@@ -181,6 +181,34 @@
   --ease-standard: var(--ease-standard);
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
+}
+
+@keyframes glass-shine {
+  from {
+    background-position: 100% 0, 0 0, 0 0;
+  }
+  40%,
+  to {
+    background-position: 0 0, 0 0, 0 0;
+  }
+}
+
+@keyframes flow-y {
+  to {
+    background-position: 0 100%;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Slides in from the right edge of the window when it appears, as the side toolbar. */
+@utility enter-from-right {
+  animation: slide-in-right var(--motion-slow) var(--ease-out) both;
 }
 
 /* Motion & z-index utilities mapped cleanly to tokens.css */
@@ -306,6 +334,25 @@ body {
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
   }
+}
+
+/* Glossy glass fill of the AI Mode tab above the large search: the search gradient under a highlight, with a sheen sweeping across. */
+@utility bg-glass {
+  background:
+    var(--surface-glass-shine),
+    var(--surface-glass-highlight),
+    var(--surface-search);
+  background-size: 250% 100%, auto, auto;
+  background-repeat: no-repeat;
+  box-shadow: var(--shadow-search-button);
+  animation: glass-shine var(--motion-shine) var(--ease-in-out) infinite;
+}
+
+/* The search gradient running along a vertical line, as the divider after the AI Mode tab. */
+@utility line-flow {
+  background: linear-gradient(180deg, var(--palette-search-stops));
+  background-size: 100% 300%;
+  animation: flow-y var(--motion-flow) var(--ease-in-out) infinite alternate;
 }
 
 /* Paints the muted surface out to the window edges while the content keeps the page width. */

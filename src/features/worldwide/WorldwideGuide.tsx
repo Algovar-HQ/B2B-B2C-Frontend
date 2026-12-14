@@ -18,7 +18,7 @@ export default function WorldwideGuide({ guide }: { guide?: WorldwideData["guide
   const points = sanitize(guide?.points, "array");
 
   return (
-    <section id="worldwide-guide" className="relative -mt-6 flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 bleed-muted lg:-mx-4">
+    <section id="worldwide-guide" className="relative -mt-6 flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 bleed-muted">
       <Title level={2} className="flex items-center gap-3 leading-6.5 font-bold">
         {guide?.title}
         <Modal
@@ -36,7 +36,7 @@ export default function WorldwideGuide({ guide }: { guide?: WorldwideData["guide
             </Button>
           }
           footer={sanitize(guide?.links, "array").map((link) => (
-            <Button key={link?.href} asChild variant="outline" className="h-12 gap-2 rounded-full border-foreground pr-4 pl-5 text-base font-normal">
+            <Button key={link?.href} asChild variant="outline" className="h-12 w-full gap-2 rounded-full border-foreground pr-4 pl-5 text-base font-normal sm:w-auto">
               <Link href={link?.href} target="_blank">
                 {link?.label}
                 <ExternalLink aria-hidden="true" className="size-6" />

@@ -3,6 +3,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import {
+  addMinimumToCart,
   addToCart,
   changeCartOptions,
   moveToWishlist,
@@ -13,6 +14,8 @@ import {
 import { callAction } from "@/lib/callAction";
 
 export const useAddToCart = () => useMutation({ mutationFn: callAction(addToCart) });
+
+export const useAddMinimumToCart = () => useMutation({ mutationFn: callAction(addMinimumToCart) });
 
 export const useUpdateCartQuantity = () =>
   useMutation({ mutationFn: callAction(updateCartQuantity) });

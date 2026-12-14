@@ -13,9 +13,9 @@ const BATCH = 10;
 /** Products on a gray band, five a row, each with the supplier's check, years and flag. */
 export default function WorldwideFeed({ products, title }: { products?: WorldwideProduct[]; title?: string }) {
   return (
-    <section aria-labelledby="feed-title" className="mt-10 bg-muted px-2 pt-2 pb-10 lg:mt-29 lg:px-10 lg:pt-7">
+    <section aria-labelledby="feed-title" className="mt-10 pt-4 pb-10 bleed-muted lg:mt-14 lg:pt-7">
       <Title level={2} id="feed-title" className="sr-only">{title}</Title>
-      <RevealOnScroll batch={BATCH} className="grid grid-cols-2 gap-2 *:*:border-0 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <RevealOnScroll batch={BATCH} className="grid grid-cols-2 gap-3 *:*:border-0 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {sanitize(products, "array").map((product) => (
           <li key={product?.slug} className="flex min-w-0">
             <ProductCard

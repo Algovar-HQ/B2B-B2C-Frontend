@@ -8,7 +8,6 @@ import { siteData } from "@/lib/site";
 import Destination from "./Destination";
 import HeaderLinks from "./HeaderLinks";
 import MobileAccountLinks from "./MobileAccountLinks";
-import ThemeToggle from "./ThemeToggle";
 
 /** Everything the header shows on large screens but has no room for on small ones. */
 export default async function MobileMenu() {
@@ -40,8 +39,7 @@ export default async function MobileMenu() {
         ))}
         <div className="text-sm">
           <Destination />
-          <Paragraph tone="muted" className="mb-4">{siteData.language}</Paragraph>
-          <ThemeToggle />
+          <Paragraph tone="muted">{siteData.language}</Paragraph>
         </div>
       </div>
     </Sheet>
