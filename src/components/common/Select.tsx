@@ -131,7 +131,14 @@ export default function Select({
   }
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onBlur={(event) => {
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+        close();
+        onBlur?.();
+      }}
+    >
       <div
         // A press beside the text keeps the focus in the field, so an open list does not close first.
         onMouseDown={(event) => event.target instanceof HTMLInputElement || event.preventDefault()}
@@ -176,10 +183,6 @@ export default function Select({
               setActiveIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            onBlur={() => {
-              close();
-              onBlur?.();
-            }}
             className="col-start-1 row-start-1 h-auto min-w-0 cursor-[inherit] rounded-none border-0 bg-transparent p-0 placeholder:text-transparent focus-visible:outline-none"
           />
         </span>
@@ -192,6 +195,8 @@ export default function Select({
         <div
           id={listId}
           role="listbox"
+          // Keeps the focus in the field when clicking options, group headings, or the scrollbar.
+          onMouseDown={(event) => event.preventDefault()}
           className="absolute inset-x-0 top-full z-dropdown mt-2 max-h-75 min-w-max overflow-y-auto rounded-control bg-surface py-1 shadow-select-menu"
         >
           {shown.map((group) => (
@@ -210,8 +215,6 @@ export default function Select({
                     id={optionId(index)}
                     role="option"
                     aria-selected={chosen}
-                    // Keeps the focus in the field, so the list is still open when the click arrives.
-                    onMouseDown={(event) => event.preventDefault()}
                     onPointerMove={() => setActiveIndex(index)}
                     onClick={() => choose(option?.value)}
                     className={cn(
