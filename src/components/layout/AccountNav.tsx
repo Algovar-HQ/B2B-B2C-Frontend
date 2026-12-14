@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Paragraph } from "@/components/ui";
+import { Title } from "@/components/ui";
 import { accountNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import SignOutButton from "./SignOutButton";
@@ -13,11 +13,11 @@ export default function AccountNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Account" className="flex flex-col gap-4">
-      {accountNavigation.map(({ title, items }) => (
-        <div key={title}>
-          <Paragraph size="xs" tone="muted" strong className="px-3">{title}</Paragraph>
-          <ul>
+    <nav aria-label="Account" className="flex flex-col">
+      {accountNavigation.map(({ title, items }, index) => (
+        <section key={title} className={cn(index > 0 && "mt-6 border-t border-border pt-5")}>
+          <Title level={4} as="h2" className="mb-2 px-3">{title}</Title>
+          <ul className="flex flex-col gap-1">
             {items.map(({ label, href }) => {
               const active = href === "/account" ? pathname === href : pathname.startsWith(href);
               return (
@@ -36,9 +36,9 @@ export default function AccountNav() {
               );
             })}
           </ul>
-        </div>
+        </section>
       ))}
-      <div className="border-t border-border pt-4">
+      <div className="mt-6 border-t border-border pt-4">
         <SignOutButton className="w-full px-3" />
       </div>
     </nav>
