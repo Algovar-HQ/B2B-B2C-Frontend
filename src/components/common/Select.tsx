@@ -62,18 +62,21 @@ export default function Select({
   const allOptions = allGroups.flatMap((group) => sanitize(group?.options, "array"));
   const selected = allOptions.find((option) => option?.value === value);
   const search = query.trim().toLowerCase();
-  // `start` is the number of the group's first option in `items`.
-  let start = 0;
-  const shown = allGroups
-    .map((group) => {
-      const matches = sanitize(group?.options, "array").filter((option) =>
+  const filteredGroups = allGroups
+    .map((group) => ({
+      label: group?.label,
+      items: sanitize(group?.options, "array").filter((option) =>
         option?.label?.toLowerCase()?.includes(search),
-      );
-      const shownGroup = { label: group?.label, items: matches, start };
-      start += matches.length;
-      return shownGroup;
-    })
+      ),
+    }))
     .filter((group) => group.items.length > 0);
+  // `start` is the number of the group's first option in `items`.
+  const shown = filteredGroups.map((group, groupIndex) => ({
+    ...group,
+    start: filteredGroups
+      .slice(0, groupIndex)
+      .reduce((sum, prior) => sum + prior.items.length, 0),
+  }));
   const items = shown.flatMap((group) => group.items);
   const optionId = (index: number) => `${listId}-${index}`;
 
