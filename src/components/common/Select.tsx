@@ -145,7 +145,7 @@ export default function Select({
           className,
         )}
       >
-        {selected && icon && <span className="flex shrink-0 pl-3.5">{icon(selected.value)}</span>}
+        {selected && icon && <span className="flex shrink-0 cursor-pointer pl-3.5">{icon(selected.value)}</span>}
         {/* The chosen label sets the width; the field lies over it and hides it while the user types. */}
         <span className={cn("grid min-w-0 flex-1", selected && icon ? "px-2.5" : "px-3")}>
           <span
@@ -184,7 +184,7 @@ export default function Select({
           />
         </span>
         <span aria-hidden="true" className="h-5.25 w-px shrink-0 bg-border-strong" />
-        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center text-muted-foreground">
+        <span aria-hidden="true" className="flex size-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground">
           <ChevronDown className="size-5" />
         </span>
       </div>
