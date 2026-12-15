@@ -13,8 +13,10 @@ export default function SearchHero({ children }: { children: ReactNode }) {
   if (!landingPaths.includes(usePathname())) return null;
 
   return (
-    <div id={SEARCH_HERO_ID} className="bg-(image:--surface-landing) bg-fixed">
-      <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-4 sm:gap-5 sm:pt-3 sm:pb-15 lg:px-10">{children}</div>
+    <div id={SEARCH_HERO_ID} className="relative">
+      {/* Reaches up behind the see-through header of `HeaderShell`; the promo strip above covers the rest. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 bg-(image:--surface-landing)" />
+      <div className="relative mx-auto flex max-w-page flex-col gap-3 px-6 pt-6 pb-3 sm:gap-5 sm:pt-8 sm:pb-10 lg:px-10">{children}</div>
     </div>
   );
 }

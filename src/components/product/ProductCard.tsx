@@ -1,25 +1,31 @@
 // coding-standard: maintained
-import { ScanSearch } from "lucide-react";
+import { Check, ScanSearch, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Paragraph, Text, Title } from "@/components/ui";
+import { Rating, SaleTag } from "@/components/common";
+import VerifiedMark from "@/components/supplier/VerifiedMark";
+import { Button, Paragraph, Text, Title } from "@/components/ui";
 import { similarHref } from "@/lib/searchHref";
-import type { Product } from "@/types/product";
+import type { CatalogProduct, Product } from "@/types/product";
+import AddToCartButton from "./AddToCartButton";
 
 type ProductCardProps = {
-  product: Product & { category?: string };
-  /** Replaces the line with the supplier's years and country, such as one with its flag. */
+  product: Product & Partial<Pick<CatalogProduct, "category" | "minOrder">>;
+  /** Replaces the line with the supplier's check, years and country, such as one with its flag. */
   supplier?: ReactNode;
 };
 
-/** Product tile: the whole card opens the product, the round button on the picture finds similar ones. */
+/**
+ * Product tile: the whole card opens the product. On the picture, a button finds similar ones and one adds the
+ * minimum order to the cart.
+ */
 export default function ProductCard({ product, supplier }: ProductCardProps) {
   const supplierFacts = [product.supplierYears, product.country].filter(Boolean).join(" · ");
 
   return (
-    <article className="relative flex flex-col rounded-xl border border-border bg-surface p-3">
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-media">
+    <article className="group relative flex flex-col gap-2.5 rounded-control border border-border bg-surface p-2 shadow-surface">
+      <div className="relative aspect-square overflow-hidden rounded-control bg-media">
         <Image
           src={product.image}
           alt={product.imageAlt}
@@ -28,47 +34,84 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
           className="object-cover"
         />
         {product.category && (
-          <Link
-            href={similarHref(product.slug)}
-            aria-label={`Similar to ${product.title}`}
-            className="absolute bottom-3 left-3 z-10 flex size-9 items-center justify-center rounded-full bg-surface text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <ScanSearch aria-hidden="true" className="size-5" />
-          </Link>
+          <Button asChild variant="picture" size="icon" className="absolute bottom-2 left-2 z-10">
+            <Link href={similarHref(product.slug)} aria-label={`Similar to ${product.title}`}>
+              <ScanSearch aria-hidden="true" className="size-5" />
+            </Link>
+          </Button>
+        )}
+        {product.inStock && (
+          <AddToCartButton slug={product.slug} title={product.title} className="absolute right-2 bottom-2 z-10" />
         )}
       </div>
 
-      <Title level={5} as="h3" className="mt-2 line-clamp-3 h-13.5 leading-4.5 font-normal">
-        <Link
-          href={`/products/${product.slug}`}
-          className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
-        >
-          {product.title}
-        </Link>
-      </Title>
+      <div className="flex flex-1 flex-col gap-1.5 px-0.5">
+        <Title level={5} as="h3" className="line-clamp-2 min-h-10 leading-5 font-normal">
+          <Link
+            href={`/products/${product.slug}`}
+            className="group-hover:underline after:absolute after:inset-0 after:rounded-control focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
+          >
+            {product.discountLabel && <SaleTag className="h-4.5 text-fine leading-none" />}
+            {product.minOrder === 1 && (
+              <Text className="mr-1 inline-flex h-4.5 items-center rounded-xs bg-surface-inverse px-1 align-top text-fine leading-none font-bold text-background">
+                Buy 1
+              </Text>
+            )}
+            {product.title}
+          </Link>
+        </Title>
 
-      <Paragraph size="xl" className="mt-2 leading-6.5 font-bold">{product.price}</Paragraph>
+        {product.reorderRate ? (
+          <Paragraph tone="muted" className="flex items-center gap-1 leading-4.5">
+            <Check aria-hidden="true" className="size-3.5" />
+            Reorder rate {product.reorderRate}
+          </Paragraph>
+        ) : (
+          product.rating !== undefined && (
+            <Paragraph tone="muted" className="flex items-center gap-1.5 leading-4.5">
+              <Rating value={product.rating} className="size-3.5" />
+              {product.rating.toFixed(1)} ({product.reviewCount})
+            </Paragraph>
+          )
+        )}
 
-      {(product.originalPrice || product.discountLabel) && (
-        <Paragraph className="leading-4.5">
-          {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}{" "}
-          {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
+        <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
+
+        {(product.originalPrice || product.discountLabel) && (
+          <Paragraph className="leading-4.5">
+            {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}{" "}
+            {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
+          </Paragraph>
+        )}
+
+        <Paragraph tone="muted" className="leading-4.5">
+          {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
         </Paragraph>
-      )}
 
-      <Paragraph className="leading-4.5">
-        {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
-      </Paragraph>
+        {product.freeShipping && (
+          <Paragraph strong className="flex items-center gap-1.5 leading-4.5">
+            <Truck aria-hidden="true" className="size-4" />
+            Free shipping
+          </Paragraph>
+        )}
 
-      {product.inStock === false && (
-        <Paragraph size="xs" tone="accent" strong className="mt-1">
-          Out of stock
-        </Paragraph>
-      )}
+        {product.inStock === false && (
+          <Paragraph size="xs" tone="accent" strong>
+            Out of stock
+          </Paragraph>
+        )}
 
-      {(supplier || supplierFacts) && (
-        <Paragraph size="xs" tone="subtle" className="mt-0.5 leading-4">{supplier ?? supplierFacts}</Paragraph>
-      )}
+        {(supplier || product.verified || supplierFacts) && (
+          <Paragraph size="xs" tone="subtle" className="mt-auto flex flex-wrap items-center gap-x-1 pt-1 leading-4.5">
+            {supplier ?? (
+              <>
+                {product.verified && <><VerifiedMark /> ·</>}
+                {supplierFacts && <span>{supplierFacts}</span>}
+              </>
+            )}
+          </Paragraph>
+        )}
+      </div>
     </article>
   );
 }

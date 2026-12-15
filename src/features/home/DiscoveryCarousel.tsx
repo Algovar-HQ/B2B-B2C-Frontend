@@ -7,6 +7,7 @@ import Link from "next/link";
 import { carouselArrowClassName } from "@/components/common/Carousel";
 import { Button, Text, Title } from "@/components/ui";
 import { useLoop } from "@/hooks/use-loop";
+import { useSwipe } from "@/hooks/use-swipe";
 import { cn } from "@/lib/utils";
 
 export type DiscoveryCard = {
@@ -25,13 +26,17 @@ type DiscoveryCarouselProps = { cards: DiscoveryCard[]; previousLabel: string; n
 /** Cards side by side; the arrows move them on by this many. */
 const VISIBLE = 2;
 
-/** Two cards at a time that loop without an end. */
+/** Two cards at a time that loop without an end; a swipe moves them on a touch screen. */
 export default function DiscoveryCarousel({ cards, previousLabel, nextLabel }: DiscoveryCarouselProps) {
   const { slots, index, moving, move, settle } = useLoop(cards.length, VISIBLE);
+  const swipe = useSwipe((direction) => {
+    if (cards.length > VISIBLE) move(direction * VISIBLE);
+  });
 
   return (
     <div className="group relative min-w-0 flex-1 overflow-hidden">
       <ul
+        {...swipe}
         onTransitionEnd={settle}
         className={cn("flex h-76", moving && "transition-transform duration-slide ease-standard")}
         style={{ transform: `translateX(-${(index * 100) / VISIBLE}%)` }}

@@ -17,7 +17,7 @@ export default function CountryTabs({ countries, selected = "", text }: CountryT
       label={text?.label ?? ""}
       moreLabel={text?.more ?? ""}
       className="mt-7"
-      arrowClassName="size-12 border-0 bg-surface shadow-float [&_svg]:size-6"
+      arrowClassName="size-10 border-0 bg-surface shadow-float [&_svg]:size-5"
     >
       {["", ...sanitize(countries, "array")].map((country) => {
         const active = country === selected;
@@ -28,18 +28,18 @@ export default function CountryTabs({ countries, selected = "", text }: CountryT
             scroll={false}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex w-32 shrink-0 flex-col items-center gap-2 border-b-2 px-2 py-4 focus-visible:outline-2 focus-visible:outline-ring",
+              "flex w-24 shrink-0 flex-col items-center gap-1.5 border-b-2 px-2 py-3 focus-visible:outline-2 focus-visible:outline-ring",
               active ? "border-foreground" : "border-transparent",
             )}
           >
-            <span className="flex size-20 items-center justify-center rounded-full bg-muted">
+            <span className="flex size-14 items-center justify-center rounded-full bg-muted">
               {country ? (
-                <CountryFlag code={country} preserveAspectRatio="xMidYMid slice" className="size-11 rounded-full" />
+                <CountryFlag code={country} preserveAspectRatio="xMidYMid slice" className="size-8 rounded-full" />
               ) : (
-                <Globe aria-hidden="true" className="size-11 stroke-1" />
+                <Globe aria-hidden="true" className="size-8 stroke-1" />
               )}
             </span>
-            <Text className={cn("flex min-h-12 items-center text-center text-xl leading-6", active ? "font-bold" : "text-subtle")}>
+            <Text className={cn("flex min-h-9 items-center text-center text-sm leading-4.5", active ? "font-bold" : "text-subtle")}>
               {country ? countryName(country) : text?.all}
             </Text>
           </Link>

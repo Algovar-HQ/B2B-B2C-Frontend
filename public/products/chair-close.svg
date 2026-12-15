@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 90 180 180" role="img" aria-label="Chair, close-up">
-  <rect x="120" y="80" width="160" height="140" rx="8" fill="#ffe6d5" stroke="#333333" stroke-width="6"/>
-  <rect x="110" y="215" width="180" height="45" rx="8" fill="#333333"/>
-  <path d="M135 260 L125 340 M265 260 L275 340" stroke="#333333" stroke-width="10"/>
-  <circle cx="200" cy="150" r="22" fill="#fa6400"/>
-</svg>

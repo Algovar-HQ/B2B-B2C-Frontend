@@ -9,112 +9,112 @@
   "categories": [
     {
       "name": "Apparel",
-      "image": "/products/shirt.svg",
+      "image": "/products/tshirt-white.jpg",
       "subcategories": [
-        { "name": "T-shirts", "image": "/products/shirt.svg" },
-        { "name": "Polo shirts", "image": "/products/shirt-white.svg" },
-        { "name": "Work shirts", "image": "/products/shirt-black.svg" },
-        { "name": "Oversized tees", "image": "/products/shirt-close.svg" },
-        { "name": "Shirt multipacks", "image": "/products/shirt-set.svg" },
-        { "name": "Printed tees", "image": "/products/shirt.svg" },
-        { "name": "Sports shirts", "image": "/products/shirt-white.svg" },
-        { "name": "Uniform shirts", "image": "/products/shirt-black.svg" }
+        { "name": "T-shirts", "image": "/products/tshirt-white.jpg" },
+        { "name": "Polo shirts", "image": "/products/tshirt-white-outdoor.jpg" },
+        { "name": "Work shirts", "image": "/products/tshirt-black.jpg" },
+        { "name": "Oversized tees", "image": "/products/tshirt-model.jpg" },
+        { "name": "Shirt multipacks", "image": "/products/tshirt-stack.jpg" },
+        { "name": "Printed tees", "image": "/products/tshirt-white.jpg" },
+        { "name": "Sports shirts", "image": "/products/tshirt-white-outdoor.jpg" },
+        { "name": "Uniform shirts", "image": "/products/tshirt-black.jpg" }
       ]
     },
     {
       "name": "Jackets",
-      "image": "/products/jacket.svg",
+      "image": "/products/jacket-black.jpg",
       "subcategories": [
-        { "name": "Soft shell jackets", "image": "/products/jacket.svg" },
-        { "name": "Rain jackets", "image": "/products/jacket-black.svg" },
-        { "name": "Fleece jackets", "image": "/products/jacket-white.svg" },
-        { "name": "Work jackets", "image": "/products/jacket-close.svg" },
-        { "name": "Jacket sets", "image": "/products/jacket-set.svg" },
-        { "name": "Windbreakers", "image": "/products/jacket.svg" },
-        { "name": "Winter jackets", "image": "/products/jacket-black.svg" },
-        { "name": "Safety jackets", "image": "/products/jacket-white.svg" }
+        { "name": "Soft shell jackets", "image": "/products/jacket-black.jpg" },
+        { "name": "Rain jackets", "image": "/products/jacket-orange.jpg" },
+        { "name": "Fleece jackets", "image": "/products/jacket-blue.jpg" },
+        { "name": "Work jackets", "image": "/products/jacket-detail.jpg" },
+        { "name": "Jacket sets", "image": "/products/jacket-rack.jpg" },
+        { "name": "Windbreakers", "image": "/products/jacket-black.jpg" },
+        { "name": "Winter jackets", "image": "/products/jacket-orange.jpg" },
+        { "name": "Safety jackets", "image": "/products/jacket-blue.jpg" }
       ]
     },
     {
       "name": "Electronics",
-      "image": "/products/phone.svg",
+      "image": "/products/phone.jpg",
       "subcategories": [
-        { "name": "Smartphones", "image": "/products/phone.svg" },
-        { "name": "Rugged phones", "image": "/products/phone-black.svg" },
-        { "name": "Phone screens", "image": "/products/phone-close.svg" },
-        { "name": "Phone bundles", "image": "/products/phone-set.svg" },
-        { "name": "Budget phones", "image": "/products/phone-white.svg" },
-        { "name": "5G phones", "image": "/products/phone.svg" },
-        { "name": "Refurbished phones", "image": "/products/phone-black.svg" },
-        { "name": "Phone parts", "image": "/products/phone-close.svg" }
+        { "name": "Smartphones", "image": "/products/phone.jpg" },
+        { "name": "Rugged phones", "image": "/products/phone-black.jpg" },
+        { "name": "Phone screens", "image": "/products/phone-gold.jpg" },
+        { "name": "Phone bundles", "image": "/products/phone-blue.jpg" },
+        { "name": "Budget phones", "image": "/products/phone-white.jpg" },
+        { "name": "5G phones", "image": "/products/phone.jpg" },
+        { "name": "Refurbished phones", "image": "/products/phone-black.jpg" },
+        { "name": "Phone parts", "image": "/products/phone-gold.jpg" }
       ]
     },
     {
       "name": "Watches",
-      "image": "/products/watch.svg",
+      "image": "/products/watch-wrist.jpg",
       "subcategories": [
-        { "name": "Smart watches", "image": "/products/watch.svg" },
-        { "name": "Fitness trackers", "image": "/products/watch-black.svg" },
-        { "name": "Kids watches", "image": "/products/watch-white.svg" },
-        { "name": "Watch straps", "image": "/products/watch-close.svg" },
-        { "name": "Watch gift sets", "image": "/products/watch-set.svg" },
-        { "name": "Sports watches", "image": "/products/watch.svg" },
-        { "name": "Digital watches", "image": "/products/watch-black.svg" },
-        { "name": "Smart rings", "image": "/products/watch-close.svg" }
+        { "name": "Smart watches", "image": "/products/watch-wrist.jpg" },
+        { "name": "Fitness trackers", "image": "/products/watch-black.jpg" },
+        { "name": "Kids watches", "image": "/products/watch-white.jpg" },
+        { "name": "Watch straps", "image": "/products/watch-band.jpg" },
+        { "name": "Watch gift sets", "image": "/products/watch-box.jpg" },
+        { "name": "Sports watches", "image": "/products/watch-wrist.jpg" },
+        { "name": "Digital watches", "image": "/products/watch-black.jpg" },
+        { "name": "Smart rings", "image": "/products/watch-band.jpg" }
       ]
     },
     {
       "name": "Bags",
-      "image": "/products/bag.svg",
+      "image": "/products/tote-natural.jpg",
       "subcategories": [
-        { "name": "Tote bags", "image": "/products/bag.svg" },
-        { "name": "Leather bags", "image": "/products/bag-brown.svg" },
-        { "name": "Canvas bags", "image": "/products/bag-natural.svg" },
-        { "name": "Shopping bags", "image": "/products/bag-black.svg" },
-        { "name": "Bag sets", "image": "/products/bag-set.svg" },
-        { "name": "Gift bags", "image": "/products/bag-close.svg" },
-        { "name": "Laptop bags", "image": "/products/bag-black.svg" },
-        { "name": "Travel bags", "image": "/products/bag-brown.svg" }
+        { "name": "Tote bags", "image": "/products/tote-natural.jpg" },
+        { "name": "Leather bags", "image": "/products/crossbody-brown.jpg" },
+        { "name": "Canvas bags", "image": "/products/tote-natural.jpg" },
+        { "name": "Shopping bags", "image": "/products/tote-black.jpg" },
+        { "name": "Bag sets", "image": "/products/tote-brown.jpg" },
+        { "name": "Gift bags", "image": "/products/tote-khaki.jpg" },
+        { "name": "Laptop bags", "image": "/products/tote-black.jpg" },
+        { "name": "Travel bags", "image": "/products/crossbody-brown.jpg" }
       ]
     },
     {
       "name": "Home",
-      "image": "/products/chair.svg",
+      "image": "/products/chair-beige.jpg",
       "subcategories": [
-        { "name": "Dining chairs", "image": "/products/chair.svg" },
-        { "name": "Office chairs", "image": "/products/chair-black.svg" },
-        { "name": "Lounge chairs", "image": "/products/chair-beige.svg" },
-        { "name": "Chair parts", "image": "/products/chair-close.svg" },
-        { "name": "Chair sets", "image": "/products/chair-set.svg" },
-        { "name": "Bar stools", "image": "/products/chair.svg" },
-        { "name": "Outdoor chairs", "image": "/products/chair-black.svg" },
-        { "name": "Kids chairs", "image": "/products/chair-beige.svg" }
+        { "name": "Dining chairs", "image": "/products/chair-beige.jpg" },
+        { "name": "Office chairs", "image": "/products/chair-black.jpg" },
+        { "name": "Lounge chairs", "image": "/products/chair-white.jpg" },
+        { "name": "Chair parts", "image": "/products/chair-boucle.jpg" },
+        { "name": "Chair sets", "image": "/products/chair-yellow.jpg" },
+        { "name": "Bar stools", "image": "/products/chair-beige.jpg" },
+        { "name": "Outdoor chairs", "image": "/products/chair-black.jpg" },
+        { "name": "Kids chairs", "image": "/products/chair-white.jpg" }
       ]
     },
     {
       "name": "Lighting",
-      "image": "/products/lamp.svg",
+      "image": "/products/lamp-desk.jpg",
       "subcategories": [
-        { "name": "Desk lamps", "image": "/products/lamp.svg" },
-        { "name": "Floor lamps", "image": "/products/lamp-black.svg" },
-        { "name": "Reading lamps", "image": "/products/lamp-white.svg" },
-        { "name": "Lamp shades", "image": "/products/lamp-close.svg" },
-        { "name": "Lamp sets", "image": "/products/lamp-set.svg" },
-        { "name": "LED lamps", "image": "/products/lamp.svg" },
-        { "name": "Clip lamps", "image": "/products/lamp-black.svg" },
-        { "name": "Night lights", "image": "/products/lamp-white.svg" }
+        { "name": "Desk lamps", "image": "/products/lamp-desk.jpg" },
+        { "name": "Floor lamps", "image": "/products/lamp-black.jpg" },
+        { "name": "Reading lamps", "image": "/products/lamp-white.jpg" },
+        { "name": "Lamp shades", "image": "/products/lamp-night.jpg" },
+        { "name": "Lamp sets", "image": "/products/lamp-gray.jpg" },
+        { "name": "LED lamps", "image": "/products/lamp-desk.jpg" },
+        { "name": "Clip lamps", "image": "/products/lamp-black.jpg" },
+        { "name": "Night lights", "image": "/products/lamp-white.jpg" }
       ]
     },
     {
       "name": "Toys",
-      "image": "/products/toy.svg",
+      "image": "/products/plush-brown.jpg",
       "subcategories": [
-        { "name": "Plush toys", "image": "/products/toy.svg" },
-        { "name": "Toy sets", "image": "/products/toy-set.svg" },
-        { "name": "Baby toys", "image": "/products/toy-close.svg" },
-        { "name": "Gift toys", "image": "/products/toy.svg" },
-        { "name": "Educational toys", "image": "/products/toy-set.svg" },
-        { "name": "Party toys", "image": "/products/toy-close.svg" }
+        { "name": "Plush toys", "image": "/products/plush-brown.jpg" },
+        { "name": "Toy sets", "image": "/products/blocks-shapes.jpg" },
+        { "name": "Baby toys", "image": "/products/blocks-alphabet.jpg" },
+        { "name": "Gift toys", "image": "/products/plush-brown.jpg" },
+        { "name": "Educational toys", "image": "/products/blocks-shapes.jpg" },
+        { "name": "Party toys", "image": "/products/blocks-alphabet.jpg" }
       ]
     }
   ],
@@ -127,42 +127,42 @@
     "next": "Next cards"
   },
   "trending": [
-    { "title": "Smart watches", "image": "/products/watch.svg" },
-    { "title": "5G smartphone", "image": "/products/phone.svg" },
-    { "title": "Tote bags", "image": "/products/bag.svg" },
-    { "title": "Soft shell jackets", "image": "/products/jacket.svg" },
-    { "title": "Desk lamps", "image": "/products/lamp.svg" },
-    { "title": "Office chairs", "image": "/products/chair.svg" },
-    { "title": "Oversized tees", "image": "/products/shirt.svg" },
-    { "title": "Educational toys", "image": "/products/toy.svg" }
+    { "title": "Smart watches", "image": "/products/watch-wrist.jpg" },
+    { "title": "5G smartphone", "image": "/products/phone.jpg" },
+    { "title": "Tote bags", "image": "/products/tote-natural.jpg" },
+    { "title": "Soft shell jackets", "image": "/products/jacket-black.jpg" },
+    { "title": "Desk lamps", "image": "/products/lamp-desk.jpg" },
+    { "title": "Office chairs", "image": "/products/chair-beige.jpg" },
+    { "title": "Oversized tees", "image": "/products/tshirt-white.jpg" },
+    { "title": "Educational toys", "image": "/products/plush-brown.jpg" }
   ],
   "banner": [
     {
       "title": "New arrivals",
       "text": "Fresh products from our suppliers",
       "cta": { "label": "View more", "href": "/search" },
-      "image": "/products/watch-set.svg",
+      "image": "/products/watch-box.jpg",
       "tone": "deal"
     },
     {
       "title": "Find manufacturers",
       "text": "Compare suppliers by product and country",
       "cta": { "label": "View more", "href": "/manufacturers" },
-      "image": "/products/chair-set.svg",
+      "image": "/products/chair-yellow.jpg",
       "tone": "info"
     },
     {
       "title": "Low minimum orders",
       "text": "Start with small quantities",
       "cta": { "label": "View more", "href": "/search?sort=moq" },
-      "image": "/products/shirt-set.svg",
+      "image": "/products/tshirt-stack.jpg",
       "tone": "sell"
     },
     {
       "title": "Ship worldwide",
       "text": "Products ready for your country",
       "cta": { "label": "View more", "href": "/worldwide" },
-      "image": "/products/bag-set.svg",
+      "image": "/products/tote-brown.jpg",
       "tone": "deal"
     }
   ],
@@ -173,7 +173,10 @@
     "href": "/search"
   },
   "feed": {
-    "title": "Recommended for you"
+    "title": "Recommended for you",
+    "end": "You've reached the end of your recommendations.",
+    "empty": "No recommendations to show yet.",
+    "browse": "Browse all products"
   },
   "featured": {
     "products": [
@@ -181,43 +184,46 @@
         "id": "p1",
         "slug": "custom-cotton-oversized-t-shirt",
         "title": "Custom cotton oversized t-shirts, blank wholesale tees with logo printing",
-        "image": "/products/shirt.svg",
-        "imageAlt": "Cotton t-shirt product illustration",
+        "image": "/products/tshirt-white.jpg",
+        "imageAlt": "Man wearing a plain white cotton t-shirt",
         "price": "$4.20 - $5.60",
         "originalPrice": "$7.10",
         "discountLabel": "21% off",
         "moq": "MOQ: 10 pieces",
         "sold": "1,240 sold",
+        "reorderRate": "27%",
         "country": "PK"
       },
       {
         "id": "p2",
         "slug": "windproof-soft-shell-jacket",
         "title": "Men's windproof soft shell jacket, custom logo outdoor workwear",
-        "image": "/products/jacket.svg",
-        "imageAlt": "Soft shell jacket product illustration",
+        "image": "/products/jacket-black.jpg",
+        "imageAlt": "Man wearing a black quilted jacket",
         "price": "$12.80 - $18.40",
         "moq": "MOQ: 20 pieces",
         "sold": "340 sold",
+        "freeShipping": true,
         "country": "CN"
       },
       {
         "id": "p3",
         "slug": "5g-smartphone-amoled",
         "title": "5G smartphone, 7.3 inch AMOLED, 16GB + 1TB, unlocked global version",
-        "image": "/products/phone.svg",
-        "imageAlt": "Smartphone product illustration",
+        "image": "/products/phone.jpg",
+        "imageAlt": "Smartphone with a full-screen display on a red background",
         "price": "$128.00 - $146.00",
         "moq": "MOQ: 1 piece",
         "sold": "86 sold",
+        "freeShipping": true,
         "country": "HK"
       },
       {
         "id": "p4",
         "slug": "fitness-smart-watch",
         "title": "Wholesale smart watches, fitness tracker with customizable strap",
-        "image": "/products/watch.svg",
-        "imageAlt": "Smart watch product illustration",
+        "image": "/products/watch-wrist.jpg",
+        "imageAlt": "Smart watch with a white strap on a wrist",
         "price": "$9.50 - $13.20",
         "originalPrice": "$18.00",
         "discountLabel": "26% off",
@@ -229,19 +235,20 @@
         "id": "p5",
         "slug": "custom-logo-canvas-tote-bag",
         "title": "Custom logo canvas tote bags, wholesale reusable shopping bags",
-        "image": "/products/bag.svg",
-        "imageAlt": "Canvas tote bag product illustration",
+        "image": "/products/tote-natural.jpg",
+        "imageAlt": "Blank natural canvas tote bag",
         "price": "$1.85 - $2.90",
         "moq": "MOQ: 100 pieces",
         "sold": "2,100 sold",
+        "reorderRate": "35%",
         "country": "IN"
       },
       {
         "id": "p6",
         "slug": "modern-lounge-chair",
         "title": "Modern lounge chair, wholesale furniture for cafes and offices",
-        "image": "/products/chair.svg",
-        "imageAlt": "Lounge chair product illustration",
+        "image": "/products/chair-beige.jpg",
+        "imageAlt": "Beige upholstered lounge chair",
         "price": "$42.00 - $58.00",
         "moq": "MOQ: 10 pieces",
         "country": "CN"
@@ -250,32 +257,34 @@
         "id": "p7",
         "slug": "adjustable-led-desk-lamp",
         "title": "LED desk lamp, adjustable wholesale lighting for home and office",
-        "image": "/products/lamp.svg",
-        "imageAlt": "LED desk lamp product illustration",
+        "image": "/products/lamp-desk.jpg",
+        "imageAlt": "Desk lamp on a wooden desk by a window",
         "price": "$6.40 - $9.10",
         "originalPrice": "$11.50",
         "discountLabel": "20% off",
         "moq": "MOQ: 50 pieces",
         "sold": "780 sold",
+        "reorderRate": "21%",
         "country": "CN"
       },
       {
         "id": "p8",
         "slug": "custom-plush-toy",
         "title": "Soft plush toy, custom mascot for kids and promotional gifts",
-        "image": "/products/toy.svg",
-        "imageAlt": "Plush toy product illustration",
+        "image": "/products/plush-brown.jpg",
+        "imageAlt": "Brown plush teddy bear",
         "price": "$2.10 - $3.75",
         "moq": "MOQ: 200 pieces",
         "sold": "430 sold",
+        "reorderRate": "18%",
         "country": "CN"
       },
       {
         "id": "p9",
         "slug": "embroidered-kurta-set",
         "title": "Ladies embroidered kurta set, wholesale ethnic wear collection",
-        "image": "/products/shirt.svg",
-        "imageAlt": "Embroidered apparel product illustration",
+        "image": "/products/kurta-peach.jpg",
+        "imageAlt": "Woman wearing a peach embroidered kurta set",
         "price": "$8.90 - $12.40",
         "moq": "MOQ: 5 sets",
         "sold": "220 sold",
@@ -285,19 +294,20 @@
         "id": "p10",
         "slug": "portable-bluetooth-speaker",
         "title": "Portable bluetooth speaker, custom logo wholesale electronics",
-        "image": "/products/phone.svg",
-        "imageAlt": "Portable speaker product illustration",
+        "image": "/products/speaker-black.jpg",
+        "imageAlt": "Black portable speaker splashed with water",
         "price": "$14.00 - $19.50",
         "moq": "MOQ: 10 pieces",
         "sold": "690 sold",
+        "freeShipping": true,
         "country": "CN"
       },
       {
         "id": "p11",
         "slug": "leather-crossbody-bag",
         "title": "Leather crossbody bag, custom wholesale handbags for women",
-        "image": "/products/bag.svg",
-        "imageAlt": "Crossbody bag product illustration",
+        "image": "/products/crossbody-pink.jpg",
+        "imageAlt": "Pink leather crossbody bag with a chain strap",
         "price": "$16.20 - $24.00",
         "originalPrice": "$30.00",
         "discountLabel": "20% off",
@@ -309,11 +319,12 @@
         "id": "p12",
         "slug": "wooden-building-block-set",
         "title": "Wooden building block set, educational toys for kids wholesale",
-        "image": "/products/toy.svg",
-        "imageAlt": "Building blocks product illustration",
+        "image": "/products/blocks-shapes.jpg",
+        "imageAlt": "Colorful wooden building blocks",
         "price": "$3.60 - $5.20",
         "moq": "MOQ: 50 sets",
         "sold": "980 sold",
+        "reorderRate": "24%",
         "country": "CN"
       }
     ]

@@ -28,6 +28,9 @@ export const buttonVariants = cva(
         /** Main action of the cart and its dialogs (Go to cart, Check out, Confirm). */
         deep:
           "rounded-full bg-action-deep text-primary-foreground hover:bg-primary-hover",
+        /** Square white button on the picture of a product card; orange on hover. */
+        picture:
+          "bg-surface text-foreground shadow-surface hover:bg-primary hover:text-primary-foreground",
         /** Submit of the header search, the only gradient button. */
         search:
           "rounded-full border-0 bg-(image:--surface-search-button) font-medium text-primary-foreground shadow-search-button hover:opacity-90",
