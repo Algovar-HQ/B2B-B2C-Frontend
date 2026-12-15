@@ -12,7 +12,7 @@ import LanguagePanel from "./menus/LanguagePanel";
 import VisitorLinks from "./VisitorLinks";
 
 /**
- * Right side of the header bar. From `lg` every icon opens its panel on hover; below, they are links.
+ * Right side of the header bar. From `lg` every icon opens its panel on click; below, they are links.
  * `cart={false}` leaves out the cart icon, on the cart page itself.
  */
 export default function HeaderActions({ cart = true }: { cart?: boolean }) {
