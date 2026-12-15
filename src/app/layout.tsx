@@ -27,6 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased lg:scroll-pt-(--layout-header-height)`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">

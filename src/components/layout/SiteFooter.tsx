@@ -11,8 +11,8 @@ const { columns, social, paymentMethods } = siteData.footer;
 /** Footer of the marketplace layout: link columns, payment methods and the legal bar. */
 export default function SiteFooter() {
   return (
-    <footer className="mt-auto px-6 print:hidden">
-      <div className="mx-auto flex max-w-page flex-col gap-10 border-t border-border pt-10">
+    <footer className="mt-auto border-t border-border print:hidden">
+      <div className="mx-auto max-w-page px-0 pt-10">
         <div className="flex flex-col gap-10 lg:px-10">
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-5">
             {columns.map(({ title, links }, index) => (
@@ -36,7 +36,12 @@ export default function SiteFooter() {
                         return (
                           <li key={link.label} className="flex">
                             <FooterLink {...link}>
-                              {icon && <BrandIcon icon={icon} className="size-6" />}
+                              {icon && (
+                                <BrandIcon
+                                  icon={icon}
+                                  className="size-6 cursor-pointer transition duration-fast ease-standard hover:scale-110 hover:text-primary"
+                                />
+                              )}
                             </FooterLink>
                           </li>
                         );
@@ -53,14 +58,16 @@ export default function SiteFooter() {
               return (
                 <span
                   key={method}
-                  className="inline-flex h-7 min-w-11 items-center justify-center rounded-control border border-border bg-media px-1.5 text-xs font-semibold text-media-foreground"
+                  className="inline-flex h-7 min-w-11 items-center justify-center rounded-control border border-border bg-media px-2 py-1 text-xs font-semibold text-media-foreground"
                 >
-                  {icon ? <BrandIcon icon={icon} colored className="size-6" /> : method}
+                  {icon ? <BrandIcon icon={icon} colored className="size-4.5" /> : method}
                 </span>
               );
             })}
           </div>
         </div>
+      </div>
+      <div className="mt-10">
         <FooterBar />
       </div>
     </footer>

@@ -36,7 +36,7 @@ function Entry({ item }: { item: MegaMenuItem }) {
           {item.icon}
           {item.label}
         </NavigationMenu.Trigger>
-        <NavigationMenu.Content className="absolute inset-x-0 top-full z-dropdown">
+        <NavigationMenu.Content className="absolute inset-x-0 top-full z-dropdown animation-duration-(--motion-base) ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4">
           {/* The page shows through the dim layer: pointing at it closes the panel. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-dvh bg-backdrop-menu" />
           <div className="relative border-t border-border bg-surface">

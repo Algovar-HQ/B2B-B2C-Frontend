@@ -167,6 +167,7 @@
 
   /* Layout & spacing */
   --space-unit: 0.25rem;
+  --spacing: var(--space-unit); /* Tailwind spacing base, read by tw-animate-css slide utilities (the @theme inline mapping in globals.css is not emitted) */
   --layout-page-max: 90rem;     /* 1440px max storefront width */
   --layout-prose-max: 65ch;
   --layout-gutter: 1.5rem;

@@ -62,18 +62,21 @@ export default function Select({
   const allOptions = allGroups.flatMap((group) => sanitize(group?.options, "array"));
   const selected = allOptions.find((option) => option?.value === value);
   const search = query.trim().toLowerCase();
-  // `start` is the number of the group's first option in `items`.
-  let start = 0;
-  const shown = allGroups
-    .map((group) => {
-      const matches = sanitize(group?.options, "array").filter((option) =>
+  const filteredGroups = allGroups
+    .map((group) => ({
+      label: group?.label,
+      items: sanitize(group?.options, "array").filter((option) =>
         option?.label?.toLowerCase()?.includes(search),
-      );
-      const shownGroup = { label: group?.label, items: matches, start };
-      start += matches.length;
-      return shownGroup;
-    })
+      ),
+    }))
     .filter((group) => group.items.length > 0);
+  // `start` is the number of the group's first option in `items`.
+  const shown = filteredGroups.map((group, groupIndex) => ({
+    ...group,
+    start: filteredGroups
+      .slice(0, groupIndex)
+      .reduce((sum, prior) => sum + prior.items.length, 0),
+  }));
   const items = shown.flatMap((group) => group.items);
   const optionId = (index: number) => `${listId}-${index}`;
 
@@ -128,7 +131,14 @@ export default function Select({
   }
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onBlur={(event) => {
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+        close();
+        onBlur?.();
+      }}
+    >
       <div
         // A press beside the text keeps the focus in the field, so an open list does not close first.
         onMouseDown={(event) => event.target instanceof HTMLInputElement || event.preventDefault()}
@@ -142,7 +152,7 @@ export default function Select({
           className,
         )}
       >
-        {selected && icon && <span className="flex shrink-0 pl-3.5">{icon(selected.value)}</span>}
+        {selected && icon && <span className="flex shrink-0 cursor-pointer pl-3.5">{icon(selected.value)}</span>}
         {/* The chosen label sets the width; the field lies over it and hides it while the user types. */}
         <span className={cn("grid min-w-0 flex-1", selected && icon ? "px-2.5" : "px-3")}>
           <span
@@ -173,15 +183,11 @@ export default function Select({
               setActiveIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            onBlur={() => {
-              close();
-              onBlur?.();
-            }}
             className="col-start-1 row-start-1 h-auto min-w-0 cursor-[inherit] rounded-none border-0 bg-transparent p-0 placeholder:text-transparent focus-visible:outline-none"
           />
         </span>
         <span aria-hidden="true" className="h-5.25 w-px shrink-0 bg-border-strong" />
-        <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center text-muted-foreground">
+        <span aria-hidden="true" className="flex size-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground">
           <ChevronDown className="size-5" />
         </span>
       </div>
@@ -189,6 +195,8 @@ export default function Select({
         <div
           id={listId}
           role="listbox"
+          // Keeps the focus in the field when clicking options, group headings, or the scrollbar.
+          onMouseDown={(event) => event.preventDefault()}
           className="absolute inset-x-0 top-full z-dropdown mt-2 max-h-75 min-w-max overflow-y-auto rounded-control bg-surface py-1 shadow-select-menu"
         >
           {shown.map((group) => (
@@ -207,8 +215,6 @@ export default function Select({
                     id={optionId(index)}
                     role="option"
                     aria-selected={chosen}
-                    // Keeps the focus in the field, so the list is still open when the click arrives.
-                    onMouseDown={(event) => event.preventDefault()}
                     onPointerMove={() => setActiveIndex(index)}
                     onClick={() => choose(option?.value)}
                     className={cn(
