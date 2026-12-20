@@ -14,17 +14,20 @@ type ProductCardProps = {
   product: Product & Partial<Pick<CatalogProduct, "category" | "minOrder">>;
   /** Replaces the line with the supplier's check, years and country, such as one with its flag. */
   supplier?: ReactNode;
+  /** Smaller picture buttons for narrow cards such as carousel items. */
+  compact?: boolean;
 };
 
 /**
  * Product tile: the whole card opens the product. On the picture, a button finds similar ones and one adds the
  * minimum order to the cart.
  */
-export default function ProductCard({ product, supplier }: ProductCardProps) {
+export default function ProductCard({ product, supplier, compact }: ProductCardProps) {
   const supplierFacts = [product.supplierYears, product.country].filter(Boolean).join(" · ");
+  const titleTagClassName = `inline-flex items-center rounded-xs px-1.5 text-xs leading-none font-semibold align-middle ${compact ? "h-4.5" : "h-5"}`;
 
   return (
-    <article className="group relative flex flex-col gap-2.5 rounded-control border border-border bg-surface p-2 shadow-surface">
+    <article className="group relative flex flex-col gap-2 rounded-control border border-border bg-surface p-2 shadow-surface">
       <div className="relative aspect-square overflow-hidden rounded-control bg-media">
         <Image
           src={product.image}
@@ -33,27 +36,38 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           className="object-cover"
         />
+        {compact && product.inStock === false && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-backdrop text-primary-foreground">
+            <Text size="sm" strong>Out of stock</Text>
+          </div>
+        )}
+        {compact && product.inStock !== false && (product.originalPrice || product.discountLabel) && (
+          <div className="absolute top-1.5 right-1.5 z-10 flex max-w-full flex-col items-end rounded-xs bg-accent-solid px-1 py-0.5 text-primary-foreground shadow-surface">
+            {product.originalPrice && <Text className="max-w-full text-fine leading-3 line-through break-words opacity-80">{product.originalPrice}</Text>}
+            {product.discountLabel && <Text strong className="max-w-full text-fine leading-3 break-words">{product.discountLabel}</Text>}
+          </div>
+        )}
         {product.category && (
-          <Button asChild variant="picture" size="icon" className="absolute bottom-2 left-2 z-10">
+          <Button asChild variant="picture" size={compact ? "icon-xs" : "icon-sm"} className="absolute bottom-1.5 left-1.5 z-10">
             <Link href={similarHref(product.slug)} aria-label={`Similar to ${product.title}`}>
-              <ScanSearch aria-hidden="true" className="size-5" />
+              <ScanSearch aria-hidden="true" className={compact ? "size-3.5" : "size-4"} />
             </Link>
           </Button>
         )}
         {product.inStock && (
-          <AddToCartButton slug={product.slug} title={product.title} className="absolute right-2 bottom-2 z-10" />
+          <AddToCartButton slug={product.slug} title={product.title} compact={compact} className="absolute right-1.5 bottom-1.5 z-10" />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 px-0.5">
-        <Title level={5} as="h3" className="line-clamp-2 min-h-10 leading-5 font-normal">
+      <div className={`flex flex-1 flex-col px-0.5 ${compact ? "gap-1.5" : "gap-1"}`}>
+        <Title level={5} as="h3" className={`line-clamp-2 font-normal ${compact ? "min-h-9 leading-4.5" : "min-h-10 leading-5"}`}>
           <Link
             href={`/products/${product.slug}`}
             className="group-hover:underline after:absolute after:inset-0 after:rounded-control focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
           >
-            {product.discountLabel && <SaleTag className="h-4.5 text-fine leading-none" />}
+            {!compact && product.discountLabel && <SaleTag className={titleTagClassName} />}
             {product.minOrder === 1 && (
-              <Text className="mr-1 inline-flex h-4.5 items-center rounded-xs bg-surface-inverse px-1 align-top text-fine leading-none font-bold text-background">
+              <Text className={`mr-1 ${titleTagClassName} bg-surface-inverse text-background`}>
                 Buy 1
               </Text>
             )}
@@ -62,40 +76,43 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
         </Title>
 
         {product.reorderRate ? (
-          <Paragraph tone="muted" className="flex items-center gap-1 leading-4.5">
-            <Check aria-hidden="true" className="size-3.5" />
+          <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
+            <Check aria-hidden="true" className={compact ? "size-3" : "size-3.5"} />
             Reorder rate {product.reorderRate}
           </Paragraph>
         ) : (
           product.rating !== undefined && (
-            <Paragraph tone="muted" className="flex items-center gap-1.5 leading-4.5">
-              <Rating value={product.rating} className="size-3.5" />
+            <Paragraph size="xs" tone="muted" className="flex items-center gap-1.5 leading-4.5">
+              <Rating value={product.rating} className={compact ? "size-3" : "size-3.5"} />
               {product.rating.toFixed(1)} ({product.reviewCount})
             </Paragraph>
           )
         )}
 
-        <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
-
-        {(product.originalPrice || product.discountLabel) && (
-          <Paragraph className="leading-4.5">
-            {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}{" "}
-            {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <Paragraph size={compact ? "sm" : "base"} strong className={compact ? "whitespace-nowrap leading-5" : "leading-6"}>
+            {product.price}
           </Paragraph>
-        )}
+          {!compact && (product.originalPrice || product.discountLabel) && (
+            <Paragraph size="xs" className="flex items-center gap-1.5 leading-5">
+              {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}
+              {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
+            </Paragraph>
+          )}
+        </div>
 
-        <Paragraph tone="muted" className="leading-4.5">
+        <Paragraph size={compact ? "xs" : undefined} tone="muted" className={compact ? "leading-4.5 whitespace-nowrap" : "leading-4.5"}>
           {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
         </Paragraph>
 
-        {product.freeShipping && (
-          <Paragraph strong className="flex items-center gap-1.5 leading-4.5">
-            <Truck aria-hidden="true" className="size-4" />
+        {!compact && product.freeShipping && (
+          <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
+            <Truck aria-hidden="true" className="size-3.5" />
             Free shipping
           </Paragraph>
         )}
 
-        {product.inStock === false && (
+        {!compact && product.inStock === false && (
           <Paragraph size="xs" tone="accent" strong>
             Out of stock
           </Paragraph>

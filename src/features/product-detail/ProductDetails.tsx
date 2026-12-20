@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumb } from "@/components/common";
-import { ProductCard, ReviewList } from "@/components/product";
+import { ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
 import { Paragraph, Title } from "@/components/ui";
@@ -195,16 +195,11 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
           products={related.filter((item) => item?.category !== product?.category)}
         />
         {moreFromSupplier.length > 0 && (
-          <section id={MORE_FROM_SUPPLIER_ID} className="scroll-mt-(--layout-header-height)">
-            <Title level={2} className="text-xl leading-6.5 font-bold">More products from this supplier</Title>
-            <ul className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
-              {moreFromSupplier.map((item) => (
-                <li key={item?.slug} className="grid *:border-0 *:bg-transparent *:p-0">
-                  <ProductCard product={item} />
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ProductCarousel
+            id={MORE_FROM_SUPPLIER_ID}
+            title="More products from this supplier"
+            products={moreFromSupplier}
+          />
         )}
         <section>
           <Title level={2} className="text-xl leading-7 font-bold">Related searches</Title>

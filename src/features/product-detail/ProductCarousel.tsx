@@ -9,31 +9,32 @@ import { cn, sanitize } from "@/lib/utils";
 import type { Product } from "@/types/product";
 import { roundButtonClassName } from "./roundButton";
 
-type ProductCarouselProps = { title: string; products?: Product[] };
+type ProductCarouselProps = { id?: string; title: string; products?: Product[] };
 
 /** Titled row of product cards without frames that scrolls sideways, with round arrows over the pictures, as on the reference site. */
-export default function ProductCarousel({ title, products }: ProductCarouselProps) {
+export default function ProductCarousel({ id, title, products }: ProductCarouselProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
-  // Halfway down the 154px pictures.
-  const arrowClassName = cn(roundButtonClassName, "absolute top-19.25 z-10 -translate-y-1/2");
+  // Halfway down the 204px square pictures.
+  const arrowClassName = cn(roundButtonClassName, "absolute top-25.5 z-10 -translate-y-1/2");
 
   const update = useCallback(() => {
     const list = listRef.current;
     if (!list) return;
-    setAtStart(list.scrollLeft <= 0);
+    setAtStart(list.scrollLeft <= 1);
     setAtEnd(list.scrollLeft + list.clientWidth >= list.scrollWidth - 1);
   }, []);
 
-  // Also when the row is first measured: a row that fits shows no arrows.
+  // Also when the row is first measured or products change: a row that fits shows no arrows.
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    update();
     const observer = new ResizeObserver(update);
     observer.observe(list);
     return () => observer.disconnect();
-  }, [update]);
+  }, [update, products?.length]);
 
   function move(direction: 1 | -1) {
     const list = listRef.current;
@@ -41,17 +42,17 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
   }
 
   return (
-    <section>
+    <section id={id} className={id && "scroll-mt-(--layout-header-height)"}>
       <Title level={2} className="text-xl leading-6.5 font-bold">{title}</Title>
       <div className="relative mt-5">
         <ul
           ref={listRef}
           onScroll={update}
-          className="flex snap-x gap-5 overflow-x-auto scroll-smooth scrollbar-none"
+          className="flex snap-x gap-3 overflow-x-auto scroll-smooth scrollbar-none"
         >
           {sanitize(products, "array").map((product) => (
-            <li key={product?.id} className="grid w-38.5 shrink-0 snap-start *:border-0 *:bg-transparent *:p-0">
-              <ProductCard product={product} />
+            <li key={product?.id} className="grid w-51 shrink-0 snap-start">
+              <ProductCard product={product} compact />
             </li>
           ))}
         </ul>
