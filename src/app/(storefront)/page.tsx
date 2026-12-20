@@ -4,6 +4,7 @@ import { Title } from "@/components/ui";
 import {
   CategorySidebar,
   DiscoverySection,
+  FlashSale,
   HomeBanner,
   PromoStrip,
   RecommendedFeed,
@@ -12,13 +13,14 @@ import {
 import { env } from "@/lib/env";
 import { siteData } from "@/lib/site";
 import { productSearchSchema } from "@/schemas/productSearch.schema";
-import { getCategoryGroups, getHomepage } from "@/services/homepage";
+import { getCategoryGroups, getFlashSale, getHomepage } from "@/services/homepage";
 import { searchProducts } from "@/services/products";
 
 export default async function Home() {
-  const [home, groups, firstPage] = await Promise.all([
+  const [home, groups, flashSale, firstPage] = await Promise.all([
     getHomepage(),
     getCategoryGroups(),
+    getFlashSale(),
     searchProducts(productSearchSchema.parse({})),
   ]);
 
@@ -34,6 +36,7 @@ export default async function Home() {
           <HomeBanner slides={home.banner} />
         </div>
         <PromoStrip promotion={home.promotion} />
+        <FlashSale flashSale={flashSale} />
         <RecommendedFeed products={firstPage.products} text={home.feed} />
       </div>
       <SideToolbar />

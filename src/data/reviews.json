@@ -230,5 +230,295 @@
       "options": "Alphabet",
       "text": "Good quality. The storage box is thin."
     }
+  ],
+  "gold-steel-bracelet-watch": [
+    {
+      "buyer": "Daniel Moore",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-28",
+      "options": "Gift box",
+      "text": "The color is even and the clasp closes well."
+    }
+  ],
+  "leather-strap-chronograph-watch": [
+    {
+      "buyer": "Anna Fischer",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-11-14",
+      "options": "Standard box",
+      "text": "Looks as in the picture. The strap is stiff at first."
+    }
+  ],
+  "rose-gold-navy-dial-watch": [
+    {
+      "buyer": "Priya Shah",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-11-25",
+      "options": "Gift box",
+      "text": "The gift box arrived without a scratch."
+    }
+  ],
+  "classic-silver-date-watch": [
+    {
+      "buyer": "Marco Rossi",
+      "country": "IT",
+      "rating": 4,
+      "date": "2026-10-22",
+      "options": "Standard box",
+      "text": "Keeps good time. Two links had to be removed."
+    }
+  ],
+  "sport-dial-leather-watch": [
+    {
+      "buyer": "Omar Haddad",
+      "country": "AE",
+      "rating": 5,
+      "date": "2026-12-02",
+      "options": "Standard box",
+      "text": "Clear dial and a solid case."
+    }
+  ],
+  "minimal-black-dial-watch": [
+    {
+      "buyer": "Claire Dubois",
+      "country": "FR",
+      "rating": 4,
+      "date": "2026-10-05",
+      "options": "Standard box",
+      "text": "Light and simple. The box could be thicker."
+    }
+  ],
+  "brown-crystal-bezel-watch": [
+    {
+      "buyer": "Grace Miller",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-09",
+      "options": "Gift box",
+      "text": "Our customers like the bezel."
+    }
+  ],
+  "black-chronograph-steel-watch": [
+    {
+      "buyer": "Jonas Weber",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-10-31",
+      "options": "Standard box",
+      "text": "Heavy and well finished."
+    }
+  ],
+  "slim-leather-strap-watch": [
+    {
+      "buyer": "Sofia Lindberg",
+      "country": "SE",
+      "rating": 4,
+      "date": "2026-09-16",
+      "options": "Standard box",
+      "text": "Thin and comfortable. Fits small wrists."
+    }
+  ],
+  "navy-laptop-backpack": [
+    {
+      "buyer": "Ethan Brooks",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-03",
+      "options": "20 L",
+      "text": "Strong zips. A 15 inch laptop fits."
+    }
+  ],
+  "lightweight-black-school-backpack": [
+    {
+      "buyer": "Lena Vogel",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-11-12",
+      "options": "15 L",
+      "text": "Light and roomy. The straps are a little thin."
+    }
+  ],
+  "flap-leather-backpack-women": [
+    {
+      "buyer": "Isabella Cruz",
+      "country": "ES",
+      "rating": 5,
+      "date": "2026-12-01",
+      "options": "15 L",
+      "text": "Elegant shape and a strong magnet."
+    }
+  ],
+  "rust-leather-zip-backpack": [
+    {
+      "buyer": "Noah Walker",
+      "country": "CA",
+      "rating": 4,
+      "date": "2026-11-24",
+      "options": "20 L",
+      "text": "Good leather. The color is darker than expected."
+    }
+  ],
+  "gray-minimal-daypack": [
+    {
+      "buyer": "Amelia Scott",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-10-08",
+      "options": "15 L",
+      "text": "Clean look and neat seams."
+    }
+  ],
+  "outdoor-hiking-backpack": [
+    {
+      "buyer": "Lucas Martin",
+      "country": "FR",
+      "rating": 5,
+      "date": "2026-11-19",
+      "options": "20 L",
+      "text": "Comfortable on a long walk."
+    }
+  ],
+  "waxed-canvas-backpack": [
+    {
+      "buyer": "Henry Clark",
+      "country": "US",
+      "rating": 4,
+      "date": "2026-10-27",
+      "options": "20 L",
+      "text": "Well made. It needs a day to lose the wax smell."
+    }
+  ],
+  "wine-red-leather-backpack": [
+    {
+      "buyer": "Chloe Bernard",
+      "country": "FR",
+      "rating": 5,
+      "date": "2026-12-04",
+      "options": "15 L",
+      "text": "Beautiful color and smooth zips."
+    }
+  ],
+  "cream-kids-school-backpack": [
+    {
+      "buyer": "Emma Novak",
+      "country": "PL",
+      "rating": 4,
+      "date": "2026-09-30",
+      "options": "15 L",
+      "text": "Pretty, but light colors show stains."
+    }
+  ],
+  "gray-travel-backpack": [
+    {
+      "buyer": "Ryan Cooper",
+      "country": "AU",
+      "rating": 5,
+      "date": "2026-11-06",
+      "options": "20 L",
+      "text": "Fits under an airplane seat."
+    }
+  ],
+  "white-cotton-polo-shirt": [
+    {
+      "buyer": "Peter Hansen",
+      "country": "DK",
+      "rating": 5,
+      "date": "2026-10-19",
+      "options": "L",
+      "text": "Good weight and it keeps its shape after washing."
+    }
+  ],
+  "printed-navy-polo-shirt": [
+    {
+      "buyer": "Laura Bianchi",
+      "country": "IT",
+      "rating": 4,
+      "date": "2026-11-27",
+      "options": "M",
+      "text": "Nice print. Sizes run a little small."
+    }
+  ],
+  "striped-collar-polo-shirt": [
+    {
+      "buyer": "Adam Taylor",
+      "country": "US",
+      "rating": 5,
+      "date": "2026-11-15",
+      "options": "XL",
+      "text": "The collar stays flat. We ordered again."
+    }
+  ],
+  "solid-color-polo-shirt": [
+    {
+      "buyer": "Nina Keller",
+      "country": "CH",
+      "rating": 4,
+      "date": "2026-10-12",
+      "options": "S",
+      "text": "Bright colors. One shirt had a loose thread."
+    }
+  ],
+  "slim-fit-lilac-polo-shirt": [
+    {
+      "buyer": "Victor Almeida",
+      "country": "PT",
+      "rating": 5,
+      "date": "2026-12-05",
+      "options": "M",
+      "text": "Soft fabric and a good fit."
+    }
+  ],
+  "black-embroidered-polo-shirt": [
+    {
+      "buyer": "Samuel Price",
+      "country": "GB",
+      "rating": 5,
+      "date": "2026-10-29",
+      "options": "L",
+      "text": "The black does not fade."
+    }
+  ],
+  "button-up-casual-shirt": [
+    {
+      "buyer": "Oliver Meyer",
+      "country": "DE",
+      "rating": 4,
+      "date": "2026-11-10",
+      "options": "XL",
+      "text": "Soft and light. It needs ironing."
+    }
+  ],
+  "polo-shirt-multipack": [
+    {
+      "buyer": "Julia Santos",
+      "country": "BR",
+      "rating": 4,
+      "date": "2026-09-22",
+      "options": "M",
+      "text": "Good price for the quality."
+    }
+  ],
+  "oversized-olive-shirt": [
+    {
+      "buyer": "Mila Petrova",
+      "country": "BG",
+      "rating": 5,
+      "date": "2026-12-03",
+      "options": "L",
+      "text": "The washed look is great."
+    }
+  ],
+  "taupe-melange-polo-shirt": [
+    {
+      "buyer": "Aaron Reed",
+      "country": "US",
+      "rating": 4,
+      "date": "2026-11-17",
+      "options": "M",
+      "text": "Warm color and even stitching."
+    }
   ]
 }

@@ -3,15 +3,43 @@ import "server-only";
 import homepage from "@/data/homepage.json";
 import { searchHref } from "@/lib/searchHref";
 import { siteData } from "@/lib/site";
+import { sanitize } from "@/lib/utils";
+import { productSearchSchema } from "@/schemas/productSearch.schema";
+import { getResultProduct, searchProducts } from "@/services/products";
 import type { CategoryGroup, HomepageData } from "@/types/homepage";
 
 /** Sub-categories of each category in the popular group. */
 const POPULAR_PER_CATEGORY = 2;
 
+/** Category columns that fit beside the deals of the flash sale. */
+const FLASH_SALE_COLUMNS = 3;
+
 /** Home page content. Placeholder until the API exists. */
 export async function getHomepage(): Promise<HomepageData> {
   return homepage as HomepageData;
 }
+
+/** Deals and the product columns of the flash sale, one column a category. Placeholder until the API exists. */
+export async function getFlashSale() {
+  const { title, deals, categories } = sanitize((await getHomepage())?.flashSale);
+  const [dealProducts, columns] = await Promise.all([
+    Promise.all(sanitize(deals, "array").map(async (deal) => ({ ...deal, product: await getResultProduct(deal?.slug) }))),
+    Promise.all(
+      sanitize(categories, "array").map(async (category) => ({
+        category,
+        products: (await searchProducts(productSearchSchema.parse({ category, inStock: "on" })))?.products,
+      })),
+    ),
+  ]);
+
+  return {
+    title,
+    deals: dealProducts.filter(({ product }) => product?.inStock),
+    columns: columns.filter(({ products }) => sanitize(products, "array").length > 0).slice(0, FLASH_SALE_COLUMNS),
+  };
+}
+
+export type FlashSaleData = Awaited<ReturnType<typeof getFlashSale>>;
 
 /** Links of the category menu. */
 export async function getCategoryLinks() {
