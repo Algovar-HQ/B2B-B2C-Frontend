@@ -1077,5 +1077,1862 @@
         "description": "Toy safety"
       }
     ]
+  },
+  "p13": {
+    "images": [
+      {
+        "src": "/products/watch-gold.jpg",
+        "alt": "Gold wrist watch with a steel bracelet"
+      }
+    ],
+    "description": "Gold steel bracelet watch, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 15.9
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 14.25
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 12.6
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p14": {
+    "images": [
+      {
+        "src": "/products/watch-chronograph.jpg",
+        "alt": "Chronograph watch with a cream dial and a brown strap"
+      }
+    ],
+    "description": "Chronograph watch with brown leather strap, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 19.6
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 17.2
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 14.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p15": {
+    "images": [
+      {
+        "src": "/products/watch-rose-gold.jpg",
+        "alt": "Rose gold watch with a navy dial"
+      }
+    ],
+    "description": "Rose gold watch with navy dial and two-tone steel bracelet, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 21.8
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 19.15
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 16.5
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p16": {
+    "images": [
+      {
+        "src": "/products/watch-silver.jpg",
+        "alt": "Silver watch with a black dial and a steel band"
+      }
+    ],
+    "description": "Classic silver watch with date window, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 14.5
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 12.85
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 11.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p17": {
+    "images": [
+      {
+        "src": "/products/watch-sport-leather.jpg",
+        "alt": "Black sport watch with orange details"
+      }
+    ],
+    "description": "Sport dial watch with black leather strap, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 17.2
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 15.3
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 13.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p18": {
+    "images": [
+      {
+        "src": "/products/watch-minimal-black.jpg",
+        "alt": "Round watch with a black dial and roman numerals"
+      }
+    ],
+    "description": "Minimal black dial watch with roman numerals and leather strap, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 12.9
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 11.35
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 9.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p19": {
+    "images": [
+      {
+        "src": "/products/watch-wood.jpg",
+        "alt": "Brown bracelet watch with a crystal bezel"
+      }
+    ],
+    "description": "Women's brown bracelet watch with crystal bezel, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 19.9
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 17.55
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 15.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p20": {
+    "images": [
+      {
+        "src": "/products/watch-steel-black.jpg",
+        "alt": "Steel chronograph watch with a black dial"
+      }
+    ],
+    "description": "Black chronograph watch with polished steel bracelet for men, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 24.6
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 21.75
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 18.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p21": {
+    "images": [
+      {
+        "src": "/products/watch-leather-slim.jpg",
+        "alt": "Small white watch with a brown leather strap"
+      }
+    ],
+    "description": "Slim watch with white dial and brown leather strap, with a quartz movement.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 11.3
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 9.85
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 8.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Packaging",
+        "values": [
+          "Standard box",
+          "Gift box"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo engraving"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "12 x 10 x 8 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p22": {
+    "images": [
+      {
+        "src": "/products/backpack-navy.jpg",
+        "alt": "Navy backpack with a front pocket"
+      }
+    ],
+    "description": "Laptop backpack for school and office, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 11.9
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 10.25
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 8.6
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Polyester"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p23": {
+    "images": [
+      {
+        "src": "/products/backpack-black.jpg",
+        "alt": "Hand holding a black backpack"
+      }
+    ],
+    "description": "Lightweight black school backpack for teenagers, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 20,
+        "unitPrice": 10.9
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 9.4
+      },
+      {
+        "minQuantity": 400,
+        "unitPrice": 7.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Nylon"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 20,
+        "days": 7
+      },
+      {
+        "minQuantity": 100,
+        "days": 15
+      },
+      {
+        "minQuantity": 400,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p24": {
+    "images": [
+      {
+        "src": "/products/backpack-black-leather.jpg",
+        "alt": "Black flap backpack on a yellow background"
+      }
+    ],
+    "description": "Women's flap backpack in black leather look, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 16.8
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 14.6
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 12.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "PU leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p25": {
+    "images": [
+      {
+        "src": "/products/backpack-rust.jpg",
+        "alt": "Rust brown leather backpack"
+      }
+    ],
+    "description": "Vintage leather backpack with front zip pocket, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 2,
+        "unitPrice": 32.7
+      },
+      {
+        "minQuantity": 10,
+        "unitPrice": 28.6
+      },
+      {
+        "minQuantity": 40,
+        "unitPrice": 24.5
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 2,
+        "days": 7
+      },
+      {
+        "minQuantity": 10,
+        "days": 15
+      },
+      {
+        "minQuantity": 40,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p26": {
+    "images": [
+      {
+        "src": "/products/backpack-gray.jpg",
+        "alt": "Gray backpack on a black chair"
+      }
+    ],
+    "description": "Minimal gray daypack with top handles, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 13.9
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 12.05
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 10.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Polyester"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p27": {
+    "images": [
+      {
+        "src": "/products/backpack-hiking.jpg",
+        "alt": "Gray hiking backpack on a rock at sunset"
+      }
+    ],
+    "description": "Outdoor hiking backpack with bottle pocket and chest strap, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 23.5
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 20.65
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 17.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Nylon"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p28": {
+    "images": [
+      {
+        "src": "/products/backpack-canvas.jpg",
+        "alt": "Dark green canvas backpack with brown leather straps"
+      }
+    ],
+    "description": "Waxed canvas backpack with leather straps, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 28.4
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 25
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 21.6
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Canvas"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p29": {
+    "images": [
+      {
+        "src": "/products/backpack-wine.jpg",
+        "alt": "Wine red leather backpack"
+      }
+    ],
+    "description": "Wine red leather backpack with side pockets, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 2,
+        "unitPrice": 31.5
+      },
+      {
+        "minQuantity": 10,
+        "unitPrice": 27.7
+      },
+      {
+        "minQuantity": 40,
+        "unitPrice": 23.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 2,
+        "days": 7
+      },
+      {
+        "minQuantity": 10,
+        "days": 15
+      },
+      {
+        "minQuantity": 40,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p30": {
+    "images": [
+      {
+        "src": "/products/backpack-cream.jpg",
+        "alt": "Cream backpack on a table next to a pencil case"
+      }
+    ],
+    "description": "Cream school backpack for kids with pencil pocket, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 20,
+        "unitPrice": 9.2
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 8
+      },
+      {
+        "minQuantity": 400,
+        "unitPrice": 6.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Canvas"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 20,
+        "days": 7
+      },
+      {
+        "minQuantity": 100,
+        "days": 15
+      },
+      {
+        "minQuantity": 400,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p31": {
+    "images": [
+      {
+        "src": "/products/backpack-travel.jpg",
+        "alt": "Person carrying a gray travel backpack by its handle"
+      }
+    ],
+    "description": "Gray travel backpack with expandable front pocket, with padded shoulder straps.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 5,
+        "unitPrice": 20.6
+      },
+      {
+        "minQuantity": 25,
+        "unitPrice": 18
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 15.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Capacity",
+        "values": [
+          "15 L",
+          "20 L"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Polyester"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 5,
+        "days": 7
+      },
+      {
+        "minQuantity": 25,
+        "days": 15
+      },
+      {
+        "minQuantity": 100,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "48 x 34 x 10 cm",
+      "weight": "0.9 kg"
+    },
+    "certificates": []
+  },
+  "p32": {
+    "images": [
+      {
+        "src": "/products/shirt-white.jpg",
+        "alt": "White polo shirt on a hanger"
+      }
+    ],
+    "description": "Men's white cotton polo shirt, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 20,
+        "unitPrice": 7.4
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 6.3
+      },
+      {
+        "minQuantity": 400,
+        "unitPrice": 5.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 20,
+        "days": 7
+      },
+      {
+        "minQuantity": 100,
+        "days": 15
+      },
+      {
+        "minQuantity": 400,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p33": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-navy.jpg",
+        "alt": "Navy, white and gray polo shirts with a small print"
+      }
+    ],
+    "description": "Printed navy polo shirt with contrast collar, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 20,
+        "unitPrice": 6
+      },
+      {
+        "minQuantity": 100,
+        "unitPrice": 5.3
+      },
+      {
+        "minQuantity": 400,
+        "unitPrice": 4.6
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 20,
+        "days": 7
+      },
+      {
+        "minQuantity": 100,
+        "days": 15
+      },
+      {
+        "minQuantity": 400,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p34": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-striped-collar.jpg",
+        "alt": "Blue and white polo shirts with striped collars"
+      }
+    ],
+    "description": "Polo shirt with striped collar, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 8.6
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 7.35
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 6.1
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p35": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-color.jpg",
+        "alt": "Folded polo shirts in green, coral, blue and gray"
+      }
+    ],
+    "description": "Solid color polo shirt for teams and staff, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 30,
+        "unitPrice": 8.3
+      },
+      {
+        "minQuantity": 150,
+        "unitPrice": 7.1
+      },
+      {
+        "minQuantity": 600,
+        "unitPrice": 5.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 30,
+        "days": 7
+      },
+      {
+        "minQuantity": 150,
+        "days": 15
+      },
+      {
+        "minQuantity": 600,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p36": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-lilac.jpg",
+        "alt": "Man in a lilac polo shirt"
+      }
+    ],
+    "description": "Slim fit lilac polo shirt, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 8.9
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 7.9
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 6.9
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p37": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-black.jpg",
+        "alt": "Black polo shirt with a small embroidered mark"
+      }
+    ],
+    "description": "Black polo shirt with small chest embroidery, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 9.8
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 8.5
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 7.2
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p38": {
+    "images": [
+      {
+        "src": "/products/shirt-oxford.jpg",
+        "alt": "Folded shirts in white, blue and mauve"
+      }
+    ],
+    "description": "Men's casual button-up shirt, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 10.7
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 9.25
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 7.8
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p39": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-pack.jpg",
+        "alt": "Stack of polo shirts in five colors next to a black one"
+      }
+    ],
+    "description": "Polo shirt multipack in five colors, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 50,
+        "unitPrice": 7.1
+      },
+      {
+        "minQuantity": 250,
+        "unitPrice": 6.25
+      },
+      {
+        "minQuantity": 1000,
+        "unitPrice": 5.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 50,
+        "days": 7
+      },
+      {
+        "minQuantity": 250,
+        "days": 15
+      },
+      {
+        "minQuantity": 1000,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p40": {
+    "images": [
+      {
+        "src": "/products/shirt-olive.jpg",
+        "alt": "Person in an oversized olive shirt"
+      }
+    ],
+    "description": "Oversized olive shirt with short sleeves, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 11.4
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 9.85
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 8.3
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
+  },
+  "p41": {
+    "images": [
+      {
+        "src": "/products/shirt-polo-taupe.jpg",
+        "alt": "Taupe polo shirt with a small embroidered mark"
+      }
+    ],
+    "description": "Taupe melange polo shirt, available with a custom logo.",
+    "unit": "piece",
+    "orderIncrement": 1,
+    "tiers": [
+      {
+        "minQuantity": 10,
+        "unitPrice": 8.8
+      },
+      {
+        "minQuantity": 50,
+        "unitPrice": 7.6
+      },
+      {
+        "minQuantity": 200,
+        "unitPrice": 6.4
+      }
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      },
+      {
+        "name": "Customization",
+        "value": "Logo printing"
+      }
+    ],
+    "leadTimes": [
+      {
+        "minQuantity": 10,
+        "days": 7
+      },
+      {
+        "minQuantity": 50,
+        "days": 15
+      },
+      {
+        "minQuantity": 200,
+        "days": 30
+      }
+    ],
+    "packaging": {
+      "size": "32 x 26 x 3 cm",
+      "weight": "0.3 kg"
+    },
+    "certificates": []
   }
 }

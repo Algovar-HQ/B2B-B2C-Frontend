@@ -55,7 +55,8 @@ export type HomepageData = {
     title: string;
     /** Sample figures: units sold in the sale, and all units in it. */
     deals: { slug: string; sold: number; total: number }[];
-    columns: { title: string; sort: "sold" | "new" | "rating" }[];
+    /** A column for each, in this order. One without products in stock is left out. */
+    categories: string[];
   };
   feed: { title: string; end: string; empty: string; browse: string };
   featured: { products: Product[] };

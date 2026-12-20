@@ -9,7 +9,7 @@ import FlashSaleProduct from "./FlashSaleProduct";
 
 const PRODUCTS_PER_PAGE = 5;
 
-/** Deals with the time and stock left in a wide card, then columns of products, each with its own pages. */
+/** Deals with the time and stock left in a wide card, then a column of products for each category. */
 export default function FlashSale({ flashSale }: { flashSale?: FlashSaleData }) {
   const deals = sanitize(flashSale?.deals, "array");
   if (deals.length === 0) return null;
@@ -59,8 +59,8 @@ export default function FlashSale({ flashSale }: { flashSale?: FlashSaleData }) 
         ))}
       </FlashSaleCard>
 
-      {sanitize(flashSale?.columns, "array").map(({ title, products }) => (
-        <FlashSaleCard key={title} title={title}>
+      {sanitize(flashSale?.columns, "array").map(({ category, products }) => (
+        <FlashSaleCard key={category} title={category}>
           {Array.from({ length: Math.ceil(products.length / PRODUCTS_PER_PAGE) }, (_, page) => (
             <ul key={page} className="flex flex-col gap-4">
               {products.slice(page * PRODUCTS_PER_PAGE, (page + 1) * PRODUCTS_PER_PAGE).map((product) => (

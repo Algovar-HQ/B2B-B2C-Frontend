@@ -46,11 +46,11 @@ export default function FlashSaleProduct({ product, large }: FlashSaleProductPro
             {product.reviewCount} {product.reviewCount === 1 ? "review" : "reviews"}
           </Paragraph>
         )}
-        <Paragraph className="flex flex-wrap items-baseline gap-x-2">
+        <Paragraph className="flex flex-wrap items-baseline gap-x-1.5">
           <Text className={cn("font-semibold", large && "text-2xl", product?.discountLabel && "text-accent-solid")}>
             {product?.price}
           </Text>
-          {product?.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}
+          {product?.originalPrice && <Text size={large ? "sm" : "xs"} tone="subtle" className="line-through">{product.originalPrice}</Text>}
         </Paragraph>
       </div>
     </article>
