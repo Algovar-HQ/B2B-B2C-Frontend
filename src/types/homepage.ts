@@ -51,6 +51,12 @@ export type HomepageData = {
   trending: TrendingItem[];
   banner: BannerSlide[];
   promotion: Promotion;
+  flashSale: {
+    title: string;
+    /** Sample figures: units sold in the sale, and all units in it. */
+    deals: { slug: string; sold: number; total: number }[];
+    columns: { title: string; sort: "sold" | "new" | "rating" }[];
+  };
   feed: { title: string; end: string; empty: string; browse: string };
   featured: { products: Product[] };
 };

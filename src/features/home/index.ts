@@ -1,6 +1,7 @@
 // coding-standard: maintained
 export { default as CategorySidebar } from "./CategorySidebar";
 export { default as DiscoverySection } from "./DiscoverySection";
+export { default as FlashSale } from "./FlashSale";
 export { default as HomeBanner } from "./HomeBanner";
 export { default as PromoStrip } from "./PromoStrip";
 export { default as RecommendedFeed } from "./RecommendedFeed";

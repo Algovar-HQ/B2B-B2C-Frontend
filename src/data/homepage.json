@@ -172,6 +172,19 @@
     "ctaLabel": "Shop now",
     "href": "/search"
   },
+  "flashSale": {
+    "title": "Flash sale",
+    "deals": [
+      { "slug": "custom-cotton-oversized-t-shirt", "sold": 210, "total": 550 },
+      { "slug": "fitness-smart-watch", "sold": 185, "total": 300 },
+      { "slug": "adjustable-led-desk-lamp", "sold": 640, "total": 1500 }
+    ],
+    "columns": [
+      { "title": "Top selling", "sort": "sold" },
+      { "title": "New arrivals", "sort": "new" },
+      { "title": "Top rated", "sort": "rating" }
+    ]
+  },
   "feed": {
     "title": "Recommended for you",
     "end": "You've reached the end of your recommendations.",

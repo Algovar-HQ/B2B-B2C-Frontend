@@ -111,6 +111,9 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
   and a coupon that checkout does not take; the reorder rates and Free shipping of the product cards (`homepage.json`).
+- Flash sale on the home page, built after the owner's sample (20 December 2026): a Best Deals card with a countdown and the stock left,
+  then Top selling, New arrivals and Top rated from the catalog (`getFlashSale()`). The stock and units sold (`homepage.json`) are sample
+  figures and the countdown starts again every midnight UTC: take both from the API before launch, or remove them.
 - Chat, built after alibaba.com (owner's request, 9 December 2026): every Chat now opens one window at the bottom right (the whole
   screen on a phone; a visitor signs in first in a dialog): the conversation on the left (header with the More menu, Go to messages
   and AI Mode; a protection notice; the product bar above the box; emoji, picture, file, call, business card, address card and
