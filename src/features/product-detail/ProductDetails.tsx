@@ -148,6 +148,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                 {
                   label: "Description",
                   title: "Product description from the supplier",
+                  collapsible: true,
                   action: (
                     <Link
                       href="/help/report-a-violation"
