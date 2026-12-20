@@ -13,7 +13,7 @@ import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/ty
 import type { Review } from "@/types/review";
 
 const PAGE_SIZE = 10;
-const MAX_RELATED = 8;
+const MAX_RELATED = 12;
 /** Leaves places for other categories, which the product page shows in a row of their own. */
 const MAX_SAME_CATEGORY = 4;
 

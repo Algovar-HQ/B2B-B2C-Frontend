@@ -26,9 +26,7 @@ import ProductGallery from "./ProductGallery";
 import ProductJsonLd from "./ProductJsonLd";
 import ProductOverview from "./ProductOverview";
 import ProductSections from "./ProductSections";
-import ProductSidePanel from "./ProductSidePanel";
 import PurchaseForm from "./PurchaseForm";
-import SaleBanner from "./SaleBanner";
 import { roundButtonClassName } from "./roundButton";
 
 type ProductDetailsProps = Pick<PageProps<"/products/[slug]">, "params">;
@@ -37,7 +35,7 @@ const MORE_FROM_SUPPLIER_ID = "more-from-supplier";
 
 /**
  * Product page in the layout of the reference site: pictures and supplier, the product, and the order panel in three
- * columns; then recommendations and the sections beside a panel that stays in view; then more products and searches.
+ * columns; then recommendations and the sections; then more products and searches.
  */
 export default async function ProductDetails({ params }: ProductDetailsProps) {
   const { slug } = await params;
@@ -95,94 +93,85 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
           {supplierBox && <div className="md:hidden">{supplierBox}</div>}
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,850fr)_minmax(0,334fr)] lg:items-start">
-          <div className="flex min-w-0 flex-col gap-8">
-            <ProductCarousel title="More products for your business" products={related} />
-            <ProductSections
-              sections={[
-                ...(customization.length > 0
-                  ? [
-                      {
-                        label: "Service",
-                        title: "Service",
-                        content: (
-                          <ul className="flex flex-col gap-6">
-                            {customization.map((option) => (
-                              <li key={option}>
-                                <Link
-                                  href={`/rfq?product=${slug}`}
-                                  className="inline-flex items-center gap-1 text-base hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                                >
-                                  <Palette aria-hidden="true" className="size-5 text-primary" />
-                                  {option} on request
-                                  <ChevronRight aria-hidden="true" className="size-4" />
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        ),
-                      },
-                    ]
-                  : []),
-                {
-                  label: "Attributes",
-                  title: "Key attributes",
-                  content: (
-                    <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
-                  ),
-                },
-                {
-                  label: "Reviews",
-                  title: "Ratings and reviews",
-                  content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
-                },
-                ...(supplier
-                  ? [
-                      {
-                        label: "Supplier",
-                        title: "About the supplier",
-                        content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
-                      },
-                    ]
-                  : []),
-                {
-                  label: "Description",
-                  title: "Product description from the supplier",
-                  action: (
-                    <Link
-                      href="/help/report-a-violation"
-                      className="flex shrink-0 items-center gap-2 text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
-                    >
-                      <Flag aria-hidden="true" className="size-5" />
-                      Report this product
-                    </Link>
-                  ),
-                  content: (
-                    <>
-                      <Paragraph className="max-w-prose text-base">{product?.description}</Paragraph>
-                      <ul className="mt-6 flex max-w-200 flex-col gap-4">
-                        {sanitize(product?.images, "array").map((image) => (
-                          <li key={image?.src}>
-                            <Image src={image?.src} alt={image?.alt} width={800} height={800} className="w-full bg-media" />
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ),
-                },
-              ]}
-            />
-          </div>
-          <div className="hidden lg:block lg:sticky lg:top-(--layout-header-height)">
-            <ProductSidePanel
-              product={product}
-              supplier={contact}
-              banner={product?.discountLabel && <SaleBanner discountLabel={product?.discountLabel} />}
-            />
-          </div>
+        <div className="mt-8 flex flex-col gap-8">
+          <ProductCarousel title="More products for your business" products={related} />
+          <ProductSections
+            sections={[
+              ...(customization.length > 0
+                ? [
+                    {
+                      label: "Service",
+                      title: "Service",
+                      content: (
+                        <ul className="flex flex-col gap-6">
+                          {customization.map((option) => (
+                            <li key={option}>
+                              <Link
+                                href={`/rfq?product=${slug}`}
+                                className="inline-flex items-center gap-1 text-base hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                              >
+                                <Palette aria-hidden="true" className="size-5 text-primary" />
+                                {option} on request
+                                <ChevronRight aria-hidden="true" className="size-4" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ),
+                    },
+                  ]
+                : []),
+              {
+                label: "Attributes",
+                title: "Key attributes",
+                content: (
+                  <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
+                ),
+              },
+              {
+                label: "Reviews",
+                title: "Ratings and reviews",
+                content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
+              },
+              ...(supplier
+                ? [
+                    {
+                      label: "Supplier",
+                      title: "About the supplier",
+                      content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
+                    },
+                  ]
+                : []),
+              {
+                label: "Description",
+                title: "Product description from the supplier",
+                action: (
+                  <Link
+                    href="/help/report-a-violation"
+                    className="flex shrink-0 items-center gap-2 text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <Flag aria-hidden="true" className="size-5" />
+                    Report this product
+                  </Link>
+                ),
+                content: (
+                  <>
+                    <Paragraph className="max-w-prose text-base">{product?.description}</Paragraph>
+                    <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+                      {sanitize(product?.images, "array").map((image) => (
+                        <li key={image?.src}>
+                          <Image src={image?.src} alt={image?.alt} width={800} height={800} className="w-full bg-media" />
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ),
+              },
+            ]}
+          />
         </div>
 
-        {/* Below `lg`, where the side panel is hidden: stays at the bottom of the window until the sections end. */}
+        {/* Below `lg`: stays at the bottom of the window until the sections end. */}
         <div className="sticky bottom-0 z-sticky -mx-6 mt-4 border-t border-border bg-surface px-3 py-2 lg:hidden">
           <BuyButtons row product={product} supplier={contact} />
         </div>
