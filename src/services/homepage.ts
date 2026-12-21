@@ -77,6 +77,14 @@ export async function getFeaturedCategoryTabs() {
 
 export type FeaturedCategoryTab = Awaited<ReturnType<typeof getFeaturedCategoryTabs>>[number];
 
+/** Initial 8 rows (40 products in the 5-column grid) for the homepage recommended feed. */
+export async function getRecommendedFeedProducts() {
+  const pages = await Promise.all(
+    [1, 2, 3, 4].map((page) => searchProducts(productSearchSchema.parse({ page }))),
+  );
+  return pages.flatMap((result) => result.products);
+}
+
 /** Links of the category menu. */
 export async function getCategoryLinks() {
   const { categories } = await getHomepage();

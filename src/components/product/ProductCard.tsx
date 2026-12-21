@@ -75,25 +75,28 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
           )
         )}
 
-        <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
-
-        {(product.originalPrice || product.discountLabel) && (
-          <Paragraph className="leading-4.5">
-            {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}{" "}
-            {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
-          </Paragraph>
-        )}
+        <div className="flex flex-wrap items-baseline gap-x-1.5">
+          <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
+          {product.originalPrice && (
+            <Text size="xs" tone="subtle" className="line-through">
+              {product.originalPrice}
+            </Text>
+          )}
+          {product.discountLabel && (
+            <Text size="xs" strong className="text-accent-solid">
+              {product.discountLabel}
+            </Text>
+          )}
+        </div>
 
         <Paragraph tone="muted" className="leading-4.5">
           {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
         </Paragraph>
 
-        {product.freeShipping && (
-          <Paragraph strong className="flex items-center gap-1.5 leading-4.5">
-            <Truck aria-hidden="true" className="size-4" />
-            Free shipping
-          </Paragraph>
-        )}
+        <Paragraph strong={Boolean(product.freeShipping)} tone={product.freeShipping ? undefined : "muted"} className="flex items-center gap-1.5 leading-4.5">
+          <Truck aria-hidden="true" className="size-4" />
+          {product.freeShipping ? "Free shipping" : "Worldwide shipping"}
+        </Paragraph>
 
         {product.inStock === false && (
           <Paragraph size="xs" tone="accent" strong>

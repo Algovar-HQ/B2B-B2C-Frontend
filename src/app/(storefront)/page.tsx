@@ -14,17 +14,21 @@ import {
 } from "@/features/home";
 import { env } from "@/lib/env";
 import { siteData } from "@/lib/site";
-import { productSearchSchema } from "@/schemas/productSearch.schema";
-import { getCategoryGroups, getFeaturedCategoryTabs, getFlashSale, getHomepage } from "@/services/homepage";
-import { searchProducts } from "@/services/products";
+import {
+  getCategoryGroups,
+  getFeaturedCategoryTabs,
+  getFlashSale,
+  getHomepage,
+  getRecommendedFeedProducts,
+} from "@/services/homepage";
 
 export default async function Home() {
-  const [home, groups, flashSale, featuredTabs, firstPage] = await Promise.all([
+  const [home, groups, flashSale, featuredTabs, recommendedProducts] = await Promise.all([
     getHomepage(),
     getCategoryGroups(),
     getFlashSale(),
     getFeaturedCategoryTabs(),
-    searchProducts(productSearchSchema.parse({})),
+    getRecommendedFeedProducts(),
   ]);
 
   return (
@@ -42,7 +46,7 @@ export default async function Home() {
         <FlashSale flashSale={flashSale} />
         <FeaturedCategories tabs={featuredTabs} />
         <PromoCards cards={home.promoCards} />
-        <RecommendedFeed products={firstPage.products} text={home.feed} />
+        <RecommendedFeed products={recommendedProducts} text={home.feed} />
       </div>
       <SideToolbar />
     </>

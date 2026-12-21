@@ -24,7 +24,7 @@ export default function CompactProductCard({ product }: CompactProductCardProps)
         />
       </div>
 
-      <Title level={5} as="h3" className="line-clamp-2 font-normal leading-4.5">
+      <Title level={5} as="h3" className="line-clamp-2 min-h-9 font-normal leading-4.5">
         <Link
           href={`/products/${product.slug}`}
           className="after:absolute after:inset-0 group-hover:underline focus-visible:outline-none"
