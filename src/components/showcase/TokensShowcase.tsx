@@ -6,7 +6,7 @@ const colorTokens = [
   { name: "bg-surface", label: "Surface", swatch: "bg-surface border border-border" },
   { name: "bg-surface-muted", label: "Surface muted", swatch: "bg-surface-muted border border-border" },
   { name: "bg-surface-inverse", label: "Inverse neutral", swatch: "bg-surface-inverse" },
-  { name: "bg-primary", label: "Primary (#FA6400)", swatch: "bg-primary" },
+  { name: "bg-primary", label: "Primary (#0068E1)", swatch: "bg-primary" },
   { name: "bg-primary-hover", label: "Primary hover", swatch: "bg-primary-hover" },
   { name: "bg-primary-subtle", label: "Primary subtle", swatch: "bg-primary-subtle border border-border" },
   { name: "bg-secondary", label: "Secondary", swatch: "bg-secondary border border-border" },

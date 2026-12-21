@@ -3,7 +3,7 @@
  * ------------------------------------------------------------
  * Palette constraint: exactly THREE color families.
  *   1. neutral  - ink, whitespace, surfaces, borders, success
- *   2. primary  - brand & main actions (orange #FA6400), warnings
+ *   2. primary  - brand & main actions (blue #0068E1), warnings
  *   3. accent   - signals, sales, discounts, errors (red #FF2D0D)
  *
  * Two tiers:
@@ -32,17 +32,17 @@
   --palette-neutral-900: #1a1a1a;
   --palette-neutral-950: #111111;
 
-  /* Color 2/3: primary — brand orange (#FA6400) */
-  --palette-primary-50: #fff5ed;
-  --palette-primary-100: #ffe6d5;
-  --palette-primary-200: #ffc9a8;
-  --palette-primary-300: #ffa76b;
-  --palette-primary-400: #ff8a3d;
-  --palette-primary-500: #ff7a1a;
-  --palette-primary-600: #fa6400; /* brand primary */
-  --palette-primary-700: #cc4900; /* 4.65:1 WCAG AA with #ffffff */
-  --palette-primary-800: #9e3800;
-  --palette-primary-900: #752900;
+  /* Color 2/3: primary — brand blue (#0068E1) */
+  --palette-primary-50: #edf5ff;
+  --palette-primary-100: #d6e8ff;
+  --palette-primary-200: #add2ff;
+  --palette-primary-300: #7ab6ff;
+  --palette-primary-400: #4295ff;
+  --palette-primary-500: #1a7af5;
+  --palette-primary-600: #0068e1; /* brand primary (5.16:1 WCAG AA with #ffffff) */
+  --palette-primary-700: #0052b8; /* 7.24:1 WCAG AAA with #ffffff */
+  --palette-primary-800: #003e8f;
+  --palette-primary-900: #002c66;
 
   /* Color 3/3: accent — sale & error red (#FF2D0D) */
   --palette-accent-50: #fff1ef;
@@ -61,50 +61,50 @@
     105deg,
     var(--palette-primary-50) 0%,
     var(--palette-neutral-0) 55%,
-    var(--palette-accent-50) 100%
+    var(--palette-primary-100) 100%
   );
   --surface-promo: linear-gradient(
     90deg,
-    var(--palette-accent-700) 0%,
-    var(--palette-accent-600) 55%,
-    var(--palette-primary-600) 100%
+    var(--palette-primary-700) 0%,
+    var(--palette-primary-600) 55%,
+    var(--palette-primary-500) 100%
   );
-  /* Header and large search of the landing pages (the owner asked for the alibaba.com look) */
-  --palette-search-stops: #ff2d0d 2.73%, #ff5e1a 26.36%, #ff6400 50%, #ff7e0d 73.64%, #ffab1a 97.27%;
+  /* Header and large search of the landing pages */
+  --palette-search-stops: #003e8f 0%, #0052b8 28%, #0068e1 55%, #1a7af5 80%, #4295ff 100%;
   --surface-search: linear-gradient(83deg, var(--palette-search-stops));
   --surface-search-button: linear-gradient(263deg, var(--palette-search-stops));
   /* Glossy glass over the AI Mode tab: a highlight on its top half and a sheen that sweeps across */
   --surface-glass-highlight: linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 55%);
   --surface-glass-shine: linear-gradient(110deg, transparent 42%, rgb(255 255 255 / 0.55) 50%, transparent 58%);
   --surface-landing:
-    radial-gradient(50rem 30rem at 45% 0%, #fff3ea 0%, transparent 70%),
-    radial-gradient(30rem 25rem at 85% 5%, #ffebe8 0%, transparent 70%),
-    radial-gradient(35rem 25rem at 100% 0%, #f0fcff 0%, transparent 70%),
-    linear-gradient(#fffaf5, #fffaf5);
-  --palette-primary-cta: #ff6600; /* Create account in the header */
-  /* Header menu panels (alibaba.com look, owner's decision): their own colors, nowhere else */
+    radial-gradient(50rem 30rem at 45% 0%, #edf5ff 0%, transparent 70%),
+    radial-gradient(30rem 25rem at 85% 5%, #e3efff 0%, transparent 70%),
+    radial-gradient(35rem 25rem at 100% 0%, #f0f7ff 0%, transparent 70%),
+    linear-gradient(#f7faff, #f7faff);
+  --palette-primary-cta: #0068e1; /* Create account in the header */
+  /* Header menu panels: their own colors, nowhere else */
   --palette-menu-info-50: #cbeaff;  /* manufacturers card */
   --palette-menu-info-900: #00346d;
   --palette-menu-sell-500: #2b73ff;
   --palette-menu-sell-700: #0047d1;
   --palette-menu-sell-900: #082258;
-  --palette-menu-deal-50: #fff8f6;  /* dropshipping cards */
-  --palette-menu-deal-100: #ffe2da;
-  --palette-menu-deal-700: #d64000;
-  --palette-menu-deal-800: #cc3d00;
+  --palette-menu-deal-50: #f2f7ff;  /* dropshipping cards */
+  --palette-menu-deal-100: #d6e8ff;
+  --palette-menu-deal-700: #0052b8;
+  --palette-menu-deal-800: #003e8f;
   --surface-menu-sell: linear-gradient(100deg, #e6f0ff 0%, #f3f8ff 100%);
-  /* Home page (alibaba.com look, owner's decision): nowhere else */
-  --surface-home-promo: linear-gradient(90deg, #ffe4ca 0%, #ffd3d4 100%);
-  /* AI Mode workspace (alibaba.com look, owner's decision): nowhere else */
+  /* Home page */
+  --surface-home-promo: linear-gradient(90deg, #d6e8ff 0%, #edf5ff 100%);
+  /* AI Mode workspace */
   --palette-ai-sidebar: #f2f4f6;
-  --palette-ai-prompt-border: #ff9359;
-  --palette-ai-intro-50: #fffdf0;     /* page about AI Mode */
-  --palette-ai-intro-accent: #ff4d00;
-  --palette-home-promo-900: #4b1d1f;
-  /* Search results (alibaba.com look, owner's decision): product cards, white with a warm fade at the bottom */
+  --palette-ai-prompt-border: #4295ff;
+  --palette-ai-intro-50: #f5f9ff;     /* page about AI Mode */
+  --palette-ai-intro-accent: #0068e1;
+  --palette-home-promo-900: #002c66;
+  /* Search results: product cards, white with a subtle primary tint at the bottom */
   --surface-result-card:
     linear-gradient(var(--palette-neutral-0) 91.76%, rgb(255 255 255 / 0.5) 100%),
-    linear-gradient(73deg, #ffd8d8 0%, #fff2eb 57.36%, #fffce5 100%);
+    linear-gradient(73deg, #d6e8ff 0%, #edf5ff 57.36%, #f7faff 100%);
   /* Worldwide page (alibaba.com look, owner's decision): industry hub cards in turn, and the blue notes of the picks */
   --palette-hub-1: #568061;
   --palette-hub-2: #967000;
@@ -121,9 +121,11 @@
   /* Sale red of discounts (alibaba.com look, owner's decision): worldwide picks and the product page */
   --palette-sale: #de0505;
   /* Product page (alibaba.com look, owner's decision): coupon and offer text, protection icons, the sale strip */
-  --palette-offer-50: #ffedea;
-  --palette-offer-800: #b83b00;
+  --palette-offer-50: #edf5ff;
+  --palette-offer-800: #0052b8;
   --palette-good: #0d8046;
+  --palette-rating: #f59e0b;
+  --palette-rating-dark: #fbbf24;
   --surface-sale-banner: linear-gradient(90deg, #ffd6dd 0%, #ffe9ec 55%, #fff4f5 100%);
 
   /* Typography */
@@ -246,6 +248,7 @@
   --offer: var(--palette-offer-50);
   --offer-foreground: var(--palette-offer-800);
   --good: var(--palette-good);
+  --rating: var(--palette-rating);
   --action-deep: var(--palette-menu-deal-700); /* Company profile button and review avatars of the product page */
 
   --secondary: var(--palette-neutral-100);
@@ -323,7 +326,7 @@
   --surface-sale-tag: linear-gradient(90deg, #ff1a4b, #ff4d6d); /* SALE tag of the cart */
   --shadow-panel-footer: 0 -2px 6px 2px rgb(0 0 0 / 0.12); /* fixed footer of the cart panel */
   --shadow-cart-summary: 0 -4px 20px rgb(0 0 0 / 0.06);    /* order summary of the cart page */
-  --shadow-prompt: 0 0 8px rgb(250 100 0 / 0.12);      /* prompt box of AI Mode */
+  --shadow-prompt: 0 0 8px rgb(0 104 225 / 0.14);      /* prompt box of AI Mode */
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
 
@@ -337,13 +340,13 @@
     105deg,
     var(--palette-neutral-900) 0%,
     var(--palette-neutral-950) 55%,
-    color-mix(in srgb, var(--palette-accent-900) 45%, var(--palette-neutral-950)) 100%
+    color-mix(in srgb, var(--palette-primary-900) 45%, var(--palette-neutral-950)) 100%
   );
   --surface-promo: linear-gradient(
     90deg,
-    var(--palette-accent-800) 0%,
-    var(--palette-accent-700) 55%,
-    var(--palette-primary-700) 100%
+    var(--palette-primary-800) 0%,
+    var(--palette-primary-700) 55%,
+    var(--palette-primary-600) 100%
   );
 
   --surface-landing: var(--surface-hero);
@@ -351,6 +354,7 @@
   --surface-sale-banner: linear-gradient(90deg, var(--palette-accent-900) 0%, var(--palette-neutral-900) 100%);
   --offer: var(--palette-accent-900);
   --offer-foreground: var(--palette-primary-300);
+  --rating: var(--palette-rating-dark);
   --shadow-card: 0 0 8px rgb(0 0 0 / 0.5);
   --shadow-select-menu: 0 0 0 1px rgb(255 255 255 / 0.12), 0 4px 11px rgb(0 0 0 / 0.5);
   --shadow-chat-window: 0 0 0 1px rgb(255 255 255 / 0.12), -4px -4px 14px rgb(0 0 0 / 0.5);

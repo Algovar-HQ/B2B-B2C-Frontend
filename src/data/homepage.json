@@ -168,29 +168,29 @@
   ],
   "heroSlides": [
     {
-      "image": "/banners/hero-electronics-v2.jpg",
+      "image": "/banners/hero-electronics-v3.jpg",
       "alt": "Consumer electronics wholesale collection",
       "href": "/search?category=Electronics"
     },
     {
-      "image": "/banners/hero-apparel-v2.jpg",
+      "image": "/banners/hero-apparel-v3.png",
       "alt": "Wholesale apparel and bags collection",
       "href": "/search?category=Apparel"
     },
     {
-      "image": "/banners/hero-home-v2.jpg",
+      "image": "/banners/hero-home-v3.png",
       "alt": "Modern home and office furniture collection",
       "href": "/search?category=Home"
     }
   ],
   "heroAds": [
     {
-      "image": "/banners/hero-ad-watches.jpg",
+      "image": "/banners/hero-ad-watches-v3.jpg",
       "alt": "Up to 26% off Smart Watches & Tech — Shop Now",
       "href": "/search?category=Watches"
     },
     {
-      "image": "/banners/hero-ad-bags.jpg",
+      "image": "/banners/hero-ad-bags-v3.png",
       "alt": "Starting at $1.85 Wholesale Bags & Totes — Shop Now",
       "href": "/search?category=Bags"
     }
