@@ -56,25 +56,27 @@ export default function CategorySidebar({ groups, text, browseLabel }: CategoryS
         ))}
       </ul>
 
-      <Modal
-        wide
-        open={open}
-        onOpenChange={setOpen}
-        title={text.title}
-        trigger={
-          <Button
-            variant="ghost"
-            onClick={() => setSelected(0)}
-            className="h-11 w-full justify-start gap-2.5 rounded-none border-t border-border bg-surface px-3.5 text-sm font-semibold text-foreground hover:bg-surface-muted hover:text-primary-text"
-          >
-            <LayoutGrid aria-hidden="true" className="size-4.5 shrink-0 text-muted-foreground" />
-            <span className="flex-1 text-left">{text.viewAll}</span>
-            <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-          </Button>
-        }
-      >
-        <CategoryBrowser dialog groups={groups} browseLabel={browseLabel} defaultSelected={selected} />
-      </Modal>
+      <div className="border-t border-border">
+        <Modal
+          wide
+          open={open}
+          onOpenChange={setOpen}
+          title={text.title}
+          trigger={
+            <Button
+              variant="ghost"
+              onClick={() => setSelected(0)}
+              className="h-11 w-full justify-start gap-2.5 rounded-none border-0 bg-surface px-3.5 text-sm font-semibold text-foreground hover:bg-surface-muted hover:text-primary-text"
+            >
+              <LayoutGrid aria-hidden="true" className="size-4.5 shrink-0 text-muted-foreground" />
+              <span className="flex-1 text-left">{text.viewAll}</span>
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            </Button>
+          }
+        >
+          <CategoryBrowser dialog groups={groups} browseLabel={browseLabel} defaultSelected={selected} />
+        </Modal>
+      </div>
     </nav>
   );
 }
