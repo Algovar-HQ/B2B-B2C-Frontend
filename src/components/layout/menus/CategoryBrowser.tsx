@@ -105,7 +105,9 @@ export default function CategoryBrowser({ groups, browseLabel, defaultSelected =
                       href={href}
                       className="flex flex-col items-center gap-2 text-center text-sm leading-5.5 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
                     >
-                      <Image src={image} alt="" width={98} height={98} className="size-24.5 rounded-full bg-muted object-contain p-4" />
+                      <span className="flex size-24.5 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted p-3.5">
+                        <Image src={image} alt="" width={70} height={70} className="size-full rounded-surface object-cover" />
+                      </span>
                       <span className="line-clamp-2">{label}</span>
                     </Link>
                   </li>
