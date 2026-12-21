@@ -15,11 +15,9 @@ type KnowSupplierProps = {
   moreHref: string;
 };
 
-const pillClassName = "h-9 min-h-0 flex-1 rounded-full text-sm font-medium";
-
 /**
  * The supplier on a gray card as the reference site shows it below a product: logo, name, type, years and rating, then
- * a white company overview with six figures, then Company profile and More products.
+ * a white company overview with six figures, in one row from `xl`, then Company profile and More products.
  */
 export default function KnowSupplier({ supplier, moreHref }: KnowSupplierProps) {
   const reviews = sanitize(supplier?.reviews, "array");
@@ -68,7 +66,7 @@ export default function KnowSupplier({ supplier, moreHref }: KnowSupplierProps) 
 
       <div className="mt-6 rounded-xl bg-surface p-5">
         <Title level={3} className="text-base leading-6 font-bold">Company overview</Title>
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 xl:grid-cols-6 xl:gap-x-0 xl:divide-x xl:divide-border xl:*:px-4 xl:*:first:pl-0 xl:*:last:pr-0">
           {figures.map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-1">
               <Text as="dt" className="text-sm leading-5">{label}</Text>
@@ -79,10 +77,10 @@ export default function KnowSupplier({ supplier, moreHref }: KnowSupplierProps) 
       </div>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-        <Button asChild className={`${pillClassName} bg-action-deep text-primary-foreground hover:bg-primary-hover`}>
+        <Button asChild variant="deep" className="sm:w-48">
           <Link href={`/suppliers/${supplier?.slug}`}>Company profile</Link>
         </Button>
-        <Button asChild variant="outline" className={`${pillClassName} border-foreground`}>
+        <Button asChild variant="outline" className="rounded-full border-foreground sm:w-48">
           <Link href={moreHref}>More products</Link>
         </Button>
       </div>

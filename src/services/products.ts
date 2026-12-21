@@ -13,7 +13,9 @@ import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/ty
 import type { Review } from "@/types/review";
 
 const PAGE_SIZE = 10;
-const MAX_RELATED = 8;
+const MAX_RELATED = 12;
+/** Leaves places for other categories, which the product page shows in a row of their own. */
+const MAX_SAME_CATEGORY = 4;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
 const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
@@ -31,6 +33,7 @@ function supplierSummary(slug: string): ResultProduct["supplier"] {
     name: supplier.name,
     type: supplier.type,
     years: supplier.years,
+    verified: supplier.verified,
     rating: supplierReviews.length ? Number(averageRating(supplierReviews)) : undefined,
     reviewCount: supplierReviews.length,
     facts: [
@@ -45,10 +48,14 @@ function supplierSummary(slug: string): ResultProduct["supplier"] {
 const products: ResultProduct[] = homepage.featured.products.map((product) => {
   const { images, unit, specifications, certificates } = details[product.id as keyof typeof details];
   const supplier = supplierSummary(product.slug);
+  const productReviews = reviewsOf([product.slug]);
   return {
     ...product,
     ...facts[product.id],
     supplierYears: supplier?.years,
+    verified: supplier?.verified,
+    rating: productReviews.length ? Number(averageRating(productReviews)) : undefined,
+    reviewCount: productReviews.length,
     images,
     unit,
     specifications,
@@ -149,7 +156,7 @@ export async function getRelatedProducts(slug: string): Promise<CatalogProduct[]
   const category = products.find((product) => product.slug === slug)?.category;
   const others = products.filter((product) => product.slug !== slug);
   return [
-    ...others.filter((product) => product.category === category),
+    ...others.filter((product) => product.category === category).slice(0, MAX_SAME_CATEGORY),
     ...others.filter((product) => product.category !== category),
   ].slice(0, MAX_RELATED);
 }

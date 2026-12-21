@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteFooter, ThemeToggle } from "@/components/layout";
+import { SiteFooter } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
 import { TextLink } from "@/components/ui/typography";
 import { devNavigation } from "@/lib/navigation";
@@ -36,7 +36,6 @@ export default function DevReferenceLayout({
                 {item.label}
               </Link>
             ))}
-            <ThemeToggle />
           </nav>
         </div>
       </header>

@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { ChevronDown, Sparkles, Trash2 } from "lucide-react";
+import { ChevronDown, Search, Trash2, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Button, Title } from "@/components/ui";
@@ -9,7 +9,6 @@ import { saveRecentSearch } from "@/lib/recentSearches";
 import { searchHref } from "@/lib/searchHref";
 import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
-import { SearchSparkIcon } from "./searchIcons";
 
 type SearchStartPanelProps = { recent: string[]; onClear: () => void };
 
@@ -25,7 +24,7 @@ export default function SearchStartPanel({ recent, onClear }: SearchStartPanelPr
   const shown = showAll ? searches : searches.slice(0, RECENT_SHOWN);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-6">
       {searches.length > 0 && (
         <section>
           <div className="flex items-center justify-between px-6">
@@ -66,20 +65,20 @@ export default function SearchStartPanel({ recent, onClear }: SearchStartPanelPr
         </section>
       )}
       <section className="px-6">
-        <Title level={4} as="p" className="flex items-center gap-1 leading-5.5">
-          <Sparkles aria-hidden="true" className="size-5 fill-current text-cta" />
-          <span className="bg-(image:--surface-search-button) bg-clip-text text-transparent">{text.popularTitle}</span>
+        <Title level={4} as="p" className="flex items-center gap-2 leading-5.5">
+          <TrendingUp aria-hidden="true" className="size-4 text-primary" />
+          {text.popularTitle}
         </Title>
-        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <ul className="mt-4 flex flex-wrap gap-2">
           {sanitize(text.popular, "array").map((query) => (
-            <li key={query}>
+            <li key={query} className="max-w-full">
               <Link
                 href={searchHref({ q: query })}
                 onClick={() => saveRecentSearch(query)}
-                className="flex min-h-14.75 items-start gap-2 rounded-popup border border-menu-deal-border bg-menu-deal px-3 py-1.75 text-suggest hover:border-primary focus-visible:outline-2 focus-visible:outline-ring"
+                className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-surface border border-menu-deal-border bg-menu-deal px-3 text-suggest text-foreground transition-colors duration-fast ease-standard hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <SearchSparkIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-                <span className="line-clamp-2">{query}</span>
+                <Search aria-hidden="true" className="size-4 shrink-0 text-subtle transition-colors duration-fast group-hover:text-primary" />
+                <span className="truncate">{query}</span>
               </Link>
             </li>
           ))}

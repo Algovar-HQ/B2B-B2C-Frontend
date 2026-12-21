@@ -6,11 +6,11 @@ const colorTokens = [
   { name: "bg-surface", label: "Surface", swatch: "bg-surface border border-border" },
   { name: "bg-surface-muted", label: "Surface muted", swatch: "bg-surface-muted border border-border" },
   { name: "bg-surface-inverse", label: "Inverse neutral", swatch: "bg-surface-inverse" },
-  { name: "bg-primary", label: "Primary (#FA6400)", swatch: "bg-primary" },
+  { name: "bg-primary", label: "Primary (#0068E1)", swatch: "bg-primary" },
   { name: "bg-primary-hover", label: "Primary hover", swatch: "bg-primary-hover" },
   { name: "bg-primary-subtle", label: "Primary subtle", swatch: "bg-primary-subtle border border-border" },
   { name: "bg-secondary", label: "Secondary", swatch: "bg-secondary border border-border" },
-  { name: "bg-accent-solid", label: "Accent (#FF2D0D)", swatch: "bg-accent-solid" },
+  { name: "bg-accent-solid", label: "Accent (#DC2626)", swatch: "bg-accent-solid" },
   { name: "bg-accent", label: "Accent subtle", swatch: "bg-accent border border-border" },
   { name: "bg-destructive", label: "Destructive", swatch: "bg-destructive" },
   { name: "bg-backdrop", label: "Overlay scrim", swatch: "bg-backdrop border border-border" },
@@ -19,7 +19,7 @@ const colorTokens = [
 const textAndBorderTokens = [
   { label: "text-foreground", sample: "Primary body & heading copy", cls: "text-foreground" },
   { label: "text-muted-foreground", sample: "Supporting metadata & helper copy", cls: "text-muted-foreground" },
-  { label: "text-primary-text", sample: "Accessible orange link (4.65:1 AA)", cls: "font-medium text-primary-text" },
+  { label: "text-primary-text", sample: "Accessible primary link (7.24:1 AAA)", cls: "font-medium text-primary-text" },
   { label: "text-accent-foreground", sample: "Sale price & validation alert text", cls: "font-medium text-accent-foreground" },
 ];
 

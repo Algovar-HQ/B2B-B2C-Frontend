@@ -41,7 +41,7 @@ export default function EcommerceShowcase() {
           <CardContent className="flex flex-1 flex-col gap-3 p-4">
             <div className="relative aspect-4/3 overflow-hidden rounded-xs bg-surface-muted">
               <Image
-                src="/products/shirt.svg"
+                src="/products/tshirt-white.jpg"
                 alt="Custom cotton oversized t-shirt"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
@@ -137,7 +137,7 @@ export default function EcommerceShowcase() {
           <CardContent className="flex flex-1 flex-col gap-3 p-4">
             <div className="relative aspect-4/3 overflow-hidden rounded-xs bg-surface-muted">
               <Image
-                src="/products/watch.svg"
+                src="/products/watch-wrist.jpg"
                 alt="Fitness smart watch currently out of stock"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"

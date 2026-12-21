@@ -12,7 +12,7 @@ export default function Rating({ value, className }: { value: number; className?
           aria-hidden="true"
           className={cn(
             "size-4",
-            star <= Math.round(value) ? "fill-cta text-cta" : "text-border-strong",
+            star <= Math.round(value) ? "fill-rating text-rating" : "text-border-strong",
             className,
           )}
         />

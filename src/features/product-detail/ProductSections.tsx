@@ -33,9 +33,10 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
 
   return (
     <div ref={container}>
+      {/* Stays in view below the header; `z-dropdown` keeps it under the header and its panels. */}
       <nav
         aria-label="Product information"
-        className="flex gap-8 overflow-x-auto border-b border-border text-base scrollbar-none"
+        className="sticky top-0 z-dropdown flex gap-8 overflow-x-auto border-b border-border bg-background text-base scrollbar-none lg:top-(--layout-header-bar)"
       >
         {sections.map(({ label }, index) => (
           <a
@@ -57,7 +58,8 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
           key={title}
           id={`${id}-${index}`}
           data-section={sections[index].label}
-          className="border-b border-border py-8 last:border-b-0"
+          // Below the 68px tab row; from `lg` the page already keeps the header's height free.
+          className="scroll-mt-17 border-b border-border py-8 last:border-b-0"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <Title level={2} className="leading-7 font-bold">{title}</Title>

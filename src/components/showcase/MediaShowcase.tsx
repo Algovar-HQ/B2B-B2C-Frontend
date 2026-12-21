@@ -1,3 +1,4 @@
+// coding-standard: maintained
 import { Globe } from "lucide-react";
 import Image from "next/image";
 import ShowcaseSection from "./ShowcaseSection";
@@ -13,8 +14,8 @@ export default function MediaShowcase() {
         <figure className="overflow-hidden rounded-surface border border-border bg-surface">
           <div className="relative aspect-square bg-media">
             <Image
-              src="/products/shirt.svg"
-              alt="Cotton t-shirt product illustration"
+              src="/products/tshirt-white.jpg"
+              alt="Man wearing a plain white cotton t-shirt"
               fill
               sizes="(max-width: 640px) 100vw, 50vw"
               className="object-cover"

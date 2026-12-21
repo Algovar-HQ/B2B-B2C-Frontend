@@ -73,7 +73,7 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   the code from the email creates its company or store for review; a signed-in business account without one finishes in two
   steps; the documents are not sent: no upload endpoint), business status and details in account settings (with the currency, the time zone and a
   tax exemption), two-step sign-in (authenticator app: the second step of both sign-in forms, setup with backup codes and turning it off in settings), cart (`/cart`), checkout details (`/checkout`; checks the address, places no
-  order), shared header / footer / search box, light and dark theme, design system. Reference pages for
+  order), shared header / footer / search box, light theme only (no theme switch), design system. Reference pages for
   developers: `/components` and `/structure`.
 - Built on the owner's request, following alibaba.com: `/manufacturers` (placeholder suppliers), `/worldwide`, and
   `/image-search`, `/file-search`. The last two are not in the PRD. `/file-search` only checks the input and says it is
@@ -110,7 +110,11 @@ building a feature; if it does not answer the question, ask. Do not guess requir
   (title, description, button and list labels). The same goes for the cart panel and the cart page (labels such as "Select all
   variations", "Subtotal excl. tax", "Remove variation"). These are the only places where its text is copied.
 - Built on the owner's request with sample data: reviews, supplier figures and `/suppliers/[slug]`, lead times, certificates
-  and a coupon that checkout does not take.
+  and a coupon that checkout does not take; the reorder rates and Free shipping of the product cards (`homepage.json`).
+- Flash sale on the home page, built after the owner's sample (20 December 2026): a Best Deals card with a countdown and the stock left,
+  then a column for each category of `flashSale.categories` (`homepage.json`; up to three, those without products in stock are left out),
+  filled from the catalog (`getFlashSale()`). The stock, the units sold and the products p13 to p41 (their photos from Unsplash show real
+  brands) are sample data and the countdown starts again every midnight UTC: take all of it from the API before launch, or remove it.
 - Chat, built after alibaba.com (owner's request, 9 December 2026): every Chat now opens one window at the bottom right (the whole
   screen on a phone; a visitor signs in first in a dialog): the conversation on the left (header with the More menu, Go to messages
   and AI Mode; a protection notice; the product bar above the box; emoji, picture, file, call, business card, address card and
@@ -371,12 +375,13 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Tabs on one page | `Tabs` with `TabsList`, `TabsTrigger`, `TabsContent` | `@/components/ui` |
 | Small status label | `Badge` (`variant`: default / primary / accent / outline) | `@/components/ui` |
 | Inline message | `Alert` (`<Alert tone title>`; info / success / warning / error) | `@/components/ui` |
-| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product, a round button on the picture to the image search of the product when it has a `category`; `supplier` replaces the years and country line) | `@/components/product` |
+| Product tile | `ProductCard` (`<ProductCard product supplier?>`; the whole card links to the product; square buttons on the picture: the image search of the product when it has a `category`, and Add to cart of its minimum order when in stock; tags, reorder rate or rating, free shipping; `supplier` replaces the Verified, years and country line) | `@/components/product` |
 | Product cards without a heading | `ProductList` (`<ProductList products>`) | `@/components/product` |
 | Side panel (filters, mobile menu) | `Sheet` (`<Sheet triggerLabel triggerIcon? title>`, or `trigger` for an own `Button`; closes on form submit or link) | `@/components/common` |
 | Dialog | `Modal` (`<Modal triggerLabel title description? footer? wide?>`; `trigger` for an own `Button`, neither when code opens it with `open`; `wide`: 1190 × 620 px without padding, a larger close button, title for screen readers only; `className` / `closeClassName` for another size) | `@/components/common` |
-| Slides that move on by themselves without an end, arrows on hover, dots | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
+| Slides that move on by themselves without an end, arrows on hover (always on a touch screen), dots, swipe | `Carousel` (`<Carousel className lightSlides? menu?>` with one child per slide; `menu`: 40px arrows and white dots, the banner of a header panel); `carouselArrowClassName` for other round arrows | `@/components/common` |
 | Track that loops without an end (copies at both ends) | `useLoop(count, visible)` | `@/hooks/use-loop` |
+| Swipe left or right on a track (touch screens) | `useSwipe(onSwipe)`: spread its handlers on the track; `onSwipe(1)` is next | `@/hooks/use-swipe` |
 | Index that moves on by itself every few seconds | `useRotation(count, seconds)` | `@/hooks/use-rotation` |
 | Row that scrolls sideways without a visible bar | `scrollbar-none` utility | `src/app/globals.css` |
 | Row that scrolls sideways above a thin dark bar (worldwide page) | `scrollbar-line` utility | `src/app/globals.css` |
@@ -397,7 +402,6 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | One-bar header of a full-screen tool: logo, search tabs in a row, header icons | `CompactHeader` (`<CompactHeader active>`) | `@/components/layout` |
 | Sign-in form for a dialog over a page that needs an account; the page stays after signing in | `SignInPrompt` (pass it from the page) | `@/features/auth` |
 | An action of AI Mode: sign-in dialog for a visitor, a notification once signed in | `useAiModeAction()` (`act`, `signInOpen`, `setSignInOpen`) | `@/hooks/use-ai-mode` |
-| Light / dark switch | `ThemeToggle` (already in the language menu of the header and in the mobile menu). The theme is the class `dark` on `<html>`, set before paint by `themeScript` in `@/lib/theme` | `@/components/layout` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
 | Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
@@ -414,7 +418,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
 | Gray list of category groups with chevrons (home page and its dialog) | `CategoryList` (`<CategoryList groups onSelect selected? className?>`) | `@/components/layout/menus/CategoryList` |
-| Panel with an arrow below a header icon (or left of a side toolbar item), opens on hover | `HoverPanel` (`<HoverPanel label trigger wide? side? flush?>`; `flush`: no padding, as the cart panel); `HoverPanelClose asChild` around a button inside closes it | `@/components/common` |
+| Panel with an arrow below a header icon (or left of a side toolbar item), opens on click | `HoverPanel` (`<HoverPanel label trigger wide? side? flush?>`; `flush`: no padding, as the cart panel); `HoverPanelClose asChild` around a button inside closes it | `@/components/common` |
 | Content of the header panels | `src/components/layout/menus/` (one panel per file; text in `siteData.menus`) | `@/components/layout/menus/<Name>Panel` |
 | TanStack Query and all notifications | `QueryProvider` (already in the root layout) | `@/providers` |
 | Server Action as the `mutationFn` of a hook | `callAction(action)`; a refused write throws `ActionError` | `@/lib/callAction` |
@@ -430,7 +434,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
-| Line with points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
+| Checked points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
 | Results tab a landing page searches, and its first rolling example | `siteData.search.pages` by path (`tab`, `lead?`; read by `SearchInput`) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |
@@ -453,7 +457,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Table of names and values | `AttributeTable` (`<AttributeTable title? items titleTag?>`; leave out `title` when the section above names it) | `@/components/common` |
 | Stars of a rating | `Rating` (`<Rating value className?>`; `className` sizes the stars) | `@/components/common` |
 | Reviews with filter and sorting | `ReviewList` (`<ReviewList productReviews? storeReviews>`) | `@/components/product` |
-| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
+| Supplier with its figures / message to it or to our team | `SupplierBox` (`<SupplierBox supplier detailed?>`) / `ChatButton` (`<ChatButton contact product? pill? iconOnly? className?>`: opens the chat window, `product` goes above its box), `ChatForm` in a page | `@/components/supplier` |
 | What the chat needs of a supplier or a product, without sending the whole object to the browser | `chatContact(supplier)`, `chatProduct(product)` | `@/lib/chatTopics` |
 | The chat window of an area (already in the storefront and auth layouts) / open it from code | `ChatHost` (`<ChatHost signIn={<SignInPrompt />} />`) / `openChat(contact?, product?)` | `@/features/chat` / `@/stores/chat.store` |
 | Bold italic Verified with a check, for a checked supplier | `VerifiedMark` | `@/components/supplier` |

@@ -55,7 +55,6 @@
   },
   "heroNotes": {
     "/manufacturers": {
-      "title": "Connect with manufacturers ready to make your product",
       "points": ["Factories in every category", "Prices by order quantity", "Custom logos, prints and packaging"]
     }
   },
@@ -81,9 +80,9 @@
       "stats": { "manufacturers": "Manufacturers", "categories": "Product categories", "countries": "Delivery countries" },
       "explore": { "label": "Explore now", "href": "/manufacturers" },
       "cards": [
-        { "label": "Browse manufacturers", "href": "/manufacturers", "image": "/products/jacket-set.svg" },
-        { "label": "Request a quote", "href": "/rfq", "image": "/products/bag-set.svg" },
-        { "label": "Source worldwide", "href": "/worldwide", "image": "/products/watch-set.svg" }
+        { "label": "Browse manufacturers", "href": "/manufacturers", "image": "/products/jacket-rack.jpg" },
+        { "label": "Request a quote", "href": "/rfq", "image": "/products/tote-brown.jpg" },
+        { "label": "Source worldwide", "href": "/worldwide", "image": "/products/watch-box.jpg" }
       ],
       "moreTitle": "More ways to source",
       "more": [
@@ -102,27 +101,27 @@
       "note": "Order single items for your own customers, or ask suppliers for a quote.",
       "noteLink": { "label": "Read the buyer guide", "href": "/help/buyer-help-center" },
       "slides": [
-        { "eyebrow": "Dropshipping", "title": "Sell trending products", "cta": { "label": "Browse products", "href": "/search" }, "image": "/products/watch-set.svg" },
-        { "eyebrow": "Your own brand", "title": "Custom logo orders", "cta": { "label": "Request a quote", "href": "/rfq" }, "image": "/products/bag-set.svg" },
-        { "eyebrow": "Global reach", "title": "Ship to your customers worldwide", "cta": { "label": "See worldwide", "href": "/worldwide" }, "image": "/products/phone-set.svg" }
+        { "eyebrow": "Dropshipping", "title": "Sell trending products", "cta": { "label": "Browse products", "href": "/search" }, "image": "/products/watch-box.jpg" },
+        { "eyebrow": "Your own brand", "title": "Custom logo orders", "cta": { "label": "Request a quote", "href": "/rfq" }, "image": "/products/tote-brown.jpg" },
+        { "eyebrow": "Global reach", "title": "Ship to your customers worldwide", "cta": { "label": "See worldwide", "href": "/worldwide" }, "image": "/products/phone-blue.jpg" }
       ]
     },
     "about": {
       "cards": [
         {
-          "image": "/products/shirt-set.svg",
+          "image": "/products/tshirt-stack.jpg",
           "title": "Why buy with us",
           "text": "Compare suppliers, prices by quantity and minimum orders in one place.",
           "href": "/search"
         },
         {
-          "image": "/products/bag-close.svg",
+          "image": "/products/tote-khaki.jpg",
           "title": "Secure payments",
           "text": "Payments run through the payment provider. Card details never reach our servers.",
           "href": "/account/payments"
         },
         {
-          "image": "/products/chair-set.svg",
+          "image": "/products/chair-yellow.jpg",
           "title": "Business accounts",
           "text": "Apply with your company details to buy at wholesale prices.",
           "href": "/business-account"
@@ -151,17 +150,17 @@
         {
           "title": "Retail and wholesale",
           "text": "Sell single items and quantity tiers from one catalog.",
-          "image": "/products/bag-close.svg"
+          "image": "/products/tote-khaki.jpg"
         },
         {
           "title": "Quotes from businesses",
           "text": "Answer quote requests from approved business buyers.",
-          "image": "/products/jacket-close.svg"
+          "image": "/products/jacket-detail.jpg"
         },
         {
           "title": "Buyers in every market",
           "text": "Sell to every country the marketplace delivers to.",
-          "image": "/products/watch-close.svg"
+          "image": "/products/watch-band.jpg"
         }
       ]
     },

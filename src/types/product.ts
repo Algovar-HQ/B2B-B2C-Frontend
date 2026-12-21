@@ -15,6 +15,15 @@ export type Product = {
   inStock?: boolean;
   /** How long the supplier has sold here, such as "3 yrs". */
   supplierYears?: string;
+  /** The supplier passed the marketplace's check. */
+  verified?: boolean;
+  /** Average of the product's reviews. */
+  rating?: number;
+  reviewCount?: number;
+  /** Share of buyers who ordered again, such as "27%". Sample figure. */
+  reorderRate?: string;
+  /** Sample flag. */
+  freeShipping?: boolean;
 };
 
 /** Product plus the plain values that search filters and sorts on. */
@@ -37,6 +46,7 @@ export type ResultProduct = CatalogProduct &
       name: string;
       type: string;
       years: string;
+      verified: boolean;
       /** Average of the reviews of all its products. */
       rating?: number;
       reviewCount: number;
