@@ -54,6 +54,12 @@ export type TrustItem = {
   description: string;
 };
 
+export type PromoBannerCard = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
 export type Promotion = {
   eyebrow: string;
   title: string;
@@ -71,6 +77,7 @@ export type HomepageData = {
   heroSlides: HeroSlide[];
   heroAds: HeroAd[];
   trustStrip: TrustItem[];
+  promoCards: PromoBannerCard[];
   promotion: Promotion;
   flashSale: {
     title: string;
