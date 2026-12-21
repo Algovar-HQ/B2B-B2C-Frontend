@@ -14,13 +14,15 @@ type ProductCardProps = {
   product: Product & Partial<Pick<CatalogProduct, "category" | "minOrder">>;
   /** Replaces the line with the supplier's check, years and country, such as one with its flag. */
   supplier?: ReactNode;
+  /** Trims secondary metadata for narrow carousels and dense grids. */
+  compact?: boolean;
 };
 
 /**
  * Product tile: the whole card opens the product. On the picture, a button finds similar ones and one adds the
  * minimum order to the cart.
  */
-export default function ProductCard({ product, supplier }: ProductCardProps) {
+export default function ProductCard({ product, supplier, compact = false }: ProductCardProps) {
   const supplierFacts = [product.supplierYears, product.country].filter(Boolean).join(" · ");
 
   return (
@@ -61,58 +63,78 @@ export default function ProductCard({ product, supplier }: ProductCardProps) {
           </Link>
         </Title>
 
-        {product.reorderRate ? (
-          <Paragraph tone="muted" className="flex items-center gap-1 leading-4.5">
-            <Check aria-hidden="true" className="size-3.5" />
-            Reorder rate {product.reorderRate}
-          </Paragraph>
-        ) : (
-          product.rating !== undefined && (
-            <Paragraph tone="muted" className="flex items-center gap-1.5 leading-4.5">
-              <Rating value={product.rating} className="size-3.5" />
-              {product.rating.toFixed(1)} ({product.reviewCount})
+        {compact ? (
+          <>
+            <div className="flex flex-wrap items-baseline gap-x-1.5">
+              <Text size="sm" strong className="font-mono tabular-nums">
+                {product.price}
+              </Text>
+              {product.originalPrice && (
+                <Text size="xs" tone="subtle" className="font-mono line-through tabular-nums">
+                  {product.originalPrice}
+                </Text>
+              )}
+            </div>
+            <Paragraph size="xs" tone="muted" className="line-clamp-1">
+              {product.moq}
             </Paragraph>
-          )
-        )}
-
-        <div className="flex flex-wrap items-baseline gap-x-1.5">
-          <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
-          {product.originalPrice && (
-            <Text size="xs" tone="subtle" className="line-through">
-              {product.originalPrice}
-            </Text>
-          )}
-          {product.discountLabel && (
-            <Text size="xs" strong className="text-accent-solid">
-              {product.discountLabel}
-            </Text>
-          )}
-        </div>
-
-        <Paragraph tone="muted" className="leading-4.5">
-          {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
-        </Paragraph>
-
-        <Paragraph strong={Boolean(product.freeShipping)} tone={product.freeShipping ? undefined : "muted"} className="flex items-center gap-1.5 leading-4.5">
-          <Truck aria-hidden="true" className="size-4" />
-          {product.freeShipping ? "Free shipping" : "Worldwide shipping"}
-        </Paragraph>
-
-        {product.inStock === false && (
-          <Paragraph size="xs" tone="accent" strong>
-            Out of stock
-          </Paragraph>
-        )}
-
-        {(supplier || product.verified || supplierFacts) && (
-          <Paragraph size="xs" tone="subtle" className="mt-auto flex flex-wrap items-center gap-x-1 pt-1 leading-4.5">
-            {supplier ?? (
-              <>
-                {product.verified && <><VerifiedMark /> ·</>}
-                {supplierFacts && <span>{supplierFacts}</span>}
-              </>
+          </>
+        ) : (
+          <>
+            {product.reorderRate ? (
+              <Paragraph tone="muted" className="flex items-center gap-1 leading-4.5">
+                <Check aria-hidden="true" className="size-3.5" />
+                Reorder rate {product.reorderRate}
+              </Paragraph>
+            ) : (
+              product.rating !== undefined && (
+                <Paragraph tone="muted" className="flex items-center gap-1.5 leading-4.5">
+                  <Rating value={product.rating} className="size-3.5" />
+                  {product.rating.toFixed(1)} ({product.reviewCount})
+                </Paragraph>
+              )
             )}
-          </Paragraph>
+
+            <div className="flex flex-wrap items-baseline gap-x-1.5">
+              <Paragraph size="xl" className="leading-7.5 font-bold tracking-tight">{product.price}</Paragraph>
+              {product.originalPrice && (
+                <Text size="xs" tone="subtle" className="line-through">
+                  {product.originalPrice}
+                </Text>
+              )}
+              {product.discountLabel && (
+                <Text strong className="text-xs text-accent-solid">
+                  {product.discountLabel}
+                </Text>
+              )}
+            </div>
+
+            <Paragraph tone="muted" className="leading-4.5">
+              {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
+            </Paragraph>
+
+            <Paragraph strong={Boolean(product.freeShipping)} tone={product.freeShipping ? undefined : "muted"} className="flex items-center gap-1.5 leading-4.5">
+              <Truck aria-hidden="true" className="size-4" />
+              {product.freeShipping ? "Free shipping" : "Worldwide shipping"}
+            </Paragraph>
+
+            {product.inStock === false && (
+              <Paragraph size="xs" tone="accent" strong>
+                Out of stock
+              </Paragraph>
+            )}
+
+            {(supplier || product.verified || supplierFacts) && (
+              <Paragraph size="xs" tone="subtle" className="mt-auto flex flex-wrap items-center gap-x-1 pt-1 leading-4.5">
+                {supplier ?? (
+                  <>
+                    {product.verified && <><VerifiedMark /> ·</>}
+                    {supplierFacts && <span>{supplierFacts}</span>}
+                  </>
+                )}
+              </Paragraph>
+            )}
+          </>
         )}
       </div>
     </article>

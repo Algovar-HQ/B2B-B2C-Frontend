@@ -14,7 +14,10 @@ type OrderPanelProps = {
 /** Right column of the product page as on the reference site: shipping, the subtotal, order protection and the buttons. */
 export default function OrderPanel({ product, supplier }: OrderPanelProps) {
   return (
-    <aside aria-label="Order" className="flex flex-col gap-4 rounded-xl bg-surface p-5 shadow-card">
+    <aside
+      aria-label="Order"
+      className="flex flex-col gap-4 rounded-xl bg-surface p-5 shadow-card lg:sticky lg:top-(--layout-header-height)"
+    >
       <div>
         <Title level={4} as="h2" className="leading-6 font-semibold">Shipping</Title>
         <Paragraph className="mt-3 leading-5">
