@@ -43,12 +43,9 @@ export type HeroSlide = {
 };
 
 export type HeroAd = {
-  eyebrow: string;
-  title: string;
-  cta: HomeLink;
   image: string;
-  imageAlt: string;
-  tone: "deal" | "info" | "sell";
+  alt: string;
+  href: string;
 };
 
 export type Promotion = {
