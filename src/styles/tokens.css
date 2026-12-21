@@ -4,7 +4,7 @@
  * Palette constraint: exactly THREE color families.
  *   1. neutral  - ink, whitespace, surfaces, borders, success
  *   2. primary  - brand & main actions (blue #0068E1), warnings
- *   3. accent   - signals, sales, discounts, errors (red #FF2D0D)
+ *   3. accent   - signals, sales, discounts, errors (crimson #DC2626)
  *
  * Two tiers:
  *   1. PRIMITIVES (--palette-*, --layout-*, --motion-*, --z-*) — raw values.
@@ -44,17 +44,17 @@
   --palette-primary-800: #003e8f;
   --palette-primary-900: #002c66;
 
-  /* Color 3/3: accent — sale & error red (#FF2D0D) */
-  --palette-accent-50: #fff1ef;
-  --palette-accent-100: #ffded8;
-  --palette-accent-200: #ffbcb0;
-  --palette-accent-300: #ff8f7d;
-  --palette-accent-400: #ff6045;
-  --palette-accent-500: #ff2d0d; /* brand signal red */
-  --palette-accent-600: #e62500; /* 4.54:1 WCAG AA with #ffffff */
-  --palette-accent-700: #b91e00;
-  --palette-accent-800: #8f1700;
-  --palette-accent-900: #6b1100;
+  /* Color 3/3: accent — sale & error crimson (#DC2626) */
+  --palette-accent-50: #fef2f2;
+  --palette-accent-100: #fee2e2;
+  --palette-accent-200: #fecaca;
+  --palette-accent-300: #fca5a5;
+  --palette-accent-400: #f87171;
+  --palette-accent-500: #ef4444; /* signal crimson */
+  --palette-accent-600: #dc2626; /* 4.83:1 WCAG AA with #ffffff */
+  --palette-accent-700: #b91c1c;
+  --palette-accent-800: #991b1b;
+  --palette-accent-900: #7f1d1d;
 
   /* Signature section surfaces (buttons remain solid — never gradient) */
   --surface-hero: linear-gradient(
@@ -109,24 +109,24 @@
   --palette-hub-1: #568061;
   --palette-hub-2: #967000;
   --palette-hub-3: #268475;
-  --palette-hub-4: #c45516;
+  --palette-hub-4: #1d4ed8;
   --palette-hub-5: #378276;
   --palette-pick-info: #0066cc;
   /* Delivery panel of the header (alibaba.com look, owner's decision): border of the country box */
   --palette-delivery-select: #2684ff;
   /* Cart panel and cart page (alibaba.com look, owner's decision): savings, certificate tags */
-  --palette-saving: #f7421e;
+  --palette-saving: #dc2626;
   --palette-certificate-tag: #e7f4ff;
   --palette-certificate-tag-foreground: #0a3d8f;
   /* Sale red of discounts (alibaba.com look, owner's decision): worldwide picks and the product page */
-  --palette-sale: #de0505;
+  --palette-sale: #dc2626;
   /* Product page (alibaba.com look, owner's decision): coupon and offer text, protection icons, the sale strip */
   --palette-offer-50: #edf5ff;
   --palette-offer-800: #0052b8;
   --palette-good: #0d8046;
   --palette-rating: #f59e0b;
   --palette-rating-dark: #fbbf24;
-  --surface-sale-banner: linear-gradient(90deg, #ffd6dd 0%, #ffe9ec 55%, #fff4f5 100%);
+  --surface-sale-banner: linear-gradient(90deg, #fee2e2 0%, #fef2f2 55%, #fffafa 100%);
 
   /* Typography */
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -323,7 +323,7 @@
   --shadow-card: 0 0 8px rgb(0 0 0 / 0.06);           /* cards of the product page */
   --shadow-select-menu: 0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1); /* country list of the delivery panel */
   --shadow-chat-window: -4px -4px 14px rgb(0 0 0 / 0.1); /* chat window at the bottom right */
-  --surface-sale-tag: linear-gradient(90deg, #ff1a4b, #ff4d6d); /* SALE tag of the cart */
+  --surface-sale-tag: linear-gradient(90deg, #dc2626, #ef4444); /* SALE tag of the cart */
   --shadow-panel-footer: 0 -2px 6px 2px rgb(0 0 0 / 0.12); /* fixed footer of the cart panel */
   --shadow-cart-summary: 0 -4px 20px rgb(0 0 0 / 0.06);    /* order summary of the cart page */
   --shadow-prompt: 0 0 8px rgb(0 104 225 / 0.14);      /* prompt box of AI Mode */

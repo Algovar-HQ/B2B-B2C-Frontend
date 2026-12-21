@@ -47,7 +47,7 @@ export default function FlashSaleProduct({ product, large }: FlashSaleProductPro
           </Paragraph>
         )}
         <Paragraph className="flex flex-wrap items-baseline gap-x-1.5">
-          <Text className={cn("font-semibold", large && "text-2xl", product?.discountLabel && "text-accent-solid")}>
+          <Text className={cn("font-semibold", large && "text-2xl", product?.discountLabel && "text-primary-text")}>
             {product?.price}
           </Text>
           {product?.originalPrice && <Text size={large ? "sm" : "xs"} tone="subtle" className="line-through">{product.originalPrice}</Text>}
