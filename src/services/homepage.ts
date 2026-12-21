@@ -3,7 +3,8 @@ import "server-only";
 import homepage from "@/data/homepage.json";
 import { searchHref } from "@/lib/searchHref";
 import { siteData } from "@/lib/site";
-import type { CategoryGroup, HomepageData } from "@/types/homepage";
+import { sanitize } from "@/lib/utils";
+import type { CategoryGroup, HomepageData, MarketplaceCtaData } from "@/types/homepage";
 
 /** Sub-categories of each category in the popular group. */
 const POPULAR_PER_CATEGORY = 2;
@@ -11,6 +12,16 @@ const POPULAR_PER_CATEGORY = 2;
 /** Home page content. Placeholder until the API exists. */
 export async function getHomepage(): Promise<HomepageData> {
   return homepage as HomepageData;
+}
+
+/** Static calls to action, guarded before the section reads them. */
+export async function getMarketplaceCta(): Promise<MarketplaceCtaData> {
+  const { cta } = await getHomepage();
+  return {
+    label: cta?.label,
+    title: cta?.title,
+    cards: sanitize(cta?.cards, "array"),
+  };
 }
 
 /** Links of the category menu. */

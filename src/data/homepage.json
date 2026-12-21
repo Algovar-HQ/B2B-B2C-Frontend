@@ -172,6 +172,42 @@
     "ctaLabel": "Shop now",
     "href": "/search"
   },
+  "cta": {
+    "label": "Ways to use the marketplace",
+    "title": "Shop, source or sell on one marketplace",
+    "cards": [
+      {
+        "eyebrow": "Retail",
+        "title": "Shop the catalog",
+        "text": "order products with a simple checkout",
+        "cta": "Browse products",
+        "image": "/products/chair-boucle.jpg",
+        "imageAlt": "Boucle upholstered lounge chair",
+        "href": "/search",
+        "reverse": false
+      },
+      {
+        "eyebrow": "Business sourcing",
+        "title": "Request a quote",
+        "text": "tell suppliers what you need",
+        "cta": "Start a quote",
+        "image": "/factory/warehouse.svg",
+        "imageAlt": "Illustration of a warehouse with packed goods",
+        "href": "/rfq",
+        "reverse": true
+      },
+      {
+        "eyebrow": "Selling",
+        "title": "Open a store",
+        "text": "apply to sell on the marketplace",
+        "cta": "Apply to sell",
+        "image": "/products/tote-khaki.jpg",
+        "imageAlt": "Khaki canvas tote bag",
+        "href": "/business-account",
+        "reverse": true
+      }
+    ]
+  },
   "feed": {
     "title": "Recommended for you",
     "end": "You've reached the end of your recommendations.",

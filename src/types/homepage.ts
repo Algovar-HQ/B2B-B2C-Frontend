@@ -43,6 +43,25 @@ export type Promotion = {
   href: string;
 };
 
+/** One static call to action of the home page. */
+export type CtaCard = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  /** Puts the picture on the right. */
+  reverse?: boolean;
+};
+
+export type MarketplaceCtaData = {
+  label: string;
+  title: string;
+  cards: CtaCard[];
+};
+
 export type HomepageData = {
   welcome: WelcomeData;
   categories: Category[];
@@ -51,6 +70,7 @@ export type HomepageData = {
   trending: TrendingItem[];
   banner: BannerSlide[];
   promotion: Promotion;
+  cta: MarketplaceCtaData;
   feed: { title: string; end: string; empty: string; browse: string };
   featured: { products: Product[] };
 };
