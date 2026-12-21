@@ -1,21 +1,21 @@
 // coding-standard: maintained
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, LayoutGrid, Star } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { Modal } from "@/components/common";
 import CategoryBrowser from "@/components/layout/menus/CategoryBrowser";
-import CategoryList from "@/components/layout/menus/CategoryList";
 import { Button } from "@/components/ui";
 import type { CategoryGroup, HomepageData } from "@/types/homepage";
 
-type CategorySidebarProps = {
+export type CategorySidebarProps = {
   groups: CategoryGroup[];
   text: HomepageData["categoryList"];
   browseLabel: string;
 };
 
-/** Category list left of the cards: a click opens every category in a dialog, on the one clicked. */
+/** Category list left of the hero slider: a click opens every category in a dialog, on the one clicked. */
 export default function CategorySidebar({ groups, text, browseLabel }: CategorySidebarProps) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -26,8 +26,36 @@ export default function CategorySidebar({ groups, text, browseLabel }: CategoryS
   };
 
   return (
-    <nav aria-label={text.title} className="group relative hidden h-76 w-75 shrink-0 lg:mr-3 lg:block">
-      <CategoryList groups={groups} onSelect={openAt} className="h-full rounded-xl pb-10" />
+    <nav
+      aria-label={text.title}
+      className="hidden h-112 w-68 shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-surface lg:flex"
+    >
+      <ul className="flex-1 overflow-y-auto py-1.5">
+        {groups.map(({ label, image }, index) => (
+          <li key={label}>
+            <Button
+              variant="ghost"
+              onClick={() => openAt(index)}
+              className="h-10 min-h-0 w-full justify-start gap-2.5 rounded-none px-3.5 text-left text-sm font-medium whitespace-normal text-foreground hover:bg-surface-muted hover:text-primary-text"
+            >
+              {image ? (
+                <Image
+                  src={image}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="size-5.5 shrink-0 rounded-xs object-cover"
+                />
+              ) : (
+                <Star aria-hidden="true" className="size-5.5 shrink-0 stroke-[1.5] text-muted-foreground" />
+              )}
+              <span className="line-clamp-1 flex-1">{label}</span>
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            </Button>
+          </li>
+        ))}
+      </ul>
+
       <Modal
         wide
         open={open}
@@ -37,10 +65,11 @@ export default function CategorySidebar({ groups, text, browseLabel }: CategoryS
           <Button
             variant="ghost"
             onClick={() => setSelected(0)}
-            className="absolute bottom-2 left-1/2 h-8 min-h-0 -translate-x-1/2 gap-1 rounded-full bg-surface px-4 text-xs font-medium opacity-0 shadow-float group-hover:opacity-100 hover:bg-surface focus-visible:opacity-100"
+            className="h-11 w-full justify-start gap-2.5 rounded-none border-t border-border bg-surface px-3.5 text-sm font-semibold text-foreground hover:bg-surface-muted hover:text-primary-text"
           >
-            {text.viewAll}
-            <ChevronRight aria-hidden="true" className="size-4" />
+            <LayoutGrid aria-hidden="true" className="size-4.5 shrink-0 text-muted-foreground" />
+            <span className="flex-1 text-left">{text.viewAll}</span>
+            <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           </Button>
         }
       >

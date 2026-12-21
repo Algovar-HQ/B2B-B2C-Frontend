@@ -166,6 +166,41 @@
       "tone": "deal"
     }
   ],
+  "heroSlides": [
+    {
+      "image": "/banners/hero-electronics-v2.jpg",
+      "alt": "Consumer electronics wholesale collection",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/hero-apparel-v2.jpg",
+      "alt": "Wholesale apparel and bags collection",
+      "href": "/search?category=Apparel"
+    },
+    {
+      "image": "/banners/hero-home-v2.jpg",
+      "alt": "Modern home and office furniture collection",
+      "href": "/search?category=Home"
+    }
+  ],
+  "heroAds": [
+    {
+      "eyebrow": "Up to 26% off",
+      "title": "Smart Watches & Tech",
+      "cta": { "label": "Shop now", "href": "/search?category=Watches" },
+      "image": "/products/watch-wrist.jpg",
+      "imageAlt": "Smart watch with a white strap on a wrist",
+      "tone": "deal"
+    },
+    {
+      "eyebrow": "Starting: $1.85",
+      "title": "Wholesale Bags & Totes",
+      "cta": { "label": "Shop now", "href": "/search?category=Bags" },
+      "image": "/products/tote-brown.jpg",
+      "imageAlt": "Brown canvas and leather tote bag",
+      "tone": "info"
+    }
+  ],
   "promotion": {
     "eyebrow": "Free shipping",
     "title": "up to $20 on orders over $200",

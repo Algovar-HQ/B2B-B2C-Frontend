@@ -36,6 +36,21 @@ export type BannerSlide = {
   tone: "deal" | "info" | "sell";
 };
 
+export type HeroSlide = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
+export type HeroAd = {
+  eyebrow: string;
+  title: string;
+  cta: HomeLink;
+  image: string;
+  imageAlt: string;
+  tone: "deal" | "info" | "sell";
+};
+
 export type Promotion = {
   eyebrow: string;
   title: string;
@@ -50,6 +65,8 @@ export type HomepageData = {
   discovery: { trending: string; history: string; keepLooking: string; previous: string; next: string };
   trending: TrendingItem[];
   banner: BannerSlide[];
+  heroSlides: HeroSlide[];
+  heroAds: HeroAd[];
   promotion: Promotion;
   flashSale: {
     title: string;
