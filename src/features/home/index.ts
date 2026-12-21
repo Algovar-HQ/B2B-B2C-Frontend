@@ -1,6 +1,7 @@
 // coding-standard: maintained
 export { default as CategorySidebar } from "./CategorySidebar";
 export { default as DiscoverySection } from "./DiscoverySection";
+export { default as FeaturedCategories } from "./FeaturedCategories";
 export { default as FlashSale } from "./FlashSale";
 export { default as HeroAds } from "./HeroAds";
 export { default as HeroSlider } from "./HeroSlider";

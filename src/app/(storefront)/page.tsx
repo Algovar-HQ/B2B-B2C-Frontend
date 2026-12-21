@@ -3,6 +3,7 @@ import { SideToolbar } from "@/components/layout";
 import { Title } from "@/components/ui";
 import {
   CategorySidebar,
+  FeaturedCategories,
   FlashSale,
   HeroAds,
   HeroSlider,
@@ -14,14 +15,15 @@ import {
 import { env } from "@/lib/env";
 import { siteData } from "@/lib/site";
 import { productSearchSchema } from "@/schemas/productSearch.schema";
-import { getCategoryGroups, getFlashSale, getHomepage } from "@/services/homepage";
+import { getCategoryGroups, getFeaturedCategoryTabs, getFlashSale, getHomepage } from "@/services/homepage";
 import { searchProducts } from "@/services/products";
 
 export default async function Home() {
-  const [home, groups, flashSale, firstPage] = await Promise.all([
+  const [home, groups, flashSale, featuredTabs, firstPage] = await Promise.all([
     getHomepage(),
     getCategoryGroups(),
     getFlashSale(),
+    getFeaturedCategoryTabs(),
     searchProducts(productSearchSchema.parse({})),
   ]);
 
@@ -38,6 +40,7 @@ export default async function Home() {
         </div>
         <TrustStrip items={home.trustStrip} />
         <FlashSale flashSale={flashSale} />
+        <FeaturedCategories tabs={featuredTabs} />
         <PromoCards cards={home.promoCards} />
         <RecommendedFeed products={firstPage.products} text={home.feed} />
       </div>
