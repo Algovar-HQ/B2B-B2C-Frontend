@@ -48,6 +48,12 @@ export type HeroAd = {
   href: string;
 };
 
+export type TrustItem = {
+  icon: "support" | "verified" | "payment" | "shield" | "shipping";
+  title: string;
+  description: string;
+};
+
 export type Promotion = {
   eyebrow: string;
   title: string;
@@ -64,6 +70,7 @@ export type HomepageData = {
   banner: BannerSlide[];
   heroSlides: HeroSlide[];
   heroAds: HeroAd[];
+  trustStrip: TrustItem[];
   promotion: Promotion;
   flashSale: {
     title: string;

@@ -8,6 +8,7 @@ import {
   HeroSlider,
   PromoStrip,
   RecommendedFeed,
+  TrustStrip,
   WelcomeBar,
 } from "@/features/home";
 import { env } from "@/lib/env";
@@ -35,6 +36,7 @@ export default async function Home() {
           <HeroSlider slides={home.heroSlides} />
           <HeroAds ads={home.heroAds} />
         </div>
+        <TrustStrip items={home.trustStrip} />
         <PromoStrip promotion={home.promotion} />
         <FlashSale flashSale={flashSale} />
         <RecommendedFeed products={firstPage.products} text={home.feed} />

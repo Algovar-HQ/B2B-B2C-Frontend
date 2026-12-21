@@ -7,4 +7,5 @@ export { default as HeroSlider } from "./HeroSlider";
 export { default as HomeBanner } from "./HomeBanner";
 export { default as PromoStrip } from "./PromoStrip";
 export { default as RecommendedFeed } from "./RecommendedFeed";
+export { default as TrustStrip } from "./TrustStrip";
 export { default as WelcomeBar } from "./WelcomeBar";

@@ -195,6 +195,33 @@
       "href": "/search?category=Bags"
     }
   ],
+  "trustStrip": [
+    {
+      "icon": "support",
+      "title": "24/7 Support",
+      "description": "Dedicated buyer & trade help"
+    },
+    {
+      "icon": "verified",
+      "title": "Verified Suppliers",
+      "description": "Screened factories & sellers"
+    },
+    {
+      "icon": "payment",
+      "title": "Flexible Payments",
+      "description": "Cards, bank & trade terms"
+    },
+    {
+      "icon": "shield",
+      "title": "Protected Orders",
+      "description": "Escrow & dispute resolution"
+    },
+    {
+      "icon": "shipping",
+      "title": "Global Logistics",
+      "description": "Worldwide tracked delivery"
+    }
+  ],
   "promotion": {
     "eyebrow": "Free shipping",
     "title": "up to $20 on orders over $200",
