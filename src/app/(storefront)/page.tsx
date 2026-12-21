@@ -3,25 +3,32 @@ import { SideToolbar } from "@/components/layout";
 import { Title } from "@/components/ui";
 import {
   CategorySidebar,
-  DiscoverySection,
+  FeaturedCategories,
   FlashSale,
-  HomeBanner,
-  PromoStrip,
+  HeroAds,
+  HeroSlider,
+  PromoCards,
   RecommendedFeed,
+  TrustStrip,
   WelcomeBar,
 } from "@/features/home";
 import { env } from "@/lib/env";
 import { siteData } from "@/lib/site";
-import { productSearchSchema } from "@/schemas/productSearch.schema";
-import { getCategoryGroups, getFlashSale, getHomepage } from "@/services/homepage";
-import { searchProducts } from "@/services/products";
+import {
+  getCategoryGroups,
+  getFeaturedCategoryTabs,
+  getFlashSale,
+  getHomepage,
+  getRecommendedFeedProducts,
+} from "@/services/homepage";
 
 export default async function Home() {
-  const [home, groups, flashSale, firstPage] = await Promise.all([
+  const [home, groups, flashSale, featuredTabs, recommendedProducts] = await Promise.all([
     getHomepage(),
     getCategoryGroups(),
     getFlashSale(),
-    searchProducts(productSearchSchema.parse({})),
+    getFeaturedCategoryTabs(),
+    getRecommendedFeedProducts(),
   ]);
 
   return (
@@ -30,14 +37,16 @@ export default async function Home() {
       {/* Never narrower than 1200px from `lg`: a smaller window scrolls sideways, as on the reference site. */}
       <div className="lg:min-w-300">
         <WelcomeBar welcome={home.welcome} />
-        <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:gap-0">
+        <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-3">
           <CategorySidebar groups={groups} text={home.categoryList} browseLabel={siteData.menus.categories.browse} />
-          <DiscoverySection discovery={home.discovery} trending={home.trending} />
-          <HomeBanner slides={home.banner} />
+          <HeroSlider slides={home.heroSlides} />
+          <HeroAds ads={home.heroAds} />
         </div>
-        <PromoStrip promotion={home.promotion} />
+        <TrustStrip items={home.trustStrip} />
         <FlashSale flashSale={flashSale} />
-        <RecommendedFeed products={firstPage.products} text={home.feed} />
+        <FeaturedCategories tabs={featuredTabs} />
+        <PromoCards cards={home.promoCards} />
+        <RecommendedFeed products={recommendedProducts} text={home.feed} />
       </div>
       <SideToolbar />
     </>

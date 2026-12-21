@@ -36,6 +36,30 @@ export type BannerSlide = {
   tone: "deal" | "info" | "sell";
 };
 
+export type HeroSlide = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
+export type HeroAd = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
+export type TrustItem = {
+  icon: "support" | "verified" | "payment" | "shield" | "shipping";
+  title: string;
+  description: string;
+};
+
+export type PromoBannerCard = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
 export type Promotion = {
   eyebrow: string;
   title: string;
@@ -50,6 +74,10 @@ export type HomepageData = {
   discovery: { trending: string; history: string; keepLooking: string; previous: string; next: string };
   trending: TrendingItem[];
   banner: BannerSlide[];
+  heroSlides: HeroSlide[];
+  heroAds: HeroAd[];
+  trustStrip: TrustItem[];
+  promoCards: PromoBannerCard[];
   promotion: Promotion;
   flashSale: {
     title: string;

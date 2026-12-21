@@ -41,6 +41,50 @@ export async function getFlashSale() {
 
 export type FlashSaleData = Awaited<ReturnType<typeof getFlashSale>>;
 
+const FEATURED_GROUPS = [
+  { label: "Apparel & Bags", categories: ["Shirts", "Backpacks", "Apparel", "Bags", "Jackets"] },
+  { label: "Watches & Tech", categories: ["Watches", "Electronics", "Lighting"] },
+] as const;
+
+/** Product tabs for the homepage featured-categories slider. */
+export async function getFeaturedCategoryTabs() {
+  const [page1, page2, page3, ...groupResults] = await Promise.all([
+    searchProducts(productSearchSchema.parse({ page: 1 })),
+    searchProducts(productSearchSchema.parse({ page: 2 })),
+    searchProducts(productSearchSchema.parse({ page: 3 })),
+    ...FEATURED_GROUPS.map((group) =>
+      Promise.all(
+        group.categories.map((category) =>
+          searchProducts(productSearchSchema.parse({ category })),
+        ),
+      ),
+    ),
+  ]);
+
+  return [
+    {
+      label: "Featured",
+      href: "/search",
+      products: [...page1.products, ...page2.products, ...page3.products].slice(0, 24),
+    },
+    ...FEATURED_GROUPS.map((group, index) => ({
+      label: group.label,
+      href: searchHref({ category: group.categories[0] }),
+      products: (groupResults[index] ?? []).flatMap((result) => result.products).slice(0, 24),
+    })),
+  ];
+}
+
+export type FeaturedCategoryTab = Awaited<ReturnType<typeof getFeaturedCategoryTabs>>[number];
+
+/** Initial 8 rows (40 products in the 5-column grid) for the homepage recommended feed. */
+export async function getRecommendedFeedProducts() {
+  const pages = await Promise.all(
+    [1, 2, 3, 4].map((page) => searchProducts(productSearchSchema.parse({ page }))),
+  );
+  return pages.flatMap((result) => result.products);
+}
+
 /** Links of the category menu. */
 export async function getCategoryLinks() {
   const { categories } = await getHomepage();

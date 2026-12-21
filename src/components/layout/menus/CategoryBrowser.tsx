@@ -98,14 +98,16 @@ export default function CategoryBrowser({ groups, browseLabel, defaultSelected =
                   </Link>
                 )}
               </div>
-              <ul className="mt-6 grid grid-cols-6 gap-x-2.5 gap-y-4">
+              <ul className="mt-6 grid grid-cols-7 gap-x-2.5 gap-y-4">
                 {group.tiles.map(({ label, href, image }) => (
                   <li key={href}>
                     <Link
                       href={href}
                       className="flex flex-col items-center gap-2 text-center text-sm leading-5.5 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
                     >
-                      <Image src={image} alt="" width={98} height={98} className="size-24.5 rounded-full bg-muted object-contain p-4" />
+                      <span className="flex size-26 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted p-2">
+                        <Image src={image} alt="" width={88} height={88} className="size-full rounded-surface object-cover" />
+                      </span>
                       <span className="line-clamp-2">{label}</span>
                     </Link>
                   </li>

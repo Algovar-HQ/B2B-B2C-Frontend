@@ -1,6 +1,5 @@
 // coding-standard: maintained
-import { ChevronRight, Flag, Palette } from "lucide-react";
-import Image from "next/image";
+import { ChevronRight, Palette } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,7 +7,7 @@ import { Breadcrumb } from "@/components/common";
 import { ProductCard, ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
-import { Paragraph, Title } from "@/components/ui";
+import { Title } from "@/components/ui";
 import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { searchHref } from "@/lib/searchHref";
@@ -78,23 +77,24 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
       />
 
       <PurchaseForm product={product}>
-        <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)_minmax(0,283fr)]">
-          {/* Two rows at `md`, so the order panel goes below the overview in the right column. The header is sticky from `lg` only. */}
-          <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-4 md:row-span-2 lg:top-(--layout-header-height) lg:row-span-1">
-            <ProductGallery images={product?.images} slug={slug}>
-              <Suspense>
-                <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
-              </Suspense>
-            </ProductGallery>
-            {supplierBox && <div className="hidden md:block">{supplierBox}</div>}
-          </div>
-          <ProductOverview product={product} reviews={reviews} attributes={attributes} customization={customization} />
-          <OrderPanel product={product} supplier={contact} />
-          {supplierBox && <div className="md:hidden">{supplierBox}</div>}
-        </div>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,901fr)_minmax(0,283fr)] lg:items-start">
+          <div className="flex min-w-0 flex-col gap-8">
+            <div className="grid gap-4 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,425fr)_minmax(0,460fr)]">
+              {/* Sticky only within the gallery + overview row so it never overlaps sections below. */}
+              <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-4 lg:top-(--layout-header-height)">
+                <ProductGallery images={product?.images} slug={slug}>
+                  <Suspense>
+                    <WishlistToggle kind="product" slug={slug} className={roundButtonClassName} />
+                  </Suspense>
+                </ProductGallery>
+                {supplierBox && <div className="hidden md:block">{supplierBox}</div>}
+              </div>
+              <ProductOverview product={product} reviews={reviews} attributes={attributes} customization={customization} />
+              {supplierBox && <div className="md:hidden">{supplierBox}</div>}
+            </div>
 
-        <div className="mt-8 flex flex-col gap-8">
-          <ProductCarousel title="More products for your business" products={related} />
+            <div className="flex min-w-0 flex-col gap-8">
+              <ProductCarousel title="More products for your business" products={related} />
           <ProductSections
             sections={[
               ...(customization.length > 0
@@ -142,33 +142,12 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                     },
                   ]
                 : []),
-              {
-                label: "Description",
-                title: "Product description from the supplier",
-                action: (
-                  <Link
-                    href="/help/report-a-violation"
-                    className="flex shrink-0 items-center gap-2 text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <Flag aria-hidden="true" className="size-5" />
-                    Report this product
-                  </Link>
-                ),
-                content: (
-                  <>
-                    <Paragraph className="max-w-prose text-base">{product?.description}</Paragraph>
-                    <ul className="mt-6 grid gap-4 lg:grid-cols-2">
-                      {sanitize(product?.images, "array").map((image) => (
-                        <li key={image?.src}>
-                          <Image src={image?.src} alt={image?.alt} width={800} height={800} className="w-full bg-media" />
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ),
-              },
             ]}
           />
+            </div>
+          </div>
+
+          <OrderPanel product={product} supplier={contact} />
         </div>
 
         {/* Below `lg`: stays at the bottom of the window until the sections end. */}
@@ -188,7 +167,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
             <ul className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
               {moreFromSupplier.map((item) => (
                 <li key={item?.slug} className="grid *:border-0 *:bg-transparent *:p-0">
-                  <ProductCard product={item} />
+                  <ProductCard product={item} compact />
                 </li>
               ))}
             </ul>

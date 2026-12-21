@@ -15,7 +15,7 @@ export default function RecommendedFeed({ products, text }: RecommendedFeedProps
   const items = sanitize(products, "array");
 
   return (
-    <section aria-labelledby="recommended-title" className="mt-7 bleed-muted pt-7 pb-10 px-7 rounded-xl">
+    <section aria-labelledby="recommended-title" className="mt-7 bleed-muted pt-7 pb-10">
       <Title level={2} id="recommended-title" className="sr-only">{text?.title}</Title>
       {items.length > 0 ? (
         <>

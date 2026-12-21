@@ -166,6 +166,79 @@
       "tone": "deal"
     }
   ],
+  "heroSlides": [
+    {
+      "image": "/banners/hero-electronics-v3.jpg",
+      "alt": "Consumer electronics wholesale collection",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/hero-apparel-v3.png",
+      "alt": "Wholesale apparel and bags collection",
+      "href": "/search?category=Apparel"
+    },
+    {
+      "image": "/banners/hero-home-v3.png",
+      "alt": "Modern home and office furniture collection",
+      "href": "/search?category=Home"
+    }
+  ],
+  "heroAds": [
+    {
+      "image": "/banners/hero-ad-watches-v3.jpg",
+      "alt": "Up to 26% off Smart Watches & Tech — Shop Now",
+      "href": "/search?category=Watches"
+    },
+    {
+      "image": "/banners/hero-ad-bags-v3.png",
+      "alt": "Starting at $1.85 Wholesale Bags & Totes — Shop Now",
+      "href": "/search?category=Bags"
+    }
+  ],
+  "trustStrip": [
+    {
+      "icon": "support",
+      "title": "24/7 Support",
+      "description": "Dedicated buyer & trade help"
+    },
+    {
+      "icon": "verified",
+      "title": "Verified Suppliers",
+      "description": "Screened factories & sellers"
+    },
+    {
+      "icon": "payment",
+      "title": "Flexible Payments",
+      "description": "Cards, bank & trade terms"
+    },
+    {
+      "icon": "shield",
+      "title": "Protected Orders",
+      "description": "Escrow & dispute resolution"
+    },
+    {
+      "icon": "shipping",
+      "title": "Global Logistics",
+      "description": "Worldwide tracked delivery"
+    }
+  ],
+  "promoCards": [
+    {
+      "image": "/banners/promo-seating.jpg",
+      "alt": "Ergonomic Seating — Built for modern workspaces",
+      "href": "/search?category=Home"
+    },
+    {
+      "image": "/banners/promo-smartphones.jpg",
+      "alt": "5G Smartphones — Unlocked global models",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/promo-lighting.jpg",
+      "alt": "Minimalist Lighting — Smart LED desk lamps",
+      "href": "/search?category=Lighting"
+    }
+  ],
   "promotion": {
     "eyebrow": "Free shipping",
     "title": "up to $20 on orders over $200",

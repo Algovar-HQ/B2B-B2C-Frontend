@@ -1,24 +1,44 @@
 // coding-standard: maintained
-import { ChevronRight, Truck } from "lucide-react";
+import { ArrowRight, Truck } from "lucide-react";
 import Link from "next/link";
-import { Text } from "@/components/ui";
+import { Badge, Button, Paragraph, Title } from "@/components/ui";
 import type { Promotion } from "@/types/homepage";
 
-/** Wide offer strip between the cards and the product feed; the whole strip is the link. */
-export default function PromoStrip({ promotion }: { promotion: Promotion }) {
+export type PromoStripProps = {
+  promotion: Promotion;
+};
+
+/** Promotional shipping offer banner placed after the flash sale. */
+export default function PromoStrip({ promotion }: PromoStripProps) {
   return (
-    <Link
-      href={promotion.href}
-      className="group mt-8 flex min-h-16 items-center gap-3 rounded-xl bg-(image:--surface-home-promo) px-5 py-3 text-media-foreground focus-visible:outline-2 focus-visible:outline-ring sm:px-8"
-    >
-      <Truck aria-hidden="true" className="size-10 shrink-0 stroke-[1.5] text-cta" />
-      <Text className="flex-1 text-sm leading-4.5 font-black">
-        <span className="text-cta">{promotion.eyebrow}</span> {promotion.title}
-      </Text>
-      <Text className="hidden items-center gap-1 text-base leading-5.5 text-home-promo-foreground group-hover:underline sm:flex">
-        {promotion.ctaLabel}
-        <ChevronRight aria-hidden="true" className="size-6" />
-      </Text>
-    </Link>
+    <section aria-label={promotion.eyebrow} className="mt-8">
+      <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-surface sm:flex-row sm:items-center sm:px-6">
+        <div className="flex min-w-0 items-start gap-4 sm:items-center">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-surface bg-primary-subtle text-primary-text">
+            <Truck aria-hidden="true" className="size-6 stroke-[1.75]" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline" className="border-primary/30 bg-primary-subtle text-primary-text">
+                {promotion.eyebrow}
+              </Badge>
+            </div>
+            <Title level={3} as="h2" className="mt-1.5">
+              {promotion.title}
+            </Title>
+            <Paragraph size="xs" tone="muted" className="mt-0.5">
+              Applied at checkout on qualifying orders.
+            </Paragraph>
+          </div>
+        </div>
+
+        <Button asChild className="shrink-0 sm:min-w-36">
+          <Link href={promotion.href}>
+            {promotion.ctaLabel}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </Button>
+      </div>
+    </section>
   );
 }

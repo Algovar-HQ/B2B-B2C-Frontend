@@ -28,7 +28,7 @@ export default function Countdown() {
     <div role="timer" className="flex gap-1.5">
       {units.map(({ label, value }, index) => (
         <Fragment key={label}>
-          {index > 0 && <Text aria-hidden="true" strong className="leading-8 text-accent-solid">:</Text>}
+          {index > 0 && <Text aria-hidden="true" strong className="leading-8 text-primary-text">:</Text>}
           {/* The label takes its color from here: `cn` would drop it next to `text-fine`. */}
           <span className="flex flex-col items-center gap-1 text-muted-foreground">
             <Text size="sm" className="flex h-8 w-9 items-center justify-center rounded-control bg-surface-inverse font-bold text-background tabular-nums">
