@@ -32,11 +32,16 @@ function Entry({ item }: { item: MegaMenuItem }) {
   if (item.panel) {
     return (
       <NavigationMenu.Item>
-        <NavigationMenu.Trigger className={cn(entryClassName, "data-[state=open]:after:bg-foreground")}>
+        <NavigationMenu.Trigger
+          className={cn(
+            entryClassName,
+            "data-[state=open]:after:bg-foreground data-[state=open]:before:absolute data-[state=open]:before:-inset-x-3 data-[state=open]:before:top-full data-[state=open]:before:h-3",
+          )}
+        >
           {item.icon}
           {item.label}
         </NavigationMenu.Trigger>
-        <NavigationMenu.Content className="absolute inset-x-0 top-full z-dropdown animation-duration-(--motion-base) ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-4 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4">
+        <NavigationMenu.Content className="absolute inset-x-0 top-[calc(100%-1px)] z-dropdown duration-fast ease-out data-[state=open]:animate-in data-[state=open]:fade-in-0">
           {/* The page shows through the dim layer: pointing at it closes the panel. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-dvh bg-backdrop-menu" />
           <div className="relative border-t border-border bg-surface">
@@ -75,6 +80,8 @@ export default function MegaMenu({ label, items, endItems }: MegaMenuProps) {
     // Radix positions the wrapper of `List`; the panels must reach across the header.
     <NavigationMenu.Root
       aria-label={label}
+      delayDuration={50}
+      skipDelayDuration={300}
       value={value}
       onValueChange={setValue}
       onClick={closeOnLink}

@@ -21,6 +21,7 @@ export default function FlashSale({ flashSale }: { flashSale?: FlashSaleData }) 
     >
       <Title level={2} id="flash-sale-title" className="sr-only">{flashSale?.title}</Title>
       <FlashSaleCard
+        autoPlay
         title={
           <>
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-solid text-primary-foreground">
