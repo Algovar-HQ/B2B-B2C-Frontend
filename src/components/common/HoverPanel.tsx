@@ -2,7 +2,7 @@
 "use client";
 
 import { Popover } from "radix-ui";
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type HoverPanelProps = {
@@ -19,71 +19,22 @@ type HoverPanelProps = {
   children: ReactNode;
 };
 
-/**
- * Panel below a header icon (or left of a side toolbar item), with an arrow. It opens on mouse hover, and on click or Enter for touch and keyboard.
- * It stays open while a field inside it has the focus, so a native select can open.
- */
+/** Panel below a header icon (or left of a side toolbar item), with an arrow. It opens on click or Enter, never on hover. */
 export default function HoverPanel({ trigger, label, wide = false, side, flush = false, children }: HoverPanelProps) {
-  const [open, setOpen] = useState(false);
-  const closeTimer = useRef<number>(undefined);
-  const openedByHover = useRef(false);
-  const closedByHover = useRef(false);
-  const content = useRef<HTMLDivElement>(null);
-
-  function show(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    window.clearTimeout(closeTimer.current);
-    if (!open) openedByHover.current = true;
-    setOpen(true);
-  }
-
-  function hide(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    closeTimer.current = window.setTimeout(() => {
-      if (content.current?.contains(document.activeElement) && document.activeElement?.matches("input, select")) return;
-      closedByHover.current = true;
-      setOpen(false);
-    }, 150);
-  }
-
   return (
-    <Popover.Root
-      open={open}
-      onOpenChange={(next) => {
-        openedByHover.current = false;
-        setOpen(next);
-      }}
-    >
+    <Popover.Root>
       <Popover.Trigger
         aria-label={label}
-        onPointerEnter={show}
-        onPointerLeave={hide}
-        onClick={(event) => {
-          // A click on a panel the mouse has just opened keeps it open.
-          if (!openedByHover.current) return;
-          event.preventDefault();
-          openedByHover.current = false;
-        }}
         className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-ring"
       >
         {trigger}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
-          ref={content}
           side={side}
           align={side ? "end" : "center"}
           sideOffset={side ? 14 : 12}
           collisionPadding={16}
-          onPointerEnter={show}
-          onPointerLeave={hide}
-          // A panel opened by the mouse leaves the focus where it was.
-          onOpenAutoFocus={(event) => openedByHover.current && event.preventDefault()}
-          // Moving the focus back would close the panel the mouse went on to.
-          onCloseAutoFocus={(event) => {
-            if (closedByHover.current) event.preventDefault();
-            closedByHover.current = false;
-          }}
           className={cn(
             "z-modal rounded-popup border border-border-strong bg-surface text-sm leading-4.5 text-foreground shadow-popup",
             wide ? "w-95" : "w-90",
