@@ -9,12 +9,12 @@ import { cn, sanitize } from "@/lib/utils";
 import type { Product } from "@/types/product";
 import { roundButtonClassName } from "./roundButton";
 
-type ProductCarouselProps = { title: string; products?: Product[] };
+type ProductCarouselProps = { id?: string; title: string; products?: Product[] };
 
 const DRAG_THRESHOLD = 6;
 
 /** Titled row of product cards without frames that scrolls sideways, with drag and round arrows over the pictures. */
-export default function ProductCarousel({ title, products }: ProductCarouselProps) {
+export default function ProductCarousel({ id, title, products }: ProductCarouselProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const dragOrigin = useRef<{ x: number; scrollLeft: number; pointerId: number } | null>(null);
   const didDrag = useRef(false);
@@ -23,24 +23,25 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
   const [atEnd, setAtEnd] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  // Halfway down the 154px pictures.
-  const arrowClassName = cn(roundButtonClassName, "absolute top-19.25 z-10 -translate-y-1/2");
+  // Halfway down the 204px square pictures.
+  const arrowClassName = cn(roundButtonClassName, "absolute top-25.5 z-10 -translate-y-1/2");
 
   const update = useCallback(() => {
     const list = listRef.current;
     if (!list) return;
-    setAtStart(list.scrollLeft <= 0);
+    setAtStart(list.scrollLeft <= 1);
     setAtEnd(list.scrollLeft + list.clientWidth >= list.scrollWidth - 1);
   }, []);
 
-  // Also when the row is first measured: a row that fits shows no arrows.
+  // Also when the row is first measured or products change: a row that fits shows no arrows.
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    update();
     const observer = new ResizeObserver(update);
     observer.observe(list);
     return () => observer.disconnect();
-  }, [update]);
+  }, [update, products?.length]);
 
   function move(direction: 1 | -1) {
     const list = listRef.current;
@@ -94,7 +95,7 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
   }
 
   return (
-    <section>
+    <section id={id} className={id && "scroll-mt-(--layout-header-height)"}>
       <Title level={2} className="text-xl leading-6.5 font-bold">{title}</Title>
       <div className="relative mt-5">
         <ul
@@ -107,12 +108,12 @@ export default function ProductCarousel({ title, products }: ProductCarouselProp
           onClickCapture={handleClickCapture}
           onDragStart={(event) => event.preventDefault()}
           className={cn(
-            "flex cursor-grab gap-5 overflow-x-auto select-none scrollbar-none active:cursor-grabbing",
+            "flex cursor-grab gap-3 overflow-x-auto select-none scrollbar-none active:cursor-grabbing",
             !dragging && "snap-x scroll-smooth",
           )}
         >
           {sanitize(products, "array").map((product) => (
-            <li key={product?.id} className="grid w-40 shrink-0 snap-start *:border-0 *:bg-transparent *:p-0">
+            <li key={product?.id} className="grid w-51 shrink-0 snap-start *:border-0 *:bg-transparent *:p-0">
               <ProductCard product={product} compact />
             </li>
           ))}
