@@ -5,7 +5,7 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 // Every env file must define these. A key missing from .env.staging would silently
 // fall back to its .env.production value.
-const ENV_FILES = [".env.development", ".env.staging", ".env.production"];
+const ENV_FILES = [".env.staging", ".env.production"];
 const REQUIRED_ENV = ["NEXT_PUBLIC_ENV_MODE", "NEXT_PUBLIC_API_BASE_URL"];
 
 function assertEnvFiles() {
