@@ -21,6 +21,8 @@ const textVariants = cva("", {
     size: {
       /** Large prices only. */
       xl: "text-xl",
+      /** Product card prices. */
+      base: "text-base",
       sm: "text-sm",
       xs: "text-xs",
     },

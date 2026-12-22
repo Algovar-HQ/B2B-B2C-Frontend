@@ -42,6 +42,7 @@ export const buttonVariants = cva(
         lg: "min-h-12 px-6 py-2.5 text-base",
         icon: "size-11 p-0",
         "icon-sm": "size-9 p-0",
+        "icon-xs": "size-7 p-0",
       },
     },
     defaultVariants: {

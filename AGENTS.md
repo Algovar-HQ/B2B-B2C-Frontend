@@ -414,6 +414,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
 | Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
 | Gray greeting strip below the large search with quick links | `WelcomeBar` (`<WelcomeBar welcome className?>`; links: `label`, `href`, `icon`) | `@/features/home` (pages compose it) |
+| Three static CTA cards for the ways to use the marketplace (shop, source, sell) | `MarketplaceCta` (`<MarketplaceCta cta?>`; `label`, `title` and cards: `eyebrow`, `title`, `text`, `cta`, `image`, `imageAlt`, `href`, `reverse?`) | `@/features/home` |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |

@@ -1,13 +1,14 @@
 // coding-standard: maintained
-import { ChevronRight, Palette } from "lucide-react";
+import { ChevronRight, Flag, Palette } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumb } from "@/components/common";
-import { ProductCard, ReviewList } from "@/components/product";
+import { ReviewList } from "@/components/product";
 import WishlistToggle from "@/components/product/WishlistToggle";
 import { SupplierBox } from "@/components/supplier";
-import { Title } from "@/components/ui";
+import { Paragraph, Title } from "@/components/ui";
 import { chatContact } from "@/lib/chatTopics";
 import { countryName } from "@/lib/countryName";
 import { searchHref } from "@/lib/searchHref";
@@ -95,55 +96,81 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
 
             <div className="flex min-w-0 flex-col gap-8">
               <ProductCarousel title="More products for your business" products={related} />
-          <ProductSections
-            sections={[
-              ...(customization.length > 0
-                ? [
-                    {
-                      label: "Service",
-                      title: "Service",
-                      content: (
-                        <ul className="flex flex-col gap-6">
-                          {customization.map((option) => (
-                            <li key={option}>
-                              <Link
-                                href={`/rfq?product=${slug}`}
-                                className="inline-flex items-center gap-1 text-base hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                              >
-                                <Palette aria-hidden="true" className="size-5 text-primary" />
-                                {option} on request
-                                <ChevronRight aria-hidden="true" className="size-4" />
-                              </Link>
+              <ProductSections
+                sections={[
+                  ...(customization.length > 0
+                    ? [
+                        {
+                          label: "Service",
+                          title: "Service",
+                          content: (
+                            <ul className="flex flex-col gap-6">
+                              {customization.map((option) => (
+                                <li key={option}>
+                                  <Link
+                                    href={`/rfq?product=${slug}`}
+                                    className="inline-flex items-center gap-1 text-base hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                                  >
+                                    <Palette aria-hidden="true" className="size-5 text-primary" />
+                                    {option} on request
+                                    <ChevronRight aria-hidden="true" className="size-4" />
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ),
+                        },
+                      ]
+                    : []),
+                  {
+                    label: "Attributes",
+                    title: "Key attributes",
+                    content: (
+                      <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
+                    ),
+                  },
+                  {
+                    label: "Reviews",
+                    title: "Ratings and reviews",
+                    content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
+                  },
+                  ...(supplier
+                    ? [
+                        {
+                          label: "Supplier",
+                          title: "About the supplier",
+                          content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
+                        },
+                      ]
+                    : []),
+                  {
+                    label: "Description",
+                    title: "Product description from the supplier",
+                    collapsible: true,
+                    action: (
+                      <Link
+                        href="/help/report-a-violation"
+                        className="flex shrink-0 items-center gap-2 text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
+                      >
+                        <Flag aria-hidden="true" className="size-5" />
+                        Report this product
+                      </Link>
+                    ),
+                    content: (
+                      <>
+                        <Paragraph className="max-w-prose text-base">{product?.description}</Paragraph>
+                        <ul className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                          {sanitize(product?.images, "array").map((image) => (
+                            <li key={image?.src}>
+                              <Image src={image?.src} alt={image?.alt} width={800} height={800} className="w-full bg-media" />
                             </li>
                           ))}
                         </ul>
-                      ),
-                    },
-                  ]
-                : []),
-              {
-                label: "Attributes",
-                title: "Key attributes",
-                content: (
-                  <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
-                ),
-              },
-              {
-                label: "Reviews",
-                title: "Ratings and reviews",
-                content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
-              },
-              ...(supplier
-                ? [
-                    {
-                      label: "Supplier",
-                      title: "About the supplier",
-                      content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
-                    },
-                  ]
-                : []),
-            ]}
-          />
+                      </>
+                    ),
+                  },
+                ]}
+              />
             </div>
           </div>
 
@@ -162,16 +189,11 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
           products={related.filter((item) => item?.category !== product?.category)}
         />
         {moreFromSupplier.length > 0 && (
-          <section id={MORE_FROM_SUPPLIER_ID} className="scroll-mt-(--layout-header-height)">
-            <Title level={2} className="text-xl leading-6.5 font-bold">More products from this supplier</Title>
-            <ul className="mt-5 grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-7">
-              {moreFromSupplier.map((item) => (
-                <li key={item?.slug} className="grid *:border-0 *:bg-transparent *:p-0">
-                  <ProductCard product={item} compact />
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ProductCarousel
+            id={MORE_FROM_SUPPLIER_ID}
+            title="More products from this supplier"
+            products={moreFromSupplier}
+          />
         )}
         <section>
           <Title level={2} className="text-xl leading-7 font-bold">Related searches</Title>
