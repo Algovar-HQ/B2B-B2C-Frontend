@@ -12,7 +12,7 @@ export default function MarketplaceCta({ cta }: { cta?: MarketplaceCtaData }) {
   if (cards.length === 0) return null;
 
   return (
-    <section aria-label={cta?.label} className="mx-auto mt-10 w-full max-w-page px-4 sm:px-6">
+    <section aria-label={cta?.label} className="mx-auto mt-10 w-full max-w-page">
       <Title level={2} className="mb-4 font-bold">{cta?.title}</Title>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {cards.map((card) => (
