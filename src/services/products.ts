@@ -13,7 +13,9 @@ import type { CatalogProduct, Product, ProductDetail, ResultProduct } from "@/ty
 import type { Review } from "@/types/review";
 
 const PAGE_SIZE = 10;
-const MAX_RELATED = 8;
+const MAX_RELATED = 12;
+/** Leaves places for other categories, which the product page shows in a row of their own. */
+const MAX_SAME_CATEGORY = 4;
 
 // Placeholder until the API exists: it will do the filtering, sorting and paging.
 const facts: Record<string, Omit<CatalogProduct, keyof Product> & { inStock: boolean }> =
@@ -154,7 +156,7 @@ export async function getRelatedProducts(slug: string): Promise<CatalogProduct[]
   const category = products.find((product) => product.slug === slug)?.category;
   const others = products.filter((product) => product.slug !== slug);
   return [
-    ...others.filter((product) => product.category === category),
+    ...others.filter((product) => product.category === category).slice(0, MAX_SAME_CATEGORY),
     ...others.filter((product) => product.category !== category),
   ].slice(0, MAX_RELATED);
 }

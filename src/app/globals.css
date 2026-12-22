@@ -53,6 +53,7 @@
   --color-offer: var(--offer);
   --color-offer-foreground: var(--offer-foreground);
   --color-good: var(--good);
+  --color-rating: var(--rating);
   --color-action-deep: var(--action-deep);
 
   --color-secondary: var(--secondary);

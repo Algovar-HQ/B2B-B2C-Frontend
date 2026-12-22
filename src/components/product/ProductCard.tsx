@@ -14,7 +14,7 @@ type ProductCardProps = {
   product: Product & Partial<Pick<CatalogProduct, "category" | "minOrder">>;
   /** Replaces the line with the supplier's check, years and country, such as one with its flag. */
   supplier?: ReactNode;
-  /** Smaller picture buttons for narrow cards such as carousel items. */
+  /** Smaller picture buttons and trimmed details for narrow cards such as carousel items. */
   compact?: boolean;
 };
 
@@ -22,7 +22,7 @@ type ProductCardProps = {
  * Product tile: the whole card opens the product. On the picture, a button finds similar ones and one adds the
  * minimum order to the cart.
  */
-export default function ProductCard({ product, supplier, compact }: ProductCardProps) {
+export default function ProductCard({ product, supplier, compact = false }: ProductCardProps) {
   const supplierFacts = [product.supplierYears, product.country].filter(Boolean).join(" · ");
   const titleTagClassName = `inline-flex items-center rounded-xs px-1.5 text-xs leading-none font-semibold align-middle ${compact ? "h-4.5" : "h-5"}`;
 
@@ -75,41 +75,76 @@ export default function ProductCard({ product, supplier, compact }: ProductCardP
           </Link>
         </Title>
 
-        {product.reorderRate ? (
-          <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
-            <Check aria-hidden="true" className={compact ? "size-3" : "size-3.5"} />
-            Reorder rate {product.reorderRate}
-          </Paragraph>
+        {compact ? (
+          <>
+            {product.reorderRate ? (
+              <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
+                <Check aria-hidden="true" className="size-3" />
+                Reorder rate {product.reorderRate}
+              </Paragraph>
+            ) : (
+              product.rating !== undefined && (
+                <Paragraph size="xs" tone="muted" className="flex items-center gap-1.5 leading-4.5">
+                  <Rating value={product.rating} className="size-3" />
+                  {product.rating.toFixed(1)} ({product.reviewCount})
+                </Paragraph>
+              )
+            )}
+
+            <div className="flex flex-wrap items-baseline gap-x-1.5">
+              <Paragraph size="sm" strong className="whitespace-nowrap leading-5 font-mono tabular-nums">
+                {product.price}
+              </Paragraph>
+              {product.originalPrice && (
+                <Text size="xs" tone="subtle" className="font-mono line-through tabular-nums">
+                  {product.originalPrice}
+                </Text>
+              )}
+            </div>
+
+            <Paragraph size="xs" tone="muted" className="leading-4.5 whitespace-nowrap">
+              {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
+            </Paragraph>
+          </>
         ) : (
-          product.rating !== undefined && (
-            <Paragraph size="xs" tone="muted" className="flex items-center gap-1.5 leading-4.5">
-              <Rating value={product.rating} className={compact ? "size-3" : "size-3.5"} />
-              {product.rating.toFixed(1)} ({product.reviewCount})
+          <>
+            {product.reorderRate ? (
+              <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
+                <Check aria-hidden="true" className="size-3.5" />
+                Reorder rate {product.reorderRate}
+              </Paragraph>
+            ) : (
+              product.rating !== undefined && (
+                <Paragraph size="xs" tone="muted" className="flex items-center gap-1.5 leading-4.5">
+                  <Rating value={product.rating} className="size-3.5" />
+                  {product.rating.toFixed(1)} ({product.reviewCount})
+                </Paragraph>
+              )
+            )}
+
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <Paragraph size="base" strong className="leading-6">
+                {product.price}
+              </Paragraph>
+              {(product.originalPrice || product.discountLabel) && (
+                <Paragraph size="xs" className="flex items-center gap-1.5 leading-5">
+                  {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}
+                  {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
+                </Paragraph>
+              )}
+            </div>
+
+            <Paragraph tone="muted" className="leading-4.5">
+              {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
             </Paragraph>
-          )
-        )}
 
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <Paragraph size={compact ? "sm" : "base"} strong className={compact ? "whitespace-nowrap leading-5" : "leading-6"}>
-            {product.price}
-          </Paragraph>
-          {!compact && (product.originalPrice || product.discountLabel) && (
-            <Paragraph size="xs" className="flex items-center gap-1.5 leading-5">
-              {product.originalPrice && <Text tone="subtle" className="line-through">{product.originalPrice}</Text>}
-              {product.discountLabel && <Text strong className="text-accent-solid">{product.discountLabel}</Text>}
-            </Paragraph>
-          )}
-        </div>
-
-        <Paragraph size={compact ? "xs" : undefined} tone="muted" className={compact ? "leading-4.5 whitespace-nowrap" : "leading-4.5"}>
-          {product.moq} {product.sold && <Text tone="subtle">{product.sold}</Text>}
-        </Paragraph>
-
-        {!compact && product.freeShipping && (
-          <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
-            <Truck aria-hidden="true" className="size-3.5" />
-            Free shipping
-          </Paragraph>
+            {product.freeShipping && (
+              <Paragraph size="xs" tone="muted" className="flex items-center gap-1 leading-4.5">
+                <Truck aria-hidden="true" className="size-3.5" />
+                Free shipping
+              </Paragraph>
+            )}
+          </>
         )}
 
         {!compact && product.inStock === false && (

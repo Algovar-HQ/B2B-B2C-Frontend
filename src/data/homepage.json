@@ -166,6 +166,79 @@
       "tone": "deal"
     }
   ],
+  "heroSlides": [
+    {
+      "image": "/banners/hero-electronics-v3.jpg",
+      "alt": "Consumer electronics wholesale collection",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/hero-apparel-v3.png",
+      "alt": "Wholesale apparel and bags collection",
+      "href": "/search?category=Apparel"
+    },
+    {
+      "image": "/banners/hero-home-v3.png",
+      "alt": "Modern home and office furniture collection",
+      "href": "/search?category=Home"
+    }
+  ],
+  "heroAds": [
+    {
+      "image": "/banners/hero-ad-watches-v3.jpg",
+      "alt": "Up to 26% off Smart Watches & Tech — Shop Now",
+      "href": "/search?category=Watches"
+    },
+    {
+      "image": "/banners/hero-ad-bags-v3.png",
+      "alt": "Starting at $1.85 Wholesale Bags & Totes — Shop Now",
+      "href": "/search?category=Bags"
+    }
+  ],
+  "trustStrip": [
+    {
+      "icon": "support",
+      "title": "24/7 Support",
+      "description": "Dedicated buyer & trade help"
+    },
+    {
+      "icon": "verified",
+      "title": "Verified Suppliers",
+      "description": "Screened factories & sellers"
+    },
+    {
+      "icon": "payment",
+      "title": "Flexible Payments",
+      "description": "Cards, bank & trade terms"
+    },
+    {
+      "icon": "shield",
+      "title": "Protected Orders",
+      "description": "Escrow & dispute resolution"
+    },
+    {
+      "icon": "shipping",
+      "title": "Global Logistics",
+      "description": "Worldwide tracked delivery"
+    }
+  ],
+  "promoCards": [
+    {
+      "image": "/banners/promo-seating.jpg",
+      "alt": "Ergonomic Seating — Built for modern workspaces",
+      "href": "/search?category=Home"
+    },
+    {
+      "image": "/banners/promo-smartphones.jpg",
+      "alt": "5G Smartphones — Unlocked global models",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/promo-lighting.jpg",
+      "alt": "Minimalist Lighting — Smart LED desk lamps",
+      "href": "/search?category=Lighting"
+    }
+  ],
   "promotion": {
     "eyebrow": "Free shipping",
     "title": "up to $20 on orders over $200",
@@ -207,6 +280,15 @@
         "reverse": true
       }
     ]
+  },
+  "flashSale": {
+    "title": "Flash sale",
+    "deals": [
+      { "slug": "custom-cotton-oversized-t-shirt", "sold": 210, "total": 550 },
+      { "slug": "fitness-smart-watch", "sold": 185, "total": 300 },
+      { "slug": "adjustable-led-desk-lamp", "sold": 640, "total": 1500 }
+    ],
+    "categories": ["Watches", "Backpacks", "Shirts"]
   },
   "feed": {
     "title": "Recommended for you",
@@ -362,6 +444,369 @@
         "sold": "980 sold",
         "reorderRate": "24%",
         "country": "CN"
+      },
+      {
+        "id": "p13",
+        "slug": "gold-steel-bracelet-watch",
+        "title": "Gold steel bracelet watch, slim quartz wrist watch for men and women",
+        "image": "/products/watch-gold.jpg",
+        "imageAlt": "Gold wrist watch with a steel bracelet",
+        "price": "$12.60 - $15.90",
+        "originalPrice": "$18.90",
+        "discountLabel": "16% off",
+        "moq": "MOQ: 10 pieces",
+        "sold": "420 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p14",
+        "slug": "leather-strap-chronograph-watch",
+        "title": "Chronograph watch with brown leather strap, wholesale quartz watches",
+        "image": "/products/watch-chronograph.jpg",
+        "imageAlt": "Chronograph watch with a cream dial and a brown strap",
+        "price": "$14.80 - $19.60",
+        "moq": "MOQ: 5 pieces",
+        "sold": "365 sold",
+        "reorderRate": "22%",
+        "country": "CN"
+      },
+      {
+        "id": "p15",
+        "slug": "rose-gold-navy-dial-watch",
+        "title": "Rose gold watch with navy dial and two-tone steel bracelet",
+        "image": "/products/watch-rose-gold.jpg",
+        "imageAlt": "Rose gold watch with a navy dial",
+        "price": "$16.50 - $21.80",
+        "originalPrice": "$27.90",
+        "discountLabel": "22% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "298 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p16",
+        "slug": "classic-silver-date-watch",
+        "title": "Classic silver watch with date window, stainless steel band",
+        "image": "/products/watch-silver.jpg",
+        "imageAlt": "Silver watch with a black dial and a steel band",
+        "price": "$11.20 - $14.50",
+        "moq": "MOQ: 10 pieces",
+        "sold": "512 sold",
+        "reorderRate": "26%",
+        "country": "CN"
+      },
+      {
+        "id": "p17",
+        "slug": "sport-dial-leather-watch",
+        "title": "Sport dial watch with black leather strap, multi-function quartz",
+        "image": "/products/watch-sport-leather.jpg",
+        "imageAlt": "Black sport watch with orange details",
+        "price": "$13.40 - $17.20",
+        "originalPrice": "$21.50",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "186 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p18",
+        "slug": "minimal-black-dial-watch",
+        "title": "Minimal black dial watch with roman numerals and leather strap",
+        "image": "/products/watch-minimal-black.jpg",
+        "imageAlt": "Round watch with a black dial and roman numerals",
+        "price": "$9.80 - $12.90",
+        "moq": "MOQ: 10 pieces",
+        "sold": "640 sold",
+        "reorderRate": "31%",
+        "country": "CN"
+      },
+      {
+        "id": "p19",
+        "slug": "brown-crystal-bezel-watch",
+        "title": "Women's brown bracelet watch with crystal bezel, fashion jewelry watch",
+        "image": "/products/watch-wood.jpg",
+        "imageAlt": "Brown bracelet watch with a crystal bezel",
+        "price": "$15.20 - $19.90",
+        "originalPrice": "$24.90",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "143 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p20",
+        "slug": "black-chronograph-steel-watch",
+        "title": "Black chronograph watch with polished steel bracelet for men",
+        "image": "/products/watch-steel-black.jpg",
+        "imageAlt": "Steel chronograph watch with a black dial",
+        "price": "$18.90 - $24.60",
+        "moq": "MOQ: 5 pieces",
+        "sold": "207 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p21",
+        "slug": "slim-leather-strap-watch",
+        "title": "Slim watch with white dial and brown leather strap, unisex",
+        "image": "/products/watch-leather-slim.jpg",
+        "imageAlt": "Small white watch with a brown leather strap",
+        "price": "$8.40 - $11.30",
+        "moq": "MOQ: 10 pieces",
+        "sold": "331 sold",
+        "reorderRate": "19%",
+        "country": "CN"
+      },
+      {
+        "id": "p22",
+        "slug": "navy-laptop-backpack",
+        "title": "Laptop backpack for school and office, water-resistant navy fabric",
+        "image": "/products/backpack-navy.jpg",
+        "imageAlt": "Navy backpack with a front pocket",
+        "price": "$8.60 - $11.90",
+        "moq": "MOQ: 10 pieces",
+        "sold": "1,120 sold",
+        "reorderRate": "33%",
+        "country": "CN"
+      },
+      {
+        "id": "p23",
+        "slug": "lightweight-black-school-backpack",
+        "title": "Lightweight black school backpack for teenagers, wholesale",
+        "image": "/products/backpack-black.jpg",
+        "imageAlt": "Hand holding a black backpack",
+        "price": "$7.90 - $10.90",
+        "originalPrice": "$14.70",
+        "discountLabel": "26% off",
+        "moq": "MOQ: 20 pieces",
+        "sold": "890 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p24",
+        "slug": "flap-leather-backpack-women",
+        "title": "Women's flap backpack in black leather look, fashion daypack",
+        "image": "/products/backpack-black-leather.jpg",
+        "imageAlt": "Black flap backpack on a yellow background",
+        "price": "$12.40 - $16.80",
+        "moq": "MOQ: 5 pieces",
+        "sold": "264 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p25",
+        "slug": "rust-leather-zip-backpack",
+        "title": "Vintage leather backpack with front zip pocket, rust brown",
+        "image": "/products/backpack-rust.jpg",
+        "imageAlt": "Rust brown leather backpack",
+        "price": "$24.50 - $32.70",
+        "originalPrice": "$40.90",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 2 pieces",
+        "sold": "118 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p26",
+        "slug": "gray-minimal-daypack",
+        "title": "Minimal gray daypack with top handles, laptop compartment",
+        "image": "/products/backpack-gray.jpg",
+        "imageAlt": "Gray backpack on a black chair",
+        "price": "$10.20 - $13.90",
+        "moq": "MOQ: 10 pieces",
+        "sold": "476 sold",
+        "reorderRate": "24%",
+        "country": "CN"
+      },
+      {
+        "id": "p27",
+        "slug": "outdoor-hiking-backpack",
+        "title": "Outdoor hiking backpack with bottle pocket and chest strap",
+        "image": "/products/backpack-hiking.jpg",
+        "imageAlt": "Gray hiking backpack on a rock at sunset",
+        "price": "$17.80 - $23.50",
+        "originalPrice": "$29.40",
+        "discountLabel": "20% off",
+        "moq": "MOQ: 5 pieces",
+        "sold": "352 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p28",
+        "slug": "waxed-canvas-backpack",
+        "title": "Waxed canvas backpack with leather straps, classic rucksack",
+        "image": "/products/backpack-canvas.jpg",
+        "imageAlt": "Dark green canvas backpack with brown leather straps",
+        "price": "$21.60 - $28.40",
+        "moq": "MOQ: 5 pieces",
+        "sold": "173 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p29",
+        "slug": "wine-red-leather-backpack",
+        "title": "Wine red leather backpack with side pockets, custom logo",
+        "image": "/products/backpack-wine.jpg",
+        "imageAlt": "Wine red leather backpack",
+        "price": "$23.90 - $31.50",
+        "moq": "MOQ: 2 pieces",
+        "sold": "96 sold",
+        "country": "CN"
+      },
+      {
+        "id": "p30",
+        "slug": "cream-kids-school-backpack",
+        "title": "Cream school backpack for kids with pencil pocket",
+        "image": "/products/backpack-cream.jpg",
+        "imageAlt": "Cream backpack on a table next to a pencil case",
+        "price": "$6.80 - $9.20",
+        "originalPrice": "$12.30",
+        "discountLabel": "25% off",
+        "moq": "MOQ: 20 pieces",
+        "sold": "705 sold",
+        "reorderRate": "28%",
+        "country": "CN"
+      },
+      {
+        "id": "p31",
+        "slug": "gray-travel-backpack",
+        "title": "Gray travel backpack with expandable front pocket, unisex",
+        "image": "/products/backpack-travel.jpg",
+        "imageAlt": "Person carrying a gray travel backpack by its handle",
+        "price": "$15.40 - $20.60",
+        "moq": "MOQ: 5 pieces",
+        "sold": "288 sold",
+        "freeShipping": true,
+        "country": "CN"
+      },
+      {
+        "id": "p32",
+        "slug": "white-cotton-polo-shirt",
+        "title": "Men's white cotton polo shirt, blank for embroidery and printing",
+        "image": "/products/shirt-white.jpg",
+        "imageAlt": "White polo shirt on a hanger",
+        "price": "$5.20 - $7.40",
+        "moq": "MOQ: 20 pieces",
+        "sold": "1,380 sold",
+        "reorderRate": "36%",
+        "country": "PK"
+      },
+      {
+        "id": "p33",
+        "slug": "printed-navy-polo-shirt",
+        "title": "Printed navy polo shirt with contrast collar, summer wholesale",
+        "image": "/products/shirt-polo-navy.jpg",
+        "imageAlt": "Navy, white and gray polo shirts with a small print",
+        "price": "$4.60 - $6.00",
+        "originalPrice": "$7.90",
+        "discountLabel": "24% off",
+        "moq": "MOQ: 20 pieces",
+        "sold": "745 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p34",
+        "slug": "striped-collar-polo-shirt",
+        "title": "Polo shirt with striped collar, short sleeve pique cotton",
+        "image": "/products/shirt-polo-striped-collar.jpg",
+        "imageAlt": "Blue and white polo shirts with striped collars",
+        "price": "$6.10 - $8.60",
+        "moq": "MOQ: 10 pieces",
+        "sold": "523 sold",
+        "reorderRate": "25%",
+        "country": "PK"
+      },
+      {
+        "id": "p35",
+        "slug": "solid-color-polo-shirt",
+        "title": "Solid color polo shirt for teams and staff, custom logo",
+        "image": "/products/shirt-polo-color.jpg",
+        "imageAlt": "Folded polo shirts in green, coral, blue and gray",
+        "price": "$5.90 - $8.30",
+        "moq": "MOQ: 30 pieces",
+        "sold": "1,015 sold",
+        "reorderRate": "30%",
+        "country": "PK"
+      },
+      {
+        "id": "p36",
+        "slug": "slim-fit-lilac-polo-shirt",
+        "title": "Slim fit lilac polo shirt, short sleeve with button placket",
+        "image": "/products/shirt-polo-lilac.jpg",
+        "imageAlt": "Man in a lilac polo shirt",
+        "price": "$6.90 - $8.90",
+        "originalPrice": "$11.20",
+        "discountLabel": "21% off",
+        "moq": "MOQ: 10 pieces",
+        "sold": "212 sold",
+        "freeShipping": true,
+        "country": "PK"
+      },
+      {
+        "id": "p37",
+        "slug": "black-embroidered-polo-shirt",
+        "title": "Black polo shirt with small chest embroidery, heavy cotton",
+        "image": "/products/shirt-polo-black.jpg",
+        "imageAlt": "Black polo shirt with a small embroidered mark",
+        "price": "$7.20 - $9.80",
+        "moq": "MOQ: 10 pieces",
+        "sold": "468 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p38",
+        "slug": "button-up-casual-shirt",
+        "title": "Men's casual button-up shirt, plain cotton in soft colors",
+        "image": "/products/shirt-oxford.jpg",
+        "imageAlt": "Folded shirts in white, blue and mauve",
+        "price": "$7.80 - $10.70",
+        "moq": "MOQ: 10 pieces",
+        "sold": "394 sold",
+        "reorderRate": "21%",
+        "freeShipping": true,
+        "country": "PK"
+      },
+      {
+        "id": "p39",
+        "slug": "polo-shirt-multipack",
+        "title": "Polo shirt multipack in five colors, wholesale stock",
+        "image": "/products/shirt-polo-pack.jpg",
+        "imageAlt": "Stack of polo shirts in five colors next to a black one",
+        "price": "$5.40 - $7.10",
+        "originalPrice": "$9.50",
+        "discountLabel": "25% off",
+        "moq": "MOQ: 50 pieces",
+        "sold": "860 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p40",
+        "slug": "oversized-olive-shirt",
+        "title": "Oversized olive shirt with short sleeves, washed cotton",
+        "image": "/products/shirt-olive.jpg",
+        "imageAlt": "Person in an oversized olive shirt",
+        "price": "$8.30 - $11.40",
+        "moq": "MOQ: 10 pieces",
+        "sold": "157 sold",
+        "country": "PK"
+      },
+      {
+        "id": "p41",
+        "slug": "taupe-melange-polo-shirt",
+        "title": "Taupe melange polo shirt, soft touch cotton with logo",
+        "image": "/products/shirt-polo-taupe.jpg",
+        "imageAlt": "Taupe polo shirt with a small embroidered mark",
+        "price": "$6.40 - $8.80",
+        "moq": "MOQ: 10 pieces",
+        "sold": "239 sold",
+        "freeShipping": true,
+        "country": "PK"
       }
     ]
   }
