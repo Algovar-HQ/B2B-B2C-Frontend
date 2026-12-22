@@ -6,7 +6,7 @@ export default function Logo() {
   return (
     <Link href="/" className="inline-flex shrink-0 items-center">
       <Image
-        src="/tradehub_orange_cart_logo.png"
+        src="/tradehub_blue_cart_logo.png"
         alt="TradeHub home"
         width={2172}
         height={724}
