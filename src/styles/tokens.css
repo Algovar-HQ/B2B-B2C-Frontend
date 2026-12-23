@@ -229,7 +229,6 @@
   --menu-deal-border: var(--palette-menu-deal-100);
   --menu-deal-accent: var(--palette-menu-deal-700);
   --menu-deal-highlight: var(--palette-menu-deal-800);
-  --home-banner-deal: var(--palette-menu-deal-50); /* light in both themes, as the banner's text and dots */
   --hub-1: var(--palette-hub-1);
   --hub-2: var(--palette-hub-2);
   --hub-3: var(--palette-hub-3);

@@ -13,7 +13,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
   return (
     <Carousel
       lightSlides
-      className="h-64 w-full min-w-0 flex-1 rounded-xl border border-border bg-surface-muted shadow-surface sm:h-80 lg:h-112"
+      className="h-64 w-full min-w-0 rounded-xl border border-border bg-surface-muted shadow-surface sm:h-80 lg:h-112 lg:flex-1"
     >
       {slides.map((slide, index) => (
         <Link
@@ -27,7 +27,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
             alt={slide.alt}
             fill
             preload={index === 0}
-            sizes="(max-width: 1024px) 100vw, 680px"
+            sizes="(max-width: 1024px) 100vw, 728px"
             className="object-cover"
           />
         </Link>

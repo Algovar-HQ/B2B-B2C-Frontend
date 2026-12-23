@@ -23,19 +23,6 @@ export type CategoryGroup = {
   tiles: (HomeLink & { image: string })[];
 };
 
-type TrendingItem = {
-  title: string;
-  image: string;
-};
-
-export type BannerSlide = {
-  title: string;
-  text: string;
-  cta: HomeLink;
-  image: string;
-  tone: "deal" | "info" | "sell";
-};
-
 export type HeroSlide = {
   image: string;
   alt: string;
@@ -58,9 +45,6 @@ export type HomepageData = {
   welcome: WelcomeData;
   categories: Category[];
   categoryList: { title: string; viewAll: string };
-  discovery: { trending: string; history: string; keepLooking: string; previous: string; next: string };
-  trending: TrendingItem[];
-  banner: BannerSlide[];
   heroSlides: HeroSlide[];
   heroAds: HeroAd[];
   trustStrip: TrustItem[];

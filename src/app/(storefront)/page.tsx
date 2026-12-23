@@ -3,12 +3,10 @@ import { SideToolbar } from "@/components/layout";
 import { Title } from "@/components/ui";
 import {
   CategorySidebar,
-  DiscoverySection,
   FeaturedCategories,
   FlashSale,
   HeroAds,
   HeroSlider,
-  HomeBanner,
   RecommendedFeed,
   TrustStrip,
   WelcomeBar,
@@ -40,10 +38,6 @@ export default async function Home() {
         <WelcomeBar welcome={home.welcome} />
         <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-3">
           <CategorySidebar groups={groups} text={home.categoryList} browseLabel={siteData.menus.categories.browse} />
-          <DiscoverySection discovery={home.discovery} trending={home.trending} />
-          <HomeBanner slides={home.banner} />
-        </div>
-        <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-3">
           <HeroSlider slides={home.heroSlides} />
           <HeroAds ads={home.heroAds} />
         </div>
