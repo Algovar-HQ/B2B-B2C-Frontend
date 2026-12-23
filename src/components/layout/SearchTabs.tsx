@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { Factory, Globe, Package, type LucideIcon } from "lucide-react";
+import { Factory, Globe, Package, Sparkles, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef } from "react";
@@ -20,16 +20,17 @@ const AI_MODE_HREF = "/ai-mode";
 
 const tabIcons: Record<string, LucideIcon> = {
   "/": Package,
+  [AI_MODE_HREF]: Sparkles,
   "/manufacturers": Factory,
   "/worldwide": Globe,
 };
 
 const tabClassName =
-  "relative inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-xs whitespace-nowrap transition-colors duration-fast ease-standard sm:gap-2 sm:px-5 sm:text-base";
+  "relative inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-xs whitespace-nowrap transition-colors duration-fast ease-standard md:gap-2 md:px-5 md:text-base";
 
 /**
  * Tabs above the large search, in one white bar with a border. The home page belongs to Products. The open tab is solid orange and not a link;
- * AI Mode, without an icon, is glossy glass over the search gradient, a sheen sweeping across it, with a divider after it.
+ * AI Mode, marked with a sparkle icon, is glossy glass over the search gradient, a sheen sweeping across it, with a divider after it.
  * On a phone the tabs sit in a two-column grid so all four stay visible.
  */
 export default function SearchTabs({ tabs }: SearchTabsProps) {
@@ -53,9 +54,9 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
     <nav
       ref={navRef}
       aria-label="Search tabs"
-      className="relative z-dropdown -mx-6 -my-3 flex overflow-x-auto px-6 py-3 scrollbar-none sm:mx-0 sm:my-0 sm:justify-center sm:overflow-visible sm:p-0"
+      className="relative z-dropdown -mx-6 -my-3 flex overflow-x-auto px-6 py-3 scrollbar-none md:mx-0 md:my-0 md:justify-center md:overflow-visible md:p-0"
     >
-      <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-border-strong bg-surface p-1 sm:flex sm:w-auto sm:flex-nowrap sm:rounded-full">
+      <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-border-strong bg-surface p-1 md:flex md:w-auto md:flex-nowrap md:rounded-full">
         {sanitize(tabs, "array").map((tab, index) => {
           const Icon = tab?.href ? tabIcons[tab.href] : undefined;
           const current = tab?.href === pathname;
@@ -69,14 +70,14 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
           );
           const label = (
             <>
-              {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 sm:size-5" /> : null}
+              {Icon ? <Icon aria-hidden="true" className={cn("size-4 shrink-0 md:size-5", aiMode && "fill-current")} /> : null}
               {tab?.label}
             </>
           );
 
           return (
             <Fragment key={tab?.href}>
-              {index === 1 && <span aria-hidden="true" className="mx-1 hidden h-6 w-0.5 shrink-0 rounded-xs line-flow sm:block" />}
+              {index === 1 && <span aria-hidden="true" className="mx-1 hidden h-6 w-0.5 shrink-0 self-center rounded-xs line-flow md:block" />}
               {current ? (
                 <span aria-current="page" className={className}>
                   {label}

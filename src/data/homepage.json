@@ -175,6 +175,23 @@
       "description": "Worldwide tracked delivery"
     }
   ],
+  "promoCards": [
+    {
+      "image": "/banners/promo-seating.jpg",
+      "alt": "Ergonomic Seating — Built for modern workspaces",
+      "href": "/search?category=Home"
+    },
+    {
+      "image": "/banners/promo-smartphones.jpg",
+      "alt": "5G Smartphones — Unlocked global models",
+      "href": "/search?category=Electronics"
+    },
+    {
+      "image": "/banners/promo-lighting.jpg",
+      "alt": "Minimalist Lighting — Smart LED desk lamps",
+      "href": "/search?category=Lighting"
+    }
+  ],
   "flashSale": {
     "title": "Flash sale",
     "deals": [
