@@ -12,9 +12,9 @@ const { columns, social, paymentMethods } = siteData.footer;
 export default function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border print:hidden">
-      <div className="mx-auto max-w-page px-0 pt-10">
-        <div className="flex flex-col gap-10 lg:px-10">
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto max-w-page px-6 pt-10 lg:px-10">
+        <div className="flex flex-col gap-10">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-8 md:grid-cols-3 lg:grid-cols-5">
             {columns.map(({ title, links }, index) => (
               <div key={title} className="flex flex-col gap-5">
                 <nav aria-label={title} className="flex flex-col gap-5">
