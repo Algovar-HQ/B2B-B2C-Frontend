@@ -7,6 +7,7 @@ import {
   FlashSale,
   HeroAds,
   HeroSlider,
+  PromoCards,
   RecommendedFeed,
   TrustStrip,
   WelcomeBar,
@@ -44,6 +45,7 @@ export default async function Home() {
         <TrustStrip items={home.trustStrip} />
         <FlashSale flashSale={flashSale} />
         <FeaturedCategories tabs={featuredTabs} />
+        <PromoCards cards={home.promoCards} />
         <RecommendedFeed products={recommendedProducts} text={home.feed} />
       </div>
       <SideToolbar />

@@ -41,6 +41,12 @@ export type TrustItem = {
   description: string;
 };
 
+export type PromoBannerCard = {
+  image: string;
+  alt: string;
+  href: string;
+};
+
 export type HomepageData = {
   welcome: WelcomeData;
   categories: Category[];
@@ -48,6 +54,7 @@ export type HomepageData = {
   heroSlides: HeroSlide[];
   heroAds: HeroAd[];
   trustStrip: TrustItem[];
+  promoCards: PromoBannerCard[];
   flashSale: {
     title: string;
     /** Sample figures: units sold in the sale, and all units in it. */
