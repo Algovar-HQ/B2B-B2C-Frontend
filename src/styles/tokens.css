@@ -93,14 +93,11 @@
   --palette-menu-deal-700: #0052b8;
   --palette-menu-deal-800: #003e8f;
   --surface-menu-sell: linear-gradient(100deg, #e6f0ff 0%, #f3f8ff 100%);
-  /* Home page */
-  --surface-home-promo: linear-gradient(90deg, #d6e8ff 0%, #edf5ff 100%);
   /* AI Mode workspace */
   --palette-ai-sidebar: #f2f4f6;
   --palette-ai-prompt-border: #4295ff;
   --palette-ai-intro-50: #f5f9ff;     /* page about AI Mode */
   --palette-ai-intro-accent: #0068e1;
-  --palette-home-promo-900: #002c66;
   /* Search results: product cards, white with a subtle primary tint at the bottom */
   --surface-result-card:
     linear-gradient(var(--palette-neutral-0) 91.76%, rgb(255 255 255 / 0.5) 100%),
@@ -232,8 +229,6 @@
   --menu-deal-border: var(--palette-menu-deal-100);
   --menu-deal-accent: var(--palette-menu-deal-700);
   --menu-deal-highlight: var(--palette-menu-deal-800);
-  --home-promo-foreground: var(--palette-home-promo-900);
-  --home-banner-deal: var(--palette-menu-deal-50); /* light in both themes, as the banner's text and dots */
   --hub-1: var(--palette-hub-1);
   --hub-2: var(--palette-hub-2);
   --hub-3: var(--palette-hub-3);

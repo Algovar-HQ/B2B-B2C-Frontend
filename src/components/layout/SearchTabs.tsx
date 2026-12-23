@@ -25,12 +25,12 @@ const tabIcons: Record<string, LucideIcon> = {
 };
 
 const tabClassName =
-  "relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm whitespace-nowrap transition-colors duration-fast ease-standard sm:px-5 sm:text-base";
+  "relative inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-xs whitespace-nowrap transition-colors duration-fast ease-standard sm:gap-2 sm:px-5 sm:text-base";
 
 /**
  * Tabs above the large search, in one white bar with a border. The home page belongs to Products. The open tab is solid orange and not a link;
  * AI Mode, without an icon, is glossy glass over the search gradient, a sheen sweeping across it, with a divider after it.
- * On a phone the row scrolls sideways out to the window edges, starting with the open tab in view.
+ * On a phone the tabs sit in a two-column grid so all four stay visible.
  */
 export default function SearchTabs({ tabs }: SearchTabsProps) {
   const pathname = usePathname();
@@ -55,7 +55,7 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
       aria-label="Search tabs"
       className="relative z-dropdown -mx-6 -my-3 flex overflow-x-auto px-6 py-3 scrollbar-none sm:mx-0 sm:my-0 sm:justify-center sm:overflow-visible sm:p-0"
     >
-      <div className="flex shrink-0 items-center gap-1 rounded-full border border-border-strong bg-surface p-1">
+      <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-border-strong bg-surface p-1 sm:flex sm:w-auto sm:flex-nowrap sm:rounded-full">
         {sanitize(tabs, "array").map((tab, index) => {
           const Icon = tab?.href ? tabIcons[tab.href] : undefined;
           const current = tab?.href === pathname;
@@ -76,7 +76,7 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
 
           return (
             <Fragment key={tab?.href}>
-              {index === 1 && <span aria-hidden="true" className="mx-1 h-6 w-0.5 shrink-0 rounded-xs line-flow" />}
+              {index === 1 && <span aria-hidden="true" className="mx-1 hidden h-6 w-0.5 shrink-0 rounded-xs line-flow sm:block" />}
               {current ? (
                 <span aria-current="page" className={className}>
                   {label}

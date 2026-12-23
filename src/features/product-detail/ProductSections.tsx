@@ -2,7 +2,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Title } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
@@ -178,12 +178,12 @@ export default function ProductSections({ sections }: ProductSectionsProps) {
     }
   }, [activeIndex]);
 
-  function scrollToSection(index: number) {
+  const scrollToSection = useCallback((index: number) => {
     const behavior = scrollBehavior();
     setActiveIndex(index);
     lockedUntil.current = Date.now() + (behavior === "smooth" ? 700 : 100);
     sectionRefs.current[index]?.scrollIntoView({ behavior, block: "start" });
-  }
+  }, []);
 
   function isSectionAboveNav(index: number) {
     const section = sectionRefs.current[index];

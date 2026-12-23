@@ -4,7 +4,7 @@
 import { ArrowUpToLine, MessageSquareText, ScanSearch } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HoverPanel, Tooltip } from "@/components/common";
+import { HoverPanel } from "@/components/common";
 import { Button, Paragraph, Title } from "@/components/ui";
 import { siteData } from "@/lib/site";
 import { cn } from "@/lib/utils";
