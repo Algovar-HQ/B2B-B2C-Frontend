@@ -6,7 +6,7 @@ import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
 import { productSearchSchema } from "@/schemas/productSearch.schema";
 import { getResultProduct, searchProducts } from "@/services/products";
-import type { CategoryGroup, HomepageData, MarketplaceCtaData } from "@/types/homepage";
+import type { CategoryGroup, HomepageData } from "@/types/homepage";
 
 /** Sub-categories of each category in the popular group. */
 const POPULAR_PER_CATEGORY = 2;
@@ -17,16 +17,6 @@ const FLASH_SALE_COLUMNS = 3;
 /** Home page content. Placeholder until the API exists. */
 export async function getHomepage(): Promise<HomepageData> {
   return homepage as HomepageData;
-}
-
-/** Static calls to action, guarded before the section reads them. */
-export async function getMarketplaceCta(): Promise<MarketplaceCtaData> {
-  const { cta } = await getHomepage();
-  return {
-    label: cta?.label,
-    title: cta?.title,
-    cards: sanitize(cta?.cards, "array"),
-  };
 }
 
 /** Deals and the product columns of the flash sale, one column a category. Placeholder until the API exists. */

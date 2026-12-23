@@ -54,38 +54,6 @@ export type TrustItem = {
   description: string;
 };
 
-export type PromoBannerCard = {
-  image: string;
-  alt: string;
-  href: string;
-};
-
-export type Promotion = {
-  eyebrow: string;
-  title: string;
-  ctaLabel: string;
-  href: string;
-};
-
-/** One static call to action of the home page. */
-export type CtaCard = {
-  eyebrow: string;
-  title: string;
-  text: string;
-  cta: string;
-  image: string;
-  imageAlt: string;
-  href: string;
-  /** Puts the picture on the right. */
-  reverse?: boolean;
-};
-
-export type MarketplaceCtaData = {
-  label: string;
-  title: string;
-  cards: CtaCard[];
-};
-
 export type HomepageData = {
   welcome: WelcomeData;
   categories: Category[];
@@ -96,9 +64,6 @@ export type HomepageData = {
   heroSlides: HeroSlide[];
   heroAds: HeroAd[];
   trustStrip: TrustItem[];
-  promoCards: PromoBannerCard[];
-  promotion: Promotion;
-  cta: MarketplaceCtaData;
   flashSale: {
     title: string;
     /** Sample figures: units sold in the sale, and all units in it. */

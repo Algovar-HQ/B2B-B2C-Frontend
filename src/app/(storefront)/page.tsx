@@ -9,9 +9,6 @@ import {
   HeroAds,
   HeroSlider,
   HomeBanner,
-  MarketplaceCta,
-  PromoCards,
-  PromoStrip,
   RecommendedFeed,
   TrustStrip,
   WelcomeBar,
@@ -23,17 +20,15 @@ import {
   getFeaturedCategoryTabs,
   getFlashSale,
   getHomepage,
-  getMarketplaceCta,
   getRecommendedFeedProducts,
 } from "@/services/homepage";
 
 export default async function Home() {
-  const [home, groups, flashSale, featuredTabs, cta, recommendedProducts] = await Promise.all([
+  const [home, groups, flashSale, featuredTabs, recommendedProducts] = await Promise.all([
     getHomepage(),
     getCategoryGroups(),
     getFlashSale(),
     getFeaturedCategoryTabs(),
-    getMarketplaceCta(),
     getRecommendedFeedProducts(),
   ]);
 
@@ -53,11 +48,8 @@ export default async function Home() {
           <HeroAds ads={home.heroAds} />
         </div>
         <TrustStrip items={home.trustStrip} />
-        <PromoStrip promotion={home.promotion} />
         <FlashSale flashSale={flashSale} />
         <FeaturedCategories tabs={featuredTabs} />
-        <MarketplaceCta cta={cta} />
-        <PromoCards cards={home.promoCards} />
         <RecommendedFeed products={recommendedProducts} text={home.feed} />
       </div>
       <SideToolbar />
