@@ -1,8 +1,9 @@
 // coding-standard: maintained
 "use client";
 
+import { usePathname } from "next/navigation";
 import { Popover } from "radix-ui";
-import type { ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type HoverPanelProps = {
@@ -21,8 +22,21 @@ type HoverPanelProps = {
 
 /** Panel below a header icon (or left of a side toolbar item), with an arrow. It opens on click or Enter, never on hover. */
 export default function HoverPanel({ trigger, label, wide = false, side, flush = false, children }: HoverPanelProps) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
+
+  function closeOnLink(event: MouseEvent) {
+    if ((event.target as Element).closest("a")) setOpen(false);
+  }
+
   return (
-    <Popover.Root>
+    <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         aria-label={label}
         className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-ring"
@@ -35,6 +49,7 @@ export default function HoverPanel({ trigger, label, wide = false, side, flush =
           align={side ? "end" : "center"}
           sideOffset={side ? 14 : 12}
           collisionPadding={16}
+          onClick={closeOnLink}
           className={cn(
             "z-modal rounded-popup border border-border-strong bg-surface text-sm leading-4.5 text-foreground shadow-popup",
             wide ? "w-95" : "w-90",
