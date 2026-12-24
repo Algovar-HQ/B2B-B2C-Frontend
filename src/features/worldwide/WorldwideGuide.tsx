@@ -18,7 +18,7 @@ export default function WorldwideGuide({ guide }: { guide?: WorldwideData["guide
   const points = sanitize(guide?.points, "array");
 
   return (
-    <section id="worldwide-guide" className="relative -mt-6 flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 bleed-muted">
+    <section id="worldwide-guide" className="relative -mt-6 flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 bleed-muted">
       <Title level={2} className="flex items-center gap-3 leading-6.5 font-bold">
         {guide?.title}
         <Modal

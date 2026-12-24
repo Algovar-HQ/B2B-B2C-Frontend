@@ -1,7 +1,7 @@
 // coding-standard: maintained
 "use client";
 
-import { ChevronDown, Search, Trash2, TrendingUp } from "lucide-react";
+import { ChevronDown, Trash2, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Button, Title } from "@/components/ui";
@@ -9,6 +9,7 @@ import { saveRecentSearch } from "@/lib/recentSearches";
 import { searchHref } from "@/lib/searchHref";
 import { siteData } from "@/lib/site";
 import { sanitize } from "@/lib/utils";
+import PopularSearches from "./PopularSearches";
 
 type SearchStartPanelProps = { recent: string[]; onClear: () => void };
 
@@ -69,20 +70,9 @@ export default function SearchStartPanel({ recent, onClear }: SearchStartPanelPr
           <TrendingUp aria-hidden="true" className="size-4 text-primary" />
           {text.popularTitle}
         </Title>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {sanitize(text.popular, "array").map((query) => (
-            <li key={query} className="max-w-full">
-              <Link
-                href={searchHref({ q: query })}
-                onClick={() => saveRecentSearch(query)}
-                className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-surface border border-menu-deal-border bg-menu-deal px-3 text-suggest text-foreground transition-colors duration-fast ease-standard hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <Search aria-hidden="true" className="size-4 shrink-0 text-subtle transition-colors duration-fast group-hover:text-primary" />
-                <span className="truncate">{query}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <PopularSearches />
+        </div>
       </section>
     </div>
   );

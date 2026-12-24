@@ -402,8 +402,9 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | An action of AI Mode: sign-in dialog for a visitor, a notification once signed in | `useAiModeAction()` (`act`, `signInOpen`, `setSignInOpen`) | `@/hooks/use-ai-mode` |
 | Muted background out to the window edges, content at page width | `bleed-muted` utility | `src/app/globals.css` |
 | Header search on the cart page: gray border, solid orange button | `SearchBar` with `compact plain` (in `CartHeader`) | `@/components/layout/SearchBar` |
-| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The header one opens over the page in the layout of the large one while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
+| Site search box: rolling example searches, recent searches (three until Show more) and popular searches, image and file upload panels; a text area of up to five lines. The large one is one line from `lg`; the header one opens over the page in two lines while it has the focus (`group/search`) | `SearchBar` (already in `SiteHeader`; never add another) | `@/components/layout/SearchBar` |
 | Tabs of `/search` and of the image search results in the header (AI Mode, Products, Suppliers, Worldwide) | `ResultTabs` (already in `SiteHeader`) | `@/components/layout/ResultTabs` |
+| Popular searches as chips: in the panel of the search field and, `small`, below the large search | `PopularSearches` (`<PopularSearches small?>`) | `@/components/layout/PopularSearches` |
 | Searches remembered in this browser | `readRecentSearches()`, `saveRecentSearch(query)`, `clearRecentSearches()` | `@/lib/recentSearches` |
 | Files the image and file search take | `uploadSearchKinds` | `@/schemas/sourcing.schema` |
 | Dashed area to drop, paste or upload a picture (opens its results) or a file to search with | `UploadDropzone` (`<UploadDropzone kind onSearch?>`) | `@/components/layout/UploadDropzone` |
@@ -411,7 +412,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | List of suppliers with their figures, products and pictures (save, Chat now, Contact us) | `SupplierList` (`<SupplierList suppliers batch?>`; `batch`: more appear while scrolling; not in the barrel: its cards read the wishlist on the server) | `@/components/supplier/SupplierList` |
 | List that grows while scrolling towards its end | `RevealOnScroll` (`<RevealOnScroll batch className?>` with one `<li>` per child) | `@/components/common` |
 | Picture of a card that goes through the others with arrows on hover | `HoverGallery` (`<HoverGallery images text className sizes counter?>`; children lie over the picture) | `@/components/common` |
-| Gray greeting strip below the large search with quick links | `WelcomeBar` (`<WelcomeBar welcome className?>`; links: `label`, `href`, `icon`) | `@/features/home` (pages compose it) |
+| Gray greeting strip below the large search with quick links | `WelcomeBar` (`<WelcomeBar welcome>`; links: `label`, `href`, `icon`) | `@/features/home` (pages compose it) |
 | Header row whose links open full-width panels on hover (dims the page) | `MegaMenu` (`<MegaMenu label items endItems>`; items: `label`, `href?`, `icon?`, `panel?`, `compact?`) | `@/components/common` |
 | Shortcuts on the right edge of the window (messages, image search with a panel, back to top after 200px); names show on hover | `SideToolbar` (on the home page) | `@/components/layout` |
 | All categories: groups on the left, round tiles on the right | `CategoryBrowser` (`<CategoryBrowser groups browseLabel defaultSelected? dialog?>`) with `getCategoryGroups()` from `@/services/homepage` | `@/components/layout/menus/CategoryBrowser` |
@@ -432,7 +433,7 @@ Full variable names, never one letter or a clipped word: `(product) =>`, `(suppl
 | Text while a `<Suspense>` loads | `LoadingText` | `@/components/common` |
 | Header links, pages with the large search | `navigation` / `landingPaths` | `@/lib/navigation` |
 | Header, search and footer content (an entry without `href` has no page yet) | `siteData` | `@/lib/site` |
-| Checked points below the large search of one landing page | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
+| Checked points below the large search of one landing page, in place of the popular searches | `siteData.heroNotes` by path (`HeroNote` in `SiteHeader` shows it) | `src/data/site.json` |
 | Results tab a landing page searches, and its first rolling example | `siteData.search.pages` by path (`tab`, `lead?`; read by `SearchInput`) | `src/data/site.json` |
 | Footer entry, link or plain text | `FooterLink` (`<FooterLink label href?>`; children replace the label) | `@/components/layout/FooterLink` |
 | Logo of a payment method or social network (`simple-icons`) | `BrandIcon` (`<BrandIcon icon colored?>`) | `@/components/layout/BrandIcon` |

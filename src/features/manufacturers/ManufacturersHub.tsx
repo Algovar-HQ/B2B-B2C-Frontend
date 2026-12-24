@@ -48,7 +48,7 @@ export default async function ManufacturersHub({ text }: { text: ManufacturersDa
 
   return (
     // Each card keeps the row height of the reference site, 400px, and hides what does not fit.
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[25rem] lg:*:min-h-0 lg:*:overflow-hidden">
+    <div className="grid gap-4 pt-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[25rem] lg:*:min-h-0 lg:*:overflow-hidden">
       <HubCard title={text.categories.title}>
         <ul className="mt-3">
           {[...categories.slice(0, CATEGORIES_SHOWN), { name: text.categories.all, image: "" }].map(({ name, image }) => (
