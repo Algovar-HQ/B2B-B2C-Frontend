@@ -26,10 +26,10 @@ const tabIcons: Record<string, LucideIcon> = {
 };
 
 const tabClassName =
-  "relative inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-xs whitespace-nowrap transition-colors duration-fast ease-standard md:gap-2 md:px-5 md:text-base";
+  "relative inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-2 text-xs whitespace-nowrap transition-colors duration-fast ease-standard md:min-h-10 md:gap-2 md:px-4 md:text-sm";
 
 /**
- * Tabs above the large search, in one white bar with a border. The home page belongs to Products. The open tab is solid orange and not a link;
+ * Tabs above the large search, in one white bar with a border. The home page belongs to Products. The open tab has a light blue fill and is not a link;
  * AI Mode, marked with a sparkle icon, is glossy glass over the search gradient, a sheen sweeping across it, with a divider after it.
  * On a phone the tabs sit in a two-column grid so all four stay visible.
  */
@@ -64,13 +64,13 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
           const className = cn(
             tabClassName,
             current
-              ? "bg-primary font-bold text-primary-foreground"
+              ? "bg-primary/10 font-bold text-primary-text"
               : "font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             !current && (aiMode ? "bg-glass font-bold text-primary-foreground hover:opacity-90" : "text-foreground hover:bg-muted"),
           );
           const label = (
             <>
-              {Icon ? <Icon aria-hidden="true" className={cn("size-4 shrink-0 md:size-5", aiMode && "fill-current")} /> : null}
+              {Icon ? <Icon aria-hidden="true" className={cn("size-4 shrink-0 md:size-4.5", aiMode && "fill-current")} /> : null}
               {tab?.label}
             </>
           );

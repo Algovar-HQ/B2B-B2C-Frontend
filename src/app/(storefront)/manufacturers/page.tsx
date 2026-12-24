@@ -21,7 +21,7 @@ export default async function ManufacturersPage({ searchParams }: PageProps<"/ma
       <Title level={1} className="sr-only">Manufacturers</Title>
       {/* Never narrower than 1200px from `lg`, as the home page. */}
       <div className="lg:min-w-300">
-        <WelcomeBar welcome={text.welcome} className="min-h-25" />
+        <WelcomeBar welcome={text.welcome} />
         <div className="-mb-6 pb-10 bleed-muted">
           <ManufacturersHub text={text} />
           <Suspense fallback={<LoadingText>Loading manufacturers</LoadingText>}>
