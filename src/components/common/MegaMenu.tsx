@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NavigationMenu } from "radix-ui";
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -69,7 +70,14 @@ function Entry({ item }: { item: MegaMenuItem }) {
 
 /** Row of header links whose panels open across the whole header and dim the page below, as on the reference site. */
 export default function MegaMenu({ label, items, endItems }: MegaMenuProps) {
+  const pathname = usePathname();
   const [value, setValue] = useState("");
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setValue("");
+  }
 
   // A link inside a panel closes it.
   function closeOnLink(event: MouseEvent) {

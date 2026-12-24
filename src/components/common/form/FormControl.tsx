@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { Controller, useFormContext, type FieldValues } from "react-hook-form";
 import { Checkbox, Input, Label, Radio, Textarea } from "@/components/ui";
+import PhoneInput from "../PhoneInput";
 import Select from "../Select";
 import CodeInput from "./CodeInput";
 import type { FieldConfig } from "./types";
@@ -69,6 +70,26 @@ export default function FormControl<Values extends FieldValues>({
               ...(field.placeholder ? [{ value: "", label: field.placeholder }] : []),
               ...field.options,
             ]}
+            {...describe}
+          />
+        )}
+      />
+    );
+  }
+
+  if (field.type === "tel") {
+    return (
+      <Controller
+        control={form.control}
+        name={field.name}
+        render={({ field: { ref, value, onChange, onBlur } }) => (
+          <PhoneInput
+            {...field.inputProps}
+            ref={ref}
+            id={id}
+            value={String(value ?? "")}
+            onChange={onChange}
+            onBlur={onBlur}
             {...describe}
           />
         )}

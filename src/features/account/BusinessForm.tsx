@@ -67,7 +67,7 @@ export default function BusinessForm({ business, markets, timeZones }: BusinessF
               name: "phone",
               type: "tel",
               label: "Company phone",
-              description: "Start with + and the country code",
+              description: "Choose your country code and enter your phone number",
             },
             {
               name: "address",

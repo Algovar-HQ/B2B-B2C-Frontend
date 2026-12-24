@@ -21,6 +21,7 @@ export type { MegaMenuItem } from "./MegaMenu";
 export { default as Modal } from "./Modal";
 export { default as NotFoundMessage } from "./NotFoundMessage";
 export { default as Panel } from "./Panel";
+export { default as PhoneInput } from "./PhoneInput";
 export { default as Popover } from "./Popover";
 export { default as QuantityStepper } from "./QuantityStepper";
 export { default as Rating } from "./Rating";

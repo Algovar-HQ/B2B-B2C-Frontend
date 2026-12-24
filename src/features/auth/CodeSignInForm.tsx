@@ -52,10 +52,10 @@ export default function CodeSignInForm() {
               name: "identifier",
               type: "tel",
               label: "Phone number",
-              description: "Start with + and the country code",
+              description: "Choose your country code and enter your phone number",
               required: true,
               showWhen: ({ channel }) => channel === "phone",
-              inputProps: { autoComplete: "tel" },
+              inputProps: { autoComplete: "tel-national" },
             },
             {
               name: "code",

@@ -126,23 +126,9 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                     label: "Attributes",
                     title: "Key attributes",
                     content: (
-                      <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
+                      <ProductAttributes product={product} attributes={attributes} />
                     ),
                   },
-                  {
-                    label: "Reviews",
-                    title: "Ratings and reviews",
-                    content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
-                  },
-                  ...(supplier
-                    ? [
-                        {
-                          label: "Supplier",
-                          title: "About the supplier",
-                          content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
-                        },
-                      ]
-                    : []),
                   {
                     label: "Description",
                     title: "Product description from the supplier",
@@ -169,6 +155,20 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                       </>
                     ),
                   },
+                  {
+                    label: "Reviews",
+                    title: "Ratings and reviews",
+                    content: <ReviewList productReviews={reviews} storeReviews={sanitize(supplier?.reviews, "array")} />,
+                  },
+                  ...(supplier
+                    ? [
+                        {
+                          label: "Supplier",
+                          title: "About the supplier",
+                          content: <KnowSupplier supplier={supplier} moreHref={`#${MORE_FROM_SUPPLIER_ID}`} />,
+                        },
+                      ]
+                    : []),
                 ]}
               />
             </div>

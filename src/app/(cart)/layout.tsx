@@ -1,17 +1,16 @@
 // coding-standard: maintained
-import { CartHeader, FooterBar } from "@/components/layout";
+import { SiteFooter, SiteHeader } from "@/components/layout";
+import { SignInPrompt } from "@/features/auth";
+import { ChatHost } from "@/features/chat";
 
-/** The cart has its own chrome, as on the reference site: one header bar and the gray footer bar. */
+/** Cart shares the storefront header and footer chrome. */
 export default function CartLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <CartHeader />
+      <SiteHeader />
       <main className="mx-auto w-full max-w-page flex-1 px-6 pt-8 pb-7 lg:px-10">{children}</main>
-      <footer className="mt-auto bg-surface-muted print:hidden">
-        <div className="mx-auto max-w-page">
-          <FooterBar />
-        </div>
-      </footer>
+      <SiteFooter />
+      <ChatHost signIn={<SignInPrompt />} />
     </>
   );
 }

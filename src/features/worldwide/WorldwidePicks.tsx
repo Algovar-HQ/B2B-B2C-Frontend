@@ -7,15 +7,16 @@ import { searchHref } from "@/lib/searchHref";
 import { cn, sanitize } from "@/lib/utils";
 import type { WorldwideData, WorldwidePick } from "@/types/worldwide";
 import SectionTitle from "./SectionTitle";
+import WorldwideSlider from "./WorldwideSlider";
 
 /** Gray cards of one product a category: deals show their price on the picture, best sellers a flame. */
 export default function WorldwidePicks({ picks, text }: { picks?: WorldwidePick[]; text?: WorldwideData["picks"] }) {
   return (
     <section aria-labelledby="picks-title" className="mt-10 lg:mt-14">
       <SectionTitle id="picks-title">{text?.title}</SectionTitle>
-      <ul className="mt-8 flex gap-3 overflow-x-auto pb-8 scrollbar-line">
+      <WorldwideSlider label={text?.title ?? "Picks"} className="mt-8">
         {sanitize(picks, "array").map((pick) => (
-          <li key={pick?.category} className="shrink-0">
+          <li key={pick?.category} className="shrink-0 snap-start">
             <Link
               href={searchHref({ tab: "worldwide", category: pick?.category })}
               className="flex w-60.5 flex-col rounded-xl bg-muted p-4 focus-visible:outline-2 focus-visible:outline-ring"
@@ -43,7 +44,7 @@ export default function WorldwidePicks({ picks, text }: { picks?: WorldwidePick[
             </Link>
           </li>
         ))}
-      </ul>
+      </WorldwideSlider>
     </section>
   );
 }
