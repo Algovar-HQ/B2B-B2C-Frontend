@@ -1,6 +1,7 @@
 // coding-standard: maintained
 "use client";
 
+import { BorderBeam } from "border-beam";
 import { Factory, Globe, Package, Sparkles, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -64,15 +65,38 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
           const className = cn(
             tabClassName,
             current
-              ? "bg-primary/10 font-bold text-primary-text"
+              ? "bg-primary font-bold text-primary-foreground shadow-xs"
               : "font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            !current && (aiMode ? "bg-glass font-bold text-primary-foreground hover:opacity-90" : "text-foreground hover:bg-muted"),
+            !current &&
+              (aiMode
+                ? "border border-primary/20 bg-surface font-semibold text-primary-text hover:bg-primary/5"
+                : "text-foreground hover:bg-muted"),
           );
           const label = (
             <>
               {Icon ? <Icon aria-hidden="true" className={cn("size-4 shrink-0 md:size-4.5", aiMode && "fill-current")} /> : null}
               {tab?.label}
             </>
+          );
+
+          const linkElement = (
+            <Link
+              href={tab?.href ?? "/"}
+              aria-describedby={tab?.tip ? "search-tab-tip" : undefined}
+              className={cn(className, "group", aiMode && "w-full justify-center md:w-auto")}
+            >
+              {label}
+              {tab?.tip ? (
+                <span
+                  id="search-tab-tip"
+                  role="tooltip"
+                  className="absolute top-full left-0 z-dropdown mt-3 hidden w-80 max-w-[calc(100vw-3rem)] rounded-xl bg-foreground px-4 py-3 text-left text-sm leading-4.5 font-normal whitespace-normal text-background group-hover:block group-focus-visible:block before:absolute before:-top-2 before:left-5 before:border-x-8 before:border-b-8 before:border-x-transparent before:border-b-foreground"
+                >
+                  <span className="block text-base leading-5.5 font-semibold">{tab.tip.title}</span>
+                  <span className="mt-1 block">{tab.tip.text}</span>
+                </span>
+              ) : null}
+            </Link>
           );
 
           return (
@@ -82,24 +106,21 @@ export default function SearchTabs({ tabs }: SearchTabsProps) {
                 <span aria-current="page" className={className}>
                   {label}
                 </span>
-              ) : (
-                <Link
-                  href={tab?.href ?? "/"}
-                  aria-describedby={tab?.tip ? "search-tab-tip" : undefined}
-                  className={cn(className, "group")}
+              ) : aiMode ? (
+                <BorderBeam
+                  size="line"
+                  colorVariant="colorful"
+                  theme="dark"
+                  borderRadius={9999}
+                  brightness={1.8}
+                  saturation={1.6}
+                  glowSize={1.3}
+                  className="inline-flex"
                 >
-                  {label}
-                  {tab?.tip ? (
-                    <span
-                      id="search-tab-tip"
-                      role="tooltip"
-                      className="absolute top-full left-0 z-dropdown mt-3 hidden w-80 max-w-[calc(100vw-3rem)] rounded-xl bg-foreground px-4 py-3 text-left text-sm leading-4.5 font-normal whitespace-normal text-background group-hover:block group-focus-visible:block before:absolute before:-top-2 before:left-5 before:border-x-8 before:border-b-8 before:border-x-transparent before:border-b-foreground"
-                    >
-                      <span className="block text-base leading-5.5 font-semibold">{tab.tip.title}</span>
-                      <span className="mt-1 block">{tab.tip.text}</span>
-                    </span>
-                  ) : null}
-                </Link>
+                  {linkElement}
+                </BorderBeam>
+              ) : (
+                linkElement
               )}
             </Fragment>
           );
