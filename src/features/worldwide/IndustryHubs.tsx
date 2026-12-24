@@ -9,6 +9,7 @@ import { searchHref } from "@/lib/searchHref";
 import { cn, sanitize } from "@/lib/utils";
 import type { IndustryHub, WorldwideData } from "@/types/worldwide";
 import SectionTitle from "./SectionTitle";
+import WorldwideSlider from "./WorldwideSlider";
 
 /** The cards take these colors in turn, as `--hub`. */
 const colors = [
@@ -28,7 +29,7 @@ export default function IndustryHubs({ hubs, text }: { hubs?: IndustryHub[]; tex
   return (
     <section aria-labelledby="hubs-title" className="mt-7">
       <SectionTitle id="hubs-title">{text?.title}</SectionTitle>
-      <ul className="mt-8 flex gap-3 overflow-x-auto pb-8 scrollbar-line">
+      <WorldwideSlider label={text?.title ?? "Industry hubs"} className="mt-8">
         {sanitize(hubs, "array").map((hub, index) => {
           const products = sanitize(hub?.products, "array");
           const shown = products.slice(0, PRODUCTS_SHOWN);
@@ -36,7 +37,7 @@ export default function IndustryHubs({ hubs, text }: { hubs?: IndustryHub[]; tex
           return (
             <li
               key={`${hub?.country}-${hub?.category}`}
-              className={`flex w-[min(29.5rem,85vw)] shrink-0 flex-col rounded-xl bg-(--hub) p-4 text-primary-foreground ${colors[index % colors.length]}`}
+              className={`flex w-[min(29.5rem,85vw)] shrink-0 snap-start flex-col rounded-xl bg-(--hub) p-4 text-primary-foreground ${colors[index % colors.length]}`}
             >
               <Link
                 href={href}
@@ -92,7 +93,7 @@ export default function IndustryHubs({ hubs, text }: { hubs?: IndustryHub[]; tex
             </li>
           );
         })}
-      </ul>
+      </WorldwideSlider>
     </section>
   );
 }

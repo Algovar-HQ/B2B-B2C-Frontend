@@ -10,30 +10,30 @@ import RemoveFromCart from "./RemoveFromCart";
 import SelectBox from "./SelectBox";
 import VariationPicker from "./VariationPicker";
 
-/** One variation in a gray box: picture, options, unit price, quantity and the bin. */
+/** One variation row inside a product: tick box, thumbnail, option picker, price, quantity, and remove action. */
 export default function CartLine({ item, text }: { item?: CartItem; text?: Partial<CartText> }) {
   if (!item) return null;
   const { product } = item;
   const currency = product?.currency;
 
   return (
-    <li className="flex items-center gap-3 sm:gap-6">
-      <SelectBox
-        keys={[item.key]}
-        selectedCount={item.selected ? 1 : 0}
-        label={[product?.title, ...item.options].join(", ")}
-      />
-      <div className="flex min-h-30 min-w-0 flex-1 flex-wrap items-center gap-y-3 rounded-xl bg-surface-muted">
+    <li className="flex flex-col gap-3 rounded-xl border border-border bg-surface-muted/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <SelectBox
+          keys={[item.key]}
+          selectedCount={item.selected ? 1 : 0}
+          label={[product?.title, ...item.options].join(", ")}
+        />
         {item?.image && (
           <Image
             src={item.image.src}
             alt=""
-            width={120}
-            height={120}
-            className="size-30 shrink-0 rounded-l-xl bg-media object-cover"
+            width={80}
+            height={80}
+            className="size-20 shrink-0 rounded-surface border border-border bg-media object-cover"
           />
         )}
-        <div className="ml-5 shrink-0">
+        <div className="min-w-0 flex-1">
           <VariationPicker
             key={item.options.join("|")}
             lineKey={item.key}
@@ -43,10 +43,17 @@ export default function CartLine({ item, text }: { item?: CartItem; text?: Parti
             text={text}
           />
         </div>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-y-2 px-3 pb-3 sm:flex-nowrap sm:px-0 sm:pb-0 sm:pl-5">
-          <div className="text-right text-sm leading-4.5">
-            <Text className="text-base font-bold">{currency && formatMoney(item.unitPrice, currency)}</Text>
-            <Text className="ml-1">/{product?.unit}</Text>{" "}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 pl-9 sm:flex-nowrap sm:justify-end sm:gap-4 sm:pl-0">
+        <div className="text-left text-sm leading-4.5 sm:text-right">
+          <div className="flex items-baseline gap-1 sm:justify-end">
+            <Text className="font-mono text-base font-bold tabular-nums">
+              {currency && formatMoney(item.unitPrice, currency)}
+            </Text>
+            <Text size="xs" tone="muted">
+              /{product?.unit}
+            </Text>
             <PriceByQuantity
               tiers={product?.tiers}
               currency={currency}
@@ -54,27 +61,29 @@ export default function CartLine({ item, text }: { item?: CartItem; text?: Parti
               originalUnitPrice={item.originalUnitPrice}
               title={text?.priceByQuantity}
             />
-            {item.originalUnitPrice && currency && (
-              <span className="block">
-                <Text tone="subtle" className="line-through">{formatMoney(item.originalUnitPrice, currency)}</Text>{" "}
-                <Text className="text-sale">{product?.discountLabel}</Text>
-              </span>
-            )}
           </div>
-          <div className="ml-3">
-            <CartQuantity
-              key={item.quantity}
-              lineKey={item.key}
-              title={product?.title ?? ""}
-              quantity={item.quantity}
-              minOrder={product?.minOrder ?? 1}
-              orderIncrement={product?.orderIncrement ?? 1}
-            />
-          </div>
-          <div className="flex pl-3 sm:w-18 sm:pl-7">
-            <RemoveFromCart keys={[item.key]} text={text?.removeVariation} keepLabel={text?.keep} />
-          </div>
+          {item.originalUnitPrice && currency && (
+            <div className="mt-0.5 flex items-center gap-1.5 text-xs sm:justify-end">
+              <Text size="xs" tone="subtle" className="font-mono line-through tabular-nums">
+                {formatMoney(item.originalUnitPrice, currency)}
+              </Text>
+              <Text size="xs" strong className="text-sale">
+                {product?.discountLabel}
+              </Text>
+            </div>
+          )}
         </div>
+
+        <CartQuantity
+          key={item.quantity}
+          lineKey={item.key}
+          title={product?.title ?? ""}
+          quantity={item.quantity}
+          minOrder={product?.minOrder ?? 1}
+          orderIncrement={product?.orderIncrement ?? 1}
+        />
+
+        <RemoveFromCart keys={[item.key]} text={text?.removeVariation} keepLabel={text?.keep} />
       </div>
     </li>
   );
