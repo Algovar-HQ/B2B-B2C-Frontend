@@ -1,32 +1,23 @@
 // coding-standard: maintained
-import { BadgeCheck, ChevronDown } from "lucide-react";
-import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { AttributeTable } from "@/components/common";
-import { ChatButton } from "@/components/supplier";
-import { Paragraph, Text, Title } from "@/components/ui";
-import { chatProduct } from "@/lib/chatTopics";
+import { Title } from "@/components/ui";
 import { formatQuantity } from "@/lib/formatQuantity";
 import { sanitize } from "@/lib/utils";
-import type { ChatContact } from "@/types/chat";
 import type { ProductDetail } from "@/types/product";
 
 type ProductAttributesProps = {
   product: ProductDetail;
   attributes: { name: string; value: string }[];
-  /** What the product can be customized with, such as logo printing. */
-  customization: string[];
-  supplier?: ChatContact;
 };
 
 const blockTitleClassName = "text-xl leading-6.5 font-bold";
 
 /**
- * Everything about the product and how it is ordered, packed, customized and certified, in the order of the reference
- * site: the key attributes, packaging and delivery, lead time that opens, customization and certificates.
+ * Everything about the product and how it is ordered, packed, and lead time in the order of the reference site.
  */
-export default function ProductAttributes({ product, attributes, customization, supplier }: ProductAttributesProps) {
-  const { unit, minOrder, orderIncrement, packaging, slug } = product;
-  const certificates = sanitize(product?.certificates, "array");
+export default function ProductAttributes({ product, attributes }: ProductAttributesProps) {
+  const { unit, minOrder, orderIncrement, packaging } = product;
 
   return (
     <>
@@ -67,52 +58,6 @@ export default function ProductAttributes({ product, attributes, customization, 
           />
         </div>
       </details>
-
-      {customization.length > 0 && (
-        <section className="mt-8">
-          <Title level={3} className={`${blockTitleClassName} leading-7.5`}>Customization options</Title>
-          <ul className="mt-6 flex flex-col gap-2">
-            {customization.map((option) => (
-              <li key={option}>
-                <Paragraph className="text-base leading-5">
-                  {option} <Text tone="subtle">(ask the supplier for the price)</Text>
-                </Paragraph>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={`/rfq?product=${slug}`}
-            className="mt-3 inline-block text-sm underline focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            View details
-          </Link>
-          {supplier && (
-            <div className="mt-5">
-              <ChatButton pill contact={supplier} product={chatProduct(product)} className="w-43 font-bold" />
-            </div>
-          )}
-        </section>
-      )}
-
-      {certificates.length > 0 && (
-        <section className="mt-8">
-          <Title level={3} className={blockTitleClassName}>Certificates</Title>
-          <ul className="mt-4 flex flex-wrap gap-3">
-            {certificates.map((certificate) => (
-              <li
-                key={certificate?.name}
-                className="flex items-center gap-3 rounded-xl bg-surface-muted p-3 text-sm"
-              >
-                <BadgeCheck aria-hidden="true" className="size-6 text-good" />
-                <div>
-                  <Paragraph strong>{certificate?.name}</Paragraph>
-                  <Paragraph size="xs" tone="muted">{certificate?.description}</Paragraph>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   );
 }

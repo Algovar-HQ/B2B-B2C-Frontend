@@ -126,7 +126,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                     label: "Attributes",
                     title: "Key attributes",
                     content: (
-                      <ProductAttributes product={product} attributes={attributes} customization={customization} supplier={contact} />
+                      <ProductAttributes product={product} attributes={attributes} />
                     ),
                   },
                   {
