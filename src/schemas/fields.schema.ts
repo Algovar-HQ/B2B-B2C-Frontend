@@ -43,7 +43,7 @@ export const destinationCountry = (
     );
 
 const PHONE_PATTERN = /^\+[1-9](?:[ ()-]*\d){6,14}$/;
-const PHONE_MESSAGE = "Start with + and the country code, for example +1 555 010 0000.";
+const PHONE_MESSAGE = "Enter a valid phone number, for example 555 010 0000.";
 
 /** International number that starts with the country code. */
 export const phoneText = z

@@ -13,8 +13,8 @@ const fields: FieldConfig<RegisterDetails>[] = [
     name: "phone",
     type: "tel",
     label: "Phone number",
-    description: "Start with + and the country code",
-    inputProps: { autoComplete: "tel" },
+    description: "Choose your country code and enter your phone number",
+    inputProps: { autoComplete: "tel-national" },
   },
   {
     name: "password",
